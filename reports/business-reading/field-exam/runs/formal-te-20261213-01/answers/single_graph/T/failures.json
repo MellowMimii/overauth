@@ -1,0 +1,37 @@
+[
+  {
+    "stage": "D",
+    "request_sha256": "0f0ef85b646a69f511b383dfcbcd90a5b9183ee09be8be3581a932e6e1553a46",
+    "model": "glm-5.3",
+    "calls": [
+      {
+        "stage": "field_exam_single_graph_T_D",
+        "attempt": 1,
+        "request_chars": 4734,
+        "error_class": "process_timeout",
+        "timeout_seconds": 420,
+        "status": "failed",
+        "seconds": 420.04
+      },
+      {
+        "stage": "field_exam_single_graph_T_D",
+        "attempt": 2,
+        "request_chars": 4815,
+        "returncode": 1,
+        "stdout_chars": 2284,
+        "stderr_chars": 74,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cost_usd": 0.16995000000000002,
+        "cli_error": true,
+        "cli_subtype": "error_max_structured_output_retries",
+        "error_class": "structured_output",
+        "http_status": null,
+        "status": "failed",
+        "seconds": 118.43
+      }
+    ]
+  }
+]

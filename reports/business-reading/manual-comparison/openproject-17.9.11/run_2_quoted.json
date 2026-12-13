@@ -1,0 +1,175 @@
+{
+  "manifest": "03ccee32be78866df16c51584a59263835815f352c412a6c0d1a7b35b6817738",
+  "model": "glm-5.3",
+  "effort": "low",
+  "input_sha256": "e79981a261a1ae0464eaf2f31e2995048beb674596d88125c5c15ffa9d747fc2",
+  "prompt_sha256": "18d100e7c5703e8f2fd03fee47a31f1cb69f8ce0c6b200ca2ae405111cc4ad89",
+  "status": "completed",
+  "answers": [
+    {
+      "answer": "OpenProject 会在层级（任何有子项的父项）中自动显示 Work、Remaining work 和 % Complete 的总计，表格中以带 Σ 符号的数字表示，即父项与子项值的总和。% Complete 的具体汇总方式取决于实例所选模式（按 Work 加权或简单平均），材料未说明该场景下的模式。",
+      "evidence_refs": [
+        "P146"
+      ],
+      "id": "P01"
+    },
+    {
+      "answer": "管理员在状态管理设置中勾选\"Exclude from calculation of totals in hierarchy\"后，所有该状态的工单在计算父项总计（Work、Remaining work、% Complete 三项字段）时都会被排除；被排除的值旁会出现一个小信息图标作为提示。",
+      "evidence_refs": [
+        "P168",
+        "P170"
+      ],
+      "id": "P02"
+    },
+    {
+      "answer": "在按 Work 加权模式下，层级 % Complete 总计是与 Work 挂钩的加权平均（Work 更多的子项影响更大）；没有填写 Work 的工单将被忽略，不参与该总计计算。",
+      "evidence_refs": [
+        "P152",
+        "P155"
+      ],
+      "id": "P03"
+    },
+    {
+      "answer": "在按状态报告进度模式下，若填写了 Work，Remaining work 会自动计算且不能手动编辑，公式为 Work × (100% − % Complete)，以小时计（例：% Complete 为 50%、Work 为 10h，则 Remaining work 自动设为 5h）。% Complete 由当前状态的固定设定值决定。",
+      "evidence_refs": [
+        "P131",
+        "P133",
+        "P137",
+        "P127"
+      ],
+      "id": "P04"
+    },
+    {
+      "answer": "在按工时报告进度模式下，三个字段都为空时，首先填写的字段决定其他字段的计算：若只输入 % Complete，其他字段不会被自动更新，Work 和 Remaining work 保持为空。",
+      "evidence_refs": [
+        "P91",
+        "P93"
+      ],
+      "id": "P05"
+    },
+    {
+      "answer": "在简单平均模式下，Work 被忽略，层级总 % Complete 取自直接子项 % Complete 的简单平均；每个直接子项取值规则为：有子项用其总 % Complete，无子项用其自身 % Complete，若其 % Complete 为空则按 0% 计。因此该空值叶子子项以 0% 参与平均。",
+      "evidence_refs": [
+        "P157"
+      ],
+      "id": "P06"
+    },
+    {
+      "answer": "工单只有在拥有前置或子工单时才能设为自动排期模式；无前置且无子项的工单无法启用自动模式，但切换到手动模式始终可行（手动排期本身也是新工单的默认模式）。",
+      "evidence_refs": [
+        "G63",
+        "D114",
+        "D14"
+      ],
+      "id": "D01"
+    },
+    {
+      "answer": "手动排期模式下，任何其他工单（包括前置）都不会影响已设定的日期：即使前置向后移动，该手动排期工单保持不变；切换到手动排期时会显示警告横幅提示 follows/precedes 与 parent/child 关系被忽略。",
+      "evidence_refs": [
+        "G33",
+        "D104",
+        "D106"
+      ],
+      "id": "D02"
+    },
+    {
+      "answer": "自动排期且有子工单的工单，其开始与完成日期分别由最早开始的子项和最晚结束的子项决定；父工单的起止日期覆盖所有子工单的日期范围。",
+      "evidence_refs": [
+        "G57",
+        "D76"
+      ],
+      "id": "D03"
+    },
+    {
+      "answer": "范围模式下只设定一个日期和工期时，另一个日期会自动推导（例如开始日为 10 月 12 日星期三、工期 3 天，自动推导完成日为 10 月 14 日星期五；反之设完成日再设工期则反向推导开始日）。工单不能只有一个日期加工期而缺少另一日期。",
+      "evidence_refs": [
+        "D238",
+        "D236"
+      ],
+      "id": "D04"
+    },
+    {
+      "answer": "\"仅工作日\"开关默认开启时，日期选择器会跳过周末等非工作日来排期和推导工期，非工作日显示为深色且不可点击，不计入工期计算。例如从 2022-10-12（周三）改工期为 4 天，完成日自动设为 2022-10-17（周一），跳过周六周日。",
+      "evidence_refs": [
+        "D211",
+        "D231"
+      ],
+      "id": "D05"
+    },
+    {
+      "answer": "工单可以只设置工期而没有任何起止日期。若之后通过关系推导出开始日期，完成日期也会随之推导（只要添加任一日期，另一日期即自动推导，不可能只有一个日期加工期）。",
+      "evidence_refs": [
+        "D242",
+        "D245"
+      ],
+      "id": "D06"
+    },
+    {
+      "answer": "草稿模式允许提前准备会议（组织议程、准备材料）而不正式启动，可自由调整参与者且不会收到通知；会议状态指示器没有下拉选项，也不会发出任何邮件通知或邀请。",
+      "evidence_refs": [
+        "O109",
+        "O111"
+      ],
+      "id": "M01"
+    },
+    {
+      "answer": "一旦通过打开会议退出草稿模式，就不能再返回草稿模式；退出草稿后会议状态变为 Open。",
+      "evidence_refs": [
+        "O126",
+        "O128"
+      ],
+      "id": "M02"
+    },
+    {
+      "answer": "复制已关闭的会议时，新会议的状态自动设为 open；复制时日期默认为第二天，且需点击 Create meeting 按钮保存复制出的会议。",
+      "evidence_refs": [
+        "O573",
+        "O571"
+      ],
+      "id": "M03"
+    },
+    {
+      "answer": "一旦某次会议已打开，之后对系列模板的修改不会影响它（修改模板只影响未创建/未打开的会议，也不影响过去的会议）。",
+      "evidence_refs": [
+        "R119",
+        "R105"
+      ],
+      "id": "M04"
+    },
+    {
+      "answer": "把带会议结论的议题复制到下一次系列会议时，会议结论不会被复制，只有议题本身被复制到下一次会议；原议题保留在当前会议中，纪录保持完整。",
+      "evidence_refs": [
+        "R184",
+        "R181"
+      ],
+      "id": "M05"
+    },
+    {
+      "answer": "把议题移动到下一次系列会议时，议题及其会议结论（若存在）会被一起移入下一次（紧邻的）系列会议；移动前需在确认对话框中选择目的地（议程的某个小节或待办清单）。",
+      "evidence_refs": [
+        "R184",
+        "R165"
+      ],
+      "id": "M06"
+    }
+  ],
+  "model_calls": [
+    {
+      "stage": "run_2_quoted",
+      "attempt": 1,
+      "request_chars": 102893,
+      "returncode": 0,
+      "stdout_chars": 7526,
+      "stderr_chars": 74,
+      "input_tokens": 23318,
+      "output_tokens": 1981,
+      "cache_read_input_tokens": 256,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.166243,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 19.39
+    }
+  ]
+}

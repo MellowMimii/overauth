@@ -1,0 +1,46 @@
+{
+  "cap_usd": 2.0,
+  "reported_spend_usd": 0.264374,
+  "remaining_usd": 1.735626,
+  "accounting_unknown": false,
+  "call_attempts": [
+    {
+      "stage": "matched_r2_single_T",
+      "attempt": 1,
+      "request_chars": 13367,
+      "budget_cap_usd": 2.0,
+      "returncode": 0,
+      "stdout_chars": 8631,
+      "stderr_chars": 74,
+      "input_tokens": 754,
+      "output_tokens": 3662,
+      "cache_read_input_tokens": 10240,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.10043999999999999,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 36.42
+    },
+    {
+      "stage": "matched_r2_single_E",
+      "attempt": 1,
+      "request_chars": 14070,
+      "budget_cap_usd": 1.89956,
+      "returncode": 0,
+      "stdout_chars": 8091,
+      "stderr_chars": 74,
+      "input_tokens": 8179,
+      "output_tokens": 4855,
+      "cache_read_input_tokens": 3328,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.163934,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 45.31
+    }
+  ],
+  "completed": 2,
+  "failed": 0
+}

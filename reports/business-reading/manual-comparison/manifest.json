@@ -1,0 +1,34 @@
+{
+  "model": "glm-5.3",
+  "effort": "low",
+  "runs": [
+    "run_1",
+    "run_2",
+    "run_3"
+  ],
+  "archive_sha256": "3fd98040967303e22dffe54bf13f1720954651daab5e862e465b4bc6556284bb",
+  "reader": {
+    "business_model.py": "f796c1c67f6924df5018c1f2a33708cc0980b6b80e387b9a51c79bdfe40448ff",
+    "engine.py": "d8260a27e74a83f96e3e2d98466f80aa3285f13f773424c373f814eaae9b1c55"
+  },
+  "openproject-17.9.11": {
+    "reference": "3aa95a2bf6e30bf9d237b47d18e4c189b91a559986aa177b489f7309c5c6be43",
+    "sources": {
+      "docs/user-guide/gantt-chart/scheduling/README.md": "55c5528b6fab3193cb8e49b02b85f26375a4190ba886b8f4b0a92ff9f6857a1f",
+      "docs/user-guide/time-and-costs/progress-tracking/README.md": "2173aaabd339ff3abf146d25aca19022d757d2c332073f434a19a4a81ce871e7",
+      "docs/user-guide/work-packages/set-change-dates/README.md": "d3b9ddf45df497c6b1c1dbddb13fdc463e3035bbe96a4bb64a0cc5d40a06d17d",
+      "docs/user-guide/meetings/one-time-meetings/README.md": "58214a6a0e3de04d7527c0c86f4997771d9785b191870240226bffb2268ff8a4",
+      "docs/user-guide/meetings/recurring-meetings/README.md": "95b9e2e5adf3d639e76c7ef8a1bafb74fcffd0423a1fd8b0061c7c2888e2fc53"
+    }
+  },
+  "odoo-18": {
+    "reference": "af12e420eaaca9925dd2641cf1134ad32e2b48c097d1ff17489f79fd6c98dc24",
+    "sources": {
+      "content/applications/sales/sales/invoicing/invoicing_policy.rst": "654d88c55785cad7709f2ac914ba909e37960297943f5c94b41768531e0dfbdd",
+      "content/applications/sales/sales/products_prices/prices/discounts.rst": "c5c74d3bc507f2d9233f314eb1039b3ca0c6a105710a62f37c5c18fcaa8a6384",
+      "content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.rst": "a8babfdf3e2da0bb2068d7ff3f218c0da4613104661fdf08e0a00b18cec10166",
+      "content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.rst": "007ce46c17328f0c3c4b2471b45586aeec047c1be499113770479b09ad3668dd",
+      "content/applications/sales/sales/products_prices/returns.rst": "19b9ed1c97b3b45bd11157d35b50b66ff92bdc9fd1e5b6940c6c15a30e7e70fe"
+    }
+  }
+}

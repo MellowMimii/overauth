@@ -1,0 +1,127 @@
+{
+  "snapshot": "openproject-20261212",
+  "inputs": {
+    "inventory": {
+      "name": "openproject_full_api_glm53_retest_20261211.json",
+      "sha256": "3bfb33e47f589599bbd6ce346800f1d8f460db190a039c89ace777d5eb5893a0"
+    },
+    "broad": {
+      "name": "openproject_dynamic_coverage_closure_glm53_20261212.json",
+      "sha256": "464fdbe45469c3112142e3e060a27e0555c4c7d62c2a6b7b66003ea821be8a33"
+    },
+    "matrix": {
+      "name": "openproject_role_matrix_multiagent_glm53_20261212.json",
+      "sha256": "d7a48388b753484fc92359eb27b16b89ecc0ebc9d4d44dfaa636793c3621f3f3"
+    },
+    "observation": {
+      "name": "openproject_cross_project_ancestor_probe_20261212.json",
+      "sha256": "56880e4f26cb3e1db794bfbeceaadc305f43a3d88e3da9c9b508dcb1a4bc7007"
+    },
+    "followup": {
+      "name": "openproject_cross_project_multiagent_glm53_20261212.json",
+      "sha256": "ef77eccaba41ce7957a7b82f5ca5cbaed13b346bc5c224ea94bdcfeab8ed8d66"
+    }
+  },
+  "review": {
+    "id": "OP-20261212-01",
+    "sources": [
+      "observation",
+      "followup"
+    ],
+    "status": "needs_review",
+    "count_as_confirmed": false,
+    "observation": "两次记录都描述了同一现象。子工单工时改变后，父工单汇总工时随之改变。两份记录均报告相关字段已恢复。",
+    "assumption": "原报告把用户无权直接编辑父工单，解释为系统也不得自动重算该工单的汇总工时。",
+    "rationale": "官方文档说明系统会自动汇总父子工单的工时。现有材料没有证明跨项目时禁止这种自动汇总，无法据此认定用户获得了直接编辑权限。撤回原先的确证结论，也不据此认定所有跨项目行为都符合预期。",
+    "reference": "https://www.openproject.org/docs/user-guide/time-and-costs/progress-tracking/#hierarchy-totals"
+  },
+  "comparison": {
+    "status": "insufficient_evidence",
+    "reason": "这组记录缺少相同项目版本、数据快照、范围和预算下的工作流版对照。其他项目上的历史对照不能回答本轮谁更好。"
+  },
+  "reviewed_items": {
+    "total": 1,
+    "confirmed": 0,
+    "needs_review": 1
+  },
+  "runs": {
+    "broad": {
+      "workers": 12,
+      "timeouts": 4,
+      "executed": 24,
+      "origins": {
+        "worker": 10,
+        "fallback": 4,
+        "supplement": 10,
+        "script": 0,
+        "unknown": 0
+      }
+    },
+    "matrix": {
+      "workers": 2,
+      "timeouts": 0,
+      "executed": 6,
+      "origins": {
+        "worker": 5,
+        "fallback": 0,
+        "supplement": 0,
+        "script": 1,
+        "unknown": 0
+      }
+    },
+    "followup": {
+      "workers": 2,
+      "timeouts": 1,
+      "executed": 1,
+      "origins": {
+        "worker": 0,
+        "fallback": 0,
+        "supplement": 0,
+        "script": 1,
+        "unknown": 0
+      }
+    }
+  },
+  "broad_scope": {
+    "candidate": {
+      "inventory": 22,
+      "assigned": 22,
+      "executed": 1,
+      "valid_baseline": 1
+    },
+    "manual_review": {
+      "inventory": 279,
+      "assigned": 19,
+      "executed": 19,
+      "valid_baseline": 18
+    },
+    "no_finding": {
+      "inventory": 50,
+      "assigned": 4,
+      "executed": 4,
+      "valid_baseline": 4
+    },
+    "total": {
+      "inventory": 351,
+      "assigned": 45,
+      "executed": 24,
+      "valid_baseline": 23
+    }
+  },
+  "distinct_method_paths": 349,
+  "broad_kinds": {
+    "read": 24
+  },
+  "broad_outcomes": {
+    "blocked_by_target": 23,
+    "inconclusive": 1
+  },
+  "matrix_outcomes": {
+    "authorized_access": 3,
+    "blocked_by_target": 3
+  },
+  "original_labels": {
+    "observation": true,
+    "followup": true
+  }
+}

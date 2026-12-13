@@ -1,0 +1,51 @@
+{
+  "login": {
+    "path": "/login",
+    "method": "POST",
+    "content_type": "form",
+    "fields": {
+      "username": "{{actor.username}}",
+      "password": "{{actor.password}}"
+    }
+  },
+  "csrf": {
+    "discover_path": "/",
+    "form_field": "csrf_token",
+    "header": "X-CSRF-Token"
+  },
+  "actors": [
+    {
+      "name": "owner",
+      "role": "owner",
+      "username": "REPLACE_WITH_TEST_ACCOUNT",
+      "password": "REPLACE_WITH_TEST_PASSWORD"
+    },
+    {
+      "name": "other_user",
+      "role": "member",
+      "username": "REPLACE_WITH_SECOND_TEST_ACCOUNT",
+      "password": "REPLACE_WITH_SECOND_TEST_PASSWORD"
+    }
+  ],
+  "objects": {
+    "protected_record": {
+      "type": "record",
+      "owner_actor": "owner",
+      "id": "REPLACE_WITH_NON_PRODUCTION_TEST_OBJECT_ID",
+      "markers": [],
+      "original_values": {}
+    },
+    "parent_tenant": {
+      "type": "organization",
+      "owner_actor": "owner",
+      "id": "REPLACE_WITH_TEST_TENANT_ID",
+      "markers": []
+    }
+  },
+  "values": {},
+  "route_markers": {},
+  "permission_expectations": [],
+  "allow_mutations": false,
+  "allow_cleanup_delete": false,
+  "excluded_path_prefixes": ["/logout"]
+}

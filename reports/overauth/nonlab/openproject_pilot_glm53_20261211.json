@@ -1,0 +1,2017 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "source_guided_dynamic_authorization_audit",
+  "snapshot": "openproject-local-overauth-pilot-20261211",
+  "target": "http://localhost:18170",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "medium"
+  },
+  "source_scope": {
+    "root": "/datadisk/zqy/docker/openproject-overauth-pilot-source-20261211",
+    "files_read": [
+      "app/models/member.rb",
+      "app/models/projects/scopes/allowed_to.rb",
+      "app/models/projects/scopes/visible.rb",
+      "app/models/user.rb",
+      "app/models/work_package.rb",
+      "audit-openapi-spec.yml",
+      "config/initializers/permissions.rb",
+      "lib/api/root_api.rb",
+      "lib/api/utilities/endpoints/show.rb",
+      "lib/api/v3/work_packages/show_end_point.rb",
+      "lib/api/v3/work_packages/work_packages_api.rb"
+    ],
+    "files_sent_to_model": [
+      "app/models/member.rb",
+      "app/models/projects/scopes/allowed_to.rb",
+      "app/models/projects/scopes/visible.rb",
+      "app/models/user.rb",
+      "app/models/work_package.rb",
+      "audit-openapi-spec.yml",
+      "config/initializers/permissions.rb",
+      "lib/api/root_api.rb",
+      "lib/api/utilities/endpoints/show.rb",
+      "lib/api/v3/work_packages/show_end_point.rb",
+      "lib/api/v3/work_packages/work_packages_api.rb"
+    ],
+    "api_spec_route_units_compacted": 1,
+    "excluded_by_filter": [],
+    "line_citations_validated": true,
+    "source_sent_to_model": true,
+    "auth_config_sent_to_model": false
+  },
+  "asset_graph": {
+    "routes": [
+      {
+        "action": "read",
+        "authn": "Warden session/API key via RootAPI#after_validation -> authenticate (root_api.rb L72-78, L333-339)",
+        "authorization_rule": "after_validation: WorkPackage.visible.find(id) (user-scoped), then authorize_in_work_package(:view_work_packages) raises NotFound on failure; runs before GET handler",
+        "endpoint_id": "audit-openapi-spec.yml:GET:_api_v3_work_packages__id_:show_work_package",
+        "evidence": [
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 74,
+            "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+          },
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 76,
+            "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package) do"
+          },
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 81,
+            "quote": "get &API::V3::WorkPackages::ShowEndPoint.new(model: WorkPackage).mount"
+          }
+        ],
+        "handler": "show_work_package",
+        "identifier_fields": [
+          "id"
+        ],
+        "method": "GET",
+        "object_type": "WorkPackage",
+        "owner_or_tenant_fields": [
+          "project_id",
+          "project"
+        ],
+        "path": "/api/v3/work_packages/{id}",
+        "reason": "after_validation does visible.find plus authorize_in_work_package(:view_work_packages) with NotFound fallback before ShowEndPoint renders; handler only renders authorized @work_package. No pre-authorization gap.",
+        "sensitive_fields": [
+          "subject",
+          "description",
+          "assigned_to",
+          "responsible",
+          "estimated_hours",
+          "project",
+          "status",
+          "watchers"
+        ],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "endpoint_id": "app_models_projects_scopes_visible.rb:ANY:Project.visible_user____backing_scope_for_project_listing_",
+        "method": "ANY",
+        "path": "Project.visible(user) — backing scope for project listing/read endpoints (e.g. GET /api/v3/projects)",
+        "handler": "visible",
+        "action": "read",
+        "object_type": "Project",
+        "identifier_fields": [
+          "project_id (via scope)"
+        ],
+        "owner_or_tenant_fields": [
+          "user = User.current"
+        ],
+        "sensitive_fields": [
+          "project existence/metadata of non-public projects"
+        ],
+        "authn": "User.current (session/API key/OAuth), anonymous fallback",
+        "authorization_rule": "admin/anonymous -> Project.allowed_to(:view_project); other logged users -> active.public_projects OR active projects with ANY Member row for user, no role/permission check",
+        "static_assessment": "candidate",
+        "reason": "Logged-in shortcut grants visibility to any project with a Member row for the user regardless of whether the role grants :view_project; includes entity-scoped (WP) memberships, contradicting the documented rule",
+        "evidence": [
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 46,
+            "quote": "active.public_projects.or(active.where(id: user.members.select(:project_id)))"
+          },
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 38,
+            "quote": "* :view_project via a project role (which might also be the non member/anonymous role) or by being administrator"
+          },
+          {
+            "file": "app/models/member.rb",
+            "line": 41,
+            "quote": "belongs_to :entity, polymorphic: true, optional: true"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "app_models_projects_scopes_allowed_to.rb:ANY:Project.allowed_to_user__permission____gating_scope_for",
+        "method": "ANY",
+        "path": "Project.allowed_to(user, permission) — gating scope for permission-checked project access",
+        "handler": "allowed_to",
+        "action": "read",
+        "object_type": "Project",
+        "identifier_fields": [
+          "project_id (via scope)"
+        ],
+        "owner_or_tenant_fields": [
+          "user.id matched against Member.user_id"
+        ],
+        "sensitive_fields": [
+          "permission-protected project data"
+        ],
+        "authn": "User.current; locked/deleted users return none",
+        "authorization_rule": "none if locked/deleted or permissions empty; admin shortcut only if all permissions grant_to_admin?; member branch requires Member.user_id=user.id, active project, enabled module, RolePermission match",
+        "static_assessment": "no_finding",
+        "reason": "Membership branch requires Member.user_id = user.id, active project, enabled module, and an explicit RolePermission match; locked/deleted users are excluded up front",
+        "evidence": [
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 41,
+            "quote": "return none if user.locked? || user.deleted?"
+          },
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 140,
+            "quote": ".joins(allowed_to_role_permission_join(permissions))"
+          },
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 184,
+            "quote": "Project.arel_table[:active].eq(true)"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage.visible_user____backing_scope_for_work_package_listing_en",
+        "method": "ANY",
+        "path": "WorkPackage.visible(user) — backing scope for work package listing endpoints (e.g. GET /api/v3/work_packages)",
+        "handler": "WorkPackage scope :visible -> allowed_to(user, :view_work_packages)",
+        "action": "read",
+        "object_type": "WorkPackage",
+        "identifier_fields": [
+          "work_package_id (via scope)"
+        ],
+        "owner_or_tenant_fields": [
+          "user = User.current",
+          "project_id",
+          "Member.user_id / Member.entity_id"
+        ],
+        "sensitive_fields": [
+          "work package subject/description/assignments"
+        ],
+        "authn": "User.current; anonymous fallback",
+        "authorization_rule": "delegates to WorkPackages allowed_to(user, :view_work_packages), which per allowed_to.rb reuses allowed_to_member_union with entity_types",
+        "static_assessment": "manual_review",
+        "reason": "Delegation is sound, but the WorkPackage-specific allowed_to scope implementation (work packages scope file) is not in the provided units, so the entity_types wiring cannot be verified statically here",
+        "evidence": [
+          {
+            "file": "app/models/work_package.rb",
+            "line": 87,
+            "quote": "scope :visible, ->(user = User.current) { allowed_to(user, :view_work_packages) }"
+          },
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 53,
+            "quote": "# Turning this public as it is also used in WorkPackages.allowed_to."
+          }
+        ]
+      },
+      {
+        "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_visible__usr____object-level_gate_for_single_work_package",
+        "method": "ANY",
+        "path": "WorkPackage#visible?(usr) — object-level gate for single work package reads/mutations (e.g. GET /api/v3/work_packages/{id})",
+        "handler": "WorkPackage#visible?",
+        "action": "read",
+        "object_type": "WorkPackage",
+        "identifier_fields": [
+          "work package id"
+        ],
+        "owner_or_tenant_fields": [
+          "usr (defaults to User.current)",
+          "project_id"
+        ],
+        "sensitive_fields": [
+          "work package fields incl. description, journals, attachments"
+        ],
+        "authn": "User.current; anonymous fallback",
+        "authorization_rule": "usr.allowed_in_work_package?(:view_work_packages, self)",
+        "static_assessment": "manual_review",
+        "reason": "Object-level predicate delegates to Users::PermissionChecks#allowed_in_work_package? (include ::Users::PermissionChecks), which is not among the provided source units and cannot be verified here",
+        "evidence": [
+          {
+            "file": "app/models/work_package.rb",
+            "line": 236,
+            "quote": "usr.allowed_in_work_package?(:view_work_packages, self)"
+          },
+          {
+            "file": "app/models/user.rb",
+            "line": 51,
+            "quote": "include ::Users::PermissionChecks"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_journal_editable_by__journal__user____object-level_gate_f",
+        "method": "ANY",
+        "path": "WorkPackage#journal_editable_by?(journal, user) — object-level gate for comment edit endpoints",
+        "handler": "WorkPackage#journal_editable_by?",
+        "action": "update",
+        "object_type": "Journal (work package comment)",
+        "identifier_fields": [
+          "journal id / journable_id"
+        ],
+        "owner_or_tenant_fields": [
+          "journal.user_id",
+          "project",
+          "work package"
+        ],
+        "sensitive_fields": [
+          "comment body, internal comments"
+        ],
+        "authn": "User.current",
+        "authorization_rule": "internal: project-level edit_others_internal_comments OR (edit_own_internal_comments AND journal.user_id == user.id); public: edit_work_package_comments OR WP-scoped own-edit AND journal.user_id == user.id",
+        "static_assessment": "no_finding",
+        "reason": "Own-record edits require journal.user_id == user.id (object-level ownership check); other-user edits require an explicit project- or work-package-scoped permission",
+        "evidence": [
+          {
+            "file": "app/models/work_package.rb",
+            "line": 403,
+            "quote": "user.allowed_in_project?(:edit_own_internal_comments, project) && journal.user_id == user.id"
+          },
+          {
+            "file": "app/models/work_package.rb",
+            "line": 406,
+            "quote": "(user.allowed_in_work_package?(:edit_own_work_package_comments, self) && journal.user_id == user.id)"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "app_models_user.rb:ANY:all_requests___caller_identity_resolution__session__Token::API__Token::RSS__O",
+        "method": "ANY",
+        "path": "all requests — caller identity resolution (session, Token::API, Token::RSS, OAuth)",
+        "handler": "find_by_rss_key",
+        "action": "read",
+        "object_type": "User (identity)",
+        "identifier_fields": [
+          "api/rss token value",
+          "login"
+        ],
+        "owner_or_tenant_fields": [
+          "token.user_id"
+        ],
+        "sensitive_fields": [
+          "user attributes",
+          "token values"
+        ],
+        "authn": "Token lookup returns user only if token exists and user is active; otherwise anonymous",
+        "authorization_rule": "identity resolution only; authorization happens downstream in allowed_to/visible scopes",
+        "static_assessment": "no_finding",
+        "reason": "API key and RSS token lookups require an active user; User.current falls back to the single anonymous user; no object access is granted by identity resolution alone",
+        "evidence": [
+          {
+            "file": "app/models/user.rb",
+            "line": 601,
+            "quote": "RequestStore[:current_user] || User.anonymous"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "app_models_user.rb:POST:_login__session_authentication_:try_to_login",
+        "method": "POST",
+        "path": "/login (session authentication)",
+        "handler": "try_to_login",
+        "action": "workflow",
+        "object_type": "User session",
+        "identifier_fields": [
+          "login"
+        ],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [
+          "password",
+          "failed_login_count",
+          "last_failed_login_on"
+        ],
+        "authn": "password / LDAP authentication with brute-force blocking",
+        "authorization_rule": "authentication only: returns user only if active, password matches, force_password_change/password_expired not blocking; no object authorization here",
+        "static_assessment": "no_finding",
+        "reason": "Empty passwords rejected, inactive users rejected, brute-force prevention applied; this is authentication, not authorization, and grants no object access by itself",
+        "evidence": [
+          {
+            "file": "app/models/user.rb",
+            "line": 273,
+            "quote": "return nil if password.to_s.empty?"
+          },
+          {
+            "file": "app/models/user.rb",
+            "line": 293,
+            "quote": "return nil unless user.active?"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "app_models_member.rb:ANY:membership_containment_checks_via_Member_include__principal_:Member_include",
+        "method": "ANY",
+        "path": "membership containment checks via Member#include?(principal)",
+        "handler": "Member#include?",
+        "action": "read",
+        "object_type": "Member",
+        "identifier_fields": [
+          "member principal/user_id"
+        ],
+        "owner_or_tenant_fields": [
+          "principal (user or group)",
+          "principal.groups"
+        ],
+        "sensitive_fields": [],
+        "authn": "User.current in calling context",
+        "authorization_rule": "user members: principal equality; group members: principal.groups.include?(principal); nil principal returns false for groups",
+        "static_assessment": "no_finding",
+        "reason": "Correct principal equality for user members and explicit group-membership check for group members; nil-safe for the group branch",
+        "evidence": [
+          {
+            "file": "app/models/member.rb",
+            "line": 106,
+            "quote": "!principal.nil? && principal.groups.include?(principal)"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "config_initializers_permissions.rb:GET:API_v3_work_packages_GET__route_path_defined_outside_this_uni",
+        "method": "GET",
+        "path": "API v3 work packages GET (route path defined outside this unit; wired via work_packages_api: [:get])",
+        "handler": "work_packages_api#get",
+        "action": "read",
+        "object_type": "work_package",
+        "identifier_fields": [
+          "id (presumed; lookup code not in this unit)"
+        ],
+        "owner_or_tenant_fields": [
+          "project_id (permissible_on includes project)"
+        ],
+        "sensitive_fields": [
+          "subject",
+          "description",
+          "journal/comments (wired via journals#index under same permission)"
+        ],
+        "authn": "API authentication (Basic/session/API key) - not defined in this unit",
+        "authorization_rule": ":view_work_packages mapped to work_packages_api [:get]; permissible_on %i[work_package project]; no public flag",
+        "static_assessment": "manual_review",
+        "reason": "Permission wiring confirms the API GET actions are gated by non-public :view_work_packages, but the authorize call, route path, and object lookup are outside this unit.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 341,
+            "quote": "wpt.permission :view_work_packages,"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 346,
+            "quote": "work_packages_api: [:get],"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 356,
+            "quote": "permissible_on: %i[work_package project],"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_detail__Rails_RESTful__route_file_not_in_th",
+        "method": "GET",
+        "path": "HTML work package detail (Rails RESTful; route file not in this unit)",
+        "handler": "work_packages#show",
+        "action": "read",
+        "object_type": "work_package",
+        "identifier_fields": [
+          "id (presumed; lookup code not in this unit)"
+        ],
+        "owner_or_tenant_fields": [
+          "project_id"
+        ],
+        "sensitive_fields": [
+          "subject",
+          "description",
+          "journals/comments"
+        ],
+        "authn": "Session-based authentication - not defined in this unit",
+        "authorization_rule": "work_packages %i[show ...] actions gated by :view_work_packages; permissible_on %i[work_package project]; non-public",
+        "static_assessment": "manual_review",
+        "reason": "Controller action is wired to :view_work_packages (non-public, per-WP/project), but controller authorize/lookup code is outside this unit.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 345,
+            "quote": "work_packages: %i[show index show_conflict_flash_message share_upsell],"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 341,
+            "quote": "wpt.permission :view_work_packages,"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_list__Rails_RESTful__route_file_not_in_this",
+        "method": "GET",
+        "path": "HTML work package list (Rails RESTful; route file not in this unit)",
+        "handler": "work_packages#index",
+        "action": "read",
+        "object_type": "work_package",
+        "identifier_fields": [
+          "project context (presumed; not in this unit)"
+        ],
+        "owner_or_tenant_fields": [
+          "project_id"
+        ],
+        "sensitive_fields": [
+          "subject",
+          "description"
+        ],
+        "authn": "Session-based authentication - not defined in this unit",
+        "authorization_rule": "work_packages#index gated by :view_work_packages; permissible_on %i[work_package project]; non-public",
+        "static_assessment": "manual_review",
+        "reason": "List action wired to :view_work_packages; scoping of the collection (visible scope) is outside this unit.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 345,
+            "quote": "work_packages: %i[show index show_conflict_flash_message share_upsell],"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 357,
+            "quote": "contract_actions: { work_packages: %i[read] }"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_journals_list__Rails_RESTful__route_file_not_in_this_uni",
+        "method": "GET",
+        "path": "HTML journals list (Rails RESTful; route file not in this unit)",
+        "handler": "journals#index",
+        "action": "read",
+        "object_type": "journal (work package comments/history)",
+        "identifier_fields": [
+          "work package context (presumed)"
+        ],
+        "owner_or_tenant_fields": [
+          "project_id"
+        ],
+        "sensitive_fields": [
+          "comment notes",
+          "internal comments (gated by :view_internal_comments)"
+        ],
+        "authn": "Session-based authentication - not defined in this unit",
+        "authorization_rule": "journals#index gated by :view_work_packages; separate :view_internal_comments (require: :loggedin) gates internal comment reads",
+        "static_assessment": "manual_review",
+        "reason": "Comment history reads sit under :view_work_packages; internal comments have a distinct permission, so correct pairing must be verified in endpoint code.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 344,
+            "quote": "journals: %i[index],"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 420,
+            "quote": "wpt.permission :view_internal_comments,"
+          }
+        ]
+      }
+    ],
+    "shared_authorization_facts": [
+      {
+        "evidence": [
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 76,
+            "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package) do"
+          },
+          {
+            "file": "lib/api/root_api.rb",
+            "line": 228,
+            "quote": "def authorize_in_work_package(permission_or_permissions, work_package:, user: current_user, &)"
+          }
+        ],
+        "summary": "authorize_in_work_package checks user.allowed_in_work_package?(permission, work_package), raising Unauthorized or the block's NotFound — defense in depth over visible.find."
+      },
+      {
+        "summary": "Caller identity is resolved per-request via RequestStore (User.current), defaulting to anonymous; API-key and RSS-token lookups only resolve to active users.",
+        "evidence": [
+          {
+            "file": "app/models/user.rb",
+            "line": 601,
+            "quote": "RequestStore[:current_user] || User.anonymous"
+          }
+        ]
+      },
+      {
+        "summary": "Project.allowed_to returns none for locked/deleted users; admin bypass only when every permission grants to admins; anonymous limited to active+public projects.",
+        "evidence": [
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 41,
+            "quote": "return none if user.locked? || user.deleted?"
+          },
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 44,
+            "quote": "if user.admin? && permissions.all?(&:grant_to_admin?)"
+          }
+        ]
+      },
+      {
+        "summary": "Membership authorization is keyed on Member.user_id = user.id; the member branch also requires an active project, enabled module, and a RolePermission row for a role.",
+        "evidence": [
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 194,
+            "quote": "Member.arel_table[:user_id].eq(user.id)"
+          },
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 138,
+            "quote": ".joins(allowed_to_enabled_module_join(permissions))"
+          }
+        ]
+      },
+      {
+        "summary": "Logged-in users with no project-level (entity_type IS NULL) membership get the builtin Non-Member role on active+public projects; the NOT EXISTS ignores entity-scoped memberships.",
+        "evidence": [
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 83,
+            "quote": "condition = condition.and(allowed_to_no_member_exists_condition(user))"
+          },
+          {
+            "file": "app/models/projects/scopes/allowed_to.rb",
+            "line": 190,
+            "quote": "entity_types.reduce(Member.arel_table[:entity_type].eq(nil))"
+          }
+        ]
+      },
+      {
+        "summary": "Project.visible diverges from allowed_to for regular logged users: public projects OR any project with a Member row, no RolePermission or enabled-module check — primary candidate.",
+        "evidence": [
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 46,
+            "quote": "active.public_projects.or(active.where(id: user.members.select(:project_id)))"
+          },
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 43,
+            "quote": "if user.active_admin? || user.anonymous?"
+          }
+        ]
+      },
+      {
+        "summary": "Member supports entity-scoped memberships (WorkPackage/ProjectQuery) that also carry a project_id, so user.members.select(:project_id) includes WP-only projects.",
+        "evidence": [
+          {
+            "file": "app/models/member.rb",
+            "line": 42,
+            "quote": "belongs_to :project, optional: true"
+          }
+        ]
+      },
+      {
+        "summary": "Work package visibility is fully delegated: collection scope forwards to allowed_to(:view_work_packages), instance predicate to allowed_in_work_package? — both outside these units.",
+        "evidence": [
+          {
+            "file": "app/models/work_package.rb",
+            "line": 87,
+            "quote": "scope :visible, ->(user = User.current) { allowed_to(user, :view_work_packages) }"
+          },
+          {
+            "file": "app/models/work_package.rb",
+            "line": 236,
+            "quote": "usr.allowed_in_work_package?(:view_work_packages, self)"
+          }
+        ]
+      },
+      {
+        "summary": "User.admin? is a plain boolean column; active_admin? also requires active status; execute_as_admin sets admin=true and readonly temporarily, restored in ensure.",
+        "evidence": [
+          {
+            "file": "app/models/user.rb",
+            "line": 628,
+            "quote": "user.readonly!"
+          }
+        ]
+      },
+      {
+        "summary": "API work package read actions are explicitly wired to :view_work_packages via work_packages_api: [:get], confirming the authorize target maps to this permission.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 346,
+            "quote": "work_packages_api: [:get],"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 341,
+            "quote": "wpt.permission :view_work_packages,"
+          }
+        ]
+      },
+      {
+        "summary": ":view_work_packages is permissible_on %i[work_package project], so it is evaluated against a specific work package or its project, not merely login state.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 356,
+            "quote": "permissible_on: %i[work_package project],"
+          }
+        ]
+      },
+      {
+        "summary": ":view_work_packages is NOT public: unlike :view_project and :view_news, it has no public: true flag, so anonymous users are not granted it.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 123,
+            "quote": "public: true"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 341,
+            "quote": "wpt.permission :view_work_packages,"
+          }
+        ]
+      },
+      {
+        "summary": ":view_work_packages has no explicit require: option; the AccessControl default (presumably :member) is not visible in this unit and needs confirmation.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 373,
+            "quote": "require: :member,"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 341,
+            "quote": "wpt.permission :view_work_packages,"
+          }
+        ]
+      },
+      {
+        "summary": "grant_to_admin appears to default to true (L311 sets it true; :work_package_assigned sets it false at L554), implying admins get :view_work_packages by default.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 554,
+            "quote": "grant_to_admin: false"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 311,
+            "quote": "grant_to_admin: true"
+          }
+        ]
+      },
+      {
+        "summary": "The contract layer ties work package reads to this permission: contract_actions: { work_packages: %i[read] } under :view_work_packages.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 357,
+            "quote": "contract_actions: { work_packages: %i[read] }"
+          }
+        ]
+      },
+      {
+        "summary": "Mutating work package permissions declare dependencies: :view_work_packages (edit L374, delete L478, add L365), making the read permission the module's base gate.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 374,
+            "quote": "dependencies: :view_work_packages,"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 478,
+            "quote": "dependencies: :view_work_packages"
+          }
+        ]
+      },
+      {
+        "summary": "Internal comment visibility is a separate stricter permission (:view_internal_comments, require: :loggedin); API responses must combine both.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 420,
+            "quote": "wpt.permission :view_internal_comments,"
+          },
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 423,
+            "quote": "require: :loggedin,"
+          }
+        ]
+      },
+      {
+        "summary": "FIXME at L396 notes API eligibility checks still rely on :add_work_package_comments though its endpoint was removed - API permission checks may reference stale action maps.",
+        "evidence": [
+          {
+            "file": "config/initializers/permissions.rb",
+            "line": 396,
+            "quote": "# FIXME: Although the endpoint is removed, the code checking whether a user"
+          }
+        ]
+      }
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "focus": "Trace the GET /api/v3/work_packages/{id} route from mount point to handler; verify authorize/permission checks execute before the work package is loaded or returned.",
+          "name": "api-route-handler",
+          "unit_ids": [
+            "audit-openapi-spec.yml#route:GET:/api/v3/work_packages/{id}",
+            "lib/api/root_api.rb#L1-341",
+            "lib/api/v3/work_packages/work_packages_api.rb#L1-112",
+            "lib/api/v3/work_packages/show_end_point.rb#L1-49",
+            "lib/api/utilities/endpoints/show.rb#L1-86"
+          ]
+        },
+        "endpoint_count": 1,
+        "shared_fact_count": 1,
+        "endpoint_reviews": [
+          {
+            "action": "read",
+            "authn": "Warden session/API key via RootAPI#after_validation -> authenticate (root_api.rb L72-78, L333-339)",
+            "authorization_rule": "after_validation: WorkPackage.visible.find(id) (user-scoped), then authorize_in_work_package(:view_work_packages) raises NotFound on failure; runs before GET handler",
+            "endpoint_id": "audit-openapi-spec.yml:GET:_api_v3_work_packages__id_:show_work_package",
+            "evidence": [
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 74,
+                "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+              },
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 76,
+                "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package) do"
+              },
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 81,
+                "quote": "get &API::V3::WorkPackages::ShowEndPoint.new(model: WorkPackage).mount"
+              }
+            ],
+            "handler": "show_work_package",
+            "identifier_fields": [
+              "id"
+            ],
+            "method": "GET",
+            "object_type": "WorkPackage",
+            "owner_or_tenant_fields": [
+              "project_id",
+              "project"
+            ],
+            "path": "/api/v3/work_packages/{id}",
+            "reason": "after_validation does visible.find plus authorize_in_work_package(:view_work_packages) with NotFound fallback before ShowEndPoint renders; handler only renders authorized @work_package. No pre-authorization gap.",
+            "sensitive_fields": [
+              "subject",
+              "description",
+              "assigned_to",
+              "responsible",
+              "estimated_hours",
+              "project",
+              "status",
+              "watchers"
+            ],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          }
+        ],
+        "shared_facts": [
+          {
+            "evidence": [
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 76,
+                "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package) do"
+              },
+              {
+                "file": "lib/api/root_api.rb",
+                "line": 228,
+                "quote": "def authorize_in_work_package(permission_or_permissions, work_package:, user: current_user, &)"
+              }
+            ],
+            "summary": "authorize_in_work_package checks user.allowed_in_work_package?(permission, work_package), raising Unauthorized or the block's NotFound — defense in depth over visible.find."
+          }
+        ]
+      },
+      {
+        "task": {
+          "focus": "Audit model-layer authorization: caller identity, membership roles, allowed_to/visible scopes, and work_package/user visibility checks used to gate access.",
+          "name": "model-authorization-scopes",
+          "unit_ids": [
+            "app/models/member.rb#L1-155",
+            "app/models/projects/scopes/allowed_to.rb#L1-205",
+            "app/models/projects/scopes/visible.rb#L1-51",
+            "app/models/user.rb#L1-856",
+            "app/models/user.rb#L857-860",
+            "app/models/work_package.rb#L1-750",
+            "app/models/work_package.rb#L751-764"
+          ]
+        },
+        "endpoint_count": 8,
+        "shared_fact_count": 8,
+        "endpoint_reviews": [
+          {
+            "endpoint_id": "app_models_projects_scopes_visible.rb:ANY:Project.visible_user____backing_scope_for_project_listing_",
+            "method": "ANY",
+            "path": "Project.visible(user) — backing scope for project listing/read endpoints (e.g. GET /api/v3/projects)",
+            "handler": "visible",
+            "action": "read",
+            "object_type": "Project",
+            "identifier_fields": [
+              "project_id (via scope)"
+            ],
+            "owner_or_tenant_fields": [
+              "user = User.current"
+            ],
+            "sensitive_fields": [
+              "project existence/metadata of non-public projects"
+            ],
+            "authn": "User.current (session/API key/OAuth), anonymous fallback",
+            "authorization_rule": "admin/anonymous -> Project.allowed_to(:view_project); other logged users -> active.public_projects OR active projects with ANY Member row for user, no role/permission check",
+            "static_assessment": "candidate",
+            "reason": "Logged-in shortcut grants visibility to any project with a Member row for the user regardless of whether the role grants :view_project; includes entity-scoped (WP) memberships, contradicting the documented rule",
+            "evidence": [
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 46,
+                "quote": "active.public_projects.or(active.where(id: user.members.select(:project_id)))"
+              },
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 38,
+                "quote": "* :view_project via a project role (which might also be the non member/anonymous role) or by being administrator"
+              },
+              {
+                "file": "app/models/member.rb",
+                "line": 41,
+                "quote": "belongs_to :entity, polymorphic: true, optional: true"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "app_models_projects_scopes_allowed_to.rb:ANY:Project.allowed_to_user__permission____gating_scope_for",
+            "method": "ANY",
+            "path": "Project.allowed_to(user, permission) — gating scope for permission-checked project access",
+            "handler": "allowed_to",
+            "action": "read",
+            "object_type": "Project",
+            "identifier_fields": [
+              "project_id (via scope)"
+            ],
+            "owner_or_tenant_fields": [
+              "user.id matched against Member.user_id"
+            ],
+            "sensitive_fields": [
+              "permission-protected project data"
+            ],
+            "authn": "User.current; locked/deleted users return none",
+            "authorization_rule": "none if locked/deleted or permissions empty; admin shortcut only if all permissions grant_to_admin?; member branch requires Member.user_id=user.id, active project, enabled module, RolePermission match",
+            "static_assessment": "no_finding",
+            "reason": "Membership branch requires Member.user_id = user.id, active project, enabled module, and an explicit RolePermission match; locked/deleted users are excluded up front",
+            "evidence": [
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 41,
+                "quote": "return none if user.locked? || user.deleted?"
+              },
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 140,
+                "quote": ".joins(allowed_to_role_permission_join(permissions))"
+              },
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 184,
+                "quote": "Project.arel_table[:active].eq(true)"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage.visible_user____backing_scope_for_work_package_listing_en",
+            "method": "ANY",
+            "path": "WorkPackage.visible(user) — backing scope for work package listing endpoints (e.g. GET /api/v3/work_packages)",
+            "handler": "WorkPackage scope :visible -> allowed_to(user, :view_work_packages)",
+            "action": "read",
+            "object_type": "WorkPackage",
+            "identifier_fields": [
+              "work_package_id (via scope)"
+            ],
+            "owner_or_tenant_fields": [
+              "user = User.current",
+              "project_id",
+              "Member.user_id / Member.entity_id"
+            ],
+            "sensitive_fields": [
+              "work package subject/description/assignments"
+            ],
+            "authn": "User.current; anonymous fallback",
+            "authorization_rule": "delegates to WorkPackages allowed_to(user, :view_work_packages), which per allowed_to.rb reuses allowed_to_member_union with entity_types",
+            "static_assessment": "manual_review",
+            "reason": "Delegation is sound, but the WorkPackage-specific allowed_to scope implementation (work packages scope file) is not in the provided units, so the entity_types wiring cannot be verified statically here",
+            "evidence": [
+              {
+                "file": "app/models/work_package.rb",
+                "line": 87,
+                "quote": "scope :visible, ->(user = User.current) { allowed_to(user, :view_work_packages) }"
+              },
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 53,
+                "quote": "# Turning this public as it is also used in WorkPackages.allowed_to."
+              }
+            ]
+          },
+          {
+            "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_visible__usr____object-level_gate_for_single_work_package",
+            "method": "ANY",
+            "path": "WorkPackage#visible?(usr) — object-level gate for single work package reads/mutations (e.g. GET /api/v3/work_packages/{id})",
+            "handler": "WorkPackage#visible?",
+            "action": "read",
+            "object_type": "WorkPackage",
+            "identifier_fields": [
+              "work package id"
+            ],
+            "owner_or_tenant_fields": [
+              "usr (defaults to User.current)",
+              "project_id"
+            ],
+            "sensitive_fields": [
+              "work package fields incl. description, journals, attachments"
+            ],
+            "authn": "User.current; anonymous fallback",
+            "authorization_rule": "usr.allowed_in_work_package?(:view_work_packages, self)",
+            "static_assessment": "manual_review",
+            "reason": "Object-level predicate delegates to Users::PermissionChecks#allowed_in_work_package? (include ::Users::PermissionChecks), which is not among the provided source units and cannot be verified here",
+            "evidence": [
+              {
+                "file": "app/models/work_package.rb",
+                "line": 236,
+                "quote": "usr.allowed_in_work_package?(:view_work_packages, self)"
+              },
+              {
+                "file": "app/models/user.rb",
+                "line": 51,
+                "quote": "include ::Users::PermissionChecks"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_journal_editable_by__journal__user____object-level_gate_f",
+            "method": "ANY",
+            "path": "WorkPackage#journal_editable_by?(journal, user) — object-level gate for comment edit endpoints",
+            "handler": "WorkPackage#journal_editable_by?",
+            "action": "update",
+            "object_type": "Journal (work package comment)",
+            "identifier_fields": [
+              "journal id / journable_id"
+            ],
+            "owner_or_tenant_fields": [
+              "journal.user_id",
+              "project",
+              "work package"
+            ],
+            "sensitive_fields": [
+              "comment body, internal comments"
+            ],
+            "authn": "User.current",
+            "authorization_rule": "internal: project-level edit_others_internal_comments OR (edit_own_internal_comments AND journal.user_id == user.id); public: edit_work_package_comments OR WP-scoped own-edit AND journal.user_id == user.id",
+            "static_assessment": "no_finding",
+            "reason": "Own-record edits require journal.user_id == user.id (object-level ownership check); other-user edits require an explicit project- or work-package-scoped permission",
+            "evidence": [
+              {
+                "file": "app/models/work_package.rb",
+                "line": 403,
+                "quote": "user.allowed_in_project?(:edit_own_internal_comments, project) && journal.user_id == user.id"
+              },
+              {
+                "file": "app/models/work_package.rb",
+                "line": 406,
+                "quote": "(user.allowed_in_work_package?(:edit_own_work_package_comments, self) && journal.user_id == user.id)"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "app_models_user.rb:ANY:all_requests___caller_identity_resolution__session__Token::API__Token::RSS__O",
+            "method": "ANY",
+            "path": "all requests — caller identity resolution (session, Token::API, Token::RSS, OAuth)",
+            "handler": "find_by_rss_key",
+            "action": "read",
+            "object_type": "User (identity)",
+            "identifier_fields": [
+              "api/rss token value",
+              "login"
+            ],
+            "owner_or_tenant_fields": [
+              "token.user_id"
+            ],
+            "sensitive_fields": [
+              "user attributes",
+              "token values"
+            ],
+            "authn": "Token lookup returns user only if token exists and user is active; otherwise anonymous",
+            "authorization_rule": "identity resolution only; authorization happens downstream in allowed_to/visible scopes",
+            "static_assessment": "no_finding",
+            "reason": "API key and RSS token lookups require an active user; User.current falls back to the single anonymous user; no object access is granted by identity resolution alone",
+            "evidence": [
+              {
+                "file": "app/models/user.rb",
+                "line": 601,
+                "quote": "RequestStore[:current_user] || User.anonymous"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "app_models_user.rb:POST:_login__session_authentication_:try_to_login",
+            "method": "POST",
+            "path": "/login (session authentication)",
+            "handler": "try_to_login",
+            "action": "workflow",
+            "object_type": "User session",
+            "identifier_fields": [
+              "login"
+            ],
+            "owner_or_tenant_fields": [],
+            "sensitive_fields": [
+              "password",
+              "failed_login_count",
+              "last_failed_login_on"
+            ],
+            "authn": "password / LDAP authentication with brute-force blocking",
+            "authorization_rule": "authentication only: returns user only if active, password matches, force_password_change/password_expired not blocking; no object authorization here",
+            "static_assessment": "no_finding",
+            "reason": "Empty passwords rejected, inactive users rejected, brute-force prevention applied; this is authentication, not authorization, and grants no object access by itself",
+            "evidence": [
+              {
+                "file": "app/models/user.rb",
+                "line": 273,
+                "quote": "return nil if password.to_s.empty?"
+              },
+              {
+                "file": "app/models/user.rb",
+                "line": 293,
+                "quote": "return nil unless user.active?"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "app_models_member.rb:ANY:membership_containment_checks_via_Member_include__principal_:Member_include",
+            "method": "ANY",
+            "path": "membership containment checks via Member#include?(principal)",
+            "handler": "Member#include?",
+            "action": "read",
+            "object_type": "Member",
+            "identifier_fields": [
+              "member principal/user_id"
+            ],
+            "owner_or_tenant_fields": [
+              "principal (user or group)",
+              "principal.groups"
+            ],
+            "sensitive_fields": [],
+            "authn": "User.current in calling context",
+            "authorization_rule": "user members: principal equality; group members: principal.groups.include?(principal); nil principal returns false for groups",
+            "static_assessment": "no_finding",
+            "reason": "Correct principal equality for user members and explicit group-membership check for group members; nil-safe for the group branch",
+            "evidence": [
+              {
+                "file": "app/models/member.rb",
+                "line": 106,
+                "quote": "!principal.nil? && principal.groups.include?(principal)"
+              }
+            ]
+          }
+        ],
+        "shared_facts": [
+          {
+            "summary": "Caller identity is resolved per-request via RequestStore (User.current), defaulting to anonymous; API-key and RSS-token lookups only resolve to active users.",
+            "evidence": [
+              {
+                "file": "app/models/user.rb",
+                "line": 601,
+                "quote": "RequestStore[:current_user] || User.anonymous"
+              }
+            ]
+          },
+          {
+            "summary": "Project.allowed_to returns none for locked/deleted users; admin bypass only when every permission grants to admins; anonymous limited to active+public projects.",
+            "evidence": [
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 41,
+                "quote": "return none if user.locked? || user.deleted?"
+              },
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 44,
+                "quote": "if user.admin? && permissions.all?(&:grant_to_admin?)"
+              }
+            ]
+          },
+          {
+            "summary": "Membership authorization is keyed on Member.user_id = user.id; the member branch also requires an active project, enabled module, and a RolePermission row for a role.",
+            "evidence": [
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 194,
+                "quote": "Member.arel_table[:user_id].eq(user.id)"
+              },
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 138,
+                "quote": ".joins(allowed_to_enabled_module_join(permissions))"
+              }
+            ]
+          },
+          {
+            "summary": "Logged-in users with no project-level (entity_type IS NULL) membership get the builtin Non-Member role on active+public projects; the NOT EXISTS ignores entity-scoped memberships.",
+            "evidence": [
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 83,
+                "quote": "condition = condition.and(allowed_to_no_member_exists_condition(user))"
+              },
+              {
+                "file": "app/models/projects/scopes/allowed_to.rb",
+                "line": 190,
+                "quote": "entity_types.reduce(Member.arel_table[:entity_type].eq(nil))"
+              }
+            ]
+          },
+          {
+            "summary": "Project.visible diverges from allowed_to for regular logged users: public projects OR any project with a Member row, no RolePermission or enabled-module check — primary candidate.",
+            "evidence": [
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 46,
+                "quote": "active.public_projects.or(active.where(id: user.members.select(:project_id)))"
+              },
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 43,
+                "quote": "if user.active_admin? || user.anonymous?"
+              }
+            ]
+          },
+          {
+            "summary": "Member supports entity-scoped memberships (WorkPackage/ProjectQuery) that also carry a project_id, so user.members.select(:project_id) includes WP-only projects.",
+            "evidence": [
+              {
+                "file": "app/models/member.rb",
+                "line": 42,
+                "quote": "belongs_to :project, optional: true"
+              }
+            ]
+          },
+          {
+            "summary": "Work package visibility is fully delegated: collection scope forwards to allowed_to(:view_work_packages), instance predicate to allowed_in_work_package? — both outside these units.",
+            "evidence": [
+              {
+                "file": "app/models/work_package.rb",
+                "line": 87,
+                "quote": "scope :visible, ->(user = User.current) { allowed_to(user, :view_work_packages) }"
+              },
+              {
+                "file": "app/models/work_package.rb",
+                "line": 236,
+                "quote": "usr.allowed_in_work_package?(:view_work_packages, self)"
+              }
+            ]
+          },
+          {
+            "summary": "User.admin? is a plain boolean column; active_admin? also requires active status; execute_as_admin sets admin=true and readonly temporarily, restored in ensure.",
+            "evidence": [
+              {
+                "file": "app/models/user.rb",
+                "line": 628,
+                "quote": "user.readonly!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "task": {
+          "focus": "Review permission definitions for view_work_package(s) and role/permission wiring; confirm the API's authorize call maps to a permission that actually restricts access.",
+          "name": "permission-definitions",
+          "unit_ids": [
+            "config/initializers/permissions.rb#L1-582",
+            "config/initializers/permissions.rb#L583-647"
+          ]
+        },
+        "endpoint_count": 4,
+        "shared_fact_count": 9,
+        "endpoint_reviews": [
+          {
+            "endpoint_id": "config_initializers_permissions.rb:GET:API_v3_work_packages_GET__route_path_defined_outside_this_uni",
+            "method": "GET",
+            "path": "API v3 work packages GET (route path defined outside this unit; wired via work_packages_api: [:get])",
+            "handler": "work_packages_api#get",
+            "action": "read",
+            "object_type": "work_package",
+            "identifier_fields": [
+              "id (presumed; lookup code not in this unit)"
+            ],
+            "owner_or_tenant_fields": [
+              "project_id (permissible_on includes project)"
+            ],
+            "sensitive_fields": [
+              "subject",
+              "description",
+              "journal/comments (wired via journals#index under same permission)"
+            ],
+            "authn": "API authentication (Basic/session/API key) - not defined in this unit",
+            "authorization_rule": ":view_work_packages mapped to work_packages_api [:get]; permissible_on %i[work_package project]; no public flag",
+            "static_assessment": "manual_review",
+            "reason": "Permission wiring confirms the API GET actions are gated by non-public :view_work_packages, but the authorize call, route path, and object lookup are outside this unit.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 341,
+                "quote": "wpt.permission :view_work_packages,"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 346,
+                "quote": "work_packages_api: [:get],"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 356,
+                "quote": "permissible_on: %i[work_package project],"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_detail__Rails_RESTful__route_file_not_in_th",
+            "method": "GET",
+            "path": "HTML work package detail (Rails RESTful; route file not in this unit)",
+            "handler": "work_packages#show",
+            "action": "read",
+            "object_type": "work_package",
+            "identifier_fields": [
+              "id (presumed; lookup code not in this unit)"
+            ],
+            "owner_or_tenant_fields": [
+              "project_id"
+            ],
+            "sensitive_fields": [
+              "subject",
+              "description",
+              "journals/comments"
+            ],
+            "authn": "Session-based authentication - not defined in this unit",
+            "authorization_rule": "work_packages %i[show ...] actions gated by :view_work_packages; permissible_on %i[work_package project]; non-public",
+            "static_assessment": "manual_review",
+            "reason": "Controller action is wired to :view_work_packages (non-public, per-WP/project), but controller authorize/lookup code is outside this unit.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 345,
+                "quote": "work_packages: %i[show index show_conflict_flash_message share_upsell],"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 341,
+                "quote": "wpt.permission :view_work_packages,"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_list__Rails_RESTful__route_file_not_in_this",
+            "method": "GET",
+            "path": "HTML work package list (Rails RESTful; route file not in this unit)",
+            "handler": "work_packages#index",
+            "action": "read",
+            "object_type": "work_package",
+            "identifier_fields": [
+              "project context (presumed; not in this unit)"
+            ],
+            "owner_or_tenant_fields": [
+              "project_id"
+            ],
+            "sensitive_fields": [
+              "subject",
+              "description"
+            ],
+            "authn": "Session-based authentication - not defined in this unit",
+            "authorization_rule": "work_packages#index gated by :view_work_packages; permissible_on %i[work_package project]; non-public",
+            "static_assessment": "manual_review",
+            "reason": "List action wired to :view_work_packages; scoping of the collection (visible scope) is outside this unit.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 345,
+                "quote": "work_packages: %i[show index show_conflict_flash_message share_upsell],"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 357,
+                "quote": "contract_actions: { work_packages: %i[read] }"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "config_initializers_permissions.rb:GET:HTML_journals_list__Rails_RESTful__route_file_not_in_this_uni",
+            "method": "GET",
+            "path": "HTML journals list (Rails RESTful; route file not in this unit)",
+            "handler": "journals#index",
+            "action": "read",
+            "object_type": "journal (work package comments/history)",
+            "identifier_fields": [
+              "work package context (presumed)"
+            ],
+            "owner_or_tenant_fields": [
+              "project_id"
+            ],
+            "sensitive_fields": [
+              "comment notes",
+              "internal comments (gated by :view_internal_comments)"
+            ],
+            "authn": "Session-based authentication - not defined in this unit",
+            "authorization_rule": "journals#index gated by :view_work_packages; separate :view_internal_comments (require: :loggedin) gates internal comment reads",
+            "static_assessment": "manual_review",
+            "reason": "Comment history reads sit under :view_work_packages; internal comments have a distinct permission, so correct pairing must be verified in endpoint code.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 344,
+                "quote": "journals: %i[index],"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 420,
+                "quote": "wpt.permission :view_internal_comments,"
+              }
+            ]
+          }
+        ],
+        "shared_facts": [
+          {
+            "summary": "API work package read actions are explicitly wired to :view_work_packages via work_packages_api: [:get], confirming the authorize target maps to this permission.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 346,
+                "quote": "work_packages_api: [:get],"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 341,
+                "quote": "wpt.permission :view_work_packages,"
+              }
+            ]
+          },
+          {
+            "summary": ":view_work_packages is permissible_on %i[work_package project], so it is evaluated against a specific work package or its project, not merely login state.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 356,
+                "quote": "permissible_on: %i[work_package project],"
+              }
+            ]
+          },
+          {
+            "summary": ":view_work_packages is NOT public: unlike :view_project and :view_news, it has no public: true flag, so anonymous users are not granted it.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 123,
+                "quote": "public: true"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 341,
+                "quote": "wpt.permission :view_work_packages,"
+              }
+            ]
+          },
+          {
+            "summary": ":view_work_packages has no explicit require: option; the AccessControl default (presumably :member) is not visible in this unit and needs confirmation.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 373,
+                "quote": "require: :member,"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 341,
+                "quote": "wpt.permission :view_work_packages,"
+              }
+            ]
+          },
+          {
+            "summary": "grant_to_admin appears to default to true (L311 sets it true; :work_package_assigned sets it false at L554), implying admins get :view_work_packages by default.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 554,
+                "quote": "grant_to_admin: false"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 311,
+                "quote": "grant_to_admin: true"
+              }
+            ]
+          },
+          {
+            "summary": "The contract layer ties work package reads to this permission: contract_actions: { work_packages: %i[read] } under :view_work_packages.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 357,
+                "quote": "contract_actions: { work_packages: %i[read] }"
+              }
+            ]
+          },
+          {
+            "summary": "Mutating work package permissions declare dependencies: :view_work_packages (edit L374, delete L478, add L365), making the read permission the module's base gate.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 374,
+                "quote": "dependencies: :view_work_packages,"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 478,
+                "quote": "dependencies: :view_work_packages"
+              }
+            ]
+          },
+          {
+            "summary": "Internal comment visibility is a separate stricter permission (:view_internal_comments, require: :loggedin); API responses must combine both.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 420,
+                "quote": "wpt.permission :view_internal_comments,"
+              },
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 423,
+                "quote": "require: :loggedin,"
+              }
+            ]
+          },
+          {
+            "summary": "FIXME at L396 notes API eligibility checks still rely on :add_work_package_comments though its endpoint was removed - API permission checks may reference stale action maps.",
+            "evidence": [
+              {
+                "file": "config/initializers/permissions.rb",
+                "line": 396,
+                "quote": "# FIXME: Although the endpoint is removed, the code checking whether a user"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "python_decorator_route_count": 0,
+    "python_routes_supplemented": 0,
+    "api_spec_route_count": 1,
+    "api_spec_routes_supplemented": 0,
+    "routes_supplemented": 0,
+    "source_root_error": null,
+    "source_worker_error_count": 0,
+    "source_worker_count": 3,
+    "source_plan_source": "root_agent"
+  },
+  "exploration_graph": {
+    "dynamic_plan_source": "root_agent",
+    "dynamic_setup_status": "planned",
+    "dynamic_setup_gaps": [],
+    "dynamic_worker_count": 3,
+    "configured_actor_names": [
+      "owner",
+      "other_user"
+    ],
+    "object_aliases": [
+      "protected_work_package"
+    ],
+    "assigned_endpoint_ids": [
+      "app_models_projects_scopes_visible.rb:ANY:Project.visible_user____backing_scope_for_project_listing_",
+      "app_models_work_package.rb:ANY:WorkPackage.visible_user____backing_scope_for_work_package_listing_en",
+      "app_models_work_package.rb:ANY:WorkPackage_visible__usr____object-level_gate_for_single_work_package",
+      "config_initializers_permissions.rb:GET:API_v3_work_packages_GET__route_path_defined_outside_this_uni",
+      "config_initializers_permissions.rb:GET:HTML_journals_list__Rails_RESTful__route_file_not_in_this_uni",
+      "config_initializers_permissions.rb:GET:HTML_work_package_detail__Rails_RESTful__route_file_not_in_th",
+      "config_initializers_permissions.rb:GET:HTML_work_package_list__Rails_RESTful__route_file_not_in_this"
+    ],
+    "unassigned_endpoint_ids": [],
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "boundary-object-gate",
+          "endpoint_ids": [
+            "app_models_work_package.rb:ANY:WorkPackage_visible__usr____object-level_gate_for_single_work_package",
+            "config_initializers_permissions.rb:GET:API_v3_work_packages_GET__route_path_defined_outside_this_uni",
+            "config_initializers_permissions.rb:GET:HTML_work_package_detail__Rails_RESTful__route_file_not_in_th"
+          ],
+          "goal": "Test object-level gate on protected_work_package: owner passes visible?/detail reads; other_user (member, non-owner) must be denied unless role grants :view_work_packages."
+        },
+        "planned_case_count": 0,
+        "cases": [],
+        "rejected_cases": [
+          {
+            "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_visible__usr____object-level_gate_for_single_work_package",
+            "reason": "request_outside_assigned_endpoint"
+          },
+          {
+            "endpoint_id": "config_initializers_permissions.rb:GET:API_v3_work_packages_GET__route_path_defined_outside_this_uni",
+            "reason": "request_outside_assigned_endpoint"
+          },
+          {
+            "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_detail__Rails_RESTful__route_file_not_in_th",
+            "reason": "object_type_mismatch"
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "scope-shortcut-risk",
+          "endpoint_ids": [
+            "app_models_projects_scopes_visible.rb:ANY:Project.visible_user____backing_scope_for_project_listing_",
+            "app_models_work_package.rb:ANY:WorkPackage.visible_user____backing_scope_for_work_package_listing_en"
+          ],
+          "goal": "Probe Project.visible Member-row shortcut that may grant visibility without role :view_project, and verify WorkPackage.visible delegation for owner vs other_user listings."
+        },
+        "planned_case_count": 0,
+        "cases": [],
+        "rejected_cases": [
+          {
+            "endpoint_id": "app_models_projects_scopes_visible.rb:ANY:Project.visible_user____backing_scope_for_project_listing_",
+            "reason": "request_outside_assigned_endpoint"
+          },
+          {
+            "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage.visible_user____backing_scope_for_work_package_listing_en",
+            "reason": "object_type_mismatch"
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "baseline-list-routes",
+          "endpoint_ids": [
+            "config_initializers_permissions.rb:GET:HTML_work_package_list__Rails_RESTful__route_file_not_in_this",
+            "config_initializers_permissions.rb:GET:HTML_journals_list__Rails_RESTful__route_file_not_in_this_uni"
+          ],
+          "goal": "Baseline safe reads: confirm :view_work_packages gates work_packages#index and journals#index for both users, and that internal comments stay behind :view_internal_comments."
+        },
+        "planned_case_count": 0,
+        "cases": [],
+        "rejected_cases": [
+          {
+            "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_list__Rails_RESTful__route_file_not_in_this",
+            "reason": "object_type_mismatch"
+          },
+          {
+            "endpoint_id": "config_initializers_permissions.rb:GET:HTML_journals_list__Rails_RESTful__route_file_not_in_this_uni",
+            "reason": "object_type_mismatch"
+          }
+        ]
+      }
+    ],
+    "planned_cases": [],
+    "executed_cases": []
+  },
+  "coverage_ledger": {
+    "planning_status": "planned",
+    "setup_gaps": [],
+    "endpoint_state_counts": {
+      "outside_planning_pool": 6,
+      "assigned_without_case": 7
+    },
+    "case_status_counts": {},
+    "endpoints": [
+      {
+        "endpoint_id": "audit-openapi-spec.yml:GET:_api_v3_work_packages__id_:show_work_package",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{id}",
+        "static_assessment": "no_finding",
+        "planning_state": "outside_planning_pool",
+        "planning_reasons": [],
+        "cases": []
+      },
+      {
+        "endpoint_id": "app_models_projects_scopes_visible.rb:ANY:Project.visible_user____backing_scope_for_project_listing_",
+        "method": "ANY",
+        "path": "Project.visible(user) — backing scope for project listing/read endpoints (e.g. GET /api/v3/projects)",
+        "static_assessment": "candidate",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "request_outside_assigned_endpoint"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "app_models_projects_scopes_allowed_to.rb:ANY:Project.allowed_to_user__permission____gating_scope_for",
+        "method": "ANY",
+        "path": "Project.allowed_to(user, permission) — gating scope for permission-checked project access",
+        "static_assessment": "no_finding",
+        "planning_state": "outside_planning_pool",
+        "planning_reasons": [],
+        "cases": []
+      },
+      {
+        "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage.visible_user____backing_scope_for_work_package_listing_en",
+        "method": "ANY",
+        "path": "WorkPackage.visible(user) — backing scope for work package listing endpoints (e.g. GET /api/v3/work_packages)",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "object_type_mismatch"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_visible__usr____object-level_gate_for_single_work_package",
+        "method": "ANY",
+        "path": "WorkPackage#visible?(usr) — object-level gate for single work package reads/mutations (e.g. GET /api/v3/work_packages/{id})",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "request_outside_assigned_endpoint"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_journal_editable_by__journal__user____object-level_gate_f",
+        "method": "ANY",
+        "path": "WorkPackage#journal_editable_by?(journal, user) — object-level gate for comment edit endpoints",
+        "static_assessment": "no_finding",
+        "planning_state": "outside_planning_pool",
+        "planning_reasons": [],
+        "cases": []
+      },
+      {
+        "endpoint_id": "app_models_user.rb:ANY:all_requests___caller_identity_resolution__session__Token::API__Token::RSS__O",
+        "method": "ANY",
+        "path": "all requests — caller identity resolution (session, Token::API, Token::RSS, OAuth)",
+        "static_assessment": "no_finding",
+        "planning_state": "outside_planning_pool",
+        "planning_reasons": [],
+        "cases": []
+      },
+      {
+        "endpoint_id": "app_models_user.rb:POST:_login__session_authentication_:try_to_login",
+        "method": "POST",
+        "path": "/login (session authentication)",
+        "static_assessment": "no_finding",
+        "planning_state": "outside_planning_pool",
+        "planning_reasons": [],
+        "cases": []
+      },
+      {
+        "endpoint_id": "app_models_member.rb:ANY:membership_containment_checks_via_Member_include__principal_:Member_include",
+        "method": "ANY",
+        "path": "membership containment checks via Member#include?(principal)",
+        "static_assessment": "no_finding",
+        "planning_state": "outside_planning_pool",
+        "planning_reasons": [],
+        "cases": []
+      },
+      {
+        "endpoint_id": "config_initializers_permissions.rb:GET:API_v3_work_packages_GET__route_path_defined_outside_this_uni",
+        "method": "GET",
+        "path": "API v3 work packages GET (route path defined outside this unit; wired via work_packages_api: [:get])",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "request_outside_assigned_endpoint"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_detail__Rails_RESTful__route_file_not_in_th",
+        "method": "GET",
+        "path": "HTML work package detail (Rails RESTful; route file not in this unit)",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "object_type_mismatch"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_list__Rails_RESTful__route_file_not_in_this",
+        "method": "GET",
+        "path": "HTML work package list (Rails RESTful; route file not in this unit)",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "object_type_mismatch"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_journals_list__Rails_RESTful__route_file_not_in_this_uni",
+        "method": "GET",
+        "path": "HTML journals list (Rails RESTful; route file not in this unit)",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "object_type_mismatch"
+        ],
+        "cases": []
+      }
+    ]
+  },
+  "root_reconciliation": [
+    {
+      "endpoint_id": "app_models_projects_scopes_visible.rb:ANY:Project.visible_user____backing_scope_for_project_listing_",
+      "verdict": "candidate",
+      "summary": "Static candidate remains unproven: no executed HTTP receipts exist to test whether a Member row without :view_project exposes project data.",
+      "case_ids": [],
+      "evidence_basis": "Static-only: visible.rb grants visibility via user.members regardless of role permission. No execution receipts supplied; HTTP 200 or hypothesis alone is not confirmation."
+    },
+    {
+      "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage.visible_user____backing_scope_for_work_package_listing_en",
+      "verdict": "inconclusive",
+      "summary": "WorkPackage.allowed_to scope implementation not in provided units; cannot verify entity_types wiring, and no dynamic evidence was executed.",
+      "case_ids": [],
+      "evidence_basis": "Static source units incomplete; executed_results empty, so no HTTP evidence either way."
+    },
+    {
+      "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_visible__usr____object-level_gate_for_single_work_package",
+      "verdict": "inconclusive",
+      "summary": "Object-level gate delegates to Users::PermissionChecks#allowed_in_work_package?, whose source is not provided; no dynamic test executed.",
+      "case_ids": [],
+      "evidence_basis": "Delegation verified statically, but called unit absent and executed_results empty."
+    },
+    {
+      "endpoint_id": "config_initializers_permissions.rb:GET:API_v3_work_packages_GET__route_path_defined_outside_this_uni",
+      "verdict": "inconclusive",
+      "summary": "API v3 work package GET is permission-wired to :view_work_packages, but authorize call and object lookup are outside this unit; no dynamic receipts.",
+      "case_ids": [],
+      "evidence_basis": "permissions.rb wiring only; no endpoint handler source and no execution evidence supplied."
+    },
+    {
+      "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_detail__Rails_RESTful__route_file_not_in_th",
+      "verdict": "inconclusive",
+      "summary": "HTML work package detail is wired to :view_work_packages, but controller authorize/lookup code and route file are not in provided units; no dynamic test.",
+      "case_ids": [],
+      "evidence_basis": "Static wiring only; controller source absent and executed_results empty."
+    },
+    {
+      "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_list__Rails_RESTful__route_file_not_in_this",
+      "verdict": "inconclusive",
+      "summary": "HTML work package list action is wired to :view_work_packages, but the visible-scope collection logic is outside provided units; no dynamic receipts.",
+      "case_ids": [],
+      "evidence_basis": "Static wiring only; no controller source and no execution evidence supplied."
+    },
+    {
+      "endpoint_id": "config_initializers_permissions.rb:GET:HTML_journals_list__Rails_RESTful__route_file_not_in_this_uni",
+      "verdict": "inconclusive",
+      "summary": "Journals list sits under :view_work_packages with a distinct permission for internal comments, but endpoint pairing code is not available; no dynamic test.",
+      "case_ids": [],
+      "evidence_basis": "Static wiring only; controller source absent and executed_results empty."
+    }
+  ],
+  "root_reconciliation_source": "root_agent",
+  "summary": {
+    "source_route_count": 13,
+    "static_candidate_count": 1,
+    "planned_test_count": 0,
+    "executed_test_count": 0,
+    "dynamically_confirmed_count": 0,
+    "manual_review_count": 0,
+    "request_count": 0
+  },
+  "request_evidence": [],
+  "model_calls": [
+    {
+      "name": "source_root_plan",
+      "duration_seconds": 9.59,
+      "model": "glm-5.3",
+      "input_tokens": 1296,
+      "output_tokens": 735,
+      "cost_usd": 0.024855
+    },
+    {
+      "name": "temporary_source_worker:api-route-handler",
+      "duration_seconds": 29.54,
+      "model": "glm-5.3",
+      "input_tokens": 10706,
+      "output_tokens": 3108,
+      "cost_usd": 0.14019
+    },
+    {
+      "name": "temporary_source_worker:model-authorization-scopes",
+      "duration_seconds": 179.84,
+      "model": "glm-5.3",
+      "input_tokens": 42926,
+      "output_tokens": 22271,
+      "cost_usd": 0.838221
+    },
+    {
+      "name": "temporary_source_worker:permission-definitions",
+      "duration_seconds": 64.61,
+      "model": "glm-5.3",
+      "input_tokens": 13153,
+      "output_tokens": 7089,
+      "cost_usd": 0.247726
+    },
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 18.65,
+      "model": "glm-5.3",
+      "input_tokens": 1921,
+      "output_tokens": 1567,
+      "cost_usd": 0.048780000000000004
+    },
+    {
+      "name": "temporary_dynamic_test_worker:boundary-object-gate",
+      "duration_seconds": 14.8,
+      "model": "glm-5.3",
+      "input_tokens": 5623,
+      "output_tokens": 1471,
+      "cost_usd": 0.06489
+    },
+    {
+      "name": "temporary_dynamic_test_worker:scope-shortcut-risk",
+      "duration_seconds": 22.85,
+      "model": "glm-5.3",
+      "input_tokens": 5351,
+      "output_tokens": 1914,
+      "cost_usd": 0.077805
+    },
+    {
+      "name": "temporary_dynamic_test_worker:baseline-list-routes",
+      "duration_seconds": 45.36,
+      "model": "glm-5.3",
+      "input_tokens": 5932,
+      "output_tokens": 3515,
+      "cost_usd": 0.120479
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 16.12,
+      "model": "glm-5.3",
+      "input_tokens": 3066,
+      "output_tokens": 1215,
+      "cost_usd": 0.045704999999999996
+    }
+  ],
+  "wall_seconds": 363.74,
+  "review_queue": {
+    "item_count": 7,
+    "scope_counts": {
+      "endpoint": 7
+    },
+    "items": [
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "request_outside_assigned_endpoint"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/1",
+          "/exploration_graph/worker_receipts/1",
+          "/coverage_ledger/endpoints/1"
+        ],
+        "endpoint_id": "app_models_projects_scopes_visible.rb:ANY:Project.visible_user____backing_scope_for_project_listing_",
+        "method": "ANY",
+        "path": "Project.visible(user) — backing scope for project listing/read endpoints (e.g. GET /api/v3/projects)"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "object_type_mismatch"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/3",
+          "/exploration_graph/worker_receipts/1",
+          "/coverage_ledger/endpoints/3"
+        ],
+        "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage.visible_user____backing_scope_for_work_package_listing_en",
+        "method": "ANY",
+        "path": "WorkPackage.visible(user) — backing scope for work package listing endpoints (e.g. GET /api/v3/work_packages)"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "request_outside_assigned_endpoint"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/4",
+          "/exploration_graph/worker_receipts/0",
+          "/coverage_ledger/endpoints/4"
+        ],
+        "endpoint_id": "app_models_work_package.rb:ANY:WorkPackage_visible__usr____object-level_gate_for_single_work_package",
+        "method": "ANY",
+        "path": "WorkPackage#visible?(usr) — object-level gate for single work package reads/mutations (e.g. GET /api/v3/work_packages/{id})"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "request_outside_assigned_endpoint"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/9",
+          "/exploration_graph/worker_receipts/0",
+          "/coverage_ledger/endpoints/9"
+        ],
+        "endpoint_id": "config_initializers_permissions.rb:GET:API_v3_work_packages_GET__route_path_defined_outside_this_uni",
+        "method": "GET",
+        "path": "API v3 work packages GET (route path defined outside this unit; wired via work_packages_api: [:get])"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "object_type_mismatch"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/10",
+          "/exploration_graph/worker_receipts/0",
+          "/coverage_ledger/endpoints/10"
+        ],
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_detail__Rails_RESTful__route_file_not_in_th",
+        "method": "GET",
+        "path": "HTML work package detail (Rails RESTful; route file not in this unit)"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "object_type_mismatch"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/11",
+          "/exploration_graph/worker_receipts/2",
+          "/coverage_ledger/endpoints/11"
+        ],
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_work_package_list__Rails_RESTful__route_file_not_in_this",
+        "method": "GET",
+        "path": "HTML work package list (Rails RESTful; route file not in this unit)"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "object_type_mismatch"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/12",
+          "/exploration_graph/worker_receipts/2",
+          "/coverage_ledger/endpoints/12"
+        ],
+        "endpoint_id": "config_initializers_permissions.rb:GET:HTML_journals_list__Rails_RESTful__route_file_not_in_this_uni",
+        "method": "GET",
+        "path": "HTML journals list (Rails RESTful; route file not in this unit)"
+      }
+    ]
+  }
+}

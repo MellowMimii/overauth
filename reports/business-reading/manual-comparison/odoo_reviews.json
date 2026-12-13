@@ -1,0 +1,1577 @@
+{
+  "manual/run_2/A04": {
+    "digest": "014b4aa043a5d3e3f7694ea8dab5f68bd17c2244d33eb1905a24a035eb6885d9",
+    "grade": "完整",
+    "reason": "回答覆盖确认弹窗与原因（期间可能发生库存移动导致账面与实盘不一致），与预期和引用相符。",
+    "resolved_refs": [
+      "A245",
+      "A246",
+      "A248"
+    ]
+  },
+  "manual/run_2/S04": {
+    "digest": "0386a8f782d961bceef823466b665c04435aa95d21bcde7b1741dbd3b21ec0c4",
+    "grade": "完整",
+    "reason": "回答指出负折扣为加价、总价上升，且客户看不到折扣列、体现在单价上，均与引用及预期一致。",
+    "resolved_refs": [
+      "S33",
+      "S34",
+      "S37",
+      "S38"
+    ]
+  },
+  "rules/run_2/R05": {
+    "digest": "04c13e3bd6aea823c7c02c2b908b8561eb852418330a76613e5e0a577ef45ec2",
+    "grade": "完整",
+    "reason": "回答明确只有预测日低于最小值才检查额外需求，且预测日不会被推迟或延长，与预期一致。",
+    "resolved_refs": [
+      "R495",
+      "R511"
+    ]
+  },
+  "manual/run_3/A03": {
+    "digest": "06f40b97d039385aa1ce4e0467929eb68f17ba1efb6a406e5f70b4de1acbfe5b",
+    "grade": "完整",
+    "reason": "回答覆盖实盘字段复制在手量、差异为0.00、应用后记录Quantity Done为0.00的库存移动，与引用相符。",
+    "resolved_refs": [
+      "A204",
+      "A205",
+      "A206",
+      "A207"
+    ]
+  },
+  "manual/run_3/R05": {
+    "digest": "07f1d83046c9cfcb795e3344ced34c3448000f37dc6fb977d6b7509127f4921d",
+    "grade": "完整",
+    "reason": "回答与q3场景相同，正确说明不提前触发、不改预测日，依据充分。",
+    "resolved_refs": [
+      "R496",
+      "R497",
+      "R510",
+      "R511"
+    ]
+  },
+  "rules/run_2/A06": {
+    "digest": "0c6088364ab382d585e36a8bdd5cf71d2329882a4e616a28598b8e7294598b1f",
+    "grade": "完整",
+    "reason": "回答说明Leave Empty需手动输入、Set Current Value预填当前值并核对后应用，与预期和引用相符。",
+    "resolved_refs": [
+      "A322",
+      "A314"
+    ]
+  },
+  "manual/run_3/R06": {
+    "digest": "0cab86aa5c284adcae91e225d0e805a882135737ba91c3a9194cdafed932123e",
+    "grade": "完整",
+    "reason": "回答指出规则Forecast不计入预测日后交期的订单，但长期预测报告会计入，与预期一致。",
+    "resolved_refs": [
+      "R470",
+      "R471",
+      "R473",
+      "R474"
+    ]
+  },
+  "rules/run_1/A01": {
+    "digest": "0d3f47c126a6ad42dfe6cf0c78dac0d10ea207fb0be8c7cdeaa31cd842c4f1ad",
+    "grade": "完整",
+    "reason": "回答明确保存仅记录实盘数，账面在手量待Apply后才更新，与引用及预期相符。",
+    "resolved_refs": [
+      "A131"
+    ]
+  },
+  "quoted/run_2/S03": {
+    "digest": "0e480445e01c55f9599717dbac2a54df83673235df40b1cd7e813e7dd22d381d",
+    "grade": "完整",
+    "reason": "回答说明按订购量订单确认后即可开票、按交付量须交付并验证否则报错，覆盖预期核心判断。",
+    "resolved_refs": [
+      "I46",
+      "I49",
+      "I98",
+      "I107"
+    ]
+  },
+  "manual/run_3/S06": {
+    "digest": "0f281d93086911b62d42846bbeaeb6aba319d5e9b5fa556979ee6e10a4b8bc92",
+    "grade": "完整",
+    "reason": "明确回答不能只用逆向调拨，指出已验证/发出发票不可修改，并说明需配合贷记单及操作步骤，与预期一致且有引用支撑。",
+    "resolved_refs": [
+      "C62",
+      "C66",
+      "C91",
+      "C108"
+    ]
+  },
+  "rules/run_2/R03": {
+    "digest": "1022186145a342f32f5d7fb9e7210b83b150a06b6cf90c9c38d9c71660b6d564",
+    "grade": "完整",
+    "reason": "回答到货不专为触发SO保留（可用于其他订单），补货单不通过智能按钮链接原SO，两点均覆盖且引用支撑。",
+    "resolved_refs": [
+      "R162",
+      "R169",
+      "R202"
+    ]
+  },
+  "manual/run_1/S04": {
+    "digest": "11a7e6dfb0bd63815a853aa7619e80c6bce8a0e56148ca50f5f22a657c18cd1d",
+    "grade": "完整",
+    "reason": "指出负折扣使价格上浮，客户看不到折扣列而是体现在单价上，与预期完全一致且有引用。",
+    "resolved_refs": [
+      "S33",
+      "S34",
+      "S37",
+      "S38"
+    ]
+  },
+  "rules/run_3/A05": {
+    "digest": "151080ea3d7c25f445bcd9b1839d2e9c4643810564d56e0a32b21820e6818af1",
+    "grade": "完整",
+    "reason": "说明原记录保留，新增一行并在Reference列标记[reverted]，与预期一致且引用直接支撑。",
+    "resolved_refs": [
+      "A257",
+      "A262"
+    ]
+  },
+  "manual/run_2/A02": {
+    "digest": "165afc38475fc95e6b27a312b4b2de6517596cdb6d76719a24181e4bcfa5d125",
+    "grade": "完整",
+    "reason": "三种情况分别答出绿色、红色、不显示任何值，与预期一致且有原文支撑。",
+    "resolved_refs": [
+      "A122",
+      "A123",
+      "A124",
+      "A125"
+    ]
+  },
+  "quoted/run_1/A01": {
+    "digest": "17065cb74d42c0436a5ab3a0aabc53ce4b388d246e65dd6c188863368ca3930e",
+    "grade": "完整",
+    "reason": "回答不会更新，仅记录未应用，在手量尚未匹配新实盘数，与预期一致且有引用。",
+    "resolved_refs": [
+      "A131"
+    ]
+  },
+  "rules/run_1/A05": {
+    "digest": "1706fe376e4a5ce4507a7bccced5e4b0edacc8e53f62f586baa0230941ff8466",
+    "grade": "完整",
+    "reason": "回答原调整行保留在移动历史，新增一行Reference列带[reverted]标记，与预期一致且有引用。",
+    "resolved_refs": [
+      "A262"
+    ]
+  },
+  "rules/run_2/R04": {
+    "digest": "180e5d008a1cdd54afd4ea0b2c98a90026fcba15376920ec79f8aac76694959a",
+    "grade": "完整",
+    "reason": "明确默认先Buy采购路线再Manufacture制造路线，与预期一致且引用直接支撑。",
+    "resolved_refs": [
+      "R320"
+    ]
+  },
+  "quoted/run_3/A02": {
+    "digest": "1812e6de6384dd31f085aa71384bb783dfd6f9f749f41a24cceead07ec79fb31",
+    "grade": "完整",
+    "reason": "三种情况分别答出绿色、红色、不显示任何值，与预期一致且有原文支撑。",
+    "resolved_refs": [
+      "A122"
+    ]
+  },
+  "rules/run_2/A01": {
+    "digest": "186409dacb810863559962c01781e239565909c40098b38343f23d5c3b378e2a",
+    "grade": "完整",
+    "reason": "明确回答不会更新，指出调整仅被记录尚未应用，需点击Apply后才更新，与预期一致且有引文支撑。",
+    "resolved_refs": [
+      "A131",
+      "A140"
+    ]
+  },
+  "rules/run_1/S01": {
+    "digest": "1867bb212c24c7af6614d2d33aa700a2dd883294867b42c35d89bd1e6ce1a804",
+    "grade": "完整",
+    "reason": "回答新商品自动应用新设置，已有商品需在商品表单逐个手动更新，覆盖双方情况并引用对应段落。",
+    "resolved_refs": [
+      "I18",
+      "I20",
+      "I19"
+    ]
+  },
+  "rules/run_3/A02": {
+    "digest": "1c45ebbc7dec420374a22329f4d7f514c87d786055e1e299143bfee3409c7eda",
+    "grade": "完整",
+    "reason": "三种情况齐全：高于为绿色、低于为红色、相等且未改动差异栏无值，与预期和引用段落一致。",
+    "resolved_refs": [
+      "A122"
+    ]
+  },
+  "rules/run_2/S03": {
+    "digest": "1f158237a344810d372d7ed7c2f65172caf18c42160595f3ea071a66303fae42",
+    "grade": "完整",
+    "reason": "按订购量在订单确认后即可开票，按交付量须验证部分交付后开票且未验证时报错，核心结论与预期相符并引用依据。",
+    "resolved_refs": [
+      "I47",
+      "I96",
+      "I103",
+      "I107"
+    ]
+  },
+  "rules/run_2/S06": {
+    "digest": "1f2804b4d42397d1ebf25ea1dd4bc93d51ecd23baeb5b899803b5b0cf4b94708",
+    "grade": "完整",
+    "reason": "说明仅逆向调拨不足，因已发送发票不可修改，需配合贷记通知单（先逆向调拨再点Credit Note），与预期一致。",
+    "resolved_refs": [
+      "C63",
+      "C66",
+      "C91",
+      "C108"
+    ]
+  },
+  "quoted/run_3/R06": {
+    "digest": "2110e51226d249b17aeb78dd353e893933a9f6b8b8ceead953321fc25194dfa3",
+    "grade": "完整",
+    "reason": "回答规则的Forecast/To Order不计入该订单，但长期预测报告仍计入，与预期结论一致且有引用支撑。",
+    "resolved_refs": [
+      "R470",
+      "R473",
+      "R482"
+    ]
+  },
+  "rules/run_3/R06": {
+    "digest": "2181176d6b71de5d8b3a526feb1e65d0ea35fc6fcb7c9f0ac61d62acb166dc96",
+    "grade": "完整",
+    "reason": "同q6场景，回答补货规则Forecast不计入该订单，预测报告计入长期预测数量，结论与预期相符。",
+    "resolved_refs": [
+      "R470",
+      "R473",
+      "R482"
+    ]
+  },
+  "manual/run_1/A01": {
+    "digest": "230a22ef76bc946c9517ab3d8c230978384e9550383bc312080157722ae63e14",
+    "grade": "完整",
+    "reason": "明确不会更新，盘点数仅被记录尚未应用，需Apply后才更新，与预期一致且引用段落可支撑。",
+    "resolved_refs": [
+      "A131",
+      "A132",
+      "A133"
+    ]
+  },
+  "quoted/run_2/A05": {
+    "digest": "23d05ba5e558d8ca06dd23787487b2f2463b852b0c0fad0815e6834b1d3a8e1d",
+    "grade": "完整",
+    "reason": "回答原记录不删除，新增一条Reference列标注[reverted]的记录，与预期完全一致且有注释段落支撑。",
+    "resolved_refs": [
+      "A262"
+    ]
+  },
+  "quoted/run_2/S01": {
+    "digest": "23f1fae3d0c7c0436334c31f763445606bcd8000bb794765e095efdda9dcc52e",
+    "grade": "完整",
+    "reason": "回答明确区分新商品自动应用与已有商品需在产品表单General Information标签的Invoicing Policy手动更新，与预期一致且有引用支撑。",
+    "resolved_refs": [
+      "I18",
+      "I19",
+      "I20",
+      "I36"
+    ]
+  },
+  "quoted/run_1/R05": {
+    "digest": "242c5ed8733d1af658e362116602f678f988b6d8685b3fea401a346e8fb4ae1c",
+    "grade": "完整",
+    "reason": "回答指出仅预测日当天库存低于最小值时才检查额外需求，且预测日不会被推前或延长，与预期结论一致，引用段落直接支撑。",
+    "resolved_refs": [
+      "R497",
+      "R511",
+      "R546"
+    ]
+  },
+  "manual/run_2/S01": {
+    "digest": "248a146db8eb93063b1ba2c5fbbff2e13672bcfd455b81ca6b8ca6b049a7e524",
+    "grade": "完整",
+    "reason": "回答覆盖新建商品自动沿用、已有商品须在产品表单手动更新两个关键点，引用相符，与预期一致。",
+    "resolved_refs": [
+      "I18",
+      "I19",
+      "I33"
+    ]
+  },
+  "rules/run_1/S03": {
+    "digest": "24b5dfbc2ae25cc136d75bcba1f0d6075b68f2bc935c7204a167310329c27407",
+    "grade": "完整",
+    "reason": "回答说明按订购量订单确认后即可开票、按交付量须先确认（部分）交付，并提及需录入交付数量，关键点齐全且有引用支撑。",
+    "resolved_refs": [
+      "I46",
+      "I49",
+      "I98",
+      "I100"
+    ]
+  },
+  "quoted/run_3/R05": {
+    "digest": "2718cce6f2ba134fe7115f97057d0f336107b9e3f588bc6c30643efa4b9dbd10",
+    "grade": "完整",
+    "reason": "回答明确不会提前触发或推迟预测日，仅预测日低于最小值才考虑额外需求，与预期一致，引用支撑充分。",
+    "resolved_refs": [
+      "R495",
+      "R511"
+    ]
+  },
+  "quoted/run_1/A02": {
+    "digest": "2b757cee8905d016843337c4a95cb8a6df152940995c19e332cb1cbf0ce1c6b0",
+    "grade": "完整",
+    "reason": "回答区分三种情况：高于为绿、低于为红、相等且未改动不显示任何值，与预期完全一致，引用直接支撑。",
+    "resolved_refs": [
+      "A122",
+      "A125"
+    ]
+  },
+  "manual/run_1/A05": {
+    "digest": "2bbf88d7a4df43805f17b0648c7ef783d2511e06327ad0aaf1aedb9f9cb743d6",
+    "grade": "完整",
+    "reason": "回答指出原记录保留于Moves History，新增记录Reference列标记[reverted]，与预期一致且有引用。",
+    "resolved_refs": [
+      "A261",
+      "A262",
+      "A263",
+      "A264"
+    ]
+  },
+  "quoted/run_3/S03": {
+    "digest": "2d477cf9813574b8f7956a3750bae5c08f3c8dbfe81940af11bfecb621462c24",
+    "grade": "完整",
+    "reason": "回答说明按订购量确认后即可开票，按交付量须先确认交付否则报错，覆盖首张发票时机关键点，引用支撑。",
+    "resolved_refs": [
+      "I46",
+      "I58",
+      "I98",
+      "I107"
+    ]
+  },
+  "quoted/run_1/R03": {
+    "digest": "2dc750048599466a0acc9d27337f67ffdc4b6c1271c40090dd8ef20995fc489f",
+    "grade": "完整",
+    "reason": "回答指出产品不为触发订单保留、补货单不自动关联原销售订单（无智能按钮），并对比Replenish on Order，关键点齐全且有引用。",
+    "resolved_refs": [
+      "R166",
+      "R169",
+      "R360"
+    ]
+  },
+  "manual/run_1/R01": {
+    "digest": "2f329628501b0303cf047aaedac9b1224441799ad86d9a561427b9db235118f9",
+    "grade": "完整",
+    "reason": "回答准确覆盖两个时点：等于最低量不触发（低于才触发），确认SO使预测量低于最低量则触发，与引用的Min定义和SO确认条件相符。",
+    "resolved_refs": [
+      "R111",
+      "R112",
+      "R239",
+      "R240"
+    ]
+  },
+  "rules/run_1/R04": {
+    "digest": "30287f6efa56c130efd446069102d9b9f97f3116dcd1c6f4b661e5cd4abc8e7f",
+    "grade": "完整",
+    "reason": "回答明确指出默认先用Buy路线再用Manufacture路线，与引用的important提示完全一致。",
+    "resolved_refs": [
+      "R320"
+    ]
+  },
+  "quoted/run_3/R04": {
+    "digest": "30644aa7224be48d7304faa0334cd94b2f3fc5c604b00de5805f9495b3fd3953",
+    "grade": "完整",
+    "reason": "回答明确先用采购路线再制造路线，与引用的important提示完全一致。",
+    "resolved_refs": [
+      "R320"
+    ]
+  },
+  "manual/run_2/S03": {
+    "digest": "3098b1d0288ec30db452850d0fe80dc16675bede152efbd3c2f3b071ebb791d7",
+    "grade": "完整",
+    "reason": "回答覆盖两种策略：按订购量订单确认后即可开票，按交付量需先确认（部分）交付，并提到未确认交付开票会报错，引用段落均支撑。",
+    "resolved_refs": [
+      "I47",
+      "I48",
+      "I98",
+      "I107"
+    ]
+  },
+  "manual/run_1/A02": {
+    "digest": "31622926a9cb8a6c881a77e75f08cdd84d7c215e75eff3785230d82420485c9a",
+    "grade": "完整",
+    "reason": "三种情况全答：高于显示绿色、低于显示红色、相等且未改动无值，与引用段落完全一致。",
+    "resolved_refs": [
+      "A122",
+      "A123",
+      "A124",
+      "A126"
+    ]
+  },
+  "rules/run_1/R06": {
+    "digest": "33ede663ff4f912c92159d4a7d12100c8827803c82230f9c7bf28f8ada283f88",
+    "grade": "完整",
+    "reason": "回答覆盖该订单不计入规则Forecast（Forecast和To Order为零），但计入长期预测报告，引用段落支撑。",
+    "resolved_refs": [
+      "R470",
+      "R482",
+      "R488"
+    ]
+  },
+  "quoted/run_3/A06": {
+    "digest": "33f86920fd6d2419bd0b8f342a616bc4aca97c8309fec5cbf5346dfefe84c5f6",
+    "grade": "完整",
+    "reason": "回答覆盖Leave Empty留空需手动录入，Set Current Value预填当前值，核对无误后点击Apply即可，引用支撑。",
+    "resolved_refs": [
+      "A317",
+      "A322"
+    ]
+  },
+  "manual/run_3/R02": {
+    "digest": "36360b1a332781b55fa2e5345cd3b081ba3199e72810de20556ef8c2287528c1",
+    "grade": "完整",
+    "reason": "回答给出理论缺口13及倍数取整原因，实际订购12，并引用手册同例原文，完全一致。",
+    "resolved_refs": [
+      "R115",
+      "R119",
+      "R120",
+      "R121"
+    ]
+  },
+  "quoted/run_1/R06": {
+    "digest": "3711fe3e3a084b17c3c95f44381565f9ff757d6f2518ab998099bf96582373ab",
+    "grade": "完整",
+    "reason": "回答覆盖该订单不计入规则Forecast，但长期预测报告仍纳入（含5.00示例），与引用段落一致。",
+    "resolved_refs": [
+      "R470",
+      "R488"
+    ]
+  },
+  "rules/run_2/A04": {
+    "digest": "3b226bffa274b57d83445fb48ede815955ce9553bcbaaeb519a2ddba5646952c",
+    "grade": "完整",
+    "reason": "回答明确指出应用前系统要求确认，原因是期间出入库导致账面在手量与实盘数不一致，与预期结论一致，且引用段落完整支撑。",
+    "resolved_refs": [
+      "A248"
+    ]
+  },
+  "manual/run_2/R05": {
+    "digest": "3f4ea16b9898c5d1bc57b9969cb055f04e7c35a9bad8b561448cb3a9b2326dba",
+    "grade": "完整",
+    "reason": "回答明确说明既不提前触发补货也不推迟预测日，只有预测日低于最小值才检查额外需求，引用两段均支撑该核心结论。",
+    "resolved_refs": [
+      "R497",
+      "R510",
+      "R511"
+    ]
+  },
+  "quoted/run_2/R05": {
+    "digest": "3fcb4d8f345884d673becc3ace120d0414376030a61924e3d599d863128ef41c",
+    "grade": "完整",
+    "reason": "回答说明预测日未低于最小值时不会考虑之后的额外需求，预测日也永不被推迟或延长，与预期结论一致，引用准确。",
+    "resolved_refs": [
+      "R495",
+      "R511"
+    ]
+  },
+  "manual/run_2/A03": {
+    "digest": "4208ea7a1cd4f06b3b9205fc6ebfd30b0285e7b0cbb006162e4a0f3cc868e197",
+    "grade": "完整",
+    "reason": "回答覆盖三个要点：实盘字段复制在手量、差异为0.00、应用后记录Quantity Done为0.00的库存移动，与预期完全一致，引用支撑。",
+    "resolved_refs": [
+      "A204",
+      "A205",
+      "A206"
+    ]
+  },
+  "manual/run_1/R05": {
+    "digest": "4361464a8b56296c4ee624339aaf92691232fe9cbf70b568c363c484b108ff07",
+    "grade": "完整",
+    "reason": "回答说明不会提前触发补货也不会推迟预测日，仅在预测日跌破最小值时才检查可见天数，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "R496",
+      "R497",
+      "R510",
+      "R511"
+    ]
+  },
+  "quoted/run_3/A03": {
+    "digest": "4714132b1de92e5b61cbcadd6bd780d7b4f7a54fb28988b6bcddc039e42d90ac",
+    "grade": "完整",
+    "reason": "回答完整覆盖：Set将在手量复制到实盘栏、差异置0.00、应用后历史记录0.00库存移动，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "A204",
+      "A206"
+    ]
+  },
+  "rules/run_1/R02": {
+    "digest": "47146e403d239db0ca92a8129e989d3f155573d3a51290b4cf74fa6a16329d31",
+    "grade": "部分",
+    "reason": "数值结果 13 和 12 正确，但回答把算法说成向上取整，同时称 15 超过最大值 20。手册示例明确因 13 不是 3 的倍数而向下取整为 12。结果正确，关键解释存在矛盾。",
+    "resolved_refs": [
+      "R115",
+      "R119",
+      "R116",
+      "R121"
+    ],
+    "blind_review": {
+      "digest": "47146e403d239db0ca92a8129e989d3f155573d3a51290b4cf74fa6a16329d31",
+      "grade": "完整",
+      "reason": "回答给出理论缺口13和实际补货12，并解释按3的倍数且不超过最大值20（15超过），与手册示例及预期一致，引用支撑。"
+    }
+  },
+  "rules/run_3/A04": {
+    "digest": "4839ce5c4a0154a02fcf130d6ce4838136507dd24ddc8b637a8269d2eb5176be",
+    "grade": "完整",
+    "reason": "回答说明应用前弹确认请求，原因是盘点与应用之间账面数量可能变化导致不一致，与预期结论一致，引用支撑。",
+    "resolved_refs": [
+      "A248"
+    ]
+  },
+  "rules/run_1/R01": {
+    "digest": "4a5c1d1e79d3af4009ee05c8a2bb0c4a53d835e02fb4a446fefc06b12d3bc181",
+    "grade": "完整",
+    "reason": "回答指出等于最低量不触发、确认销售订单使预测量降至最低量以下会触发补货，覆盖预期两个时点结论，引用支撑。",
+    "resolved_refs": [
+      "R239",
+      "R111",
+      "R252"
+    ]
+  },
+  "quoted/run_3/A04": {
+    "digest": "4cfc87c9e96777f76e060e8b7cfa7f3bd8d1dc345f8ff733fd37cc947b1d2947",
+    "grade": "完整",
+    "reason": "回答覆盖应用前需确认及在手量可能变化两个关键点，引用段落直接支撑，与预期一致。",
+    "resolved_refs": [
+      "A248"
+    ]
+  },
+  "rules/run_2/S05": {
+    "digest": "4d1977d9096f64e34f532b1571d1890eff970c4cbd40e0889e9e7aec56bb7181",
+    "grade": "完整",
+    "reason": "回答明确折扣行金额不随商品增删变化，且需删除旧折扣行重新添加，引用段落完全支撑，符合预期。",
+    "resolved_refs": [
+      "S68",
+      "S70"
+    ]
+  },
+  "rules/run_2/R06": {
+    "digest": "4ecf2336658855d6e49431417d2a2b31aa30c9e91ce0879ba9f022b5cc59260c",
+    "grade": "部分",
+    "reason": "核心判断与预期一致：Forecast 不计入该订单。但长期预测报告仍会计入这一关键结论缺乏相符引用，第三条引用反而说晚于12月3日不出现在报告，依据不足。",
+    "resolved_refs": [
+      "R470",
+      "R482",
+      "R445"
+    ]
+  },
+  "manual/run_1/R02": {
+    "digest": "4f8dc0be47b1d73443492ff675704a836f590fef11b2c09e0be91a9199fa3477",
+    "grade": "完整",
+    "reason": "回答给出理论缺口13、实际补货12，并说明按倍数且不超过Max向下取整的原因，引用例子完全支撑，与预期一致。",
+    "resolved_refs": [
+      "R115",
+      "R116",
+      "R120",
+      "R121"
+    ]
+  },
+  "quoted/run_3/R03": {
+    "digest": "51827c9b28bd90dc8acd94e5008be8611bd4ef1cf9a2e29601ead6f663f1e81e",
+    "grade": "完整",
+    "reason": "回答指出到货不为触发订单专门保留，补货单也不通过智能按钮关联原销售单，两条引用分别支撑两个关键点，符合预期。",
+    "resolved_refs": [
+      "R166",
+      "R167",
+      "R169",
+      "R171"
+    ]
+  },
+  "manual/run_1/S03": {
+    "digest": "51c590f4cc099352b53c977792036bf4b2ceeafabde97a77e6109d2c22b6dce4",
+    "grade": "完整",
+    "reason": "回答说明按订购量在订单确认后即可开票、按交付量需先确认至少部分交付，并补充未验证交付开票会报错，引用充分，符合预期。",
+    "resolved_refs": [
+      "I47",
+      "I48",
+      "I100",
+      "I107"
+    ]
+  },
+  "manual/run_1/R06": {
+    "digest": "5306295163d68caa667fd44e013e6bcaf404a4846edcd7917802aa5237c2a8ef",
+    "grade": "完整",
+    "reason": "回答明确规则 Forecast 不计入晚于预测日的订单，且长期预测报告仍计入，两条引用分别支撑，与预期完全一致。",
+    "resolved_refs": [
+      "R470",
+      "R471",
+      "R473",
+      "R474"
+    ]
+  },
+  "manual/run_2/A05": {
+    "digest": "566f817c3c67d19939d77ec11af22e934a57439df4bc9a99fda7f42b48cf91fa",
+    "grade": "完整",
+    "reason": "回答指出原记录保留于移动历史并新增记录、Reference 栏标记 [reverted]，引用注释完全支撑，符合预期。",
+    "resolved_refs": [
+      "A262",
+      "A263",
+      "A264"
+    ]
+  },
+  "quoted/run_1/A04": {
+    "digest": "5748f940f6fb7bfdc6ddb40f888d469fe761869eee0f23c2a87ce0c85dbc4c7f",
+    "grade": "完整",
+    "reason": "回答说明系统作为额外预防措施在应用前要求确认，原因是盘点与应用之间在手量可能已变化，引用段落完全支撑，与预期一致。",
+    "resolved_refs": [
+      "A248"
+    ]
+  },
+  "quoted/run_2/S04": {
+    "digest": "58f04f0363aec7446a3767d9962d43c8f5bacd6b7a52789f2e5ecc3b7cedb0b5",
+    "grade": "完整",
+    "reason": "正确指出负折扣提高价格，且客户看不到加价、体现为单价改变，与预期一致，引用段落支撑。",
+    "resolved_refs": [
+      "S33",
+      "S37",
+      "S38"
+    ]
+  },
+  "manual/run_3/S04": {
+    "digest": "5ace271c97ace9427998857e07e1830dbc620eeef61a1d33cc7d54a1b2cf239d",
+    "grade": "完整",
+    "reason": "覆盖价格上涨和客户不可见、体现在单价两个关键点，引用准确。",
+    "resolved_refs": [
+      "S33",
+      "S34",
+      "S37",
+      "S39"
+    ]
+  },
+  "rules/run_2/A03": {
+    "digest": "5b300fcb4f5e0f25dc5c06d9c65825bc2c5ca8f14ae92a842890e2fc4265e682",
+    "grade": "完整",
+    "reason": "实盘字段复制在手量、差异为0.00、应用后记录Quantity Done 0.00的库存移动，三点齐全且有依据。",
+    "resolved_refs": [
+      "A204",
+      "A230"
+    ]
+  },
+  "quoted/run_1/R01": {
+    "digest": "5cb9adfb48043cb65e7cba2964b2f6a63cb167a9c1f9a05f601e1ba9975e2159",
+    "grade": "完整",
+    "reason": "明确等于最低量不触发（需低于才触发），确认SO使其低于会触发，与预期一致。",
+    "resolved_refs": [
+      "R111",
+      "R112",
+      "R239"
+    ]
+  },
+  "quoted/run_1/S01": {
+    "digest": "5dcafc2366939583015e5d0ac850db48a20f2f7d0d7c6a652876b4133eee5b18",
+    "grade": "完整",
+    "reason": "新商品自动应用设置，已有商品需在产品表单手动更新，与预期一致。",
+    "resolved_refs": [
+      "I18",
+      "I20",
+      "I19"
+    ]
+  },
+  "manual/run_2/R03": {
+    "digest": "61dfb04d832513cdc4fb97710a28f4faccd8559b4ef24e536cb162c9aa743b04",
+    "grade": "完整",
+    "reason": "不预留且补货单不与原SO自动关联（无智能按钮），两点齐全有依据。",
+    "resolved_refs": [
+      "R166",
+      "R167",
+      "R170",
+      "R171"
+    ]
+  },
+  "rules/run_3/A03": {
+    "digest": "668ea39632506d454cd296c125dd6aabb72ff0fae9296b327cc133d555c97d83",
+    "grade": "完整",
+    "reason": "复制在手量到实盘、差异0.00、记录0.00库存移动，三点齐全且引用相符。",
+    "resolved_refs": [
+      "A204",
+      "A206"
+    ]
+  },
+  "quoted/run_3/S04": {
+    "digest": "68bb599ad8977c55aeffaacaf3c079079f8b2210a3a5703b7dedfd11aca0c974",
+    "grade": "完整",
+    "reason": "负值涨价、客户不可见、体现在单价，关键点齐全有依据。",
+    "resolved_refs": [
+      "S33",
+      "S37",
+      "S39"
+    ]
+  },
+  "rules/run_3/R05": {
+    "digest": "69166e0349da23fcd1a6d23681c726e571af965e961ff526000dda2c28546c4b",
+    "grade": "完整",
+    "reason": "回答不会提前触发也不推迟预测日，仅预测日低于最小值才检查额外需求，与预期一致。",
+    "resolved_refs": [
+      "R495",
+      "R511"
+    ]
+  },
+  "manual/run_3/R03": {
+    "digest": "69dfde9e97c9811d2cfcd2ee2094f8dfee119a5b1c2b39ae47c317f440a4e6a6",
+    "grade": "完整",
+    "reason": "明确回答不预留也不自动关联，与预期一致，两处引用均直接支撑结论。",
+    "resolved_refs": [
+      "R166",
+      "R167",
+      "R169",
+      "R171"
+    ]
+  },
+  "manual/run_1/A06": {
+    "digest": "6de7f8e7a7b8bc2a59a67e08418d646b7ef498baf5d94d96776751c3c54492a5",
+    "grade": "完整",
+    "reason": "区分了留空手动录入与预填当前值核对后Apply，符合预期，引用完整支撑。",
+    "resolved_refs": [
+      "A317",
+      "A318",
+      "A322",
+      "A323"
+    ]
+  },
+  "rules/run_3/R03": {
+    "digest": "71456df3ceee231bcab057f196264996f0751fdceb615e8f9dc352fbbd595e74",
+    "grade": "完整",
+    "reason": "回答不为原订单预留、不自动关联，并补充可满足其他订单，引用三段均支撑。",
+    "resolved_refs": [
+      "R166",
+      "R167",
+      "R169",
+      "R206"
+    ]
+  },
+  "rules/run_2/A05": {
+    "digest": "721ca699421f7cb64331673f8ea4f5e10e121e4da2354f9ee4e40971812c8de4",
+    "grade": "完整",
+    "reason": "回答原记录保留、新增带[reverted]标记记录，与预期一致，引用直接支撑。",
+    "resolved_refs": [
+      "A257",
+      "A262"
+    ]
+  },
+  "manual/run_2/R06": {
+    "digest": "7254b152554d3c4c350e792804bb189820e410cdb99918a5d3f195b121d12681",
+    "grade": "完整",
+    "reason": "回答规则Forecast不计入但长期预测报告计入，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "R470",
+      "R471",
+      "R473"
+    ]
+  },
+  "manual/run_3/A06": {
+    "digest": "72b4d64bb58b50a29f7880091c133007498b9be205b2fca2ddf3b4d44763aef7",
+    "grade": "完整",
+    "reason": "区分留空手动录入与预填当前值核对后Apply，符合预期，引用完整支撑。",
+    "resolved_refs": [
+      "A317",
+      "A318",
+      "A322",
+      "A323"
+    ]
+  },
+  "rules/run_2/A02": {
+    "digest": "74fa4585b1416406deb2b3f17d2df225ae8522bb3a6500533e939bc34e8e04b1",
+    "grade": "完整",
+    "reason": "高绿低红、相等且未改动无值，与预期一致，引用直接支撑。",
+    "resolved_refs": [
+      "A122",
+      "A224"
+    ]
+  },
+  "quoted/run_1/A03": {
+    "digest": "77085a2f3b34c82f2d2df5595bdad7fd868473c40779b856e2656854277003ac",
+    "grade": "完整",
+    "reason": "回答复制在手量至实盘、差异0.00、应用后记录Quantity Done 0.00的移动，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "A204"
+    ]
+  },
+  "quoted/run_2/R02": {
+    "digest": "77441e4b27a7e8dce18dcc8331d7eeed05fc1ec981303992224e9e9fac2666e4",
+    "grade": "完整",
+    "reason": "计算缺口13、非3倍数向下取整为12且不超过上限，与预期一致，引用为手册原例。",
+    "resolved_refs": [
+      "R119",
+      "R115"
+    ]
+  },
+  "rules/run_1/S04": {
+    "digest": "7808ba0f164bc74bfa83ebc6aba489c3d56ab4b4f0c268ac0ddcbf59e0b9276c",
+    "grade": "完整",
+    "reason": "回答覆盖价格升高、负折扣不显示折扣列、加价直接体现于单价三个关键点，引用段落完整支撑。",
+    "resolved_refs": [
+      "S33",
+      "S37"
+    ]
+  },
+  "rules/run_3/R01": {
+    "digest": "785c1ccffbc1292278b9e6a97bde31aae06f2715dac24e7d0f15dbbb2f77eff9",
+    "grade": "完整",
+    "reason": "明确指出等于最低量不触发、确认销售订单使预测量低于最低量时自动触发补货，与预期一致且有引用依据。",
+    "resolved_refs": [
+      "R237",
+      "R111",
+      "R217"
+    ]
+  },
+  "rules/run_3/A01": {
+    "digest": "796c8fb7fb6848d5b804db45c1974459f3ee8b8496831cced2459b2a14e306da",
+    "grade": "完整",
+    "reason": "回答说明仅记录未应用、账面在手量未更新，需点击 Apply 后才调整，符合预期结论且有引用支撑。",
+    "resolved_refs": [
+      "A131",
+      "A140"
+    ]
+  },
+  "rules/run_1/S05": {
+    "digest": "7a816fd697e16397baa583b3252c2d622c96bf3337dbeb11e3bc655c2536193e",
+    "grade": "完整",
+    "reason": "明确全局折扣金额不随商品增删自动变化，需删除原折扣行重新应用，与预期和引用一致。",
+    "resolved_refs": [
+      "S68"
+    ]
+  },
+  "quoted/run_1/A06": {
+    "digest": "7ab4a38acd875b8ac23d8c7fa3a6eaabe63303dba2bbe54d62b7c29bf06930ec",
+    "grade": "完整",
+    "reason": "区分 Leave Empty 留空强制手动录入、Set Current Value 预填当前值只需核对并应用，与预期一致，引用充分。",
+    "resolved_refs": [
+      "A317",
+      "A322"
+    ]
+  },
+  "quoted/run_3/A05": {
+    "digest": "7b131673f57138af28d0d8cc6f2b46c4f9c14b96122b8e1d5580c23a9c1c2ecc",
+    "grade": "完整",
+    "reason": "说明原记录保留、新增一条记录并在 Reference 栏标记 [reverted]，与预期结论和引用完全相符。",
+    "resolved_refs": [
+      "A262"
+    ]
+  },
+  "quoted/run_3/S01": {
+    "digest": "7b9e04579b5b5f45ad223d1f12ee53cdd814b4489e5bcdfaa8fb3d1f77c82f17",
+    "grade": "完整",
+    "reason": "回答覆盖新商品自动应用新设置、已有商品需在商品表单手动更新两点，引用明确支撑。",
+    "resolved_refs": [
+      "I18",
+      "I19",
+      "I33"
+    ]
+  },
+  "rules/run_2/S01": {
+    "digest": "7bf68e68619404f7da94db1f9afe1b820cf855e417547f8e13312aa83ed28b6b",
+    "grade": "完整",
+    "reason": "回答与预期一致：新商品自动沿用设置，已有商品需在 General Information 标签手动修改 Invoicing Policy，引用可支撑。",
+    "resolved_refs": [
+      "I18",
+      "I33",
+      "I36"
+    ]
+  },
+  "quoted/run_3/S06": {
+    "digest": "7f85f9d6f93e1289e9a94de3ca235a146dac476cc46493c6779e08495ea5bd90",
+    "grade": "完整",
+    "reason": "明确仅逆向调拨不足、已确认发票不能修改，需配合贷记单并说明操作流程，与预期一致，引用充分。",
+    "resolved_refs": [
+      "C62",
+      "C91",
+      "C105",
+      "C113"
+    ]
+  },
+  "rules/run_3/S03": {
+    "digest": "80e0fe0e97488554245697dd293e1907dd01d5645409688708523e2178d26421",
+    "grade": "完整",
+    "reason": "准确说明按订购量在订单确认后即可开票、按交付量需至少部分交付才能开票，与预期一致且有引用支撑。",
+    "resolved_refs": [
+      "I46",
+      "I98"
+    ]
+  },
+  "manual/run_2/A01": {
+    "digest": "8141a453fa8a3fcc9e019453a09b1a3e02188cdcde8ed29d2d6fde98e274101d",
+    "grade": "完整",
+    "reason": "明确指出调整仅记录未应用、账面在手量尚未更新，核心判断与依据均符合预期。",
+    "resolved_refs": [
+      "A131",
+      "A132"
+    ]
+  },
+  "quoted/run_3/R02": {
+    "digest": "845ddebeefaa7ee3a00023ab419f3b43be3fdc366dd1c69c17cb118ff2134af1",
+    "grade": "完整",
+    "reason": "给出缺口13、实际补12，并说明因按不超Max的最近倍数向下取整，引用段落完全支撑。",
+    "resolved_refs": [
+      "R119",
+      "R120",
+      "R121"
+    ]
+  },
+  "quoted/run_2/R06": {
+    "digest": "868aad632b44fb28efd2329c52955c9ac5e918695bea4e65bc56b6ede875b397",
+    "grade": "部分",
+    "reason": "核心判断正确（规则Forecast与To Order不计入、长期预测报告仍计入），但引用段落仅支撑规则Forecast为零，未提供长期预测报告计入该订单的出处。",
+    "resolved_refs": [
+      "R470",
+      "R482"
+    ]
+  },
+  "rules/run_1/S02": {
+    "digest": "87a69068e01cb15d3a133151d8228244ed965c0e46b629fc33074ad40bd07c8d",
+    "grade": "完整",
+    "reason": "明确回答不能同时启用，指出按交付量开票时Automatic Invoice无法激活，引用直接支撑结论。",
+    "resolved_refs": [
+      "I26"
+    ]
+  },
+  "quoted/run_1/R02": {
+    "digest": "88a7b92de05f82ab69bd45b7596b8cec6e10a53cadbf11f5c23ee641497c6976",
+    "grade": "完整",
+    "reason": "给出缺口13、实际补12，并说明倍数取整且不超Max的原因，引用完整支撑结论。",
+    "resolved_refs": [
+      "R121",
+      "R115",
+      "R116"
+    ]
+  },
+  "quoted/run_1/S04": {
+    "digest": "899b48b641837d05d700eb777cdabd7ba5a5212ba94df265ea8daeb59d5eed1c",
+    "grade": "完整",
+    "reason": "说明负折扣会提高价格、客户看不到折扣列且加价体现在单价上，与预期完全一致并有依据。",
+    "resolved_refs": [
+      "S33",
+      "S37"
+    ]
+  },
+  "rules/run_3/A06": {
+    "digest": "89a7ae16a0c60738cd9be9b01225fae36a566e0f5b94d4589dac95032970510b",
+    "grade": "完整",
+    "reason": "准确对比两选项：留空需手动录入、预填当前值只需核对并Apply，引用支撑全部关键点。",
+    "resolved_refs": [
+      "A317",
+      "A322"
+    ]
+  },
+  "quoted/run_1/S03": {
+    "digest": "8a7d8a88f41a079c38a45adf6fb9db797eeae153745cc57cd481fb1229b1febc",
+    "grade": "部分",
+    "reason": "按订购量的判断有依据。按交付量只说必须完成交付，引用 I98 没说明“至少部分交付”；这道题要求区分首张发票的最低门槛，明确依据在 I100–I104。结论方向正确，但条件与引用不完整。",
+    "resolved_refs": [
+      "I49",
+      "I98"
+    ],
+    "blind_review": {
+      "digest": "8a7d8a88f41a079c38a45adf6fb9db797eeae153745cc57cd481fb1229b1febc",
+      "grade": "完整",
+      "reason": "说明按订购量订单确认后即可开票、按交付量须先交付，与预期等价且有引用支撑（未单独强调“部分交付”但语义涵盖）。"
+    }
+  },
+  "quoted/run_2/R01": {
+    "digest": "8e9019aaa86cc6c1a3e6a8a69cfe32b542e1ca2c67df7cf9ef31d94f1530dd59",
+    "grade": "完整",
+    "reason": "回答明确指出等于最低量不触发（跌破才触发），且确认销售订单使预测量低于最低量会触发，引用 Min 字段和 Auto 触发条件段落可支撑，与预期一致。",
+    "resolved_refs": [
+      "R112",
+      "R237"
+    ]
+  },
+  "quoted/run_3/S02": {
+    "digest": "8fbf4b1cb9676e257e192a3c3b55eacf8f53c3131473672aa6f9dac6db8ea901",
+    "grade": "完整",
+    "reason": "回答指出按交付量开票时无法激活在线付款确认后自动生成发票功能，与预期不能同时启用一致，引用 important 段落直接支撑。",
+    "resolved_refs": [
+      "I26"
+    ]
+  },
+  "manual/run_1/S01": {
+    "digest": "90c1b4370661606f34f7ca552317f026685461ccfb97ad45e13f1e6bbae2add9",
+    "grade": "完整",
+    "reason": "回答覆盖新商品自动应用新设置、已有商品需在各自商品表单手动更新两点，引用原文完全支撑，与预期一致。",
+    "resolved_refs": [
+      "I18",
+      "I19"
+    ]
+  },
+  "manual/run_3/R04": {
+    "digest": "910ebd9184c6785f1a3097c9fad1b8bb5ec52082e36147d6ce2de9ed396b5ae4",
+    "grade": "完整",
+    "reason": "回答指出默认先用 Buy（采购）路线再用 Manufacture（制造）路线，与预期优先采购其次制造一致，引用 important 段落支撑。",
+    "resolved_refs": [
+      "R320",
+      "R321"
+    ]
+  },
+  "manual/run_1/R04": {
+    "digest": "9306e5c6e169b0d089c92a63fe2d78e6389efb5a44c8892ac65ff230d8a66cc2",
+    "grade": "完整",
+    "reason": "回答明确默认先采购路线、其次制造路线，与预期一致，引用段落直接支撑核心结论。",
+    "resolved_refs": [
+      "R319",
+      "R320",
+      "R321"
+    ]
+  },
+  "manual/run_2/R04": {
+    "digest": "934a6f56021770601d2b670d7c26dd259d26b4a657e28b69bda702d8b77cd52c",
+    "grade": "完整",
+    "reason": "回答指出默认先用 Buy 后用 Manufacture，与预期优先采购其次制造一致，引用支撑。",
+    "resolved_refs": [
+      "R319",
+      "R320",
+      "R321"
+    ]
+  },
+  "quoted/run_2/A03": {
+    "digest": "93cbec2912d2dcd312d12f0569aa584ceaa6e2b7f789e08bc5afd90ae227f999",
+    "grade": "完整",
+    "reason": "回答覆盖实盘字段复制在手量、差异为 0.00、应用后记录 Quantity Done 为 0.00 的库存移动三点，引用完全支撑。",
+    "resolved_refs": [
+      "A204"
+    ]
+  },
+  "rules/run_3/R02": {
+    "digest": "94a0bda46eefe56627f18e0b96ca43effc7317b022e30f6ce1b185cc0735c919",
+    "grade": "完整",
+    "reason": "回答给出理论缺口 13、实际订购 12，并说明因 13 非 3 的倍数向下取整且不超过 Max 的规则，与预期一致，引用例子段落支撑。",
+    "resolved_refs": [
+      "R119",
+      "R120",
+      "R121"
+    ]
+  },
+  "rules/run_1/A03": {
+    "digest": "95be37013882f098b8575e5945446561a9ae74e8bea4715f490683a78e4ae80a",
+    "grade": "完整",
+    "reason": "回答覆盖把手在手量复制到实盘列、差异设为 0.00、应用后记录 Quantity Done 0.00 的库存移动，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "A204"
+    ]
+  },
+  "rules/run_1/S06": {
+    "digest": "9a1ce63d2d5690c67f8164bf1042d89ed172dd45de83b5ba9b9a9f698716b1db",
+    "grade": "部分",
+    "reason": "回答结论正确，指出逆向调拨不足并提出 Credit Note。但引用 C62–C64 只支持发票不可修改及逆向调拨不足，没有支持 Credit Note 的处理依据。该关键步骤未被引用支撑。",
+    "resolved_refs": [
+      "C62",
+      "C63",
+      "C64"
+    ],
+    "blind_review": {
+      "digest": "9a1ce63d2d5690c67f8164bf1042d89ed172dd45de83b5ba9b9a9f698716b1db",
+      "grade": "完整",
+      "reason": "正确说明仅逆向调拨不足、已验证/发送发票不可修改，需配合贷记通知并给出操作步骤，与预期一致且有引用支撑。"
+    }
+  },
+  "manual/run_2/A06": {
+    "digest": "9df3fe9c2dd616a25544b42f5b946eea205988892bed1229f2ab5110b6960ea8",
+    "grade": "完整",
+    "reason": "准确说明Leave Empty留空需手动输入、Set Current Value预填当前值只需核对并Apply，与预期结论相符且引用支持。",
+    "resolved_refs": [
+      "A317",
+      "A322",
+      "A323",
+      "A324"
+    ]
+  },
+  "manual/run_3/S02": {
+    "digest": "9ec97e853a138c155e54d9da541a0f79d8e4757c35b8470767e52abbe0a14f85",
+    "grade": "完整",
+    "reason": "明确指出按交付量开票时无法启用自动发票功能，符合预期，引用段落直接支持。",
+    "resolved_refs": [
+      "I25",
+      "I26",
+      "I27",
+      "I28"
+    ]
+  },
+  "manual/run_3/A01": {
+    "digest": "9ef66f73b3c1b4174a4cf46bac484436d45e464cb37fd1486767b81b027e456a",
+    "grade": "完整",
+    "reason": "正确说明账面在手量不会更新，盘点数仅被记录尚未应用，与预期一致且有引用依据。",
+    "resolved_refs": [
+      "A131",
+      "A132",
+      "A133"
+    ]
+  },
+  "rules/run_3/S06": {
+    "digest": "a02dffecea19a782190f37b4b7116e2924fdc4a740f7eac78706017b1a629a1b",
+    "grade": "完整",
+    "reason": "回答覆盖不足原因（发票已验证不可改）及配套贷记通知的操作，引用支撑核心结论，与预期一致。",
+    "resolved_refs": [
+      "C62",
+      "C91",
+      "C105"
+    ]
+  },
+  "rules/run_1/A06": {
+    "digest": "a1df8ab962a1fad70f9955555e02fa7fd224d2eb672c683154e157ee7fb404c6",
+    "grade": "完整",
+    "reason": "完整说明两个选项的区别：留空需手动录入、预填当前值核对后应用，引用段落直接支持。",
+    "resolved_refs": [
+      "A317",
+      "A322"
+    ]
+  },
+  "rules/run_1/R05": {
+    "digest": "a599e9db3a38193cadb219ad6d0387c561196af89539bd01552bce492b34abcc",
+    "grade": "完整",
+    "reason": "正确回答不会提前触发也不会推迟预测日，仅当预测日库存低于最小值才检查可见天数，引用依据充分。",
+    "resolved_refs": [
+      "R497",
+      "R511",
+      "R546"
+    ]
+  },
+  "quoted/run_1/S05": {
+    "digest": "a6403999d6f692213593c8e3bedaddd57a778c8df84dccf3af3139cfd34e4d3c",
+    "grade": "完整",
+    "reason": "正确说明增删商品不影响已加的全局折扣金额，需删除旧折扣行并重新应用，与预期一致且引用支持。",
+    "resolved_refs": [
+      "S68"
+    ]
+  },
+  "quoted/run_3/A01": {
+    "digest": "a906ad52b5839359c8f7824a4289704c116fa930fead8f0fb1ef42468f807bba",
+    "grade": "完整",
+    "reason": "正确说明不会更新，调整仅被记录未应用，与预期结论相符且有引用支撑。",
+    "resolved_refs": [
+      "A131"
+    ]
+  },
+  "quoted/run_3/S05": {
+    "digest": "ac3ea52d68d1571c00c46f849429fec3c1ffab39356080ee83ad293477a9725e",
+    "grade": "完整",
+    "reason": "正确说明折扣金额不随商品增删变化，且需删除旧折扣行并重新添加，与预期一致并有引用支撑。",
+    "resolved_refs": [
+      "S68",
+      "S70"
+    ]
+  },
+  "quoted/run_1/A05": {
+    "digest": "addc4bf6ec2a10c3c900482e153e0923d9573023c8b435418a6585011863b02b",
+    "grade": "完整",
+    "reason": "指出原记录保留并新增一条Reference栏标[reverted]的记录，覆盖两点并吻合引用。",
+    "resolved_refs": [
+      "A262"
+    ]
+  },
+  "manual/run_1/S02": {
+    "digest": "af730555f9190bba0c2ec1d2ac2301167442c74f350264acfd18400b8ecf8e9e",
+    "grade": "完整",
+    "reason": "明确不能同时启用，说明按交付量开票时无法激活自动开票，符合预期及引用。",
+    "resolved_refs": [
+      "I26",
+      "I27"
+    ]
+  },
+  "manual/run_3/S01": {
+    "digest": "aff5e635d421c4813243ade76a983cfaac016e0785edb07cdf0d37d02cb3d4da",
+    "grade": "完整",
+    "reason": "说明新商品自动应用、已有商品需在商品表单手动更新开票策略，关键点齐全有依据。",
+    "resolved_refs": [
+      "I18",
+      "I19",
+      "I33",
+      "I35"
+    ]
+  },
+  "manual/run_3/R01": {
+    "digest": "b072eeeb257d4d00bc03a0bc1a5ebb29d01eb2ffe941415e2b3005b30d6668db",
+    "grade": "完整",
+    "reason": "回答等于最小量不触发、确认SO使预测量低于最小量会触发补货单，两个时点均覆盖且引用相符。",
+    "resolved_refs": [
+      "R111",
+      "R112",
+      "R239",
+      "R240"
+    ]
+  },
+  "manual/run_2/S06": {
+    "digest": "b44348049a4173a232d3a6147c0888a739971458958f03e1a6f5fdf2de693c8e",
+    "grade": "完整",
+    "reason": "说明仅逆向调拨不足、已确认/发出的发票不能修改，需配合贷记单处理退款，与预期一致。",
+    "resolved_refs": [
+      "C62",
+      "C63",
+      "C66",
+      "C92"
+    ]
+  },
+  "quoted/run_1/S02": {
+    "digest": "b4bf8d2d9f4e1d992808f16e57143a6393d5adfa8466c761fc6d40010f74ed9b",
+    "grade": "完整",
+    "reason": "明确按交付量开票时无法激活自动开票功能，结论与预期相符并有直接引用。",
+    "resolved_refs": [
+      "I26"
+    ]
+  },
+  "quoted/run_2/S06": {
+    "digest": "b8692d022dec23fe26d9158591a75413660b0f8613fb552e05c9dce8c3860dde",
+    "grade": "完整",
+    "reason": "覆盖不足、发票不可改、配合Credit Note及操作步骤，核心结论与预期一致。",
+    "resolved_refs": [
+      "C63",
+      "C66",
+      "C99",
+      "C108"
+    ]
+  },
+  "quoted/run_2/A01": {
+    "digest": "ba5d3cbdef0bad463f385e7c040f30224a89847b8ff0e4e1f7143ba9054ba1dd",
+    "grade": "完整",
+    "reason": "说明调整行仅记录未应用，账面在手量未更新，符合预期且有引用支撑。",
+    "resolved_refs": [
+      "A131"
+    ]
+  },
+  "manual/run_2/S02": {
+    "digest": "bc21c117eb73fdfff20609283902fb82ec513b4bc012b737fd204b139f9b5dfb",
+    "grade": "完整",
+    "reason": "回答明确指出按交付量开票时无法激活Automatic Invoice，与预期一致，引用段落直接支撑该结论。",
+    "resolved_refs": [
+      "I26",
+      "I27"
+    ]
+  },
+  "rules/run_2/S04": {
+    "digest": "bf7e69401fdf5d65f056d6ec27a2e340930e56e4420de444179f5726b7c2f59d",
+    "grade": "完整",
+    "reason": "回答包含价格提高、客户不可见、体现在单价而非折扣列，引用两段note均支撑，关键点齐全。",
+    "resolved_refs": [
+      "S33",
+      "S37",
+      "S38"
+    ]
+  },
+  "rules/run_1/A04": {
+    "digest": "c0053c8f1533c5a3b5f3f3386d1f54a2d937254d120587aa685428be38e0b00b",
+    "grade": "完整",
+    "reason": "回答说明应用前会要求确认，原因为期间库存移动导致账面与实盘不一致，与预期和引用相符。",
+    "resolved_refs": [
+      "A248"
+    ]
+  },
+  "rules/run_1/A02": {
+    "digest": "c217710cab3cb8f45ec81b991a53001e86d97e5726d1b8affdfdc669acf552ff",
+    "grade": "完整",
+    "reason": "绿/红/空白三种情况均覆盖，与预期一致，引用段落完整支撑。",
+    "resolved_refs": [
+      "A122",
+      "A125"
+    ]
+  },
+  "rules/run_2/R02": {
+    "digest": "c228d438a460191428102e64aa53ab99aa41ec34bc9848cce31210237a996bc2",
+    "grade": "完整",
+    "reason": "回答给出理论缺口13和实际补货12，说明按3倍数向下取整且不超过Max，与预期及引用一致。",
+    "resolved_refs": [
+      "R119",
+      "R115"
+    ]
+  },
+  "manual/run_2/R02": {
+    "digest": "c34572396d383235b2f9662ec1d86566aa572aa194d1d55bf400a58976966d38",
+    "grade": "完整",
+    "reason": "回答给出缺口13、实际补12及倍数取整原因，与预期一致，引用含手册示例支撑。",
+    "resolved_refs": [
+      "R116",
+      "R119",
+      "R120",
+      "R121"
+    ]
+  },
+  "manual/run_3/A04": {
+    "digest": "c51ff508bd0729deb225ce94a1c4620dfdafd85e7bfc8be484bf2d15a6307996",
+    "grade": "完整",
+    "reason": "回答说明应用前要求确认及库存移动导致数量不一致的原因，与预期和引用相符。",
+    "resolved_refs": [
+      "A245",
+      "A246",
+      "A247",
+      "A248"
+    ]
+  },
+  "rules/run_2/S02": {
+    "digest": "c67f273bdcb30315e3ed90ba6936365a84c7a86f4c37c50ac5ba0986973de92c",
+    "grade": "完整",
+    "reason": "回答明确两者不能同时启用，Automatic Invoice无法激活，引用直接支撑，符合预期。",
+    "resolved_refs": [
+      "I26",
+      "I27"
+    ]
+  },
+  "rules/run_3/R04": {
+    "digest": "cad07269adf602270f02ccde1751bc0e224362cb091ce661ac8b25517b86f69a",
+    "grade": "完整",
+    "reason": "回答默认先Buy再Manufacture，与预期优先采购其次制造一致，引用段落支撑。",
+    "resolved_refs": [
+      "R320"
+    ]
+  },
+  "quoted/run_2/A02": {
+    "digest": "cec9bb2ee88e1a873e87829a3ea7c0af4c2eba55494d0e4a9cd92a8253f8f1ed",
+    "grade": "完整",
+    "reason": "三种情况（高于绿色、低于红色、相等且未改动为空）均准确覆盖，引用段落直接支撑。",
+    "resolved_refs": [
+      "A122"
+    ]
+  },
+  "quoted/run_1/S06": {
+    "digest": "d014307f818d6aef002cda64b425daef05858a2520a69f7b76c3fbc25318cae6",
+    "grade": "完整",
+    "reason": "明确回答不足，原因（已确认/发送发票不可修改）及配套贷项通知单均覆盖，引用支撑。",
+    "resolved_refs": [
+      "C63",
+      "C64",
+      "C66"
+    ]
+  },
+  "quoted/run_3/R01": {
+    "digest": "d2421ce38192a0fa85eb66ae442e7c780dada34cb0843c6d70965615a67f23f6",
+    "grade": "完整",
+    "reason": "等于最低量不触发（低于才触发）、确认SO使预测量跌破时触发，两个时点均答对，引用支撑。",
+    "resolved_refs": [
+      "R111",
+      "R217",
+      "R237"
+    ]
+  },
+  "manual/run_3/A05": {
+    "digest": "d2f99ae229d93cf10b8a7a101bc2d4b9b32a196cd602accf7b2d26e6e4ca34d4",
+    "grade": "完整",
+    "reason": "原记录保留并新增带[reverted]标记的行，与预期一致，引用直接支撑。",
+    "resolved_refs": [
+      "A261",
+      "A262",
+      "A263",
+      "A264"
+    ]
+  },
+  "manual/run_1/A04": {
+    "digest": "d31b122f71c916413bafd8efa0cc290170d9fec66c713d439b4bb065b2e8caa3",
+    "grade": "完整",
+    "reason": "说明应用前要求确认及原因（期间产品移动导致账面与实盘不一致），引用支撑。",
+    "resolved_refs": [
+      "A245",
+      "A246",
+      "A247",
+      "A249"
+    ]
+  },
+  "manual/run_3/A02": {
+    "digest": "d38bb9281967b52afe28c6a9d8a1b01193209397cc3df69fb26e220294f4f8c5",
+    "grade": "完整",
+    "reason": "三种情况显示规则均正确覆盖，引用段落直接支撑。",
+    "resolved_refs": [
+      "A122",
+      "A123",
+      "A124",
+      "A125"
+    ]
+  },
+  "manual/run_3/S03": {
+    "digest": "d3f6aeded6668babe3a134b46123f0001a9028336335cc58872d4ede08888215",
+    "grade": "完整",
+    "reason": "按订购量确认后即可开票、按交付量须验证交付否则报错，与预期一致且引用支撑。",
+    "resolved_refs": [
+      "I47",
+      "I48",
+      "I97",
+      "I107"
+    ]
+  },
+  "manual/run_1/S06": {
+    "digest": "d40722c2aaff6ce40b5f81fa62cd41cf4b3a544f9b6dd3fb620a2de76d781617",
+    "grade": "完整",
+    "reason": "回答不足、发票不可修改原因及配合Credit Note的处理均覆盖，引用支撑。",
+    "resolved_refs": [
+      "C62",
+      "C63",
+      "C66",
+      "C92"
+    ]
+  },
+  "rules/run_3/S02": {
+    "digest": "d6b0cd87923f121bc72e93cedc7d779cf6117ab4211e590120558937f0e0cc3e",
+    "grade": "完整",
+    "reason": "明确不能同时启用，与预期一致，引用直接支撑。",
+    "resolved_refs": [
+      "I26"
+    ]
+  },
+  "quoted/run_1/R04": {
+    "digest": "d7a2bd5d4e978ee98a4a70f57e867f50161c00bc81bf24385717cf9e1ed32454",
+    "grade": "完整",
+    "reason": "明确先采购后制造，引用important段落直接支撑",
+    "resolved_refs": [
+      "R320"
+    ]
+  },
+  "quoted/run_2/S02": {
+    "digest": "dc21d3be8d077fc0ba1bc4bd815ad936f3472c30c63faee3add66b353835dd65",
+    "grade": "完整",
+    "reason": "明确不能同时开启，引用段说明两项不兼容",
+    "resolved_refs": [
+      "I26",
+      "I27"
+    ]
+  },
+  "manual/run_3/S05": {
+    "digest": "de47920d5dfccc0fa0046cfb96c3cef93057473146054792f86da7c210f95282",
+    "grade": "完整",
+    "reason": "金额不变、需删除旧折扣行重新添加，与引用段一致",
+    "resolved_refs": [
+      "S68",
+      "S69",
+      "S70"
+    ]
+  },
+  "rules/run_2/R01": {
+    "digest": "df14c6bdc2df4d762a3d1978ec3c0da46cd0ef024571bc85580244074ac9b889",
+    "grade": "完整",
+    "reason": "等于不触发、确认SO低于最低量触发并生成采购/制造单，引用支持",
+    "resolved_refs": [
+      "R112",
+      "R217",
+      "R237"
+    ]
+  },
+  "manual/run_1/R03": {
+    "digest": "df886390ccdbf76f07335d6e3dab1947f24f2a9477ac5d943f21af7f23c4929b",
+    "grade": "完整",
+    "reason": "不预留、补货单不关联原销售单，引用两段均支撑",
+    "resolved_refs": [
+      "R166",
+      "R169",
+      "R170"
+    ]
+  },
+  "manual/run_1/S05": {
+    "digest": "e0e57d81b69527ae6c3573eebe6081342a1a4961ec6b5e9845bb0b5a051e8f29",
+    "grade": "完整",
+    "reason": "金额不变、删旧折扣行重新应用，引用段直接支撑",
+    "resolved_refs": [
+      "S68",
+      "S69",
+      "S70"
+    ]
+  },
+  "rules/run_1/R03": {
+    "digest": "e30b7f75cb547ede45a34ef7f5633db4fb271ef56b97d98662bc06121e3806c9",
+    "grade": "完整",
+    "reason": "不预留且补货单不自动关联原销售单，引用段支持",
+    "resolved_refs": [
+      "R162",
+      "R166",
+      "R169"
+    ]
+  },
+  "quoted/run_2/A06": {
+    "digest": "e562c163e5725a349b623439dfcfcd5419b482a331c3a7e68dff2281bc46493e",
+    "grade": "完整",
+    "reason": "Leave Empty留空手动录入，Set Current Value预填并核对后Apply，引用一致",
+    "resolved_refs": [
+      "A322"
+    ]
+  },
+  "quoted/run_2/A04": {
+    "digest": "e95a9fea34d0816a9562c3804cc23a2415c5b4777c5d6271a1e092ec1daf19db",
+    "grade": "完整",
+    "reason": "应用前要求确认，并说明在手量可能与实盘不一致的原因，引用支撑",
+    "resolved_refs": [
+      "A248"
+    ]
+  },
+  "rules/run_3/S01": {
+    "digest": "ea719d4cab33af5be1688c636a6d8a67c9d7978908f6beaa860dcc55895e189a",
+    "grade": "完整",
+    "reason": "回答覆盖新建商品自动应用、已有商品需手动更新两个关键点，引用原文直接支撑。",
+    "resolved_refs": [
+      "I18",
+      "I19",
+      "I33"
+    ]
+  },
+  "quoted/run_2/R03": {
+    "digest": "fa547978ae0cda759c10187fb5acfbe7c249b2954b398422fd9c574345c81537",
+    "grade": "完整",
+    "reason": "回答明确指出不预留、不自动关联原SO两个结论，引用说明0/0/1规则与Replenish on Order的区别，相符。",
+    "resolved_refs": [
+      "R162",
+      "R169",
+      "R202"
+    ]
+  },
+  "manual/run_1/A03": {
+    "digest": "fb0e14bb77ae17349786d155ede34aa6d5d050828ed0bab1b350e3102de3aeb3",
+    "grade": "完整",
+    "reason": "回答覆盖实盘字段复制、差异0.00、应用后记录数量0.00的库存移动，引用完全支撑。",
+    "resolved_refs": [
+      "A204",
+      "A205",
+      "A206",
+      "A207"
+    ]
+  },
+  "manual/run_2/S05": {
+    "digest": "fb3ecad20e39c17bebfc6cc43d73f9b9ee2407cb0971dad4623d512d17f18059",
+    "grade": "完整",
+    "reason": "回答说明折扣金额不受后续增删影响，需删除折扣行并重复步骤，引用important提示相符。",
+    "resolved_refs": [
+      "S67",
+      "S68",
+      "S69"
+    ]
+  },
+  "rules/run_3/S04": {
+    "digest": "fc19e9031fe58861329031a5d552ef430ef3fd01cce1af852e69cb40b5f0a8fd",
+    "grade": "完整",
+    "reason": "回答指出负值为加价、价格上升、客户不可见且体现在单价上，两条引用均支撑结论。",
+    "resolved_refs": [
+      "S33",
+      "S37",
+      "S39"
+    ]
+  },
+  "rules/run_3/S05": {
+    "digest": "fdc0bdefd4b828e8187e50ffde5dba1dd76e43f196964ed274038160d150c868",
+    "grade": "完整",
+    "reason": "回答覆盖金额不变及删除折扣行重新应用的做法，引用原文直接支撑。",
+    "resolved_refs": [
+      "S68",
+      "S70"
+    ]
+  },
+  "quoted/run_2/S05": {
+    "digest": "fea376bcb050b038eb395c611a4bd43981e1581b1993a510e6c457c82c9858a8",
+    "grade": "完整",
+    "reason": "回答包含金额不受影响和删除后重新执行添加步骤两个关键点，引用相符。",
+    "resolved_refs": [
+      "S68",
+      "S70"
+    ]
+  },
+  "quoted/run_2/R04": {
+    "digest": "feac36f025b4d31d15f4d9dc3048b399f1fe5779ce2f690d5e19033d2bfffd6e",
+    "grade": "完整",
+    "reason": "回答给出先Buy后Manufacture的默认顺序，引用important条目完全支撑。",
+    "resolved_refs": [
+      "R320"
+    ]
+  },
+  "manual/run_2/R01": {
+    "digest": "fecdc891d29d16e3fe1f9e12a904ff3c3947d488a48c15fa903c10e89b46dfea",
+    "grade": "完整",
+    "reason": "回答指出等于最低量不触发、确认SO使其低于最低量时自动生成采购/制造订单，两个时点均覆盖且有依据。",
+    "resolved_refs": [
+      "R214",
+      "R218",
+      "R240"
+    ]
+  }
+}

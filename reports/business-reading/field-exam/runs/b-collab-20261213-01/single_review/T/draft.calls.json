@@ -1,0 +1,24 @@
+{
+  "request_sha256": "0132da10adaa217c24e1e2374caa35f700777a96813f4c3251b896b90395016a",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "b_collab_single_review_T_answer",
+      "attempt": 1,
+      "request_chars": 10163,
+      "returncode": 0,
+      "stdout_chars": 8321,
+      "stderr_chars": 74,
+      "input_tokens": 164,
+      "output_tokens": 3836,
+      "cache_read_input_tokens": 8960,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.1012,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 42.74
+    }
+  ]
+}

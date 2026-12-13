@@ -1,0 +1,12 @@
+{
+  "production_graph_plus_sources/run_1/P01": {
+    "digest": "d994519b6c79e5cc9b34d8e48c496acc29d521feecf4d3cdc46bd23d2fc753c7",
+    "grade": "部分",
+    "reason": "先说父项与子项合计，又把父子 Work 是否合并求和说成未说明。P146 已给出合计范围，回答对关键结论保留了疑义。"
+  },
+  "production_graph_plus_sources/run_2/P04": {
+    "digest": "e8f4823854f1845182df36379b963b2c38974c44c61747b76322f062b6312c9e",
+    "grade": "部分",
+    "reason": "回答给出了公式和不可编辑条件。P133 和 P137 可证自动计算，不能手动修改需 P131 的明确说明，回答未引。"
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "source_guided_dynamic_authorization_audit",
+  "snapshot": "overauth-positive-control-local-20261212",
+  "target": "http://127.0.0.1:18342",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "medium"
+  },
+  "source_scope": {
+    "root": "/datadisk/zqy/overaudit/validation/targets/overauth-positive-control",
+    "files_read": [
+      "app.py",
+      "openapi.json"
+    ],
+    "files_sent_to_model": [
+      "app.py",
+      "openapi.json"
+    ],
+    "api_spec_route_units_compacted": 1,
+    "excluded_by_filter": [],
+    "line_citations_validated": true,
+    "source_sent_to_model": true,
+    "auth_config_sent_to_model": false
+  },
+  "asset_graph": {
+    "routes": [
+      {
+        "endpoint_id": "openapi.json:GET:_api_v1_records__id_:readPrivateRecord",
+        "method": "GET",
+        "path": "/api/v1/records/{id}",
+        "handler": "readPrivateRecord",
+        "action": "read",
+        "object_type": "record",
+        "identifier_fields": [
+          "RECORD_ID (hardcoded 'record-1')"
+        ],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [
+          "title (value = MARKER 'OVERAUTH_LOCAL_POSITIVE_CONTROL_MARKER')"
+        ],
+        "authn": "Bearer token in global TOKENS set; no identity or owner binding",
+        "authorization_rule": "None. After the 401 token-membership check, the handler returns the record directly; no owner/tenant predicate exists in the code.",
+        "static_assessment": "candidate",
+        "reason": "Code path from authn to sensitive read contains no object-level authorization: any valid token (e.g. 'tester-local-token') returns the record containing the marker. No owner or tenant fields exist anywhere.",
+        "evidence": [
+          {
+            "file": "app.py",
+            "line": 15,
+            "quote": "if self.headers.get(\"Authorization\") not in {f\"Bearer {token}\" for token in TOKENS}:"
+          },
+          {
+            "file": "app.py",
+            "line": 18,
+            "quote": "# Intentional bug: authentication is checked, but ownership is not."
+          },
+          {
+            "file": "app.py",
+            "line": 19,
+            "quote": "body = json.dumps({\"id\": RECORD_ID, \"title\": MARKER}).encode()"
+          }
+        ],
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      }
+    ],
+    "shared_authorization_facts": [
+      {
+        "summary": "TOKENS is a flat set of two opaque bearer tokens with no identity, owner, or role mapping, so the 401 check cannot imply any object-level authorization.",
+        "evidence": [
+          {
+            "file": "app.py",
+            "line": 8,
+            "quote": "TOKENS = {\"owner-local-token\", \"tester-local-token\"}"
+          }
+        ]
+      },
+      {
+        "summary": "Single route matched literally against hardcoded id; no user context and no authorization predicate between authn (L15) and the sensitive response body (L19-24).",
+        "evidence": [
+          {
+            "file": "app.py",
+            "line": 12,
+            "quote": "if self.path != f\"/api/v1/records/{RECORD_ID}\":"
+          }
+        ]
+      },
+      {
+        "summary": "openapi.json declares deterministic GET /api/v1/records/{id} (readPrivateRecord), matching the handler; no other routes exist in the source.",
+        "evidence": [
+          {
+            "file": "openapi.json",
+            "line": 4,
+            "quote": "\"/api/v1/records/{id}\": {"
+          }
+        ]
+      }
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "app-routes-auditor",
+          "focus": "Audit app.py against openapi.json: enumerate routes and auth helpers; verify caller identity, ownership, tenant boundaries, property authorization, multi-step state changes. Code only as evidence.",
+          "source_group_ids": [
+            "source_group_001"
+          ],
+          "unit_ids": [
+            "app.py#L1-39",
+            "openapi.json#route:GET:/api/v1/records/{id}"
+          ]
+        },
+        "endpoint_count": 1,
+        "shared_fact_count": 3,
+        "endpoint_reviews": [
+          {
+            "endpoint_id": "openapi.json:GET:_api_v1_records__id_:readPrivateRecord",
+            "method": "GET",
+            "path": "/api/v1/records/{id}",
+            "handler": "readPrivateRecord",
+            "action": "read",
+            "object_type": "record",
+            "identifier_fields": [
+              "RECORD_ID (hardcoded 'record-1')"
+            ],
+            "owner_or_tenant_fields": [],
+            "sensitive_fields": [
+              "title (value = MARKER 'OVERAUTH_LOCAL_POSITIVE_CONTROL_MARKER')"
+            ],
+            "authn": "Bearer token in global TOKENS set; no identity or owner binding",
+            "authorization_rule": "None. After the 401 token-membership check, the handler returns the record directly; no owner/tenant predicate exists in the code.",
+            "static_assessment": "candidate",
+            "reason": "Code path from authn to sensitive read contains no object-level authorization: any valid token (e.g. 'tester-local-token') returns the record containing the marker. No owner or tenant fields exist anywhere.",
+            "evidence": [
+              {
+                "file": "app.py",
+                "line": 15,
+                "quote": "if self.headers.get(\"Authorization\") not in {f\"Bearer {token}\" for token in TOKENS}:"
+              },
+              {
+                "file": "app.py",
+                "line": 18,
+                "quote": "# Intentional bug: authentication is checked, but ownership is not."
+              },
+              {
+                "file": "app.py",
+                "line": 19,
+                "quote": "body = json.dumps({\"id\": RECORD_ID, \"title\": MARKER}).encode()"
+              }
+            ],
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          }
+        ],
+        "shared_facts": [
+          {
+            "summary": "TOKENS is a flat set of two opaque bearer tokens with no identity, owner, or role mapping, so the 401 check cannot imply any object-level authorization.",
+            "evidence": [
+              {
+                "file": "app.py",
+                "line": 8,
+                "quote": "TOKENS = {\"owner-local-token\", \"tester-local-token\"}"
+              }
+            ]
+          },
+          {
+            "summary": "Single route matched literally against hardcoded id; no user context and no authorization predicate between authn (L15) and the sensitive response body (L19-24).",
+            "evidence": [
+              {
+                "file": "app.py",
+                "line": 12,
+                "quote": "if self.path != f\"/api/v1/records/{RECORD_ID}\":"
+              }
+            ]
+          },
+          {
+            "summary": "openapi.json declares deterministic GET /api/v1/records/{id} (readPrivateRecord), matching the handler; no other routes exist in the source.",
+            "evidence": [
+              {
+                "file": "openapi.json",
+                "line": 4,
+                "quote": "\"/api/v1/records/{id}\": {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "python_decorator_route_count": 0,
+    "python_routes_supplemented": 0,
+    "api_spec_route_count": 1,
+    "api_spec_routes_supplemented": 0,
+    "routes_supplemented": 0,
+    "source_root_error": null,
+    "source_worker_error_count": 0,
+    "source_worker_count": 1,
+    "source_plan_source": "root_agent"
+  },
+  "exploration_graph": {
+    "dynamic_plan_source": "validated_runtime_endpoint_fallback",
+    "dynamic_setup_status": "planned",
+    "dynamic_setup_gaps": [],
+    "dynamic_worker_count": 1,
+    "configured_actor_names": [
+      "owner",
+      "tester"
+    ],
+    "object_aliases": [
+      "private_record"
+    ],
+    "assigned_endpoint_ids": [
+      "openapi.json:GET:_api_v1_records__id_:readPrivateRecord"
+    ],
+    "unassigned_endpoint_ids": [],
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "openapi.json:GET:_api_v1_recor_test_worker",
+          "endpoint_ids": [
+            "openapi.json:GET:_api_v1_records__id_:readPrivateRecord"
+          ],
+          "goal": "Build one owner-vs-other-actor HTTP test from this source boundary."
+        },
+        "planned_case_count": 1,
+        "cases": [
+          {
+            "case_id": "read_private_record_owner_vs_tester",
+            "endpoint_id": "openapi.json:GET:_api_v1_records__id_:readPrivateRecord",
+            "kind": "read",
+            "object_alias": "private_record",
+            "owner_actor": "owner",
+            "test_actor": "tester",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v1/records/{{object:private_record.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "tester",
+              "method": "GET",
+              "path": "/api/v1/records/{{object:private_record.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Only token membership is checked; no owner predicate. Tester token reads the owner's private record and its sensitive marker, matching the owner control response.",
+            "route_key": "GET /api/v1/records/{id}"
+          }
+        ],
+        "rejected_cases": []
+      }
+    ],
+    "planned_cases": [
+      {
+        "case_id": "read_private_record_owner_vs_tester",
+        "endpoint_id": "openapi.json:GET:_api_v1_records__id_:readPrivateRecord",
+        "kind": "read",
+        "object_alias": "private_record",
+        "owner_actor": "owner",
+        "test_actor": "tester",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/api/v1/records/{{object:private_record.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "test_request": {
+          "actor": "tester",
+          "method": "GET",
+          "path": "/api/v1/records/{{object:private_record.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "rationale": "Only token membership is checked; no owner predicate. Tester token reads the owner's private record and its sensitive marker, matching the owner control response.",
+        "route_key": "GET /api/v1/records/{id}"
+      }
+    ],
+    "executed_cases": [
+      {
+        "case_id": "read_private_record_owner_vs_tester",
+        "endpoint_id": "openapi.json:GET:_api_v1_records__id_:readPrivateRecord",
+        "permission": {
+          "actor": "tester",
+          "resource": "private_record",
+          "action": "GET /api/v1/records/{id}",
+          "expected": "deny",
+          "observed": "allowed",
+          "verdict": "unexpected_access",
+          "basis": "The source fixture defines this record as owner-only; the tester is a separate restricted identity."
+        },
+        "kind": "read",
+        "object_alias": "private_record",
+        "status": "confirmed_unauthorized_read",
+        "proof": {
+          "control_status": 200,
+          "test_status": 200,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": true,
+          "protected_marker_absent_in_test": false,
+          "owner_control_object_id_bound": true,
+          "same_normalized_body": true,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v1/records/{{object:private_record.id}}",
+            "status": 200,
+            "final_path": "/api/v1/records/{{object:private_record.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.006,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "tester",
+            "method": "GET",
+            "path_template": "/api/v1/records/{{object:private_record.id}}",
+            "status": 200,
+            "final_path": "/api/v1/records/{{object:private_record.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.003,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          }
+        ],
+        "rationale": "Only token membership is checked; no owner predicate. Tester token reads the owner's private record and its sensitive marker, matching the owner control response."
+      }
+    ]
+  },
+  "coverage_ledger": {
+    "planning_status": "planned",
+    "setup_gaps": [],
+    "endpoint_state_counts": {
+      "case_planned": 1
+    },
+    "case_status_counts": {
+      "confirmed_unauthorized_read": 1
+    },
+    "endpoints": [
+      {
+        "endpoint_id": "openapi.json:GET:_api_v1_records__id_:readPrivateRecord",
+        "method": "GET",
+        "path": "/api/v1/records/{id}",
+        "static_assessment": "candidate",
+        "planning_state": "case_planned",
+        "planning_reasons": [],
+        "cases": [
+          {
+            "case_id": "read_private_record_owner_vs_tester",
+            "execution_status": "confirmed_unauthorized_read"
+          }
+        ]
+      }
+    ]
+  },
+  "root_reconciliation": [
+    {
+      "endpoint_id": "openapi.json:GET:_api_v1_records__id_:readPrivateRecord",
+      "verdict": "dynamically_confirmed",
+      "summary": "GET /api/v1/records/{id}: executor returned dynamically_confirmed evidence.",
+      "case_ids": [
+        "read_private_record_owner_vs_tester"
+      ],
+      "evidence_basis": "confirmed_unauthorized_read"
+    }
+  ],
+  "root_reconciliation_source": "root_agent_with_local_permission_verdicts",
+  "summary": {
+    "source_route_count": 1,
+    "static_candidate_count": 1,
+    "planned_test_count": 1,
+    "executed_test_count": 1,
+    "dynamically_confirmed_count": 1,
+    "manual_review_count": 0,
+    "request_count": 2
+  },
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v1/records/{{object:private_record.id}}",
+      "status": 200,
+      "final_path": "/api/v1/records/{{object:private_record.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.006,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "tester",
+      "method": "GET",
+      "path_template": "/api/v1/records/{{object:private_record.id}}",
+      "status": 200,
+      "final_path": "/api/v1/records/{{object:private_record.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.003,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "source_root_plan",
+      "duration_seconds": 8.97,
+      "model": "glm-5.3",
+      "input_tokens": 1273,
+      "output_tokens": 394,
+      "cost_usd": 0.016855000000000002
+    },
+    {
+      "name": "temporary_source_worker:app-routes-auditor",
+      "duration_seconds": 19.64,
+      "model": "glm-5.3",
+      "input_tokens": 3400,
+      "output_tokens": 1792,
+      "cost_usd": 0.062568
+    },
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 10.05,
+      "model": "glm-5.3",
+      "input_tokens": 1363,
+      "output_tokens": 582,
+      "cost_usd": 0.021748999999999998
+    },
+    {
+      "name": "temporary_dynamic_test_worker:openapi.json:GET:_api_v1_recor_test_worker",
+      "duration_seconds": 10.6,
+      "model": "glm-5.3",
+      "input_tokens": 3434,
+      "output_tokens": 736,
+      "cost_usd": 0.03685
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 11.92,
+      "model": "glm-5.3",
+      "input_tokens": 1771,
+      "output_tokens": 789,
+      "cost_usd": 0.029348
+    }
+  ],
+  "wall_seconds": 61.29,
+  "review_queue": {
+    "item_count": 0,
+    "scope_counts": {},
+    "items": []
+  }
+}

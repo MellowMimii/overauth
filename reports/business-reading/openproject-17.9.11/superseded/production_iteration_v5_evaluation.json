@@ -1,0 +1,147 @@
+{
+  "title": "OpenProject production multi-agent business-reading evaluation, final iteration",
+  "created_utc": "2026-12-13T04:54:54.749366+00:00",
+  "model": "glm-5.3",
+  "effort": "low",
+  "source_sha256": "16ff12e6112012036f1fa3db3a5dd7e94f78f353ac55dc55ddd87395e5de6d7c",
+  "reference_sha256": "3aa95a2bf6e30bf9d237b47d18e4c189b91a559986aa177b489f7309c5c6be43",
+  "scoring": "manual review against the frozen expected behavior; each grade is content-bound",
+  "validation": {
+    "independent_extraction_runs": 3,
+    "blind_question_set_withheld_from_extraction": true,
+    "answer_phase_received_reference_answers": false,
+    "answer_input_hashes_recomputed": true,
+    "all_answers_content_bound": 108,
+    "all_answers_complete": true,
+    "all_extractions_complete": true,
+    "all_root_claims_reviewed": true
+  },
+  "extraction_runs": {
+    "run_1": {
+      "status": "extracted",
+      "duration_seconds": 170.99,
+      "grounded_rules": 203,
+      "root_review_tasks": 10,
+      "root_review_completed_tasks": 10,
+      "claims": 174,
+      "reviewed_claims": 174,
+      "unreviewed_claims": 0,
+      "root_additions": 33,
+      "model_call_count_including_retries": 23,
+      "recovered_failed_attempt_count": 1,
+      "recorded_extraction_cost_usd": 2.060542
+    },
+    "run_2": {
+      "status": "extracted",
+      "duration_seconds": 128.01,
+      "grounded_rules": 214,
+      "root_review_tasks": 10,
+      "root_review_completed_tasks": 10,
+      "claims": 172,
+      "reviewed_claims": 172,
+      "unreviewed_claims": 0,
+      "root_additions": 44,
+      "model_call_count_including_retries": 21,
+      "recovered_failed_attempt_count": 0,
+      "recorded_extraction_cost_usd": 1.488581
+    },
+    "run_3": {
+      "status": "extracted",
+      "duration_seconds": 159.79,
+      "grounded_rules": 193,
+      "root_review_tasks": 10,
+      "root_review_completed_tasks": 10,
+      "claims": 174,
+      "reviewed_claims": 174,
+      "unreviewed_claims": 0,
+      "root_additions": 21,
+      "model_call_count_including_retries": 21,
+      "recovered_failed_attempt_count": 0,
+      "recorded_extraction_cost_usd": 1.860419
+    }
+  },
+  "answer_metrics": {
+    "production_graph": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "production_graph_plus_sources": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    }
+  },
+  "comparison": {
+    "historical_raw_documents_baseline": {
+      "完整": 54,
+      "部分": 0,
+      "遗漏": 0,
+      "相反": 0,
+      "完整率": 1.0,
+      "有实质命中": 54
+    },
+    "previous_root_planned_graph": {
+      "D_new_multiagent_graph": {
+        "完整": 15,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 2
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "完整": 15,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 3
+      }
+    },
+    "interpretation": "The final production multi-agent pipeline matched the historical direct-raw-document result (18/18 complete per run) in this bounded product-manual benchmark and improved on the previous Root-planned graph (15/18 complete, with contradictions). This does not show performance above the direct model baseline."
+  },
+  "recorded_cost_usd": {
+    "extraction_including_failed_attempts": 5.409542,
+    "six_answer_calls": 2.298121,
+    "total": 7.707663,
+    "note": "Uses only cost values reported by the Claude CLI; any provider-side unreported fees are excluded."
+  },
+  "artifacts": {
+    "results": "production_iteration_v5_results.json",
+    "reviews": "production_iteration_v5_reviews.json",
+    "runner": "production_iteration_runner.py",
+    "evaluator": "production_iteration_evaluate.py"
+  },
+  "limitations": [
+    "This evaluates business-rule extraction from five frozen OpenProject manuals, not source-code authorization analysis or dynamic HTTP testing.",
+    "The question set is small and OpenProject-specific; it is evidence of this reading capability, not a general authorization benchmark.",
+    "Grades were manually assigned by the same assistant that conducted the experiment; no independent domain reviewer double-scored them."
+  ]
+}

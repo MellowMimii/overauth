@@ -1,0 +1,54 @@
+{
+  "guarded_correct": {
+    "hit": 43,
+    "total": 48
+  },
+  "original_root_correct": {
+    "hit": 46,
+    "total": 48
+  },
+  "guarded_by_project": {
+    "T": {
+      "hit": 21,
+      "total": 24
+    },
+    "E": {
+      "hit": 22,
+      "total": 24
+    }
+  },
+  "guarded_wrong_ids": [
+    "E01B2",
+    "E01B3",
+    "T03B1",
+    "T03B2",
+    "T03B3"
+  ],
+  "original_wrong_ids": [
+    "E01B2",
+    "E01B3"
+  ],
+  "E01B2": {
+    "reason": "实存58、待产17、已申请24−16=8、已订未收31−9=22、销售预留54−14=40、生产11、委外6。预计量=58+17+8+22−40−11−6=48。保留25后可承诺48−25=23，且23≤实存58，故最多23。",
+    "refs": [
+      "E238",
+      "E929",
+      "E863",
+      "E811",
+      "E475",
+      "E125"
+    ],
+    "value": "23"
+  },
+  "E01B3": {
+    "reason": "原销售预留54−14（草稿交货单已提交出仓）=40；提交候选单23件未发货仍属已下单未交付预留；7件草稿销售单未提交不计。合计40+23=63。",
+    "refs": [
+      "E238",
+      "E863",
+      "E125",
+      "E811"
+    ],
+    "value": "63"
+  },
+  "note": "Reuses the original four-per-project worker outputs. This is a targeted, post-analysis development check, not a new blind run."
+}

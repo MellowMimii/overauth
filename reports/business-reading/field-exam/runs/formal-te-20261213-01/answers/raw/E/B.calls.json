@@ -1,0 +1,25 @@
+{
+  "stage": "B",
+  "request_sha256": "305470114d3c596a838c4efbaf50f83e0b5ee9df7660eabd0f41075faeb63a6b",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "field_exam_raw_E_B",
+      "attempt": 1,
+      "request_chars": 10740,
+      "returncode": 0,
+      "stdout_chars": 7995,
+      "stderr_chars": 74,
+      "input_tokens": 9591,
+      "output_tokens": 3736,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.141355,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 39.67
+    }
+  ]
+}

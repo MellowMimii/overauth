@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "E01",
+        "E06"
+      ],
+      "focus": "主仓库存与预计量核算：泵体滚动预计量、销售预留承诺上限（E01），同仓采购/销售两类退货对主仓实存的影响（E06）。",
+      "name": "Agent-库存核算"
+    },
+    {
+      "case_ids": [
+        "E02",
+        "E03"
+      ],
+      "focus": "检验入库与上架调拨：抽样拒收与入库过账推算（E02），同级上架优先级与二次调拨分仓结果（E03）。",
+      "name": "Agent-质检入库"
+    },
+    {
+      "case_ids": [
+        "E04",
+        "E05"
+      ],
+      "focus": "出货装箱与序列号：草稿装箱、分批交付余量与箱数计算（E04），套装拣货最大可发量与手表序列号逐件对应（E05）。",
+      "name": "Agent-发货装箱"
+    },
+    {
+      "case_ids": [
+        "E07",
+        "E08"
+      ],
+      "focus": "生产工单：两级装配散装螺钉需求与重复申请预计量（E07），工单总作业成本、返料停止条件与工序卡逐件对应性（E08）。",
+      "name": "Agent-生产工单"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r1_plan_E",
+      "attempt": 1,
+      "request_chars": 2456,
+      "budget_cap_usd": 1.54134,
+      "returncode": 0,
+      "stdout_chars": 2662,
+      "stderr_chars": 74,
+      "input_tokens": 653,
+      "output_tokens": 273,
+      "cache_read_input_tokens": 1024,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.010602,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 4.48
+    }
+  ],
+  "request_sha256": "e37177000006875d2e08dedc293e0f50ddc49c6ac45db41fcdce62772d463b45",
+  "plan_source": "root_agent"
+}

@@ -1,0 +1,173 @@
+{
+  "id": "F2",
+  "model": "glm-5.3",
+  "effort": "low",
+  "qa_system_hash": "c1ef85ed08ef508c588f6050b368a04d9ee59e6a854c485040e977905a9d6df3",
+  "primary_cases": [
+    "P03",
+    "P05",
+    "P06"
+  ],
+  "lines": [
+    "P106",
+    "P107",
+    "P110",
+    "P191"
+  ],
+  "chars": 21923,
+  "qa": {
+    "status": "completed",
+    "duration_seconds": 30.98,
+    "attempt": 1,
+    "input_sha256": "fb89f7015dd1709ca6a92131c35b653d8a2170fbfa30e4ef27da2f8e64b785a6",
+    "prompt_sha256": "d1f0ad3a87e1debabc2c85aa8cb05b1d005de392652d7920a5629f51a5f2d1e1",
+    "input_tokens": 2112,
+    "output_tokens": 2989,
+    "cost_usd": 0.091685,
+    "answers": [
+      {
+        "answer": "材料未说明父子层级总计的具体计算方式（如工时如何汇总），仅说明管理员可按状态将某些状态排除出层级总计计算。",
+        "evidence_refs": [
+          "rule_002",
+          "concept_016"
+        ],
+        "id": "P01"
+      },
+      {
+        "answer": "该状态将按管理员的状态级设置“从层级总计计算中排除”被排除，不参与层级总计计算。（此规则在材料中为低置信度模型推断，无直接行号）",
+        "evidence_refs": [
+          "rule_002",
+          "concept_027"
+        ],
+        "id": "P02"
+      },
+      {
+        "answer": "材料未说明按工时加权的层级完成度计算公式，也未说明某工单 Work 为空时如何处理。",
+        "evidence_refs": [
+          "concept_015"
+        ],
+        "id": "P03"
+      },
+      {
+        "answer": "状态报告模式下，% Complete 由状态对应的固定值推导；已填写的 Work 不改变这一推导。若切换为工时模式，% Complete 才变为可自由编辑并与 Work/Remaining work 关联。",
+        "evidence_refs": [
+          "concept_005",
+          "concept_037",
+          "P191"
+        ],
+        "id": "P04"
+      },
+      {
+        "answer": "材料仅说明：工时模式下 % Complete 由 Work 与 Remaining work 推导；若输入 Work 或 Remaining work 会与 % Complete 关联。三字段原本为空、仅填 % Complete 时的计算结果材料未说明。",
+        "evidence_refs": [
+          "concept_038",
+          "P191"
+        ],
+        "id": "P05"
+      },
+      {
+        "answer": "材料未说明层级完成度的简单平均算法及子项 % Complete 为空时的处理方式。",
+        "evidence_refs": [],
+        "id": "P06"
+      },
+      {
+        "answer": "工单保持（默认的）手动排期模式：手动模式是默认状态；切换到自动排期的前提是工单必须有前置工单或子工单，二者皆无则无法切换自动模式。",
+        "evidence_refs": [
+          "concept_033",
+          "concept_031",
+          "rule_030"
+        ],
+        "id": "D01"
+      },
+      {
+        "answer": "手动排期模式下日期由用户自由设置，前置/后继及父子关系对排期被忽略，因此前置工单后移不影响该工单已设定的日期。",
+        "evidence_refs": [
+          "rule_009",
+          "concept_033"
+        ],
+        "id": "D02"
+      },
+      {
+        "answer": "自动排期模式下父工单的日期由子项（或前置）派生，日期选择器自动计算日期，用户不能自行输入日期。",
+        "evidence_refs": [
+          "concept_031",
+          "rule_026"
+        ],
+        "id": "D03"
+      },
+      {
+        "answer": "不允许只设置一个日期和工期：设置起止日期之一且工期已定时，另一个日期会被自动推导。",
+        "evidence_refs": [
+          "rule_029",
+          "D245"
+        ],
+        "id": "D04"
+      },
+      {
+        "answer": "开启“仅工作日”后，非工作日不可点击、不计入工期；工单不能被排到非工作日上。",
+        "evidence_refs": [
+          "rule_028",
+          "D211"
+        ],
+        "id": "D05"
+      },
+      {
+        "answer": "材料未说明未设置起止日期时的具体排期行为；仅提及管理员可配置新工单开始日期的默认值。",
+        "evidence_refs": [
+          "concept_027"
+        ],
+        "id": "D06"
+      },
+      {
+        "answer": "草稿模式下可编辑议程、调整参会人，且不会发送通知或邀请；演示模式在草稿状态下不可用。",
+        "evidence_refs": [
+          "rule_019",
+          "rule_020",
+          "O109"
+        ],
+        "id": "M01"
+      },
+      {
+        "answer": "离开草稿（打开）是不可逆的：无法回到草稿模式。参会人此时可收到邀请/更新邮件，是否发送取决于用户离开草稿时的通知选择；更新会批量发送（删除通知除外）。",
+        "evidence_refs": [
+          "rule_004",
+          "rule_015",
+          "rule_007",
+          "R101"
+        ],
+        "id": "M02"
+      },
+      {
+        "answer": "可以复制；复制出的会议默认为打开（open）状态，即使源会议已关闭。",
+        "evidence_refs": [
+          "rule_016",
+          "O573"
+        ],
+        "id": "M03"
+      },
+      {
+        "answer": "修改系列模板不会影响过去或已经打开（打开过议程）的会议；该已打开的会议不再受模板变更影响。",
+        "evidence_refs": [
+          "rule_022",
+          "rule_008",
+          "R105"
+        ],
+        "id": "M04"
+      },
+      {
+        "answer": "材料说明议程项可复制到下一次系列会议，但未说明复制时会议结论（outcomes）是否随议题一起复制。",
+        "evidence_refs": [
+          "concept_018"
+        ],
+        "id": "M05"
+      },
+      {
+        "answer": "材料说明议程项可移动到下一次系列会议，但未说明移动时会议结论（outcomes）是否随议题一起移动。",
+        "evidence_refs": [
+          "concept_018"
+        ],
+        "id": "M06"
+      }
+    ]
+  }
+}

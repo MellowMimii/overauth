@@ -1,0 +1,634 @@
+{
+  "T967": {
+    "project": "pretix",
+    "path": "docs/tutorial/single-events/products.md",
+    "lines": "145-154",
+    "sha256": "445b005f0f3acf6cc3780943861bfd7751640406634de08001eb5d5ea818c857",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/tutorial/single-events/products.md#L145-L154"
+    ],
+    "rule": "同一配额覆盖多个票种时，各票种售出的张数合并占用该总量。"
+  },
+  "T809": {
+    "project": "pretix",
+    "path": "docs/guides/products/discounts.md",
+    "lines": "36-41",
+    "sha256": "0e3678459591b67819100328b43676add1b870ebe4bb6c6793184270b8c74a50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/discounts.md#L36-L41"
+    ],
+    "rule": "同时设置总配额和仅限折扣票的子配额时，每售一张折扣票两个配额各减一，原价票只减总配额。"
+  },
+  "T136": {
+    "project": "pretix",
+    "path": "docs/guides/products/discounts.md",
+    "lines": "64-76",
+    "sha256": "0e3678459591b67819100328b43676add1b870ebe4bb6c6793184270b8c74a50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/discounts.md#L64-L76"
+    ],
+    "rule": "自动折扣可限定商品。按匹配数量设门槛时，达标才给匹配商品打折。也可改用匹配商品的折前总额作为门槛。"
+  },
+  "T699": {
+    "project": "pretix",
+    "path": "docs/guides/products/discounts.md",
+    "lines": "126-142",
+    "sha256": "0e3678459591b67819100328b43676add1b870ebe4bb6c6793184270b8c74a50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/discounts.md#L126-L142"
+    ],
+    "rule": "启用按销量接档时，后档在前档售罄后展示。若前档勾选售罄后永久关闭，成交售罄后即使订单取消也不退档。各档使用累计配额，末档含所有票种。"
+  },
+  "T772": {
+    "project": "pretix",
+    "path": "docs/guides/products/discounts.md",
+    "lines": "147-150",
+    "sha256": "0e3678459591b67819100328b43676add1b870ebe4bb6c6793184270b8c74a50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/discounts.md#L147-L150"
+    ],
+    "rule": "最后一批前档票暂留购物车时也会展示下一档。若最终没下单，保留解除，前档重新可见，后档消失。"
+  },
+  "T253": {
+    "project": "pretix",
+    "path": "docs/guides/products/discounts.md",
+    "lines": "269-276",
+    "sha256": "0e3678459591b67819100328b43676add1b870ebe4bb6c6793184270b8c74a50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/discounts.md#L269-L276"
+    ],
+    "rule": "两日任选方案强制选择两张已含价的单日附加票，逐日用单日配额，套票本身可不限量。"
+  },
+  "T496": {
+    "project": "pretix",
+    "path": "docs/guides/products/discounts.md",
+    "lines": "282-286",
+    "sha256": "0e3678459591b67819100328b43676add1b870ebe4bb6c6793184270b8c74a50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/discounts.md#L282-L286"
+    ],
+    "rule": "三日捆绑方案会自动附加每一天各一张单日票，附加票不再收费。"
+  },
+  "T197": {
+    "project": "pretix",
+    "path": "docs/guides/vouchers.md",
+    "lines": "214-227",
+    "sha256": "080987b71820a9645a13d405c77080cba9829b4c9b1b6dc91a07a38025093c65",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/vouchers.md#L214-L227"
+    ],
+    "rule": "勾选保留票额时，预留量等于新建各张券的最大使用次数之和。这部分不能卖给无券顾客。"
+  },
+  "T793": {
+    "project": "pretix",
+    "path": "docs/guides/vouchers.md",
+    "lines": "155-160,165-171",
+    "sha256": "080987b71820a9645a13d405c77080cba9829b4c9b1b6dc91a07a38025093c65",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/vouchers.md#L155-L160",
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/vouchers.md#L165-L171"
+    ],
+    "rule": "优惠券可指定商品，设定使用次数上限和折扣预算。每次固定减免时，次数用完或减免预算耗尽，券即失效。"
+  },
+  "T906": {
+    "project": "pretix",
+    "path": "docs/guides/gift-cards.md",
+    "lines": "3-10",
+    "sha256": "bc3f76470c1d953f4fc9bf6bf2806105df4d06e560875aae08bf3c96a5c2ea50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/gift-cards.md#L3-L10"
+    ],
+    "rule": "礼品卡按固定货币金额抵扣订单总额，作为支付方式。它不改变商品标价、可用性或展示状态。"
+  },
+  "T880": {
+    "project": "pretix",
+    "path": "docs/guides/gift-cards.md",
+    "lines": "67-77",
+    "sha256": "bc3f76470c1d953f4fc9bf6bf2806105df4d06e560875aae08bf3c96a5c2ea50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/gift-cards.md#L67-L77"
+    ],
+    "rule": "同一主办方的卡跨活动有效。新活动默认开启礼品卡支付，首张卡发行前顾客看不到该选项。停用只作用于所设置的活动。"
+  },
+  "T504": {
+    "project": "pretix",
+    "path": "docs/guides/gift-cards.md",
+    "lines": "190-205",
+    "sha256": "bc3f76470c1d953f4fc9bf6bf2806105df4d06e560875aae08bf3c96a5c2ea50",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/gift-cards.md#L190-L205"
+    ],
+    "rule": "外部柜台未接入系统的消费要人工记负数流水才会扣减系统卡余额。录入错误也可以用相反金额更正。"
+  },
+  "T775": {
+    "project": "pretix",
+    "path": "docs/guides/event-series.md",
+    "lines": "26-41",
+    "sha256": "52c461cbaf048b540ed4a6e0ec6972d018406033d711f503d4c5b6bb97d3ad59",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/event-series.md#L26-L41"
+    ],
+    "rule": "同一系列共用设置，但每个场次可单独设置价格、场地与商品配额等。不同场次的这些值不必相等。"
+  },
+  "T892": {
+    "project": "pretix",
+    "path": "docs/guides/products/time-slots.md",
+    "lines": "39-42",
+    "sha256": "c9da5ba27c886d9cb109d4bd0c147a8e96a148a835b04e073c92dcc1f045c8f9",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/time-slots.md#L39-L42"
+    ],
+    "rule": "采用时段配额时，每个时段的总容量限制该时段的预订人数。"
+  },
+  "T895": {
+    "project": "pretix",
+    "path": "docs/guides/products/sessions.md",
+    "lines": "84-99",
+    "sha256": "eeee6e2fd70e00cb64bd7a7deaec2de3f18711f726cb012288984dde61495f4e",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/sessions.md#L84-L99"
+    ],
+    "rule": "启用议程约束后，系统按起止时间检查同一类别附加场次的重叠，不检查不同类别之间的时间冲突。各场次还要检查自身配额。"
+  },
+  "T760": {
+    "project": "pretix",
+    "path": "docs/guides/resources-and-scheduling.md",
+    "lines": "289-306",
+    "sha256": "1ff08a6a2550fffc89c92f6987905c6539ef11bafeb241608a1a26b7a5bbd108",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/resources-and-scheduling.md#L289-L306"
+    ],
+    "rule": "若不允许排班前预订，日期所需资源必须全部排妥才能开卖。开启提前预订后，即使资源未安排也能展示日期，此时资源不保证齐备。"
+  },
+  "T346": {
+    "project": "pretix",
+    "path": "docs/guides/resources-and-scheduling.md",
+    "lines": "308-311",
+    "sha256": "1ff08a6a2550fffc89c92f6987905c6539ef11bafeb241608a1a26b7a5bbd108",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/resources-and-scheduling.md#L308-L311"
+    ],
+    "rule": "排班资源的单位成本用于导出，不能据此改变商品售价。"
+  },
+  "T488": {
+    "project": "pretix",
+    "path": "docs/guides/products/season-tickets.md",
+    "lines": "13-17",
+    "sha256": "a6d8169201bbe980a506a50a4915717c59b2ae7c9bf8a835ebe410a2f1b153e6",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/season-tickets.md#L13-L17"
+    ],
+    "rule": "会员型季票 A 在每次到访时仍需领取该场次的免费票，占用该场配额。"
+  },
+  "T236": {
+    "project": "pretix",
+    "path": "docs/guides/products/season-tickets.md",
+    "lines": "124-133",
+    "sha256": "a6d8169201bbe980a506a50a4915717c59b2ae7c9bf8a835ebe410a2f1b153e6",
+    "links": [
+      "https://github.com/pretix/pretix-docs/blob/0480fb79c92389dbe9fd37c70b6f415ddbfd5d33/docs/guides/products/season-tickets.md#L124-L133"
+    ],
+    "rule": "单票型季票 C 可覆盖全季，无须每次领取新票。须另配跨场次的检票规则。"
+  },
+  "E238": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/projected-quantity.md",
+    "lines": "21-29",
+    "sha256": "d0037a2ec78a2ed93ac23c22a140397fe1e5e3ff6cfc3a9e9c41b6ef39bb9a18",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/projected-quantity.md#L21-L29"
+    ],
+    "rule": "预计量＝实存＋待产＋已申请＋已订未收−销售预留−生产预留−委外预留。申请转相应订单后冲减已申请。销售预留只算已下单尚未交付部分。"
+  },
+  "E324": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/purchase-receipt.md",
+    "lines": "67-68,159-164",
+    "sha256": "0b893b01e151e8ecfb641bc58605ec37ac3de86d41786de988df567f5d912e3c",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/purchase-receipt.md#L67-L68",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/purchase-receipt.md#L159-L164"
+    ],
+    "rule": "收货单提交后，验收量加到接受仓，拒收量另记入拒收仓，并更新关联采购单的待收量。"
+  },
+  "E247": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/purchase-return.md",
+    "lines": "26-30,41-43",
+    "sha256": "eec5d43c7a2bceb802e037ef924e6785441973d16983ad2499bab8b87dbb2b36",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/purchase-return.md#L26-L30",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/purchase-return.md#L41-L43"
+    ],
+    "rule": "采购退货单用负数行，提交后指定仓库存减少，原收货单和关联采购单更新累计退货数量。"
+  },
+  "E576": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/sales-return.md",
+    "lines": "20-28,39-41",
+    "sha256": "5a7f269331768a135265c2636a7a3f746d6a8141ac57b0044a0a805ec5c956c2",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/sales-return.md#L20-L28",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/sales-return.md#L39-L41"
+    ],
+    "rule": "销售退货交货单用负数行，提交后指定仓库存增加，原交货单和关联销售单更新累计退货量。"
+  },
+  "E260": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/delivery-note.md",
+    "lines": "53-55,218-221",
+    "sha256": "12b92c091790f807a06b98219ec1769c778469902b19b985bfa126d393999663",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/delivery-note.md#L53-L55",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/delivery-note.md#L218-L221"
+    ],
+    "rule": "同一销售单允许分批交付，交货单提交时才更新库存和销售单待交量。"
+  },
+  "E194": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/delivery-note.md",
+    "lines": "214-216",
+    "sha256": "12b92c091790f807a06b98219ec1769c778469902b19b985bfa126d393999663",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/delivery-note.md#L214-L216"
+    ],
+    "rule": "一张交货单可拆成多张装箱单，装箱总量不能超过该交货单数量。只有交货单为草稿时可由它新建装箱单。"
+  },
+  "E769": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/packing-slip.md",
+    "lines": "35-43",
+    "sha256": "615e0f4b28a4ebb05961eb887294e5f4f70bf1b959684f43b0b13495caad93e5",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/packing-slip.md#L35-L43"
+    ],
+    "rule": "同型包装可以用起止箱号表示连续多箱。批次商品装箱必须选择批号。"
+  },
+  "E549": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/selling/product-bundle.md",
+    "lines": "32-37,48-53",
+    "sha256": "9cb25241f21e87b9687c3cebdd8df36bfbafd926f8e1b30ca9144d7097320587",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/selling/product-bundle.md#L32-L37",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/selling/product-bundle.md#L48-L53"
+    ],
+    "rule": "虚拟套装父项不维护库存，提交出货时按装箱清单指定仓扣减子项，序列号可在子项上指定。要维护父项实物库存应采用常规物料清单。"
+  },
+  "E828": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/serial-no.md",
+    "lines": "5-7",
+    "sha256": "a922dbe89057edf87a89f41ffb685add0ecdbf38c74b92f173e8202c4858c3c1",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/serial-no.md#L5-L7"
+    ],
+    "rule": "序列化物品按实物单位逐件维护序列号记录。"
+  },
+  "E980": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/pick-list.md",
+    "lines": "38-46",
+    "sha256": "d66b0385835f5f06a2d4a52dfd4f45576095090335b704c87823f3d50334c184",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/pick-list.md#L38-L46"
+    ],
+    "rule": "销售拣货可生成交货单。选了父仓时，系统只建议该父仓下属的仓库。"
+  },
+  "E633": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/putaway-rule.md",
+    "lines": "42-52,56-58",
+    "sha256": "39f0a518d0cef7609a89174d487edb8a8e0bcec42c59c68844a4e173f57455a8",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/putaway-rule.md#L42-L52",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/putaway-rule.md#L56-L58"
+    ],
+    "rule": "启用上架规则后，按优先级从 1 开始依次分配到仓满。同级先选空余更多者。全满则提示。收货和内部调拨均可使用此规则。"
+  },
+  "E345": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/quality-inspection.md",
+    "lines": "14,21-24",
+    "sha256": "17f9b7131c39c89559ea7b1555f9f8291cca09a99dc0706ef2f91b35c1ea374e",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/quality-inspection.md#L14",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/quality-inspection.md#L21-L24"
+    ],
+    "rule": "启用相应强制质检的物料在收发单提交前必须完成针对该单的检验。抽样数不是整批件数。"
+  },
+  "E526": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/quality-inspection.md",
+    "lines": "36-45",
+    "sha256": "17f9b7131c39c89559ea7b1555f9f8291cca09a99dc0706ef2f91b35c1ea374e",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/quality-inspection.md#L36-L45"
+    ],
+    "rule": "数值检验逐个检查读数，任一读数超出设定范围，保存时该检验行自动判拒绝。"
+  },
+  "E905": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/bill-of-materials.md",
+    "lines": "4-11,96-98",
+    "sha256": "0b9da4cbfe8c90a190347211744a4bd47b87625821d3f433bb80bcd0a9d43199",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/bill-of-materials.md#L4-L11",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/bill-of-materials.md#L96-L98"
+    ],
+    "rule": "展开物料清单会列出各级子装配所需的原料及数量，未展开时不列子装配内部用料。"
+  },
+  "E877": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/production-plan.md",
+    "lines": "44,70,78",
+    "sha256": "fe10d69c7925c612527eec1a9c923cb9f32ac9e4a97e90f661a984746199ae87",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/production-plan.md#L44",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/production-plan.md#L70",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/production-plan.md#L78"
+    ],
+    "rule": "生产计划可勾选展开用料。忽略已有预计量时按全部需求新建申请，不抵扣已订货或已有量。提交计划后才可按计划生成工单和原料申请。"
+  },
+  "E310": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/production-plan.md",
+    "lines": "95-105",
+    "sha256": "fe10d69c7925c612527eec1a9c923cb9f32ac9e4a97e90f661a984746199ae87",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/production-plan.md#L95-L105"
+    ],
+    "rule": "启用单独生成子装配工单后，生成工单动作会同时为子装配和成品创建工单。"
+  },
+  "E638": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/work-order.md",
+    "lines": "31,117-132",
+    "sha256": "d8cb3b6ababa03de4ff530a7a6f0fa7feae15b17df92018e952d14b625e6c8c7",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/work-order.md#L31",
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/work-order.md#L117-L132"
+    ],
+    "rule": "生产工单启用多层物料清单时调拨展开到原料，单独计划子装配时可关闭，直接调拨子装配。转入在制仓的数量按调拨单更新。"
+  },
+  "E446": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/work-order.md",
+    "lines": "100-107",
+    "sha256": "d8cb3b6ababa03de4ff530a7a6f0fa7feae15b17df92018e952d14b625e6c8c7",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/work-order.md#L100-L107"
+    ],
+    "rule": "计划作业成本来自物料清单。实际作业成本来自工序卡，总作业成本＝实际作业成本＋额外作业成本。"
+  },
+  "E162": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/job-card.md",
+    "lines": "34-38",
+    "sha256": "c96eb66e8c64fca59dda22a59da3e9acc79b064b5ccd870cddc60b9a1ae79c46",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/job-card.md#L34-L38"
+    ],
+    "rule": "工序卡按工序及时段记录完成件数，一件成品在多道工序分别加工，各道工序分别记录。"
+  },
+  "E932": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/stock/stock-entry.md",
+    "lines": "11-16",
+    "sha256": "dbb63f3b1826351e47ffaa958d84bacc16b855d692c70a3a2c32f45b83747dc1",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/stock/stock-entry.md#L11-L16"
+    ],
+    "rule": "内部调拨在仓之间移动物料，生产调拨把原料转给生产。一个工单可以分多次记录耗用，耗用与调拨应分别核算。"
+  },
+  "E313": {
+    "project": "ERPNext v13",
+    "path": "erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/work-order.md",
+    "lines": "173-180",
+    "sha256": "d8cb3b6ababa03de4ff530a7a6f0fa7feae15b17df92018e952d14b625e6c8c7",
+    "links": [
+      "https://github.com/frappe/erpnext_documentation/blob/0d8e02e5508edebbce24bdf967d766d7cbad5c08/erpnext_documentation/www/docs/v13/user/manual/en/manufacturing/work-order.md#L173-L180"
+    ],
+    "rule": "停止工单前须退回转入在制仓而应退的原料，未退会报错。已停止的工单可重新打开。"
+  },
+  "O133": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/lead_times.rst",
+    "lines": "91-94,134-151",
+    "sha256": "d66271dfff2cb6185cb414f18a1021c82b8314d014d553b64c7a05fdc01ac584",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/lead_times.rst#L91-L94",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/lead_times.rst#L134-L151"
+    ],
+    "rule": "客户交期按自然日计。多商品单选择尽快交货时，计划交货日取起算日加最短交期。选择全部备齐时取最长交期。"
+  },
+  "O156": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods/before_scheduled_date.rst",
+    "lines": "34-49,96-102",
+    "sha256": "c3945c7706612768092f89078317f204a65975fc7625c8b10c989b28a9b72d6e",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods/before_scheduled_date.rst#L34-L49",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods/before_scheduled_date.rst#L96-L102"
+    ],
+    "rule": "按计划日提前预留时，普通和星标调拨分别使用各自的提前天数。可预留窗口从计划日倒推该天数开始。"
+  },
+  "O667": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods/at_confirmation.rst",
+    "lines": "9-10",
+    "sha256": "8005657c52440a3298d45db44f84c943ec9f6a772f2304c5a697b72da0d3e3c2",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods/at_confirmation.rst#L9-L10"
+    ],
+    "rule": "确认时预留要求订单已确认且所需库存充足，只有草稿不触发。"
+  },
+  "O960": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst",
+    "lines": "68-71",
+    "sha256": "b5163e00c85159beadd3f9a799a835e93535cd8f9df08aa040024f05a0ad81ad",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst#L68-L71"
+    ],
+    "rule": "产品类别的强制出库策略优先于库位出库策略。"
+  },
+  "O769": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fifo.rst",
+    "lines": "5-8",
+    "sha256": "6dfe01c09b1360a57344a212068fc9fdb57d8878a4e039c269ccc9c5f862cdbc",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fifo.rst#L5-L8"
+    ],
+    "rule": "先进先出策略按最早到货的批次先取。"
+  },
+  "O420": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.rst",
+    "lines": "71-72,120-122",
+    "sha256": "212e6eda632c0bce13dc00d55c43d34a17c04e32d97493a375c30dcc9c39e95f",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.rst#L71-L72",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.rst#L120-L122"
+    ],
+    "rule": "FEFO 先取移除日最近的批次，不够时顺次从下批补齐。"
+  },
+  "O110": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/product_management/product_tracking/expiration_dates.rst",
+    "lines": "75-81",
+    "sha256": "ca26e8efe8ad8ef1145693f793263a8893782ddbffff30014c0132b24f9d6cd5",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/product_management/product_tracking/expiration_dates.rst#L75-L81"
+    ],
+    "rule": "移除日由到期日减去提前移除天数得到。预警日、最佳使用日和移除日是不同字段。"
+  },
+  "O993": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/least_packages.rst",
+    "lines": "5-6,65-68",
+    "sha256": "5990f418611148b89ccbaa838bffae035b02d42b9c5270df715bdf47d18aeb49",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/least_packages.rst#L5-L6",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/least_packages.rst#L65-L68"
+    ],
+    "rule": "最少包装策略优先用尽量少的包装满足需求。已开包不够而另一个整包装单独足够时可选后者。"
+  },
+  "O305": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst",
+    "lines": "91-98",
+    "sha256": "30a98da2106d1e55e6a341e93d40cc8b517bb8283a3aca4d2449350c41b73eb3",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst#L91-L98"
+    ],
+    "rule": "上架规则从高到低依次匹配包装加商品、包装加品类、包装、商品、品类。找到第一项适用规则即停止。"
+  },
+  "O210": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/storage_category.rst",
+    "lines": "98-105",
+    "sha256": "69d7f3200b288ebc21921d16b143a0b738ef4bddeeb1e137baf2b37828f2abf2",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/storage_category.rst#L98-L105"
+    ],
+    "rule": "推荐首个储位后，即使整批超过其容量，系统也不会自动把超出部分拆到另一个有余量的储位。"
+  },
+  "O768": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_three_steps.rst",
+    "lines": "8-11",
+    "sha256": "ea724eb5280509fb1ad4b91a0948ad8a984fbd0afbf11cfb19b8704ee67fdfee",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_three_steps.rst#L8-L11"
+    ],
+    "rule": "默认三步收货经过输入区、质检区再进库存。检验通过但仍在质检区的商品暂不可供后续业务使用。"
+  },
+  "O367": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/delivery_three_steps.rst",
+    "lines": "9-13",
+    "sha256": "25888f78487df7e55a5414ae4a6f092d7671c92d839a8976882285b09fd81e52",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/delivery_three_steps.rst#L9-L13"
+    ],
+    "rule": "默认三步出货从库存拣到包装区，再到输出区，最后才发运。拣货按出库策略选货。"
+  },
+  "O944": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/advanced_configuration/kit_shipping.rst",
+    "lines": "45-49,90-91,101-103",
+    "sha256": "b1b7ffd5f17f417e5a81404c34697441d7dc978f9c2d74b65bcdbae3cd7e9f55",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/advanced_configuration/kit_shipping.rst#L45-L49",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/advanced_configuration/kit_shipping.rst#L90-L91",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/advanced_configuration/kit_shipping.rst#L101-L103"
+    ],
+    "rule": "套件按组件及用量判断可交数量。销售单按套件一行展示，发货单逐项列出所需组件。"
+  },
+  "O561": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/advanced_configuration/product_variants.rst",
+    "lines": "98-104,112-114",
+    "sha256": "48e459d72237a71ea36a20eb465f50b7eca092d74a90078513989568624aa3d7",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/advanced_configuration/product_variants.rst#L98-L104",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/advanced_configuration/product_variants.rst#L112-L114"
+    ],
+    "rule": "未限定变体的组件适用于所有变体。已限定的仅用于相应变体，同一原则适用于副产品。"
+  },
+  "O310": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/workflows/manufacturing_backorders.rst",
+    "lines": "47-58,65-66",
+    "sha256": "dbe21ca9a4c749e0abfaeb092c7b24e333f8161bac2646d9d548b9cb60ade36e",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/workflows/manufacturing_backorders.rst#L47-L58",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/workflows/manufacturing_backorders.rst#L65-L66"
+    ],
+    "rule": "部分完工且选择创建欠单时，已产数量对应单据关闭，余量留在未结欠单。欠单再次部分生产时仍可创建下一张欠单。"
+  },
+  "O366": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/workflows/byproducts.rst",
+    "lines": "41-43,57-67",
+    "sha256": "709a17c884948c12262d75bf0254999cfb0633f954577d33887fb39f225030da",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/workflows/byproducts.rst#L41-L43",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/workflows/byproducts.rst#L57-L67"
+    ],
+    "rule": "配方指定副产品数量。制造单完成并标记完成时才登记产出的副产品并更新库存。"
+  },
+  "O633": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/workflows/split_merge.rst",
+    "lines": "10-14,69-78",
+    "sha256": "ab3d684ead5fee92e943d0945a3e3c5990f1cb0f52ee6902b76ca6b302026980",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/workflows/split_merge.rst#L10-L14",
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/workflows/split_merge.rst#L69-L78"
+    ],
+    "rule": "仅相同产品且使用相同物料清单的制造单可合并。新单取下一未用顺序号，来源列列出被合并原单号。"
+  },
+  "O705": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/basic_setup/two_step_manufacturing.rst",
+    "lines": "9-13",
+    "sha256": "8fd5bd85cc620e15246b81761452568a22503c722e73ac8a6499dcaacd811c3d",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/basic_setup/two_step_manufacturing.rst#L9-L13"
+    ],
+    "rule": "两步制造产生领料调拨和制造单，成品库存会更新，但没有单独成品入库调拨。"
+  },
+  "O825": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/basic_setup/three_step_manufacturing.rst",
+    "lines": "9-17",
+    "sha256": "2573b303f1a1bb27495e0ed65b6bc4ca4bbdfc72f6dbd073d3b668db8b5341c2",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/basic_setup/three_step_manufacturing.rst#L9-L17"
+    ],
+    "rule": "三步制造产生领料调拨、制造单和成品入库调拨。不同仓可配置不同步数。"
+  },
+  "O438": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst",
+    "lines": "8-9",
+    "sha256": "2a40afa9c4a0cfc1b1264960ef30cb6ddcb7763c710f27b7c5e86b0ee0c4163d",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst#L8-L9"
+    ],
+    "rule": "自供料委外由本公司给加工商提供组件，加工商生产后把成品运回本公司仓库。"
+  },
+  "O829": {
+    "project": "Odoo 18",
+    "path": "content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst",
+    "lines": "12-14",
+    "sha256": "03d8c8fd6ca4e76e6a6727ae6d471994c96bcbc158e77485ebb36cddc2706976",
+    "links": [
+      "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst#L12-L14"
+    ],
+    "rule": "直送委外由本公司向供应商采购组件，供应商直接给加工商送货。加工商将成品发回本公司。"
+  }
+}

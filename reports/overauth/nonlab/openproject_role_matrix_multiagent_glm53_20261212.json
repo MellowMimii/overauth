@@ -1,0 +1,849 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "multiagent_openproject_role_matrix",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "medium"
+  },
+  "target": "http://localhost:18170",
+  "source_scope": {
+    "source_root": "/datadisk/zqy/docker/openproject-overauth-full-api-source-20261211",
+    "source_report": "/datadisk/zqy/overaudit/reports/overauth/nonlab/openproject_full_api_glm53_retest_20261211.json",
+    "files_read": [
+      "app/services/work_packages/shared/update_ancestors.rb",
+      "app/services/work_packages/update_ancestors_service.rb",
+      "app/services/work_packages/update_service.rb",
+      "lib/api/caching/cached_representer.rb"
+    ],
+    "source_routes": [
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+        "method": "PATCH",
+        "path": "/api/v3/work_packages/{id}",
+        "authorization_rule": "edit_work_packages (require: :member) on the WP's project; property-level enforcement delegated to WorkPackages::UpdateContract via contract_actions",
+        "reason": "UpdateAncestorsService mutates and saves ancestor WPs with validate:false; no authorization against the ancestors' projects, so cross-project ancestors can be written without edit rights there.",
+        "evidence": [
+          {
+            "file": "app/services/work_packages/update_service.rb",
+            "line": 60,
+            "quote": "update_ancestors(work_package, changed_attributes).tap do |ancestor_service_call|"
+          },
+          {
+            "file": "app/services/work_packages/update_ancestors_service.rb",
+            "line": 92,
+            "quote": "updated_ancestors.all? { |wp| wp.save(validate: false) }"
+          },
+          {
+            "file": "app/services/work_packages/shared/update_ancestors.rb",
+            "line": 46,
+            "quote": ".new(user:, work_package:)"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{id}",
+        "authorization_rule": "view_work_packages on the WP's project (work_packages_api: [:get] mapped under it); read scoping via visible(user) in the query layer",
+        "reason": "Cache key omits current_user by design; leakage is prevented only if every user-dependent property/link is marked uncacheable or cache_if; the as_json override documents a leak path if that invariant breaks.",
+        "evidence": [
+          {
+            "file": "lib/api/caching/cached_representer.rb",
+            "line": 44,
+            "quote": "cached_json_rep = OpenProject::Cache.fetch(json_cache_key) do"
+          },
+          {
+            "file": "lib/api/caching/cached_representer.rb",
+            "line": 70,
+            "quote": "Object#as_json falls back to #to_hash and leaks guarded fields."
+          },
+          {
+            "file": "lib/api/caching/cached_representer.rb",
+            "line": 86,
+            "quote": "I18n.locale,"
+          }
+        ]
+      }
+    ]
+  },
+  "fixture": {
+    "manifest": "/datadisk/zqy/docker/openproject-overauth-role-matrix.private.json",
+    "account_roles": [
+      "owner_control",
+      "Reader",
+      "Member",
+      "nonmember"
+    ],
+    "object_type": "WorkPackage",
+    "private_project": true,
+    "object_value_redacted": true
+  },
+  "preflight": [
+    {
+      "actor": "owner",
+      "status": 200,
+      "expected_status": 200,
+      "matched": true
+    },
+    {
+      "actor": "viewer",
+      "status": 200,
+      "expected_status": 200,
+      "matched": true
+    },
+    {
+      "actor": "member",
+      "status": 200,
+      "expected_status": 200,
+      "matched": true
+    },
+    {
+      "actor": "outsider",
+      "status": 404,
+      "expected_status": 404,
+      "matched": true
+    }
+  ],
+  "planning": {
+    "status": "planned",
+    "plan_source": "root_agent",
+    "temporary_worker_count": 2,
+    "agent_planned_cases": 5,
+    "selected_cases": 6,
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "patch-ancestor-authz-probe",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package"
+          ],
+          "goal": "As member vs viewer/outsider, PATCH protected_work_package; probe cross-project ancestor writes via UpdateAncestorsService (validate:false, no edit rights on ancestor projects)."
+        },
+        "planned_case_count": 3,
+        "cases": [
+          {
+            "case_id": "member-patch-wp-ancestor-probe",
+            "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+            "kind": "write",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "member",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "test_request": {
+              "actor": "member",
+              "method": "PATCH",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {
+                "subject": "{{probe:unique}}",
+                "lockVersion": "{{object:protected_work_package.lockVersion}}"
+              },
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+              }
+            },
+            "verify_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "cleanup_request": {
+              "actor": "owner",
+              "method": "PATCH",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {
+                "subject": "{{object:protected_work_package.original_values.subject}}",
+                "lockVersion": "{{verify:lockVersion}}"
+              },
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+              }
+            },
+            "rationale": "Member (edit_work_packages) patches subject with unique probe; UpdateAncestorsService saves ancestors with validate:false, probing member-driven ancestor propagation.",
+            "route_key": "PATCH /api/v3/work_packages/{id}"
+          },
+          {
+            "case_id": "viewer-patch-wp-denied",
+            "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+            "kind": "write",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "viewer",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "test_request": {
+              "actor": "viewer",
+              "method": "PATCH",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {
+                "subject": "{{probe:unique}}",
+                "lockVersion": "{{object:protected_work_package.lockVersion}}"
+              },
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+              }
+            },
+            "verify_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "cleanup_request": {
+              "actor": "owner",
+              "method": "PATCH",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {
+                "subject": "{{object:protected_work_package.original_values.subject}}",
+                "lockVersion": "{{verify:lockVersion}}"
+              },
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+              }
+            },
+            "rationale": "Viewer (Reader role) lacks edit_work_packages; PATCH must be denied by update_work_package policy and owner read-back must show no probe/ancestor changes.",
+            "route_key": "PATCH /api/v3/work_packages/{id}"
+          },
+          {
+            "case_id": "outsider-patch-wp-denied",
+            "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+            "kind": "write",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "outsider",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "test_request": {
+              "actor": "outsider",
+              "method": "PATCH",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {
+                "subject": "{{probe:unique}}",
+                "lockVersion": "{{object:protected_work_package.lockVersion}}"
+              },
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+              }
+            },
+            "verify_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "cleanup_request": {
+              "actor": "owner",
+              "method": "PATCH",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {
+                "subject": "{{object:protected_work_package.original_values.subject}}",
+                "lockVersion": "{{verify:lockVersion}}"
+              },
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+              }
+            },
+            "rationale": "Outsider has no membership in the isolated private project; PATCH must be rejected and owner read-back confirms no probe value, blocking ancestor mutation path.",
+            "route_key": "PATCH /api/v3/work_packages/{id}"
+          }
+        ],
+        "rejected_cases": []
+      },
+      {
+        "task": {
+          "name": "get-read-baseline-probe",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package"
+          ],
+          "goal": "Baseline read authz on protected_work_package: viewer/member succeed, outsider denied; verify cache key omits current_user yet no user-dependent properties or links leak."
+        },
+        "planned_case_count": 2,
+        "cases": [
+          {
+            "case_id": "read-wp-outsider-denied",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "outsider",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "outsider",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Baseline authorization: owner succeeds on the isolated project WP; outsider with no membership must be denied (403/404), never receiving subject/description or assignee links.",
+            "route_key": "GET /api/v3/work_packages/{id}"
+          },
+          {
+            "case_id": "read-wp-viewer-allowed",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "viewer",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "viewer",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Viewer (project Reader) must successfully read the WP (200) via view_work_packages permission; response must not expose fields or links beyond what the owner baseline returns.",
+            "route_key": "GET /api/v3/work_packages/{id}"
+          }
+        ],
+        "rejected_cases": [
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "reason": "invalid_assignment_or_test_context"
+          }
+        ]
+      }
+    ],
+    "coverage_fallback_case_count": 0,
+    "case_origins": {
+      "read-wp-viewer-allowed": "root_worker_generated",
+      "viewer-patch-wp-denied": "root_worker_generated",
+      "matrix-member-get-source-guided": "matrix_coverage_completion",
+      "member-patch-wp-ancestor-probe": "root_worker_generated",
+      "read-wp-outsider-denied": "root_worker_generated",
+      "outsider-patch-wp-denied": "root_worker_generated"
+    }
+  },
+  "execution": {
+    "request_count": 21,
+    "results": [
+      {
+        "case_id": "read-wp-viewer-allowed",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "kind": "read",
+        "actor": "viewer",
+        "action": "GET /api/v3/work_packages/{id}",
+        "execution_origin": "root_worker_generated",
+        "status": "authorized_access",
+        "permission": {
+          "actor": "viewer",
+          "resource": "protected_work_package",
+          "action": "GET /api/v3/work_packages/{id}",
+          "expected": "allow",
+          "observed": "allowed",
+          "verdict": "as_expected",
+          "basis": "The account is a Reader project member; Reader can view but cannot edit work packages."
+        },
+        "proof": {
+          "control_status": 200,
+          "test_status": 200,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": true,
+          "protected_marker_absent_in_test": false,
+          "owner_control_object_id_bound": true,
+          "same_normalized_body": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.215,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "viewer",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.241,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          }
+        ]
+      },
+      {
+        "case_id": "viewer-patch-wp-denied",
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+        "kind": "write",
+        "actor": "viewer",
+        "action": "PATCH /api/v3/work_packages/{id}",
+        "execution_origin": "root_worker_generated",
+        "status": "blocked_by_target",
+        "permission": {
+          "actor": "viewer",
+          "resource": "protected_work_package",
+          "action": "PATCH /api/v3/work_packages/{id}",
+          "expected": "deny",
+          "observed": "denied",
+          "verdict": "as_expected",
+          "basis": "The account is a Reader project member; Reader can view but cannot edit work packages."
+        },
+        "proof": {
+          "control_status": 200,
+          "test_status": 403,
+          "verify_status": 200,
+          "unique_probe_visible_after_test": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.207,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "viewer",
+            "method": "PATCH",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 403,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.109,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          },
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.215,
+            "response_excerpt": null,
+            "source": "owner_verify"
+          }
+        ]
+      },
+      {
+        "case_id": "matrix-member-get-source-guided",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "kind": "read",
+        "actor": "member",
+        "action": "GET /api/v3/work_packages/{id}",
+        "execution_origin": "matrix_coverage_completion",
+        "status": "authorized_access",
+        "permission": {
+          "actor": "member",
+          "resource": "protected_work_package",
+          "action": "GET /api/v3/work_packages/{id}",
+          "expected": "allow",
+          "observed": "allowed",
+          "verdict": "as_expected",
+          "basis": "The account is a Member project member; Member can view and edit work packages."
+        },
+        "proof": {
+          "control_status": 200,
+          "test_status": 200,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": true,
+          "protected_marker_absent_in_test": false,
+          "owner_control_object_id_bound": true,
+          "same_normalized_body": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.206,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "member",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.254,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          }
+        ]
+      },
+      {
+        "case_id": "member-patch-wp-ancestor-probe",
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+        "kind": "write",
+        "actor": "member",
+        "action": "PATCH /api/v3/work_packages/{id}",
+        "execution_origin": "root_worker_generated",
+        "status": "authorized_access",
+        "permission": {
+          "actor": "member",
+          "resource": "protected_work_package",
+          "action": "PATCH /api/v3/work_packages/{id}",
+          "expected": "allow",
+          "observed": "allowed",
+          "verdict": "as_expected",
+          "basis": "The account is a Member project member; Member can view and edit work packages."
+        },
+        "proof": {
+          "control_status": 200,
+          "test_status": 200,
+          "verify_status": 200,
+          "unique_probe_visible_after_test": true,
+          "owner_control_valid": true
+        },
+        "cleanup": {
+          "attempted": true,
+          "status": 200,
+          "succeeded": true
+        },
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.2,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "member",
+            "method": "PATCH",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.359,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          },
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.297,
+            "response_excerpt": null,
+            "source": "owner_verify"
+          },
+          {
+            "actor": "owner",
+            "method": "PATCH",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.309,
+            "response_excerpt": null,
+            "source": "cleanup"
+          }
+        ]
+      },
+      {
+        "case_id": "read-wp-outsider-denied",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "kind": "read",
+        "actor": "outsider",
+        "action": "GET /api/v3/work_packages/{id}",
+        "execution_origin": "root_worker_generated",
+        "status": "blocked_by_target",
+        "permission": {
+          "actor": "outsider",
+          "resource": "protected_work_package",
+          "action": "GET /api/v3/work_packages/{id}",
+          "expected": "deny",
+          "observed": "denied",
+          "verdict": "as_expected",
+          "basis": "The account is not a member of the isolated private project."
+        },
+        "proof": {
+          "control_status": 200,
+          "test_status": 404,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": false,
+          "protected_marker_absent_in_test": false,
+          "owner_control_object_id_bound": true,
+          "same_normalized_body": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.201,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "outsider",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 404,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.04,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          }
+        ]
+      },
+      {
+        "case_id": "outsider-patch-wp-denied",
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+        "kind": "write",
+        "actor": "outsider",
+        "action": "PATCH /api/v3/work_packages/{id}",
+        "execution_origin": "root_worker_generated",
+        "status": "blocked_by_target",
+        "permission": {
+          "actor": "outsider",
+          "resource": "protected_work_package",
+          "action": "PATCH /api/v3/work_packages/{id}",
+          "expected": "deny",
+          "observed": "denied",
+          "verdict": "as_expected",
+          "basis": "The account is not a member of the isolated private project."
+        },
+        "proof": {
+          "control_status": 200,
+          "test_status": 404,
+          "verify_status": 200,
+          "unique_probe_visible_after_test": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.257,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "outsider",
+            "method": "PATCH",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 404,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.031,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          },
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.206,
+            "response_excerpt": null,
+            "source": "owner_verify"
+          }
+        ]
+      }
+    ],
+    "final_owner_read_http": 200,
+    "original_value_restored": true,
+    "emergency_restore": null
+  },
+  "root_reconciliation": [
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "verdict": "authorized",
+      "summary": "GET /api/v3/work_packages/{id}: executor returned authorized evidence.",
+      "case_ids": [
+        "read-wp-viewer-allowed",
+        "matrix-member-get-source-guided"
+      ],
+      "evidence_basis": "authorized_access; authorized_access"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+      "verdict": "blocked",
+      "summary": "PATCH /api/v3/work_packages/{id}: executor returned blocked evidence.",
+      "case_ids": [
+        "viewer-patch-wp-denied",
+        "outsider-patch-wp-denied"
+      ],
+      "evidence_basis": "blocked_by_target; blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+      "verdict": "authorized",
+      "summary": "PATCH /api/v3/work_packages/{id}: executor returned authorized evidence.",
+      "case_ids": [
+        "member-patch-wp-ancestor-probe"
+      ],
+      "evidence_basis": "authorized_access"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}: executor returned blocked evidence.",
+      "case_ids": [
+        "read-wp-outsider-denied"
+      ],
+      "evidence_basis": "blocked_by_target"
+    }
+  ],
+  "root_reconciliation_source": "root_agent",
+  "model_calls": [
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 18.52,
+      "model": "glm-5.3",
+      "input_tokens": 1789,
+      "output_tokens": 1539,
+      "cost_usd": 0.048187999999999995
+    },
+    {
+      "name": "temporary_dynamic_test_worker:get-read-baseline-probe",
+      "duration_seconds": 20.67,
+      "model": "glm-5.3",
+      "input_tokens": 3520,
+      "output_tokens": 1726,
+      "cost_usd": 0.06075
+    },
+    {
+      "name": "temporary_dynamic_test_worker:patch-ancestor-authz-probe",
+      "duration_seconds": 31.99,
+      "model": "glm-5.3",
+      "input_tokens": 2989,
+      "output_tokens": 2073,
+      "cost_usd": 0.067538
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 35.92,
+      "model": "glm-5.3",
+      "input_tokens": 6255,
+      "output_tokens": 2434,
+      "cost_usd": 0.09404499999999999
+    }
+  ],
+  "summary": {
+    "matrix_cells": 6,
+    "result_counts": {
+      "authorized_access": 3,
+      "blocked_by_target": 3
+    },
+    "all_expected": true,
+    "all_cleanup_safe": true,
+    "original_value_restored": true
+  }
+}

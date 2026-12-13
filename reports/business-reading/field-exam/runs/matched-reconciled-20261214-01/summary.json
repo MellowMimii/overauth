@@ -1,0 +1,321 @@
+{
+  "per_set": {
+    "matched-draft-20261213-01-r1": {
+      "v2_correct": 43,
+      "v1_correct": 43,
+      "draft_correct": 38,
+      "v2_answered": 48,
+      "v2_reference_match": 9,
+      "paired": {
+        "both_right": [
+          43,
+          [
+            "E01B1",
+            "E02B1",
+            "E02B2",
+            "E02B3",
+            "E03B1",
+            "E03B2",
+            "E03B3",
+            "E04B1",
+            "E04B2",
+            "E04B3",
+            "E05B1",
+            "E05B2"
+          ]
+        ],
+        "v1_only": [
+          0,
+          []
+        ],
+        "v2_only": [
+          0,
+          []
+        ],
+        "both_wrong": [
+          5,
+          [
+            "E01B2",
+            "E01B3",
+            "E06B2",
+            "E06B3",
+            "E07B2"
+          ]
+        ]
+      },
+      "v2_wrong_ids": [
+        "E01B2",
+        "E01B3",
+        "E06B2",
+        "E06B3",
+        "E07B2"
+      ]
+    },
+    "matched-draft-20261213-01-r2": {
+      "v2_correct": 45,
+      "v1_correct": 23,
+      "draft_correct": 38,
+      "v2_answered": 48,
+      "v2_reference_match": 10,
+      "paired": {
+        "both_right": [
+          23,
+          [
+            "T01B1",
+            "T01B2",
+            "T01B3",
+            "T02B1",
+            "T02B2",
+            "T02B3",
+            "T03B1",
+            "T03B3",
+            "T04B1",
+            "T04B2",
+            "T04B3",
+            "T05B1"
+          ]
+        ],
+        "v1_only": [
+          0,
+          []
+        ],
+        "v2_only": [
+          22,
+          [
+            "E01B1",
+            "E02B1",
+            "E02B2",
+            "E02B3",
+            "E03B1",
+            "E03B2",
+            "E03B3",
+            "E04B1",
+            "E04B2",
+            "E04B3",
+            "E05B1",
+            "E05B2"
+          ]
+        ],
+        "both_wrong": [
+          3,
+          [
+            "E01B2",
+            "E01B3",
+            "E07B2"
+          ]
+        ]
+      },
+      "v2_wrong_ids": [
+        "E01B2",
+        "E01B3",
+        "E07B2"
+      ]
+    },
+    "matched-draft-20261213-01-r3": {
+      "v2_correct": 45,
+      "v1_correct": 43,
+      "draft_correct": 38,
+      "v2_answered": 48,
+      "v2_reference_match": 8,
+      "paired": {
+        "both_right": [
+          43,
+          [
+            "E01B1",
+            "E02B1",
+            "E02B2",
+            "E02B3",
+            "E03B1",
+            "E03B2",
+            "E03B3",
+            "E04B1",
+            "E04B2",
+            "E04B3",
+            "E05B1",
+            "E05B2"
+          ]
+        ],
+        "v1_only": [
+          0,
+          []
+        ],
+        "v2_only": [
+          2,
+          [
+            "E06B2",
+            "E06B3"
+          ]
+        ],
+        "both_wrong": [
+          3,
+          [
+            "E01B2",
+            "E01B3",
+            "E07B2"
+          ]
+        ]
+      },
+      "v2_wrong_ids": [
+        "E01B2",
+        "E01B3",
+        "E07B2"
+      ]
+    },
+    "matched-draft-20261213-02-r1": {
+      "v2_correct": 46,
+      "v1_correct": 42,
+      "draft_correct": 38,
+      "v2_answered": 48,
+      "v2_reference_match": 8,
+      "paired": {
+        "both_right": [
+          42,
+          [
+            "E01B1",
+            "E02B1",
+            "E02B2",
+            "E02B3",
+            "E03B1",
+            "E03B2",
+            "E03B3",
+            "E04B1",
+            "E04B2",
+            "E04B3",
+            "E05B1",
+            "E05B2"
+          ]
+        ],
+        "v1_only": [
+          0,
+          []
+        ],
+        "v2_only": [
+          4,
+          [
+            "E06B2",
+            "E06B3",
+            "T03B2",
+            "T03B3"
+          ]
+        ],
+        "both_wrong": [
+          2,
+          [
+            "E01B2",
+            "E01B3"
+          ]
+        ]
+      },
+      "v2_wrong_ids": [
+        "E01B2",
+        "E01B3"
+      ]
+    },
+    "matched-draft-20261213-02-r2": {
+      "v2_correct": 45,
+      "v1_correct": 44,
+      "draft_correct": 38,
+      "v2_answered": 48,
+      "v2_reference_match": 6,
+      "paired": {
+        "both_right": [
+          44,
+          [
+            "E01B1",
+            "E02B1",
+            "E02B2",
+            "E02B3",
+            "E03B1",
+            "E03B2",
+            "E03B3",
+            "E04B1",
+            "E04B2",
+            "E04B3",
+            "E05B1",
+            "E05B2"
+          ]
+        ],
+        "v1_only": [
+          0,
+          []
+        ],
+        "v2_only": [
+          1,
+          [
+            "E06B2"
+          ]
+        ],
+        "both_wrong": [
+          3,
+          [
+            "E01B2",
+            "E01B3",
+            "E07B2"
+          ]
+        ]
+      },
+      "v2_wrong_ids": [
+        "E01B2",
+        "E01B3",
+        "E07B2"
+      ]
+    },
+    "matched-draft-20261213-02-r3": {
+      "v2_correct": 45,
+      "v1_correct": 45,
+      "draft_correct": 38,
+      "v2_answered": 48,
+      "v2_reference_match": 10,
+      "paired": {
+        "both_right": [
+          45,
+          [
+            "E01B1",
+            "E01B2",
+            "E01B3",
+            "E02B1",
+            "E02B2",
+            "E02B3",
+            "E03B1",
+            "E03B2",
+            "E03B3",
+            "E04B1",
+            "E04B2",
+            "E04B3"
+          ]
+        ],
+        "v1_only": [
+          0,
+          []
+        ],
+        "v2_only": [
+          0,
+          []
+        ],
+        "both_wrong": [
+          3,
+          [
+            "E07B2",
+            "T01B1",
+            "T01B3"
+          ]
+        ]
+      },
+      "v2_wrong_ids": [
+        "E07B2",
+        "T01B1",
+        "T01B3"
+      ]
+    }
+  },
+  "totals": {
+    "sets": 6,
+    "v2_mean": 44.83,
+    "v1_mean": 40.0,
+    "draft_mean": 38.0,
+    "v2_fixed_from_draft_total": 41,
+    "v1_fixed_from_draft_total": 12,
+    "v2_vs_v1_gained_total": 29,
+    "v2_vs_v1_lost_total": 0
+  }
+}

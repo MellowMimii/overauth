@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "E01",
+        "E07"
+      ],
+      "focus": "滚动预计量与物料申请：泵体采购的预计量核算、可承诺上限与预留合计（E01），以及两级装配下螺钉散件直调、计划申请与未转单预计量（E07）。",
+      "name": "采购与预计量核算组"
+    },
+    {
+      "case_ids": [
+        "E02",
+        "E03"
+      ],
+      "focus": "检验入库与仓间流转：抽样超限拒收判定、原始记录可推性与主仓账面（E02），以及收货分仓上架、二次内部调拨与丙仓结存（E03）。",
+      "name": "检验入库与调拨组"
+    },
+    {
+      "case_ids": [
+        "E04",
+        "E05"
+      ],
+      "focus": "出库交付链路：草稿装箱、分批交货余量与最少箱数（E04），以及套装拣货、序列号逐件对应与东区剩余（E05）。",
+      "name": "交付拣货与序列号组"
+    },
+    {
+      "case_ids": [
+        "E06",
+        "E08"
+      ],
+      "focus": "退货与生产成本：同仓两类退货的件数核算与差值（E06），以及工单作业成本、返料停止条件与工序卡对应关系（E08）。",
+      "name": "退货与工单成本组"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r3_plan_E",
+      "attempt": 1,
+      "request_chars": 2456,
+      "budget_cap_usd": 1.683673,
+      "returncode": 0,
+      "stdout_chars": 2694,
+      "stderr_chars": 74,
+      "input_tokens": 1423,
+      "output_tokens": 300,
+      "cache_read_input_tokens": 256,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.014743,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 6.3
+    }
+  ],
+  "request_sha256": "e37177000006875d2e08dedc293e0f50ddc49c6ac45db41fcdce62772d463b45",
+  "plan_source": "root_agent"
+}

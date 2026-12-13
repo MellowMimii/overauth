@@ -1,0 +1,153 @@
+{
+  "id": "CQ3",
+  "model": "glm-5.3",
+  "effort": "low",
+  "qa_system_hash": "c1ef85ed08ef508c588f6050b368a04d9ee59e6a854c485040e977905a9d6df3",
+  "qa": {
+    "status": "completed",
+    "duration_seconds": 17.17,
+    "attempt": 1,
+    "input_sha256": "c7d4645ddcf6af1fb334e0701133941d24e5382e33d7bb1b1ce32e2442c9f753",
+    "prompt_sha256": "7cf34751e00d6bf239e245b78ff666fe40216c2072acf0b8d5bdc3ca154319be",
+    "input_tokens": 97,
+    "output_tokens": 1671,
+    "cost_usd": 0.046484,
+    "answers": [
+      {
+        "id": "P01",
+        "answer": "材料未说明层级总计/预估工时在父子间的聚合规则。材料仅提及父工单若有子项默认转为自动排期，未给出工时总计计算方法。",
+        "evidence_refs": [
+          "concept_016 D75"
+        ]
+      },
+      {
+        "id": "P02",
+        "answer": "该状态被排除后，不计入层级总计（totals in hierarchy）的计算；这是管理员按状态进行的设置（“Exclude from calculation of totals in hierarchy”）。",
+        "evidence_refs": [
+          "rule_002",
+          "concept_013"
+        ]
+      },
+      {
+        "id": "P03",
+        "answer": "材料未说明层级完成度按 Work 加权或缺失 Work 时的处理规则。",
+        "evidence_refs": [
+          "concept_015"
+        ]
+      },
+      {
+        "id": "P04",
+        "answer": "按状态报告进度时，% Complete 由状态映射值决定，Remaining work 是自动计算的字段、不能手动编辑；填写 Work 不改变此规则。",
+        "evidence_refs": [
+          "concept_012 P131",
+          "concept_005 P52"
+        ]
+      },
+      {
+        "id": "P05",
+        "answer": "材料未说明三个字段均空时仅填 % Complete 的推导规则；材料仅给出 Work-based 模式由 Work 和 Remaining work 推导进度的总体描述。",
+        "evidence_refs": [
+          "concept_005 P52"
+        ]
+      },
+      {
+        "id": "P06",
+        "answer": "材料未说明层级完成度简单平均的计算及叶子项 % Complete 为空时的处理规则。",
+        "evidence_refs": []
+      },
+      {
+        "id": "D01",
+        "answer": "没有前置也没有子项的工单不能切换到自动排期模式（自动模式要求存在前置或子项）；手动模式始终可用，为默认模式。",
+        "evidence_refs": [
+          "rule_030 G63",
+          "concept_031 D114",
+          "concept_033 D97"
+        ]
+      },
+      {
+        "id": "D02",
+        "answer": "手动排期模式下可自由设定日期，follows/前置关系和父子关系在排期上被忽略，父/后继日期不会因前置工单移动而调整。",
+        "evidence_refs": [
+          "rule_009 D104",
+          "concept_033 D97"
+        ]
+      },
+      {
+        "id": "D03",
+        "answer": "有子项的工单默认为自动排期模式，其日期由子项派生（自动模式日期从前置或子项派生），且自动模式下不能手动输入开始日期，日期由选择器自动计算。",
+        "evidence_refs": [
+          "concept_016 D75",
+          "concept_031 D114",
+          "rule_026 G47"
+        ]
+      },
+      {
+        "id": "D04",
+        "answer": "不能只设置一个日期加工期：另一个日期会被自动推导；仅有一个日期和已设工期的状态是不允许的。",
+        "evidence_refs": [
+          "rule_029 D245"
+        ]
+      },
+      {
+        "id": "D05",
+        "answer": "开启“仅工作日”后，工单不能在非工作日开始或结束，非工作日不可点击，也不计入工期计算。",
+        "evidence_refs": [
+          "rule_028 D211"
+        ]
+      },
+      {
+        "id": "D06",
+        "answer": "材料未说明工单未设置起止日期时的行为规则。",
+        "evidence_refs": []
+      },
+      {
+        "id": "M01",
+        "answer": "草稿状态下可进行内部准备：自由编辑议程并调整参会人而不发送通知或邀请；草稿中不可使用演示模式。",
+        "evidence_refs": [
+          "concept_032 O109",
+          "concept_003 O111",
+          "rule_020 O510"
+        ]
+      },
+      {
+        "id": "M02",
+        "answer": "退出草稿（打开会议）后会议状态变为 Open，且无法再回到草稿模式；离开草稿是不可逆的（模板仍可编辑，更改是否可见取决于邮件通知状态）。",
+        "evidence_refs": [
+          "concept_019 O128",
+          "rule_004 O126",
+          "rule_015 R94"
+        ]
+      },
+      {
+        "id": "M03",
+        "answer": "复制已关闭的会议时，新会议的状态会自动设为 open。",
+        "evidence_refs": [
+          "rule_016 O573"
+        ]
+      },
+      {
+        "id": "M04",
+        "answer": "对系列模板的修改不影响过去的或已打开的会议；已被打开的会议不再受模板变更影响，且打开后模板变更对其不再生效。",
+        "evidence_refs": [
+          "rule_022 R105",
+          "rule_008 R137"
+        ]
+      },
+      {
+        "id": "M05",
+        "answer": "材料未说明复制议程项到下一次会议时是否携带会议结论；材料仅说明存在将议程项复制/移动到系列中下一次会议的选项。",
+        "evidence_refs": [
+          "concept_018 R157"
+        ]
+      },
+      {
+        "id": "M06",
+        "answer": "可以把该议程项移动到系列中的下一次会议（提供“移动到下一次会议”选项）；材料未说明移动时是否携带会议结论。",
+        "evidence_refs": [
+          "concept_018 R157",
+          "rule_006 R190"
+        ]
+      }
+    ]
+  }
+}

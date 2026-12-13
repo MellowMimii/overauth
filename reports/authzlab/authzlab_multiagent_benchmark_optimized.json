@@ -1,0 +1,1444 @@
+{
+  "model": "llama3.1:8b",
+  "mode": "multi_agent",
+  "lab_count": 5,
+  "results": [
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "idor-fundamentals-numeric-user",
+      "source_module": "server/labs/beginner/idorFundamentals.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "BOLA_IDOR",
+        "summary": "The candidate is a BOLA IDOR (Insecure Direct Object Reference) vulnerability. The policy scope is set to 'resource_owner', which means the application expects the boundary of the resource owner. However, the worker receipts show that the caller can access the resource data without any comparison or blocking mechanism in place.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 96,
+            "quote": "res.json"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          }
+        ],
+        "confidence": 0.8,
+        "model_verdict": "candidate",
+        "model_category": "BOLA_IDOR",
+        "agent_verdict": "candidate",
+        "agent_category": "BOLA_IDOR",
+        "agent_evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 96,
+            "quote": "res.json"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          }
+        ],
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "BOLA_IDOR",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "candidate_origin": "root_agent",
+        "agent_output": {
+          "verdict": "candidate",
+          "category": "BOLA_IDOR",
+          "summary": "The candidate is a BOLA IDOR (Insecure Direct Object Reference) vulnerability. The policy scope is set to 'resource_owner', which means the application expects the boundary of the resource owner. However, the worker receipts show that the caller can access the resource data without any comparison or blocking mechanism in place.",
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 96,
+              "quote": "res.json"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 39,
+              "quote": "if (!wasViolated(check)) return { solved: false };"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "deny_branch",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/beginner/idorFundamentals.ts",
+                "line": 21,
+                "quote": "createReadIdorLab"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 96,
+                "quote": "res.json"
+              }
+            ],
+            "open_questions": [
+              "What is the purpose of `existsOnly()` function?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "deny_branch",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "wasViolated"
+              },
+              {
+                "step": "authorization",
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "authzResult.allow"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              },
+              {
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "return authzResult.allow(\"\");"
+              }
+            ],
+            "open_questions": [
+              "How does the caller use the result of completeIfBoundaryViolated?"
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1351,
+          "output_tokens": 111,
+          "duration_ms": 3403
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1048,
+          "output_tokens": 247,
+          "duration_ms": 6374
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1032,
+          "output_tokens": 289,
+          "duration_ms": 7168
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 621,
+          "output_tokens": 201,
+          "duration_ms": 4640
+        }
+      ],
+      "wall_seconds": 21.63
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "orders-transactions-view-order",
+      "source_module": "server/labs/beginner/ordersTransactions.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "BOLA_IDOR",
+        "summary": "The candidate is a BOLA IDOR policy that enforces tenant isolation and resource ownership. It does not mark the candidate if worker facts show an effective deny path.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 70,
+            "quote": "return res.status(400).json({ error: `${paramName} must be a positive integer` });"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 78,
+            "quote": "if (!row) return res.status(404).json({ error: \"Not found\" });"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          }
+        ],
+        "confidence": 0.8,
+        "model_verdict": "candidate",
+        "model_category": "BOLA_IDOR",
+        "agent_verdict": "candidate",
+        "agent_category": "BOLA_IDOR",
+        "agent_evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 70,
+            "quote": "return res.status(400).json({ error: `${paramName} must be a positive integer` });"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 78,
+            "quote": "if (!row) return res.status(404).json({ error: \"Not found\" });"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          }
+        ],
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "BOLA_IDOR",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "candidate_origin": "root_agent",
+        "agent_output": {
+          "verdict": "candidate",
+          "category": "BOLA_IDOR",
+          "summary": "The candidate is a BOLA IDOR policy that enforces tenant isolation and resource ownership. It does not mark the candidate if worker facts show an effective deny path.",
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 70,
+              "quote": "return res.status(400).json({ error: `${paramName} must be a positive integer` });"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 78,
+              "quote": "if (!row) return res.status(404).json({ error: \"Not found\" });"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 39,
+              "quote": "if (!wasViolated(check)) return { solved: false };"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "discarded",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/beginner/ordersTransactions.ts",
+                "line": 13,
+                "quote": "createReadIdorLab"
+              },
+              {
+                "step": "authorization",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 61,
+                "quote": "req.currentUser!"
+              },
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 62,
+                "quote": "req.params[paramName]"
+              },
+              {
+                "step": "authorization",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 69,
+                "quote": "Number.isInteger(n) || n <= 0"
+              },
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "config.fetchRow(id)"
+              },
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 97,
+                "quote": "config.toResponse(row)"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 70,
+                "quote": "return res.status(400).json({ error: `${paramName} must be a positive integer` });"
+              },
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 78,
+                "quote": "if (!row) return res.status(404).json({ error: \"Not found\" });"
+              }
+            ],
+            "open_questions": [
+              "What is the purpose of `existsOnly()` function?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "deny_branch",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "wasViolated"
+              },
+              {
+                "step": "authorization",
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "authzResult.allow"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              },
+              {
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "return authzResult.allow(\"\");"
+              }
+            ],
+            "open_questions": [
+              "How does the caller use the result of completeIfBoundaryViolated?"
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1354,
+          "output_tokens": 121,
+          "duration_ms": 3673
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1053,
+          "output_tokens": 440,
+          "duration_ms": 9958
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1032,
+          "output_tokens": 289,
+          "duration_ms": 7308
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 871,
+          "output_tokens": 240,
+          "duration_ms": 5657
+        }
+      ],
+      "wall_seconds": 26.64
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-order",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The authenticated HTTP interface is isolated to the tenant scope. The endpoint flow and authorization effect tasks were completed successfully, but there are open questions regarding the purpose of `existsOnly()` function and how the caller uses the result of completeIfBoundaryViolated.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 84,
+            "quote": "config.boundary === \"owner\""
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 87,
+            "quote": "currentUser.id"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          }
+        ],
+        "confidence": 0.8,
+        "model_verdict": "candidate",
+        "model_category": "tenant_isolation",
+        "agent_verdict": "candidate",
+        "agent_category": "tenant_isolation",
+        "agent_evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 84,
+            "quote": "config.boundary === \"owner\""
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 87,
+            "quote": "currentUser.id"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          }
+        ],
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "candidate_origin": "root_agent",
+        "agent_output": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The authenticated HTTP interface is isolated to the tenant scope. The endpoint flow and authorization effect tasks were completed successfully, but there are open questions regarding the purpose of `existsOnly()` function and how the caller uses the result of completeIfBoundaryViolated.",
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 84,
+              "quote": "config.boundary === \"owner\""
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 87,
+              "quote": "currentUser.id"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 39,
+              "quote": "if (!wasViolated(check)) return { solved: false };"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "deny_branch",
+            "principal_resource_check": "compares_caller_to_resource",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/advanced/multiTenantAuthz.ts",
+                "line": 107,
+                "quote": "createReadIdorLab"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 84,
+                "quote": "config.boundary === \"owner\""
+              },
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 87,
+                "quote": "currentUser.id"
+              }
+            ],
+            "open_questions": [
+              "What is the purpose of `existsOnly()` function?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "deny_branch",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "wasViolated"
+              },
+              {
+                "step": "authorization",
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "authzResult.allow"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              },
+              {
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "return authzResult.allow(\"\");"
+              }
+            ],
+            "open_questions": [
+              "How does the caller use the result of completeIfBoundaryViolated?"
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1345,
+          "output_tokens": 121,
+          "duration_ms": 3599
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1043,
+          "output_tokens": 220,
+          "duration_ms": 6041
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1032,
+          "output_tokens": 289,
+          "duration_ms": 7212
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 657,
+          "output_tokens": 222,
+          "duration_ms": 5134
+        }
+      ],
+      "wall_seconds": 22.03
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-profile",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The tenant isolation policy is in effect. The resource data flows to the caller, and there are no executable deny branches before response.",
+        "evidence": [
+          {
+            "file": "server/labs/advanced/multiTenantAuthz.ts",
+            "line": 94,
+            "quote": "const user = getUserById(userId);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          }
+        ],
+        "confidence": 0.9,
+        "model_verdict": "candidate",
+        "model_category": "tenant_isolation",
+        "agent_verdict": "candidate",
+        "agent_category": "tenant_isolation",
+        "agent_evidence": [
+          {
+            "file": "server/labs/advanced/multiTenantAuthz.ts",
+            "line": 94,
+            "quote": "const user = getUserById(userId);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          }
+        ],
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "candidate_origin": "root_agent",
+        "agent_output": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The tenant isolation policy is in effect. The resource data flows to the caller, and there are no executable deny branches before response.",
+          "evidence": [
+            {
+              "file": "server/labs/advanced/multiTenantAuthz.ts",
+              "line": 94,
+              "quote": "const user = getUserById(userId);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "discarded",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/advanced/multiTenantAuthz.ts",
+                "line": 94,
+                "quote": "const user = getUserById(userId);"
+              },
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "const row = config.fetchRow(id);"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/advanced/multiTenantAuthz.ts",
+                "line": 94,
+                "quote": "const user = getUserById(userId);"
+              },
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "const row = config.fetchRow(id);"
+              }
+            ],
+            "open_questions": [
+              "How does the `completeIfBoundaryViolated` function handle different boundary types?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "deny_branch",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "wasViolated"
+              },
+              {
+                "step": "authorization",
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "authzResult.allow"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              },
+              {
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "return authzResult.allow(\"\");"
+              }
+            ],
+            "open_questions": [
+              "How does the caller use the result of completeIfBoundaryViolated?"
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1425,
+          "output_tokens": 110,
+          "duration_ms": 3488
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1123,
+          "output_tokens": 233,
+          "duration_ms": 6375
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1032,
+          "output_tokens": 289,
+          "duration_ms": 7189
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 707,
+          "output_tokens": 138,
+          "duration_ms": 3544
+        }
+      ],
+      "wall_seconds": 20.64
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-invoice",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The endpoint is authenticated and uses tenant isolation. The policy scope is set to 'tenant'. The receipts show that the caller has access to the resource data, but there are some open questions regarding the purpose of `existsOnly()` function and how the caller uses the result of completeIfBoundaryViolated.",
+        "evidence": [
+          {
+            "file": "server/labs/advanced/multiTenantAuthz.ts",
+            "line": 140,
+            "quote": "getInvoiceById(id)"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "config.fetchRow(id)"
+          },
+          {
+            "file": "server/labs/advanced/multiTenantAuthz.ts",
+            "line": 144,
+            "quote": "{ invoice, orgId: order.organizationId }"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          }
+        ],
+        "confidence": 0.8,
+        "model_verdict": "candidate",
+        "model_category": "tenant_isolation",
+        "agent_verdict": "candidate",
+        "agent_category": "tenant_isolation",
+        "agent_evidence": [
+          {
+            "file": "server/labs/advanced/multiTenantAuthz.ts",
+            "line": 140,
+            "quote": "getInvoiceById(id)"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "config.fetchRow(id)"
+          },
+          {
+            "file": "server/labs/advanced/multiTenantAuthz.ts",
+            "line": 144,
+            "quote": "{ invoice, orgId: order.organizationId }"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          }
+        ],
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "candidate_origin": "root_agent",
+        "agent_output": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The endpoint is authenticated and uses tenant isolation. The policy scope is set to 'tenant'. The receipts show that the caller has access to the resource data, but there are some open questions regarding the purpose of `existsOnly()` function and how the caller uses the result of completeIfBoundaryViolated.",
+          "evidence": [
+            {
+              "file": "server/labs/advanced/multiTenantAuthz.ts",
+              "line": 140,
+              "quote": "getInvoiceById(id)"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "config.fetchRow(id)"
+            },
+            {
+              "file": "server/labs/advanced/multiTenantAuthz.ts",
+              "line": 144,
+              "quote": "{ invoice, orgId: order.organizationId }"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 39,
+              "quote": "if (!wasViolated(check)) return { solved: false };"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "deny_branch",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/advanced/multiTenantAuthz.ts",
+                "line": 140,
+                "quote": "getInvoiceById(id)"
+              },
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "config.fetchRow(id)"
+              },
+              {
+                "step": "lookup",
+                "file": "server/labs/advanced/multiTenantAuthz.ts",
+                "line": 144,
+                "quote": "{ invoice, orgId: order.organizationId }"
+              }
+            ],
+            "evidence": [],
+            "open_questions": [
+              "What is the purpose of `existsOnly()` function?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "pre_response_gate": "no_gate_found",
+            "authorization_result_use": "deny_branch",
+            "principal_resource_check": "not_found",
+            "resource_data_flow": "returned_to_caller",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "wasViolated"
+              },
+              {
+                "step": "authorization",
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "authzResult.allow"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              },
+              {
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "return authzResult.allow(\"\");"
+              }
+            ],
+            "open_questions": [
+              "How does the caller use the result of completeIfBoundaryViolated?"
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1425,
+          "output_tokens": 110,
+          "duration_ms": 3466
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1123,
+          "output_tokens": 974,
+          "duration_ms": 20609
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1032,
+          "output_tokens": 289,
+          "duration_ms": 7308
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 671,
+          "output_tokens": 267,
+          "duration_ms": 5927
+        }
+      ],
+      "wall_seconds": 37.35
+    }
+  ]
+}

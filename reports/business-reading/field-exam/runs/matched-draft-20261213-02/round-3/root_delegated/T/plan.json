@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T07"
+      ],
+      "focus": "席位配额与折扣/早鸟票核算：折扣名额、可售档位、剩余总配额、分时段早场票数与散客票收入",
+      "name": "配额核算组"
+    },
+    {
+      "case_ids": [
+        "T03",
+        "T06"
+      ],
+      "focus": "套票/组合与资源冲突核算：双日套与三日套争用席位、重叠工作坊组合可行性",
+      "name": "组合冲突组"
+    },
+    {
+      "case_ids": [
+        "T04",
+        "T08"
+      ],
+      "focus": "礼品卡与优惠券核算：折后订单金额、现金补差、优惠券完整减免次数与卡余额流水",
+      "name": "支付结算组"
+    },
+    {
+      "case_ids": [
+        "T05"
+      ],
+      "focus": "场次可售状态与排班资源核对：可售场次、资源未齐场次数量、票面金额合计",
+      "name": "排班状态组"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r3_plan_T",
+      "attempt": 1,
+      "request_chars": 2454,
+      "budget_cap_usd": 2.0,
+      "returncode": 0,
+      "stdout_chars": 2476,
+      "stderr_chars": 74,
+      "input_tokens": 653,
+      "output_tokens": 278,
+      "cache_read_input_tokens": 1024,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.010727,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 4.29
+    }
+  ],
+  "request_sha256": "dcc00f6246c8ea42721e5c2904fb8310e9dcf3a054d3d05962db278837c7455d",
+  "plan_source": "root_agent"
+}

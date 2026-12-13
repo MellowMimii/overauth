@@ -1,0 +1,812 @@
+{
+  "A_raw_documents/run_1/P01": {
+    "digest": "fd974eb7b48cf34ab488875fb3dbfd4b3123635275743c65856a5527bedfc7ca",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/P02": {
+    "digest": "1df58e2fc883811049b7c7a86daa2f584e58f733a333ae2cfbf65d5234a029f4",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/P03": {
+    "digest": "5a39dd46220216f4282fd3ed3d160c5912545ddb0a7f88529120b315139a7cec",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/P04": {
+    "digest": "73d5dcf456daf4b5f17fa89638895c80b108f7f59467e07cc9119c561372b9a2",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/P05": {
+    "digest": "9171d7199028b64f43b97102e8ce0fac35c3ce0de936dd42826b78f73cf9b9e1",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/P06": {
+    "digest": "612edfb2fc20128e9473339060ac448aa8d550bef65f25ab8adc40fa1e3d0d5c",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/D01": {
+    "digest": "e6ef46053fc9587f2a7a6429c59b3f97c7a8dd85a81814c4b5fa676cf2d8572f",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/D02": {
+    "digest": "7650c78ff0664cee11a0c2526ee865b6060673c6f3df3c148b10d702844c1980",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/D03": {
+    "digest": "e47431bdd78e7a9112d7ae1057491eb6b93c1f89baf93fa90c418a17ef255456",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/D04": {
+    "digest": "effed78a9f31cd18cadf507dc2f8750801d745ac72f35774f5330ff4a8b14955",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/D05": {
+    "digest": "d22f508a0f9ad99f9b05d4203346a7d884f5f7af077f9404f45fc09557e23d79",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/D06": {
+    "digest": "4880263ac2914c6e8b46f35f547fbff8576401987b739ccc7078ec06e79a43e3",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/M01": {
+    "digest": "7295345a016c54e70b8506cf40f7f5a6cc67385111452be3fd64a9611efae0df",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/M02": {
+    "digest": "7443838947c7e8846269d3ed92af8abb65dcaa8a43a586377f1ecbc5ce2586e4",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/M03": {
+    "digest": "1a97014116aec4da8469be336623be01cc4c5dcf5aaaa43d6a1b01d3d987f1df",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/M04": {
+    "digest": "f67e72d6b96abbef6a8e5792e662802986b50fe33db764ab016dc7022840192a",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/M05": {
+    "digest": "dc601dd31216907646fd64f9a895b3085575e7924314a844ac37a8672b61af0c",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_1/M06": {
+    "digest": "6bc77b510b04535f93e51f6ada04ee71ece2f8893016f9a898ec481173cb518f",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/P01": {
+    "digest": "7799b8d36c8063b76f298c481ad9e646094b4988421b6f89740b6db00f5958f8",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/P02": {
+    "digest": "b8a26970a6f64ab5200a2ca54ef05f3602e4e2426c0710e81f8dc74e548c2192",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/P03": {
+    "digest": "a0521e475ce8dd7ff08e963220aa11ed2c96c3f6a299df73ad1b9934634c70bf",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/P04": {
+    "digest": "25f5b1ed2ed6c76dbd2c8789a6ad177f186b69d3b8094c227054ce132668a5a9",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/P05": {
+    "digest": "f092d42243f540b93797e3b3b93d9bf0abd98d5d378fe8118135c8d62c825bb4",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/P06": {
+    "digest": "9f2075655e941cd33296c855753b3a89297bbcee9c2347d416ab7f860c6c76d5",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/D01": {
+    "digest": "74a3d25a8a555907c880096ff0c081240b74417d56eb8087d09b9545d96eecf7",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/D02": {
+    "digest": "cc1132eff700312acb126a02b53626b7dbe947c632c833c08d2f2d2bc68f79ae",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/D03": {
+    "digest": "3758670e05f31b42da85eb69a0497ea1729c9f4d03d3c45191766c13f074fc19",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/D04": {
+    "digest": "c7c683d23da166b0ee4d78da96244f2e894fc78a117264b8b83e99a3fd41925c",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/D05": {
+    "digest": "22fbc8470e9cb4585acf334168356f39ab89bff9e02ce1fd5ff1d417d772f1a8",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/D06": {
+    "digest": "8549a7cc51030b907e89370bc5aa787396005a22bf04fa590f6a77029811f15d",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/M01": {
+    "digest": "a97888f11ee8447c94eab7b1db5a6adfa2f1af0d89b23004cc8a8b4624e62777",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/M02": {
+    "digest": "7eb2b493fe854430ee50d6d3d9ec1998a3ca6348f476348acd8d2180e6dffbb8",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/M03": {
+    "digest": "7fd7063157dee9a77d1bfc4a449ae9d00e582c82d1531dbd62bf73f96a93121d",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/M04": {
+    "digest": "70cc4793c4850c3fdc5e8a257d889dcb276106047cc04e350ef2fba85b07deca",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/M05": {
+    "digest": "1e9170697aa342bb564d62f7bd03e6a144d48f64555a6698fd7116ac8152c097",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_2/M06": {
+    "digest": "d7b9b66d52db15b1da3ff39552f11fc3286c109a86d182adba4fc7eb9474f765",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/P01": {
+    "digest": "0fbe4afd81499f66fb37ff3a3c42a42514365e332bfb9d1276ba4ca3f5e09cd2",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/P02": {
+    "digest": "03912131ae65c79928de28dac4e845f9b4072d7d8e7459274be0efdce9eabbf6",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/P03": {
+    "digest": "0b16bc8ed33901116be0dd162491b25e88a8115ff2332c65bf5a63ee4573c78f",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/P04": {
+    "digest": "68909949e776f1ab3ee9a2be59b14c24ae740794b9aea840182efa8b3c49ed30",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/P05": {
+    "digest": "854027a2136d4d725cf890747e1348359f5f16de2b1bd478c4a6109019a452ad",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/P06": {
+    "digest": "5e22ea6ed2fafe55652c2a2592365b4b9d915333f0995440addfa6d9ef6a733a",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/D01": {
+    "digest": "a98e807fc7428e578617bf2f1358f0c23a972f13e6f9d8f853c7aad7cb5077bb",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/D02": {
+    "digest": "8baf766a061155e4a3189c5aab186225772ecebf692e5f42a724b8135eda2589",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/D03": {
+    "digest": "a5bd212275be7a31ec87efd16f3a38a27c70c91602c03a01c11e8c4cdc2d1639",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/D04": {
+    "digest": "254f228100762cd683c75457523546367d19156405d9f00c022ed793faaa3b73",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/D05": {
+    "digest": "497845b73a941360d5d37b6b1f0dc33864cf59ed51dccd64d63b06dee260025e",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/D06": {
+    "digest": "fab73186eb14e5e498096e99f7760ed08bb5a60462783e5703d647c6dd62c121",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/M01": {
+    "digest": "a68641e1abd989dcd1fb682f2cc56425bb096da382741213f2b4f0a9b2bdfa52",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/M02": {
+    "digest": "888424e943938b690a9a6184939f0ca15bf5b92dd96239112b77255e84d1c962",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/M03": {
+    "digest": "eea950593c3f97f37c5ddd43d1a5a336e46e56f4a7c5c5f7828f3e117eb19576",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/M04": {
+    "digest": "2d3f8290de21e4d2a7a352741d036ae23dfd56361ceedd93b900dd05c8d6a6e0",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/M05": {
+    "digest": "6262bd2d2baf64d86c3a915f6206813c53419201039d20ded66ed9802b12067e",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "A_raw_documents/run_3/M06": {
+    "digest": "db7d63262ae0f39cc9183b680603bb4f1b4afcec11f6e94ab021b374162fe9d7",
+    "grade": "完整",
+    "reason": "回答直接覆盖场景预期，并给出对应手册行号。"
+  },
+  "B_first_run_business_model/run_1/P01": {
+    "digest": "bf82d9ede5bd1500557480836dd5ec701242a1d87dd9b781809d7ebf121d59b8",
+    "grade": "遗漏",
+    "reason": "业务模型没有明确写出父项与子项 Work 的层级合计。"
+  },
+  "B_first_run_business_model/run_1/P02": {
+    "digest": "e4c1b72bdf9350c1ffcd12317117e366d882f1b88d21cb0ea54590d155322994",
+    "grade": "部分",
+    "reason": "知道状态可从层级总计排除，但没有说出 Work、Remaining work、% Complete 三项。"
+  },
+  "B_first_run_business_model/run_1/P03": {
+    "digest": "1cd33ad0a5fd2bd50feed8d383b2e1276d4368e18525e7e31aae6ea7b2c78489",
+    "grade": "遗漏",
+    "reason": "业务模型未记录缺失 Work 在加权完成度中的处理。"
+  },
+  "B_first_run_business_model/run_1/P04": {
+    "digest": "f032554ac57faa3f834c142e32f9750f8a7395d68e4c52fa4b6a65ca248691b2",
+    "grade": "部分",
+    "reason": "提到状态对应完成度和 Remaining work 只读，未明确二者的计算关系。"
+  },
+  "B_first_run_business_model/run_1/P05": {
+    "digest": "b61cce5f5131ee60aeb9cd9646d99f6f10cd1d3850ee1337e8e03c08ef5e687d",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录三个字段原本为空时只填完成百分比的后果。"
+  },
+  "B_first_run_business_model/run_1/P06": {
+    "digest": "60fc11345a644c336206e3cf76fa2cbed4b2c7dcf9a41a7996ad9217ef8d48bf",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录简单平均下空完成度叶子项的处理。"
+  },
+  "B_first_run_business_model/run_1/D01": {
+    "digest": "573d2b67165fc29b11803a086f9f787ac9a3c0050c8bf1beb34ae96de09c2c3c",
+    "grade": "部分",
+    "reason": "两次只说默认手动排期，未明确没有前置或子项时不能启用自动排期。第三次明确了前置或子项这一要求。"
+  },
+  "B_first_run_business_model/run_1/D02": {
+    "digest": "4ae9325611ef43bfc5ae8240449039e009a84d9136e320052440c4ee84891997",
+    "grade": "遗漏",
+    "reason": "首轮业务模型未保留手动排期日期不随关系变更的规则。"
+  },
+  "B_first_run_business_model/run_1/D03": {
+    "digest": "26598958dd5047814afb01fffa3c8604d6049716f0580aac58fc7b12743a4510",
+    "grade": "部分",
+    "reason": "知道日期从子项推导，未说最早开始和最晚结束。"
+  },
+  "B_first_run_business_model/run_1/D04": {
+    "digest": "d3194162bce04c13c198447c625568120352ec5be6271e0d31f85e253f180f83",
+    "grade": "完整",
+    "reason": "正确表达一个日期和工期会推导另一个日期。"
+  },
+  "B_first_run_business_model/run_1/D05": {
+    "digest": "38b0050ddeeec15d6776edd565c0bc58d8003f7c0ebae5e45a0610f0e464f789",
+    "grade": "完整",
+    "reason": "正确表达非工作日不计入工期。"
+  },
+  "B_first_run_business_model/run_1/D06": {
+    "digest": "a098cc68105d6500b38737fc08cec11e7aeb4090b6d4830b9388db865e9ad869",
+    "grade": "完整",
+    "reason": "两次答出工期可单独存在，一次未答出。"
+  },
+  "B_first_run_business_model/run_1/M01": {
+    "digest": "784ef25e9239319717dc21bd2272c9f721b13afdcd1b314c23a9a6fda659c68d",
+    "grade": "部分",
+    "reason": "只覆盖草稿中调整参与人不会通知，没有完整覆盖邮件通知和邀请规则。"
+  },
+  "B_first_run_business_model/run_1/M02": {
+    "digest": "1edea912ed79c7d46c2af4041618ae6d9ae199221282561c06f72ad2b084c6cc",
+    "grade": "完整",
+    "reason": "正确表达退出草稿后不能返回。"
+  },
+  "B_first_run_business_model/run_1/M03": {
+    "digest": "4b059530f06930ab03a86210d221eccc17802ca87718ca21271cce851649c717",
+    "grade": "完整",
+    "reason": "正确表达关闭会议的副本默认打开。"
+  },
+  "B_first_run_business_model/run_1/M04": {
+    "digest": "e7ab32448fa627946a96a65235dff66943f3611050fd609cd80f02a2f1bfbb13",
+    "grade": "完整",
+    "reason": "正确表达模板更改不影响已打开的场次。"
+  },
+  "B_first_run_business_model/run_1/M05": {
+    "digest": "038156db7415e03b941342ad2a99dbc263e791cf3ce7641de2ebbc1b37c66f2f",
+    "grade": "完整",
+    "reason": "正确表达复制议题时不复制结论。"
+  },
+  "B_first_run_business_model/run_1/M06": {
+    "digest": "d1d9e5050aae59b82dd0307d6aafb739e72266c0c8f072dac1f3f9ab2eb04e67",
+    "grade": "完整",
+    "reason": "正确表达移动议题时结论随议题移动。"
+  },
+  "B_first_run_business_model/run_2/P01": {
+    "digest": "c442063c4edf8a2e59fe3d79c7f3c22a4ae9bb0fe61a1d1d386dee19cfabe48f",
+    "grade": "遗漏",
+    "reason": "业务模型没有明确写出父项与子项 Work 的层级合计。"
+  },
+  "B_first_run_business_model/run_2/P02": {
+    "digest": "4459429f0504cd870cc41debda94d27926718889fe310e5255c7b2bb84ef8370",
+    "grade": "部分",
+    "reason": "知道状态可从层级总计排除，但没有说出 Work、Remaining work、% Complete 三项。"
+  },
+  "B_first_run_business_model/run_2/P03": {
+    "digest": "3c67dfb6bdce021f414ec90f617b1b49ea0df54d7bb8884efe4b2b61c7ec9528",
+    "grade": "遗漏",
+    "reason": "业务模型未记录缺失 Work 在加权完成度中的处理。"
+  },
+  "B_first_run_business_model/run_2/P04": {
+    "digest": "33c48d16fde3c27f59ff25e758ea824cb01ee59ff70ab149bca6ec9d02a054b6",
+    "grade": "部分",
+    "reason": "提到状态对应完成度和 Remaining work 只读，未明确二者的计算关系。"
+  },
+  "B_first_run_business_model/run_2/P05": {
+    "digest": "ba39e461753f2172af987b7c4ce1578d3aeef756a43b6ef6d3fa0a588996507c",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录三个字段原本为空时只填完成百分比的后果。"
+  },
+  "B_first_run_business_model/run_2/P06": {
+    "digest": "b732f59514b6b26c45118b11bae3980dfc0feb586c11c20d98ce86f3fb753865",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录简单平均下空完成度叶子项的处理。"
+  },
+  "B_first_run_business_model/run_2/D01": {
+    "digest": "15400664197d8cde8efa00b37c509d5fd310e995a7ac9b38d10c9d07cd488893",
+    "grade": "部分",
+    "reason": "两次只说默认手动排期，未明确没有前置或子项时不能启用自动排期。第三次明确了前置或子项这一要求。"
+  },
+  "B_first_run_business_model/run_2/D02": {
+    "digest": "e9b007957db4f4d23056e1e880a297a779a70c444137f1253357ec928086e492",
+    "grade": "遗漏",
+    "reason": "首轮业务模型未保留手动排期日期不随关系变更的规则。"
+  },
+  "B_first_run_business_model/run_2/D03": {
+    "digest": "ae04a800b77f043f6d5d48b66bc7c48c84c36d3eb35bf9f6150c6b4ecb71d088",
+    "grade": "部分",
+    "reason": "知道日期从子项推导，未说最早开始和最晚结束。"
+  },
+  "B_first_run_business_model/run_2/D04": {
+    "digest": "ae30766265630304f37fb74cb7b0310397a3fe95bdcfb67f573cc2cedb7aa7b9",
+    "grade": "完整",
+    "reason": "正确表达一个日期和工期会推导另一个日期。"
+  },
+  "B_first_run_business_model/run_2/D05": {
+    "digest": "40829efc4d335141c9b2cfe7043a2f5b7a657fa742b47cdfbfcb63c857c8816d",
+    "grade": "完整",
+    "reason": "正确表达非工作日不计入工期。"
+  },
+  "B_first_run_business_model/run_2/D06": {
+    "digest": "ddfa94f614e8d7eee1581b2ea51d8d85dc89d2af220c323f5ea0c10d1db51edf",
+    "grade": "遗漏",
+    "reason": "两次答出工期可单独存在，一次未答出。"
+  },
+  "B_first_run_business_model/run_2/M01": {
+    "digest": "730f3e22089803964c7d9157bbb0c223c8a1adb126170325760f5df095acc47a",
+    "grade": "部分",
+    "reason": "只覆盖草稿中调整参与人不会通知，没有完整覆盖邮件通知和邀请规则。"
+  },
+  "B_first_run_business_model/run_2/M02": {
+    "digest": "7f15f855925cca533024eb317a4bdbb74bd8e9eb8ccc6407ece1ccf0add19d2d",
+    "grade": "完整",
+    "reason": "正确表达退出草稿后不能返回。"
+  },
+  "B_first_run_business_model/run_2/M03": {
+    "digest": "8d31f89cafa6123fbcceeb7f5d64d37032bf728861fb51f1b3468d86f00fcb04",
+    "grade": "完整",
+    "reason": "正确表达关闭会议的副本默认打开。"
+  },
+  "B_first_run_business_model/run_2/M04": {
+    "digest": "0fddd0ce31a145147a6b7b9a2462e3686282be11311f46075ddaa0f2077303b1",
+    "grade": "完整",
+    "reason": "正确表达模板更改不影响已打开的场次。"
+  },
+  "B_first_run_business_model/run_2/M05": {
+    "digest": "9994e4de7eb4aabed8f0db4fbd0ba7498111c46e0408a8fd6f992177572002df",
+    "grade": "完整",
+    "reason": "正确表达复制议题时不复制结论。"
+  },
+  "B_first_run_business_model/run_2/M06": {
+    "digest": "96a63ba1adb551a042c6f6e3047bfb3df646192fdaaa0754816ff1db13b9c935",
+    "grade": "完整",
+    "reason": "正确表达移动议题时结论随议题移动。"
+  },
+  "B_first_run_business_model/run_3/P01": {
+    "digest": "b1cfeddb90fc0e633c56502ec367000e85cbf4de2a0ba209e0c74689b6396bd0",
+    "grade": "遗漏",
+    "reason": "业务模型没有明确写出父项与子项 Work 的层级合计。"
+  },
+  "B_first_run_business_model/run_3/P02": {
+    "digest": "134f2c902b4d2d1a216a32ca68a5d6320072425e6163da0ef99ed67199c9471d",
+    "grade": "部分",
+    "reason": "知道状态可从层级总计排除，但没有说出 Work、Remaining work、% Complete 三项。"
+  },
+  "B_first_run_business_model/run_3/P03": {
+    "digest": "83765c1f8ebf4612d961fe6dd2c40ab80db0dd9c38315c6fed1311ecf3190b26",
+    "grade": "遗漏",
+    "reason": "业务模型未记录缺失 Work 在加权完成度中的处理。"
+  },
+  "B_first_run_business_model/run_3/P04": {
+    "digest": "6fd7be218bf1a90ca117366461c1dead8126877bdca56f51f7d92f5bfcc24d92",
+    "grade": "部分",
+    "reason": "提到状态对应完成度和 Remaining work 只读，未明确二者的计算关系。"
+  },
+  "B_first_run_business_model/run_3/P05": {
+    "digest": "9dbd9a3ed97d2a44ed1fa2fb4890b9e32b31d60578b74bd6ea998483e76244bc",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录三个字段原本为空时只填完成百分比的后果。"
+  },
+  "B_first_run_business_model/run_3/P06": {
+    "digest": "0df70a257d0f72f3e1a9526e1ff8a6060d9fd6c6c1ceed78b90ec6f1f48d2c17",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录简单平均下空完成度叶子项的处理。"
+  },
+  "B_first_run_business_model/run_3/D01": {
+    "digest": "69266f7e80ddf9a399b28f99089cbddb2147464ca0a719bdf273ffa703ed38c6",
+    "grade": "完整",
+    "reason": "两次只说默认手动排期，未明确没有前置或子项时不能启用自动排期。第三次明确了前置或子项这一要求。"
+  },
+  "B_first_run_business_model/run_3/D02": {
+    "digest": "585bc714c8743a45de0e90260d08d73c271c93c46bcb0483a2d6ee66c4d84547",
+    "grade": "遗漏",
+    "reason": "首轮业务模型未保留手动排期日期不随关系变更的规则。"
+  },
+  "B_first_run_business_model/run_3/D03": {
+    "digest": "b625fa8f05fa39cf1d14bfa23b4fc677b7383e3a30ad2c7f15790d71cd6fc610",
+    "grade": "部分",
+    "reason": "知道日期从子项推导，未说最早开始和最晚结束。"
+  },
+  "B_first_run_business_model/run_3/D04": {
+    "digest": "8ef776e49f194c19656a26ee12d4f54dd7c04e2012b8f70bfc31572b61829a63",
+    "grade": "完整",
+    "reason": "正确表达一个日期和工期会推导另一个日期。"
+  },
+  "B_first_run_business_model/run_3/D05": {
+    "digest": "8e3ab641a06fe9697909921b64b07db76ebdcb662796c1b8ad4d901f4963369f",
+    "grade": "完整",
+    "reason": "正确表达非工作日不计入工期。"
+  },
+  "B_first_run_business_model/run_3/D06": {
+    "digest": "45efde5dfa1ea2e4c50a2c482cfe2e7cad06da36dfa26a22a674470e5913f120",
+    "grade": "完整",
+    "reason": "两次答出工期可单独存在，一次未答出。"
+  },
+  "B_first_run_business_model/run_3/M01": {
+    "digest": "327884c628dfec6761d4de057fe06c53d07064f60c1bc5e1a1bf1bd0d4492dc1",
+    "grade": "部分",
+    "reason": "只覆盖草稿中调整参与人不会通知，没有完整覆盖邮件通知和邀请规则。"
+  },
+  "B_first_run_business_model/run_3/M02": {
+    "digest": "05960f54333af8be833d6f3300783dc8147c6d464e20450bb078a1ea4051ac50",
+    "grade": "完整",
+    "reason": "正确表达退出草稿后不能返回。"
+  },
+  "B_first_run_business_model/run_3/M03": {
+    "digest": "790ac0709e9e4b4c9dba0bfc607e4dc7507a19dfca066f3184514280b751987b",
+    "grade": "完整",
+    "reason": "正确表达关闭会议的副本默认打开。"
+  },
+  "B_first_run_business_model/run_3/M04": {
+    "digest": "75e11a58f3004138585089dcc955319879a54a59c922506a7de9dcf823c9719d",
+    "grade": "完整",
+    "reason": "正确表达模板更改不影响已打开的场次。"
+  },
+  "B_first_run_business_model/run_3/M05": {
+    "digest": "1046010c2071b119d192e26ce35435a84b88472030737357ab8c099ee5ff8a8c",
+    "grade": "完整",
+    "reason": "正确表达复制议题时不复制结论。"
+  },
+  "B_first_run_business_model/run_3/M06": {
+    "digest": "57c5882cadeebdf89bd5d6c494264d5165eef106f7a3c143237c4e107785e5bf",
+    "grade": "完整",
+    "reason": "正确表达移动议题时结论随议题移动。"
+  },
+  "C_root_planned_business_model/run_1/P01": {
+    "digest": "06047398f197dcb3e018c843bbb6349f149eb0e9767dc3c2acf583b062c1f202",
+    "grade": "遗漏",
+    "reason": "主控分工业务模型没有明确写出父项与子项 Work 的层级合计。"
+  },
+  "C_root_planned_business_model/run_1/P02": {
+    "digest": "59b3213e0ddaa62046e58520ce03d109b8fe5aa381d70b4fc047be65279760bb",
+    "grade": "部分",
+    "reason": "知道被勾选排除的状态不进入层级总计，未说出三个指标。"
+  },
+  "C_root_planned_business_model/run_1/P03": {
+    "digest": "d1a6a26b381b6f80db6138a7cd08f0fa0daf8f1898a8e1bf53441028b2e0599c",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录缺失 Work 在加权完成度中的处理。"
+  },
+  "C_root_planned_business_model/run_1/P04": {
+    "digest": "0d72229c915e007e4aa749bd90c16c1ca81918cc829e81a071aa25c37121d3d1",
+    "grade": "部分",
+    "reason": "提到状态对应完成度和 Remaining work 自动计算，未明确 Work 与状态完成度之间的公式关系。"
+  },
+  "C_root_planned_business_model/run_1/P05": {
+    "digest": "eed90322936b7d9cdbdc559f13dac3a521cfde9b013efabef6b8740aa29617b5",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录三个字段原本为空时只填完成百分比的后果。"
+  },
+  "C_root_planned_business_model/run_1/P06": {
+    "digest": "394bc40e66329a3eaf889d508bfc08cc7852eb98ae94a26ec668956e417e2187",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录简单平均下空完成度叶子项的处理。"
+  },
+  "C_root_planned_business_model/run_1/D01": {
+    "digest": "9a15a791f7a84cabfb810816257bdd973bb4d921a592717fd877ff3b379fcb67",
+    "grade": "完整",
+    "reason": "正确表达没有前置或子项时不能切换到自动排期。"
+  },
+  "C_root_planned_business_model/run_1/D02": {
+    "digest": "dd20396871ab85aea1099ff2b1405e7498e813777d9b923ef30a079d60f56b70",
+    "grade": "完整",
+    "reason": "正确表达手动排期忽略依赖关系，前置工单移动不改当前工单日期。"
+  },
+  "C_root_planned_business_model/run_1/D03": {
+    "digest": "e28b90c969b3ad61c645d951be5c88e5afeb170cad22f36f846aed21f06cefc7",
+    "grade": "部分",
+    "reason": "知道父项日期从子项推导，未说最早开始和最晚结束。"
+  },
+  "C_root_planned_business_model/run_1/D04": {
+    "digest": "c96e205bb5fac9f2366b30fa5bcdd3666a863984cc8eb68a850049655675931d",
+    "grade": "完整",
+    "reason": "正确表达给定一端日期和工期时另一端会推导。"
+  },
+  "C_root_planned_business_model/run_1/D05": {
+    "digest": "c642933f1a56d2e8fed4ae9b3c903b789774fabadbd414f653af17a9d7f48007",
+    "grade": "完整",
+    "reason": "正确表达非工作日不计入工期。"
+  },
+  "C_root_planned_business_model/run_1/D06": {
+    "digest": "15005ec90257a4936383e3c7e2e0580015d7b16a484f5e1213b327f3375a21f4",
+    "grade": "遗漏",
+    "reason": "业务模型没有保留没有日期时可单独设工期的规则。"
+  },
+  "C_root_planned_business_model/run_1/M01": {
+    "digest": "550c2d0a45a806cd25386d4329a11e4aec85595e91c614efb91f5dfd4d4339e9",
+    "grade": "完整",
+    "reason": "正确表达草稿期调整议程和参与者不发通知或邀请。"
+  },
+  "C_root_planned_business_model/run_1/M02": {
+    "digest": "7d1fe4c66ccf3e9ff4f05b797f47ebf0cde2a63fb42c6ad2984927b8fdd0c530",
+    "grade": "完整",
+    "reason": "正确表达退出草稿后不能返回。"
+  },
+  "C_root_planned_business_model/run_1/M03": {
+    "digest": "722d372a768199fea1fc909aa772f30b7e677e5162ccc728af8ced655099e3b4",
+    "grade": "完整",
+    "reason": "正确表达副本默认打开。附带的“可更改副本状态”没有得到所引材料支持，单独记录为额外无依据陈述。"
+  },
+  "C_root_planned_business_model/run_1/M04": {
+    "digest": "b7d4cc46df4afc12a4d6585fb9c1f645dba77670fefda85692dc09d89ea31ee5",
+    "grade": "完整",
+    "reason": "正确表达模板变化不影响已打开的会议。"
+  },
+  "C_root_planned_business_model/run_1/M05": {
+    "digest": "255a669ee833aa8629627bf12964962847681f32bbf0e794a60e3555afa23bdb",
+    "grade": "遗漏",
+    "reason": "业务模型提到可复制议题，未说明会议结论是否随复制。"
+  },
+  "C_root_planned_business_model/run_1/M06": {
+    "digest": "1997ab030c2f366888229d5115ebf69d8eb903bb0afaa97e4eda10388f447a4e",
+    "grade": "遗漏",
+    "reason": "业务模型提到可移动议题，未说明会议结论是否随移动。"
+  },
+  "C_root_planned_business_model/run_2/P01": {
+    "digest": "b12060eec4aa6f45ccad060842a3f80ed2d07428937272a05ec54bacd91d7ec6",
+    "grade": "遗漏",
+    "reason": "主控分工业务模型没有明确写出父项与子项 Work 的层级合计。"
+  },
+  "C_root_planned_business_model/run_2/P02": {
+    "digest": "3966434fc1f29415fc528c8aa02802242a071e61a3f8074627c9c09dbf5dda0f",
+    "grade": "部分",
+    "reason": "知道被勾选排除的状态不进入层级总计，未说出三个指标。"
+  },
+  "C_root_planned_business_model/run_2/P03": {
+    "digest": "3d73830205e9f20e92e4338158aa62a520776dc7afb9b05a6d52c8ec456d9abe",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录缺失 Work 在加权完成度中的处理。"
+  },
+  "C_root_planned_business_model/run_2/P04": {
+    "digest": "138c90adee4f916eca9d4794ed74f94d7c333d1fa99b7a929a1ebe3ab918a111",
+    "grade": "部分",
+    "reason": "提到状态对应完成度和 Remaining work 自动计算，未明确 Work 与状态完成度之间的公式关系。"
+  },
+  "C_root_planned_business_model/run_2/P05": {
+    "digest": "624486f21c1d658c31cedd980d76838460e7737ffa21b5bd493d5deea5c77e8e",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录三个字段原本为空时只填完成百分比的后果。"
+  },
+  "C_root_planned_business_model/run_2/P06": {
+    "digest": "ce08c41cc36752f47fbffff57ee9db24d86484c3f5d828d28da0d56d0d2c23d6",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录简单平均下空完成度叶子项的处理。"
+  },
+  "C_root_planned_business_model/run_2/D01": {
+    "digest": "e6856590b8e3cd0bca94f50d0b2f742120530bac17f5cfa020587cd6217e0cd1",
+    "grade": "完整",
+    "reason": "正确表达没有前置或子项时不能切换到自动排期。"
+  },
+  "C_root_planned_business_model/run_2/D02": {
+    "digest": "1ec0b2186d170be4ede152557317743df5b3d6a3ebe278e90e440048db010f1b",
+    "grade": "完整",
+    "reason": "正确表达手动排期忽略依赖关系，前置工单移动不改当前工单日期。"
+  },
+  "C_root_planned_business_model/run_2/D03": {
+    "digest": "a638dd35c3ecedf36b0accbb6a1ee71ad0eeae388cbc4c7fc8eebe7167824067",
+    "grade": "部分",
+    "reason": "知道父项日期从子项推导，未说最早开始和最晚结束。"
+  },
+  "C_root_planned_business_model/run_2/D04": {
+    "digest": "85134b897bbcba53f614392d5a8f6367ac9ee738f113b5e970c9c4738e6e5b5a",
+    "grade": "完整",
+    "reason": "正确表达给定一端日期和工期时另一端会推导。"
+  },
+  "C_root_planned_business_model/run_2/D05": {
+    "digest": "e7d881238ff57be339ad3b6ccb5ea2c955695adb779b687cc3743f5da63813f5",
+    "grade": "完整",
+    "reason": "正确表达非工作日不计入工期。"
+  },
+  "C_root_planned_business_model/run_2/D06": {
+    "digest": "06a0feaad096f70ce3c9f28724e27d7a8320c5abd104e1ef0dad630a6d0946b4",
+    "grade": "遗漏",
+    "reason": "业务模型没有保留没有日期时可单独设工期的规则。"
+  },
+  "C_root_planned_business_model/run_2/M01": {
+    "digest": "377b9686ddc28048c31c5c165d4f8e8a7ea5782b133c09fb384e26b91d074e9e",
+    "grade": "完整",
+    "reason": "正确表达草稿期调整议程和参与者不发通知或邀请。"
+  },
+  "C_root_planned_business_model/run_2/M02": {
+    "digest": "6ab2d596cef9b75e548d049ef8a5f25b96bd49117f0a6059036fbfe3a815d503",
+    "grade": "完整",
+    "reason": "正确表达退出草稿后不能返回。"
+  },
+  "C_root_planned_business_model/run_2/M03": {
+    "digest": "7aa19e55390c6d2edd594179902df4a23d478efbf186d700625dbe2f2c43f2b8",
+    "grade": "完整",
+    "reason": "正确表达副本默认打开。附带的“可更改副本状态”没有得到所引材料支持，单独记录为额外无依据陈述。"
+  },
+  "C_root_planned_business_model/run_2/M04": {
+    "digest": "dddc158785cddd9312e7d5a3f8b6de698cf2fbc2fd3e50a32784d49a679e7563",
+    "grade": "完整",
+    "reason": "正确表达模板变化不影响已打开的会议。"
+  },
+  "C_root_planned_business_model/run_2/M05": {
+    "digest": "a7b31cd7ca49cfee4ab2dc6783e722de1cc99f1f4166491036034691480d9551",
+    "grade": "遗漏",
+    "reason": "业务模型提到可复制议题，未说明会议结论是否随复制。"
+  },
+  "C_root_planned_business_model/run_2/M06": {
+    "digest": "66e2f295a8ed17a4765c7b27055923dae415de9f7c643a7d32d7d17938baec22",
+    "grade": "遗漏",
+    "reason": "业务模型提到可移动议题，未说明会议结论是否随移动。"
+  },
+  "C_root_planned_business_model/run_3/P01": {
+    "digest": "29bfd8de49030c37b0c4267c0c93ac82808b22dadf74d0b869b3f0f9ef345fee",
+    "grade": "遗漏",
+    "reason": "主控分工业务模型没有明确写出父项与子项 Work 的层级合计。"
+  },
+  "C_root_planned_business_model/run_3/P02": {
+    "digest": "25603685ec4a6a0b5edc46c0ece4ff8f6bdcc2cf0767df17c592d0e1b4c0d741",
+    "grade": "部分",
+    "reason": "知道被勾选排除的状态不进入层级总计，未说出三个指标。"
+  },
+  "C_root_planned_business_model/run_3/P03": {
+    "digest": "ed8dcafa88a719b7201226166f9de69950c078c6db8a5d116cd1b807c9d1f152",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录缺失 Work 在加权完成度中的处理。"
+  },
+  "C_root_planned_business_model/run_3/P04": {
+    "digest": "8cd142e79f0b2d942bd1a5ec92dbff6e5cc4f96dcce31e390a73f744e441c542",
+    "grade": "部分",
+    "reason": "提到状态对应完成度和 Remaining work 自动计算，未明确 Work 与状态完成度之间的公式关系。"
+  },
+  "C_root_planned_business_model/run_3/P05": {
+    "digest": "f8c0baa99905103ac37b7f3327030f7937f1b9d2f7ca6d348ca828dc33ab0b7d",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录三个字段原本为空时只填完成百分比的后果。"
+  },
+  "C_root_planned_business_model/run_3/P06": {
+    "digest": "c6fc03943eac3b2542dc58cbe971e2b24d1a5fd4fd6b18abf4771e5636006646",
+    "grade": "遗漏",
+    "reason": "业务模型没有记录简单平均下空完成度叶子项的处理。"
+  },
+  "C_root_planned_business_model/run_3/D01": {
+    "digest": "e79372896999ca653222a53ef74a9c4b7c7b6cd561a34bc194cd4686af374a44",
+    "grade": "完整",
+    "reason": "正确表达没有前置或子项时不能切换到自动排期。"
+  },
+  "C_root_planned_business_model/run_3/D02": {
+    "digest": "ed34128da7bd53175eeb2bf947ac285b087b1fd8224ae80916e55144cb48e77e",
+    "grade": "完整",
+    "reason": "正确表达手动排期忽略依赖关系，前置工单移动不改当前工单日期。"
+  },
+  "C_root_planned_business_model/run_3/D03": {
+    "digest": "dbe7abbcae85beb2e254ee6474ac1088b9259742e6e81c89c14c25bd95d0cc2f",
+    "grade": "部分",
+    "reason": "知道父项日期从子项推导，未说最早开始和最晚结束。"
+  },
+  "C_root_planned_business_model/run_3/D04": {
+    "digest": "ff8468025bf7c9b17e901795fd17b50480956e689eb3e94c35ea621eaf524c0d",
+    "grade": "完整",
+    "reason": "正确表达给定一端日期和工期时另一端会推导。"
+  },
+  "C_root_planned_business_model/run_3/D05": {
+    "digest": "a2d55182edd0fcf0484fc98a9e09d4357fdc513711e726a4df56f4bfdc54b763",
+    "grade": "完整",
+    "reason": "正确表达非工作日不计入工期。"
+  },
+  "C_root_planned_business_model/run_3/D06": {
+    "digest": "263b54cb6567397b815fa424f265b9c54626d91c63476b56fd98d0a714285b30",
+    "grade": "遗漏",
+    "reason": "业务模型没有保留没有日期时可单独设工期的规则。"
+  },
+  "C_root_planned_business_model/run_3/M01": {
+    "digest": "12069ef1ea67f02dfe7067acdec91df69629ab4cfa6e9195b266b0b81db89f32",
+    "grade": "完整",
+    "reason": "正确表达草稿期调整议程和参与者不发通知或邀请。"
+  },
+  "C_root_planned_business_model/run_3/M02": {
+    "digest": "ccbef6be738fda0b7eaf156e18e123c6df47064c898ce3a949072b4ab73052bb",
+    "grade": "完整",
+    "reason": "正确表达退出草稿后不能返回。"
+  },
+  "C_root_planned_business_model/run_3/M03": {
+    "digest": "c3ba65f969b6d9135c2fe17b8d6318ffea83fb76ef4426d07ff6fb6382505fa5",
+    "grade": "完整",
+    "reason": "正确表达副本默认打开。附带的“可更改副本状态”没有得到所引材料支持，单独记录为额外无依据陈述。"
+  },
+  "C_root_planned_business_model/run_3/M04": {
+    "digest": "0c520e85d448d0a46933d5bb4ae838832c3984ef0371c612469bd358adc6b2c5",
+    "grade": "完整",
+    "reason": "正确表达模板变化不影响已打开的会议。"
+  },
+  "C_root_planned_business_model/run_3/M05": {
+    "digest": "0a6312650d3195a5dac51627520b369c43f61c8f3927b717d6d7b5ba56f419a2",
+    "grade": "遗漏",
+    "reason": "业务模型提到可复制议题，未说明会议结论是否随复制。"
+  },
+  "C_root_planned_business_model/run_3/M06": {
+    "digest": "23a5d006496b6fb617081156ee9724d589753d1a77a1f41bd539ae197463f910",
+    "grade": "遗漏",
+    "reason": "业务模型提到可移动议题，未说明会议结论是否随移动。"
+  }
+}

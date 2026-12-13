@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "T01",
+        "T03",
+        "T07"
+      ],
+      "focus": "票务配额与套票扣减类核算：折扣票名额、套票对席位的占用、分时段早/晚场配额及意向名单领取上限",
+      "name": "配额与套票核算组"
+    },
+    {
+      "case_ids": [
+        "T02",
+        "T04"
+      ],
+      "focus": "可售档位判定、总配额剩余、礼品卡抵扣与现金补差的定价核算",
+      "name": "档位与支付核算组"
+    },
+    {
+      "case_ids": [
+        "T05",
+        "T06"
+      ],
+      "focus": "讲解员排班可售性与时间重叠工作坊的可行性及最大接纳人数核算",
+      "name": "排班与时间冲突核算组"
+    },
+    {
+      "case_ids": [
+        "T08"
+      ],
+      "focus": "优惠券完整减免次数、礼品卡余额及连买多单先券后卡的现金计算",
+      "name": "券与卡余额核算组"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r2_plan_T",
+      "attempt": 1,
+      "request_chars": 2454,
+      "budget_cap_usd": 1.0,
+      "returncode": 0,
+      "stdout_chars": 2498,
+      "stderr_chars": 74,
+      "input_tokens": 141,
+      "output_tokens": 296,
+      "cache_read_input_tokens": 1536,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.008872999999999999,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 11.09
+    }
+  ],
+  "request_sha256": "dcc00f6246c8ea42721e5c2904fb8310e9dcf3a054d3d05962db278837c7455d",
+  "plan_source": "root_agent"
+}

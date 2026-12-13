@@ -1,0 +1,22 @@
+{
+  "requests": [
+    "O183",
+    "O399",
+    "O877"
+  ],
+  "required": [
+    "O183",
+    "O399",
+    "O745",
+    "O877"
+  ],
+  "retrieved": 3,
+  "unnecessary": [],
+  "targets": 4,
+  "provisional_unknown": 2,
+  "recovered": 2,
+  "final_on_focus": 3,
+  "final_correct": 19,
+  "items": 24,
+  "regressions": []
+}

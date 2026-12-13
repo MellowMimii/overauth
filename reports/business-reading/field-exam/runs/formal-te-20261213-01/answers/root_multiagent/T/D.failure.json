@@ -1,0 +1,35 @@
+{
+  "stage": "D",
+  "request_sha256": "70e41342ad93eb0af4d6c86ad90b69a327b3a78add71ae8f4b490650bbc0cf9b",
+  "model": "glm-5.3",
+  "calls": [
+    {
+      "stage": "field_exam_root_multiagent_T_D",
+      "attempt": 1,
+      "request_chars": 8006,
+      "returncode": 1,
+      "stdout_chars": 2263,
+      "stderr_chars": 74,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.351575,
+      "cli_error": true,
+      "cli_subtype": "error_max_structured_output_retries",
+      "error_class": "structured_output",
+      "http_status": null,
+      "status": "failed",
+      "seconds": 214.89
+    },
+    {
+      "stage": "field_exam_root_multiagent_T_D",
+      "attempt": 2,
+      "request_chars": 8087,
+      "error_class": "process_timeout",
+      "timeout_seconds": 420,
+      "status": "failed",
+      "seconds": 420.09
+    }
+  ]
+}

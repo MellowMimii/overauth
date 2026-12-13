@@ -1,0 +1,107 @@
+{
+  "model": "glm-5.3",
+  "effort": "low",
+  "stages": [
+    {
+      "stage": "A",
+      "request_sha256": "66a23bec8d9607b538a1208641c7cd379f1cec1c170d894f269c72b320697d6b",
+      "attempts": [
+        {
+          "stage": "paper_O_A",
+          "attempt": 1,
+          "request_chars": 6268,
+          "returncode": 0,
+          "stdout_chars": 5483,
+          "stderr_chars": 74,
+          "input_tokens": 5844,
+          "output_tokens": 2764,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.09831999999999999,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 34.59
+        }
+      ]
+    },
+    {
+      "stage": "B",
+      "request_sha256": "751e1b61ab27fab188521618dba6638a52a7ad91b6a7f7c54b1db87b9901c08c",
+      "attempts": [
+        {
+          "stage": "paper_O_B",
+          "attempt": 1,
+          "request_chars": 12217,
+          "returncode": 0,
+          "stdout_chars": 7689,
+          "stderr_chars": 74,
+          "input_tokens": 10117,
+          "output_tokens": 3751,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.14436,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 42.24
+        }
+      ]
+    },
+    {
+      "stage": "C",
+      "request_sha256": "ea77613622492edf9d08deb70ac4e3c007f53e2bc89ad806bb8b08628165affd",
+      "attempts": [
+        {
+          "stage": "paper_O_C",
+          "attempt": 1,
+          "request_chars": 4169,
+          "returncode": 0,
+          "stdout_chars": 3866,
+          "stderr_chars": 74,
+          "input_tokens": 6374,
+          "output_tokens": 3065,
+          "cache_read_input_tokens": 3584,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.110287,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 34.08
+        }
+      ]
+    },
+    {
+      "stage": "D",
+      "request_sha256": "b102eede65fc72d4a00903eb3f476198a1b41c41b79b02197dfe624a8fe71a88",
+      "attempts": [
+        {
+          "stage": "paper_O_D",
+          "attempt": 1,
+          "request_chars": 4995,
+          "error_class": "process_timeout",
+          "timeout_seconds": 160,
+          "status": "failed",
+          "seconds": 160.1
+        },
+        {
+          "stage": "paper_O_D",
+          "attempt": 2,
+          "request_chars": 5076,
+          "returncode": 0,
+          "stdout_chars": 4758,
+          "stderr_chars": 74,
+          "input_tokens": 3107,
+          "output_tokens": 11576,
+          "cache_read_input_tokens": 1536,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.305703,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 121.9
+        }
+      ]
+    }
+  ]
+}

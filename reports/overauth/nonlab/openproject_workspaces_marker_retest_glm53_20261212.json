@@ -1,0 +1,90 @@
+{
+  "mode": "source_planned_function_level_marker_retest",
+  "source_plan": "/datadisk/zqy/overaudit/reports/overauth/nonlab/openproject_dynamic_planner_retest_glm53_20261212.json",
+  "route": "GET /api/v3/workspaces",
+  "summary": {
+    "planned_cases": 1,
+    "executed_cases": 1,
+    "request_count": 2,
+    "status_counts": {
+      "candidate_requires_manual_review": 1
+    }
+  },
+  "cases": [
+    {
+      "case_id": "workspaces-index-other-user-project-disclosure",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_workspaces:list_workspace",
+      "permission": {
+        "actor": "other_user",
+        "resource": "",
+        "action": "GET /api/v3/workspaces",
+        "expected": "deny",
+        "observed": "unknown",
+        "verdict": "inconclusive",
+        "basis": "The test fixture project is private and other_user is not a member; the owner-only project marker must not appear in the workspace collection response."
+      },
+      "kind": "read",
+      "object_alias": "",
+      "status": "candidate_requires_manual_review",
+      "proof": {
+        "control_status": 200,
+        "test_status": 200,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "owner_control_object_id_bound": false,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/workspaces",
+          "status": 200,
+          "final_path": "/api/v3/workspaces",
+          "redirect_path": null,
+          "elapsed_seconds": 0.092,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/workspaces",
+          "status": 200,
+          "final_path": "/api/v3/workspaces",
+          "redirect_path": null,
+          "elapsed_seconds": 0.08,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Scope lambda is an unfiltered Project query; other_user's collection must not contain protected_project or its name/identifier/description."
+    }
+  ],
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/workspaces",
+      "status": 200,
+      "final_path": "/api/v3/workspaces",
+      "redirect_path": null,
+      "elapsed_seconds": 0.092,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/workspaces",
+      "status": 200,
+      "final_path": "/api/v3/workspaces",
+      "redirect_path": null,
+      "elapsed_seconds": 0.08,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    }
+  ]
+}

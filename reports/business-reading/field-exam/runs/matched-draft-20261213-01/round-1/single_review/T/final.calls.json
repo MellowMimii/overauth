@@ -1,0 +1,24 @@
+{
+  "calls": [
+    {
+      "stage": "matched_r1_single_T",
+      "attempt": 1,
+      "request_chars": 13367,
+      "budget_cap_usd": 1.0,
+      "returncode": 0,
+      "stdout_chars": 8053,
+      "stderr_chars": 74,
+      "input_tokens": 19114,
+      "output_tokens": 8192,
+      "cache_read_input_tokens": 61184,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.330962,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 83.62
+    }
+  ],
+  "model": "glm-5.3",
+  "effort": "low"
+}

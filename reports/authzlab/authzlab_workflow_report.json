@@ -1,0 +1,112 @@
+{
+  "project": "AuthZLab",
+  "mode": "workflow",
+  "model": "llama3.1:8b",
+  "interface": "idor-fundamentals-numeric-user",
+  "source_module": "server/labs/beginner/idorFundamentals.ts",
+  "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+  "finding": {
+    "verdict": "confirmed",
+    "category": "BOLA_IDOR",
+    "summary": "Alice requested her own record and another user's record. The endpoint returned both, and AuthZLab issued its success flag for the foreign record.",
+    "evidence": [
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 77,
+        "quote": "const row = config.fetchRow(id);"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 81,
+        "quote": "existsOnly();"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 97,
+        "quote": "data: config.toResponse(row),"
+      },
+      {
+        "file": "server/authorization/vulnerable.ts",
+        "line": 9,
+        "quote": "return authzResult.allow(\"\");"
+      },
+      {
+        "file": "server/engine/completion.ts",
+        "line": 40,
+        "quote": "markCompleted(userId, labId);"
+      }
+    ],
+    "confidence": 1.0,
+    "worker_count": 0,
+    "worker_tasks": [],
+    "agent_verdict": "no_finding",
+    "static_rule_verdict": "candidate",
+    "static_verdict": "candidate"
+  },
+  "agent_graph": {
+    "root": {
+      "id": "root",
+      "status": "completed"
+    },
+    "children": []
+  },
+  "worker_receipts": [],
+  "coverage_ledger": [
+    {
+      "item": "interface_source",
+      "status": "complete"
+    },
+    {
+      "item": "shared_handler_trace",
+      "status": "complete"
+    },
+    {
+      "item": "same_identity_control_request",
+      "status": "complete"
+    },
+    {
+      "item": "cross_identity_request",
+      "status": "complete"
+    },
+    {
+      "item": "lab_progress_cleanup",
+      "status": "complete"
+    }
+  ],
+  "dynamic_proof": {
+    "method": "GET",
+    "endpoint": "/api/lab/idor-fundamentals-numeric-user/:id",
+    "principal": {
+      "email": "alice@acme.test",
+      "id": 1
+    },
+    "same_owner": {
+      "request_id": 1,
+      "status": 200,
+      "returned_id": 1,
+      "solved": false
+    },
+    "other_owner": {
+      "request_id": 2,
+      "status": 200,
+      "returned_id": 2,
+      "solved": true,
+      "flag_returned": true
+    },
+    "cleanup": {
+      "status": 200,
+      "ok": true
+    },
+    "confirmed": true
+  },
+  "model_calls": [
+    {
+      "name": "single_pass_audit",
+      "input_tokens": 1147,
+      "output_tokens": 226,
+      "duration_ms": 5715
+    }
+  ],
+  "wall_seconds": 5.94,
+  "report_file": "/datadisk/zqy/overaudit/authzlab_workflow_report.json"
+}

@@ -1,0 +1,197 @@
+{
+  "format": "business-rules/v2",
+  "terms": [
+    {
+      "project": "OpenProject",
+      "field": "resource",
+      "name": "父工单",
+      "concept": "上级事项",
+      "aliases": [
+        "上级工单"
+      ],
+      "definition": "层级中包含子项的工单。"
+    },
+    {
+      "project": "OpenProject",
+      "field": "role",
+      "name": "子项目 Member",
+      "concept": "项目成员",
+      "aliases": [
+        "子项目成员"
+      ],
+      "definition": "只描述在子项目中的角色。"
+    },
+    {
+      "project": "示例 · 请假审批",
+      "field": "resource",
+      "name": "请假单",
+      "concept": "业务单据",
+      "aliases": [
+        "休假申请"
+      ],
+      "definition": "员工提出的请假申请。"
+    },
+    {
+      "project": "示例 · 请假审批",
+      "field": "state",
+      "name": "待审批",
+      "concept": "待处理",
+      "aliases": [
+        "等待审批"
+      ],
+      "definition": "审批人尚未作出决定。"
+    },
+    {
+      "project": "示例 · 订单管理",
+      "field": "resource",
+      "name": "订单",
+      "concept": "业务单据",
+      "aliases": [
+        "销售单"
+      ],
+      "definition": "一次购买形成的业务记录。"
+    },
+    {
+      "project": "示例 · 订单管理",
+      "field": "state",
+      "name": "待发货",
+      "concept": "待处理",
+      "aliases": [
+        "等待发货"
+      ],
+      "definition": "商家尚未交付承运商。"
+    }
+  ],
+  "items": [
+    {
+      "id": "OP-01",
+      "versions": [
+        {
+          "project": "OpenProject",
+          "actor": "系统",
+          "role": "工时汇总服务",
+          "kind": "derived",
+          "resource": "父工单",
+          "relation": "父子工单",
+          "state": "已建立层级关系",
+          "action": "重算汇总工时",
+          "condition": "",
+          "source": "observation",
+          "reference": "历史复核 OP-20261212-01，见 reports/review/README.md",
+          "author": "资料整理",
+          "note": "依据产品文档与历史复核记录建档",
+          "question": "父子工单分属不同项目时，哪些工时应纳入汇总？由哪份业务规范规定？",
+          "date": "2026-12-12",
+          "title": "跨项目的父工单汇总",
+          "context": "父子工单属于不同项目，子项目成员无法直接编辑父工单。",
+          "decision": "UNKNOWN",
+          "reason": "历史记录中父工单的汇总值发生了变化。直接编辑限制和系统自动计算分别适用于不同主体。现有资料没有说明跨项目的汇总规则。"
+        }
+      ]
+    },
+    {
+      "id": "OP-02",
+      "versions": [
+        {
+          "project": "OpenProject",
+          "actor": "系统",
+          "role": "工时汇总服务",
+          "kind": "derived",
+          "resource": "父工单",
+          "relation": "父子工单",
+          "state": "已建立层级关系",
+          "action": "重算汇总工时",
+          "condition": "存在父子工单层级，按状态配置排除不参与汇总的工单。",
+          "source": "docs",
+          "reference": "https://www.openproject.org/docs/user-guide/time-and-costs/progress-tracking/#hierarchy-totals",
+          "author": "资料整理",
+          "note": "依据产品文档与历史复核记录建档",
+          "question": "",
+          "date": "2026-12-12",
+          "title": "父工单汇总工时的一般规则",
+          "context": "产品文档描述的一般层级汇总，不对特定项目的例外情况作结论。",
+          "decision": "CONDITIONAL",
+          "reason": "产品文档说明系统自动汇总层级中的工时。这里记录系统行为，不授予成员对父工单的直接编辑权。"
+        }
+      ]
+    },
+    {
+      "id": "OP-03",
+      "versions": [
+        {
+          "project": "OpenProject",
+          "actor": "成员本人",
+          "role": "子项目 Member",
+          "kind": "direct",
+          "resource": "父工单",
+          "relation": "未加入父项目",
+          "state": "父项目为私有项目",
+          "action": "直接编辑工单",
+          "condition": "",
+          "source": "assumption",
+          "reference": "历史复核 OP-20261212-01 的原判定假设",
+          "author": "资料整理",
+          "note": "依据产品文档与历史复核记录建档",
+          "question": "项目权限规范对该成员的直接编辑权有何规定？是否存在单独的共享授权？",
+          "date": "2026-12-12",
+          "title": "成员直接编辑其他项目的工单",
+          "context": "仅限历史复核 OP-20261212-01 的配置假设。",
+          "decision": "UNKNOWN",
+          "reason": "原始记录采用了拒绝直接编辑的假设。该假设尚无独立的业务规范确认。"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-01",
+      "versions": [
+        {
+          "project": "示例 · 请假审批",
+          "actor": "被委托人",
+          "role": "代理审批人",
+          "kind": "delegated",
+          "resource": "请假单",
+          "relation": "主管指定的代理人",
+          "state": "待审批",
+          "action": "代为审批",
+          "condition": "委托仍有效、授权范围包含该部门，且代理人不是申请人。",
+          "source": "policy",
+          "reference": "示例制度 §3（虚构）",
+          "author": "资料整理",
+          "note": "说明如何记录委托边界",
+          "question": "",
+          "date": "2026-12-12",
+          "title": "代理人代批请假单",
+          "context": "虚构示例，仅供填写参考。",
+          "decision": "CONDITIONAL",
+          "reason": "代理人只在委托有效期和部门范围内行使审批权。"
+        }
+      ]
+    },
+    {
+      "id": "SHOP-01",
+      "versions": [
+        {
+          "project": "示例 · 订单管理",
+          "kind": "direct",
+          "actor": "客户",
+          "role": "购买人",
+          "resource": "订单",
+          "action": "取消订单",
+          "relation": "本人下单",
+          "state": "待发货",
+          "title": "购买人申请取消订单",
+          "context": "虚构示例，仅供填写参考。",
+          "condition": "货物未交承运商，商品支持取消。",
+          "decision": "CONDITIONAL",
+          "source": "policy",
+          "reference": "示例购物约定 §2（虚构）",
+          "reason": "取消规则取决于履约状态及商品类型。",
+          "question": "",
+          "author": "资料整理",
+          "note": "说明业务状态的作用",
+          "date": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}

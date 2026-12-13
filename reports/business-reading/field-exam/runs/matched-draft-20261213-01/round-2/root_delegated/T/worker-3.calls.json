@@ -1,0 +1,25 @@
+{
+  "calls": [
+    {
+      "stage": "matched_r2_temp_T_3",
+      "attempt": 1,
+      "request_chars": 5407,
+      "budget_cap_usd": 0.867394,
+      "returncode": 0,
+      "stdout_chars": 3432,
+      "stderr_chars": 74,
+      "input_tokens": 3944,
+      "output_tokens": 1128,
+      "cache_read_input_tokens": 256,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.04804800000000001,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 12.72
+    }
+  ],
+  "request_sha256": "e2aa41ec47591581257839e8f7b5fcfbe31bac4c2c49a09d164cbe6cd404b6fb",
+  "model": "glm-5.3",
+  "effort": "low"
+}

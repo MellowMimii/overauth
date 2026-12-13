@@ -1,0 +1,28 @@
+{
+  "run_id": "b-collab-20261213-01",
+  "started_utc": "2026-12-13T09:55:53.835275+00:00",
+  "projects": [
+    "T",
+    "E"
+  ],
+  "questions": 48,
+  "baseline": "formal-te-20261213-01 raw A answers",
+  "model": "glm-5.3",
+  "effort": "low",
+  "tools": "disabled in all arms",
+  "arms": [
+    "single_pass",
+    "single_review",
+    "root_delegated"
+  ],
+  "answer_key_visible_to_model": false,
+  "finished_utc": "2026-12-13T10:03:34.153899+00:00",
+  "root_plans": {
+    "T": "root_agent",
+    "E": "root_agent"
+  },
+  "root_worker_counts": {
+    "T": 4,
+    "E": 4
+  }
+}

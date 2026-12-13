@@ -1,0 +1,24 @@
+{
+  "request_sha256": "e75a20befc8cd2497b22005f360becf81a7c54c2cf8c6df0a6695ef28de8fe56",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "b_collab_temp_T_worker-票额配额A",
+      "attempt": 1,
+      "request_chars": 4773,
+      "returncode": 0,
+      "stdout_chars": 3232,
+      "stderr_chars": 74,
+      "input_tokens": 3018,
+      "output_tokens": 1089,
+      "cache_read_input_tokens": 768,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.042699,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 14.44
+    }
+  ]
+}

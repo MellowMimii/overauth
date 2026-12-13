@@ -1,0 +1,80 @@
+{"id": "H01", "label": "规则冲突", "evidence": ["L1", "L2", "L3"], "reason": "生产汇总为120支，装箱记录换算为12×12＝144支，两项总数无法同时成立。", "category": "信息不足及模糊描述", "focus": "份数与单位", "pair_id": null}
+{"id": "H02", "label": "反驳", "evidence": ["L1", "L2"], "reason": "18时01分已过截止时刻，开始填写的时间不影响分类。", "category": "业务状态流转", "focus": "截止时刻", "pair_id": "P07"}
+{"id": "H03", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "纸张到库是必要条件，四时仍未满足。", "category": "业务状态流转", "focus": "串行工序", "pair_id": "P08"}
+{"id": "H04", "label": "支持", "evidence": ["L1", "L2"], "reason": "空白按零计入，平均值为（10＋0）÷2＝5。", "category": "自动计算与派生数据", "focus": "空白项处理", "pair_id": "P09"}
+{"id": "H05", "label": "规则冲突", "evidence": ["L1", "L2", "L3", "L4"], "reason": "甲版算得92件，乙版算得100件，二者适用范围相同且无法确定优先级。", "category": "自动计算与派生数据", "focus": "同名指标冲突", "pair_id": null}
+{"id": "H06", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "9日是包含在内的末日，委托未被撤销。", "category": "授权与委托关系", "focus": "委托期限", "pair_id": "P10"}
+{"id": "H07", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "引用的是副本，唯一归属转到接收方滩涂课题。", "category": "数据归属关系", "focus": "副本是否继承", "pair_id": "P11"}
+{"id": "H08", "label": "规则冲突", "evidence": ["L1", "L2", "L3"], "reason": "两张排期单分别指向15日和16日，只有一次发运且未指定优先依据。", "category": "信息不足及模糊描述", "focus": "排期相互矛盾", "pair_id": null}
+{"id": "H09", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "没有个人入会记录，也未说明公司入会是否使员工自动成为个人会员。", "category": "组织与成员关系", "focus": "团体与个人", "pair_id": null}
+{"id": "H10", "label": "规则冲突", "evidence": ["L1", "L2", "L3"], "reason": "总表支持一号库，分库表指向二号库，唯一归属规则使两种记录互斥。", "category": "数据归属关系", "focus": "唯一编号的矛盾记录", "pair_id": null}
+{"id": "H11", "label": "规则冲突", "evidence": ["L1", "L2", "L3"], "reason": "同一学号、同一时点的两份名册对在籍状态作出相反记载。", "category": "组织与成员关系", "focus": "成员登记冲突", "pair_id": null}
+{"id": "H12", "label": "反驳", "evidence": ["L1", "L2"], "reason": "4场乘以8分为32分，未达到上限。", "category": "自动计算与派生数据", "focus": "封顶值", "pair_id": "P12"}
+{"id": "H13", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "访谈原稿归受访者秦照。", "category": "数据归属关系", "focus": "记录人与归属人", "pair_id": "P13"}
+{"id": "H14", "label": "支持", "evidence": ["L2", "L3"], "reason": "新规明确取代旧规，今天收货的返修单进入质检。", "category": "业务状态流转", "focus": "不同来源的优先级", "pair_id": null}
+{"id": "H15", "label": "支持", "evidence": ["L1", "L2"], "reason": "运输预订正是书面约定的事项。", "category": "授权与委托关系", "focus": "事项范围", "pair_id": "P14"}
+{"id": "H16", "label": "反驳", "evidence": ["L2", "L3"], "reason": "唯一归属部门为统计部，排除了市场部。", "category": "数据归属关系", "focus": "共同署名与归档", "pair_id": "P15"}
+{"id": "H17", "label": "支持", "evidence": ["L1", "L2"], "reason": "借调不改变原室归属，陈柏仍归一室。", "category": "组织与成员关系", "focus": "借调是否转籍", "pair_id": "P16"}
+{"id": "H18", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "周忆已编入香草组，单组制排除了水生组。", "category": "组织与成员关系", "focus": "分组归属", "pair_id": "P17"}
+{"id": "H19", "label": "反驳", "evidence": ["L1", "L2"], "reason": "何岚只任版面编辑，该角色明确不汇总选题。", "category": "基础角色定义", "focus": "轮值职责", "pair_id": "P18"}
+{"id": "H20", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "调整前后分别是周五和周二，未给出小唐具体上课日期。", "category": "信息不足及模糊描述", "focus": "时点缺失", "pair_id": null}
+{"id": "H21", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "约定禁止再委托，罗涛属于其他人。", "category": "授权与委托关系", "focus": "转委托条款", "pair_id": "P19"}
+{"id": "H22", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "两项均已满足，规则规定齐备即开印。", "category": "业务状态流转", "focus": "串行工序", "pair_id": "P08"}
+{"id": "H23", "label": "规则冲突", "evidence": ["L1", "L2", "L3", "L4"], "reason": "中文通知直接指定陆川，英文通知指定另一人，唯一名额使两项任命互斥。", "category": "基础角色定义", "focus": "平行任命冲突", "pair_id": null}
+{"id": "H24", "label": "支持", "evidence": ["L1", "L2"], "reason": "退赛触发第一候补立即递补，阮星排在第一位。", "category": "业务状态流转", "focus": "候补递补方式", "pair_id": "P20"}
+{"id": "H25", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "录用名单未标明班次，缺少指定个人排班的附件。", "category": "信息不足及模糊描述", "focus": "附件缺失", "pair_id": null}
+{"id": "H26", "label": "支持", "evidence": ["L1", "L2"], "reason": "约定明确原委托人许清继续负责内容。", "category": "授权与委托关系", "focus": "代办与责任承担", "pair_id": "P21"}
+{"id": "H27", "label": "支持", "evidence": ["L1", "L2"], "reason": "18时整包含在按时报名区间内。", "category": "业务状态流转", "focus": "截止时刻", "pair_id": "P07"}
+{"id": "H28", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "队伍已经返城，记录员的整理职责已终止。", "category": "基础角色定义", "focus": "角色与阶段", "pair_id": null}
+{"id": "H29", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "签到行可能指两人中的任意一位，缺少能区分身份的标识。", "category": "基础角色定义", "focus": "同名人员", "pair_id": null}
+{"id": "H30", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "场地共用未说明联队选人方式，缺少联队名单或自动加入条款。", "category": "组织与成员关系", "focus": "联队与原队", "pair_id": "P22"}
+{"id": "H31", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "代词可能回指刘雅或徐静，缺少明确的指代信息。", "category": "信息不足及模糊描述", "focus": "代词指代不明", "pair_id": null}
+{"id": "H32", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "灯具研究所下设材料组。实习生被明确排除，向晴也没有其他身份。", "category": "组织与成员关系", "focus": "上下级成员认定", "pair_id": "P23"}
+{"id": "H33", "label": "反驳", "evidence": ["L1", "L2"], "reason": "展厅预订被明确排除。", "category": "授权与委托关系", "focus": "事项范围", "pair_id": "P14"}
+{"id": "H34", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "引用的是原件，原课题为潮汐课题。", "category": "数据归属关系", "focus": "副本是否继承", "pair_id": "P11"}
+{"id": "H35", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "自动求和、刷新时间和数值变化均不能确定能否手工填写。", "category": "自动计算与派生数据", "focus": "汇总与直接填报", "pair_id": "P24"}
+{"id": "H36", "label": "反驳", "evidence": ["L1", "L2"], "reason": "两职不能兼任，已任主编的江扬不可能同时是校对。", "category": "基础角色定义", "focus": "角色是否互斥", "pair_id": "P25"}
+{"id": "H37", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "发出日不一定是送达日，无法确定三个保留日的起点。", "category": "业务状态流转", "focus": "缺少起算日", "pair_id": null}
+{"id": "H38", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "退回后尚未重交，当前保持待修改。", "category": "业务状态流转", "focus": "退回后的原状态", "pair_id": "P26"}
+{"id": "H39", "label": "反驳", "evidence": ["L1", "L3"], "reason": "周五为第二次家长会，已被范围条款排除。", "category": "授权与委托关系", "focus": "特定场次", "pair_id": null}
+{"id": "H40", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "已知周玥受托及核对花色的要求，缺少是否允许再委托的条款。", "category": "授权与委托关系", "focus": "转委托条款", "pair_id": "P19"}
+{"id": "H41", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "正领队缺席且副领队林凡到场，应由林凡代为点名。", "category": "基础角色定义", "focus": "正副职替代", "pair_id": "P27"}
+{"id": "H42", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "显示方式不决定平均值算法，缺少空白是否计入和如何取值的规则。", "category": "自动计算与派生数据", "focus": "空白项处理", "pair_id": "P09"}
+{"id": "H43", "label": "支持", "evidence": ["L1", "L2"], "reason": "当日值编承担会前汇总，何岚周二任值编。", "category": "基础角色定义", "focus": "轮值职责", "pair_id": "P18"}
+{"id": "H44", "label": "支持", "evidence": ["L3"], "reason": "回执直接写明周忆编入水生组。", "category": "组织与成员关系", "focus": "分组归属", "pair_id": "P17"}
+{"id": "H45", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "两份来宾簿只确认梁伊属于一个名为星火的组，未明确组所属的书会。", "category": "组织与成员关系", "focus": "组织重名", "pair_id": null}
+{"id": "H46", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "通过面试是必要条件，启事没有说明通过后一定获得资格。", "category": "信息不足及模糊描述", "focus": "限定词与未列明条件", "pair_id": null}
+{"id": "H47", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "示例清单并非完整目录，材料没有界定折叠自行车是否属于可寄存范围。", "category": "信息不足及模糊描述", "focus": "举例未穷尽", "pair_id": null}
+{"id": "H48", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "代交安排和清单要求未约定谁承担内容责任。", "category": "授权与委托关系", "focus": "代办与责任承担", "pair_id": "P21"}
+{"id": "H49", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "提交次数为10，但统计口径及参与者去重结果都未提供。", "category": "自动计算与派生数据", "focus": "统计粒度", "pair_id": null}
+{"id": "H50", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "授权和到场记录均未说明是否收到过预订，缺少实际履行记录。", "category": "授权与委托关系", "focus": "授权与实际履行", "pair_id": null}
+{"id": "H51", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "登记部门有值，归属栏为空，缺少空值沿用登记部门的规则。", "category": "数据归属关系", "focus": "空白字段的意义", "pair_id": null}
+{"id": "H52", "label": "反驳", "evidence": ["L1", "L2"], "reason": "周报冻结在20时的48条，后续新增不会改动本期周报。", "category": "自动计算与派生数据", "focus": "快照与实时数", "pair_id": null}
+{"id": "H53", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "正式调入在7月1日生效，唯一组织关系已转到三室。", "category": "组织与成员关系", "focus": "借调是否转籍", "pair_id": "P16"}
+{"id": "H54", "label": "支持", "evidence": ["L1", "L2"], "reason": "按收款门店拆分，收款者是西店。", "category": "数据归属关系", "focus": "拆分账册", "pair_id": null}
+{"id": "H55", "label": "反驳", "evidence": ["L1", "L3"], "reason": "10日已超过委托书的最后有效日。", "category": "授权与委托关系", "focus": "委托期限", "pair_id": "P10"}
+{"id": "H56", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "署名人的所属部门不能决定表的归属，缺少部门登记或对应规则。", "category": "数据归属关系", "focus": "共同署名与归档", "pair_id": "P15"}
+{"id": "H57", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "总里程3.8公里，最终四舍五入为4公里。", "category": "自动计算与派生数据", "focus": "取整时点", "pair_id": "P28"}
+{"id": "H58", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "生效日当天即交接，叶澄从6月12日起接手。", "category": "基础角色定义", "focus": "职务生效日", "pair_id": "P29"}
+{"id": "H59", "label": "支持", "evidence": ["L1", "L2"], "reason": "6场活动原有48分，按月度上限计为40分。", "category": "自动计算与派生数据", "focus": "封顶值", "pair_id": "P12"}
+{"id": "H60", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "正领队在场时副领队不点名。", "category": "基础角色定义", "focus": "正副职替代", "pair_id": "P27"}
+{"id": "H61", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "尚未签收，归属仍留在青石站。", "category": "数据归属关系", "focus": "移交生效条件", "pair_id": "P30"}
+{"id": "H62", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "候选资格和投票结束都不能说明具体当选人，缺少选举结果。", "category": "基础角色定义", "focus": "提名与任职", "pair_id": null}
+{"id": "H63", "label": "反驳", "evidence": ["L2"], "reason": "说明直接排除了统计员手工填写汇总栏。", "category": "自动计算与派生数据", "focus": "汇总与直接填报", "pair_id": "P24"}
+{"id": "H64", "label": "支持", "evidence": ["L1", "L2"], "reason": "80×0.25＋92×0.75＝89，已给出的两个权重合计为100%。", "category": "自动计算与派生数据", "focus": "加权平均", "pair_id": null}
+{"id": "H65", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "整理稿唯一归属人是任佳，秦照为受访者。", "category": "数据归属关系", "focus": "记录人与归属人", "pair_id": "P13"}
+{"id": "H66", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "今天已重新提交，状态恢复为待审。", "category": "业务状态流转", "focus": "退回后的原状态", "pair_id": "P26"}
+{"id": "H67", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "松林队属于组队双方，其全体队员都自动加入联队。", "category": "组织与成员关系", "focus": "联队与原队", "pair_id": "P22"}
+{"id": "H68", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "两段分别取整为1和2，相加得到3公里。", "category": "自动计算与派生数据", "focus": "取整时点", "pair_id": "P28"}
+{"id": "H69", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "6月10日尚未生效，仍由石磊负责。", "category": "基础角色定义", "focus": "职务生效日", "pair_id": "P29"}
+{"id": "H70", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "评审结束只说明已产生结果，缺少该作品的具体结果。", "category": "业务状态流转", "focus": "双路径结果", "pair_id": null}
+{"id": "H71", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "规则允许安排递补，缺少是否实际安排及选中谁的记录。", "category": "业务状态流转", "focus": "候补递补方式", "pair_id": "P20"}
+{"id": "H72", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "共同署名没有规定能否兼任，也没有给出校对姓名。", "category": "基础角色定义", "focus": "角色是否互斥", "pair_id": "P25"}
+{"id": "H73", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "通常的周期不能证明某件作品的实际完工日期，缺少具体完工记录。", "category": "信息不足及模糊描述", "focus": "通常与必然", "pair_id": null}
+{"id": "H74", "label": "规则冲突", "evidence": ["L1", "L2", "L3"], "reason": "对同一人、同一场次和同一事项，两份有效附件分别同意和禁止。", "category": "授权与委托关系", "focus": "相反的委托范围", "pair_id": null}
+{"id": "H75", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "周三早于周日，也早于受托人收到撤回通知的周四。", "category": "授权与委托关系", "focus": "撤回生效时刻", "pair_id": null}
+{"id": "H76", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "灯具研究所下设材料组。名册明确将材料组实习生列入正式成员，向晴符合。", "category": "组织与成员关系", "focus": "上下级成员认定", "pair_id": "P23"}
+{"id": "H77", "label": "规则冲突", "evidence": ["L1", "L2", "L3"], "reason": "纸质台账和电子台账在同一时点给出互斥状态，材料没有指定优先来源。", "category": "业务状态流转", "focus": "同一时点的互斥状态", "pair_id": null}
+{"id": "H78", "label": "反驳", "evidence": ["L1", "L2"], "reason": "退出在5月1日零时已生效，中午已不在籍。", "category": "组织与成员关系", "focus": "退出日期", "pair_id": null}
+{"id": "H79", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "原素材的归属不覆盖索引，缺少成品归属约定。", "category": "数据归属关系", "focus": "来源与合并结果", "pair_id": null}
+{"id": "H80", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "签收使归属从青石站转到湖东馆。", "category": "数据归属关系", "focus": "移交生效条件", "pair_id": "P30"}

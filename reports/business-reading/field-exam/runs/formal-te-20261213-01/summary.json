@@ -1,0 +1,511 @@
+{
+  "run_id": "formal-te-20261213-01",
+  "projects": {
+    "T": {
+      "rule_cards": 19,
+      "single_graph": {
+        "graph_rules": 26,
+        "source_rules_cited": 19,
+        "source_rules_total": 19,
+        "uncited_source_rules": []
+      },
+      "root_multiagent": {
+        "graph_rules": 15,
+        "source_rules_cited": 19,
+        "source_rules_total": 19,
+        "uncited_source_rules": [],
+        "root_plan_source": "validated_runtime_fallback",
+        "worker_count": 1,
+        "status": "extracted",
+        "root_review_summary": {
+          "task_count": 1,
+          "completed_task_count": 1,
+          "partial_task_count": 0,
+          "claim_count": 10,
+          "reviewed_claim_count": 10,
+          "needs_review_claim_count": 0,
+          "unreviewed_claim_count": 0,
+          "added_claim_count": 6
+        }
+      }
+    },
+    "E": {
+      "rule_cards": 21,
+      "single_graph": {
+        "graph_rules": 29,
+        "source_rules_cited": 21,
+        "source_rules_total": 21,
+        "uncited_source_rules": []
+      },
+      "root_multiagent": {
+        "graph_rules": 22,
+        "source_rules_cited": 21,
+        "source_rules_total": 21,
+        "uncited_source_rules": [],
+        "root_plan_source": "root_agent",
+        "worker_count": 1,
+        "status": "extracted",
+        "root_review_summary": {
+          "task_count": 1,
+          "completed_task_count": 1,
+          "partial_task_count": 0,
+          "claim_count": 5,
+          "reviewed_claim_count": 5,
+          "needs_review_claim_count": 0,
+          "unreviewed_claim_count": 0,
+          "added_claim_count": 17
+        }
+      }
+    }
+  },
+  "arms": {
+    "raw": {
+      "correct": {
+        "hit": 98,
+        "total": 120
+      },
+      "answered": {
+        "hit": 120,
+        "total": 120
+      },
+      "reference_match": {
+        "hit": 28,
+        "total": 120
+      },
+      "complete_form": {
+        "hit": 28,
+        "total": 120
+      },
+      "all_correct_cases": {
+        "hit": 12,
+        "total": 20
+      },
+      "stages": {
+        "A": {
+          "correct": {
+            "hit": 28,
+            "total": 32
+          },
+          "answered": {
+            "hit": 32,
+            "total": 32
+          }
+        },
+        "B": {
+          "correct": {
+            "hit": 40,
+            "total": 48
+          },
+          "answered": {
+            "hit": 48,
+            "total": 48
+          }
+        },
+        "C": {
+          "correct": {
+            "hit": 12,
+            "total": 16
+          },
+          "answered": {
+            "hit": 16,
+            "total": 16
+          }
+        },
+        "D": {
+          "correct": {
+            "hit": 18,
+            "total": 24
+          },
+          "answered": {
+            "hit": 24,
+            "total": 24
+          }
+        }
+      },
+      "projects": {
+        "T": {
+          "correct": {
+            "hit": 49,
+            "total": 60
+          },
+          "answered": {
+            "hit": 60,
+            "total": 60
+          }
+        },
+        "E": {
+          "correct": {
+            "hit": 49,
+            "total": 60
+          },
+          "answered": {
+            "hit": 60,
+            "total": 60
+          }
+        }
+      },
+      "correct_on_108_common_answered": 86,
+      "D_plans": {
+        "T10D7": {
+          "feasible": true,
+          "optimal": true,
+          "errors": []
+        },
+        "T10D10": {
+          "feasible": true,
+          "optimal": true,
+          "errors": []
+        },
+        "E10D7": {
+          "feasible": false,
+          "optimal": false,
+          "errors": [
+            "capacity_镜头"
+          ]
+        },
+        "E10D10": {
+          "feasible": false,
+          "optimal": false,
+          "errors": [
+            "capacity_镜头",
+            "capacity_螺丝"
+          ]
+        }
+      },
+      "missing_answer_ids": [],
+      "false_unknown": 0
+    },
+    "single_graph": {
+      "correct": {
+        "hit": 94,
+        "total": 120
+      },
+      "answered": {
+        "hit": 108,
+        "total": 120
+      },
+      "reference_match": {
+        "hit": 28,
+        "total": 120
+      },
+      "complete_form": {
+        "hit": 26,
+        "total": 120
+      },
+      "all_correct_cases": {
+        "hit": 14,
+        "total": 20
+      },
+      "stages": {
+        "A": {
+          "correct": {
+            "hit": 29,
+            "total": 32
+          },
+          "answered": {
+            "hit": 32,
+            "total": 32
+          }
+        },
+        "B": {
+          "correct": {
+            "hit": 44,
+            "total": 48
+          },
+          "answered": {
+            "hit": 48,
+            "total": 48
+          }
+        },
+        "C": {
+          "correct": {
+            "hit": 16,
+            "total": 16
+          },
+          "answered": {
+            "hit": 16,
+            "total": 16
+          }
+        },
+        "D": {
+          "correct": {
+            "hit": 5,
+            "total": 24
+          },
+          "answered": {
+            "hit": 12,
+            "total": 24
+          }
+        }
+      },
+      "projects": {
+        "T": {
+          "correct": {
+            "hit": 44,
+            "total": 60
+          },
+          "answered": {
+            "hit": 48,
+            "total": 60
+          }
+        },
+        "E": {
+          "correct": {
+            "hit": 50,
+            "total": 60
+          },
+          "answered": {
+            "hit": 60,
+            "total": 60
+          }
+        }
+      },
+      "correct_on_108_common_answered": 94,
+      "D_plans": {
+        "T10D7": {
+          "feasible": false,
+          "optimal": null,
+          "errors": [
+            "missing_or_bad_format"
+          ]
+        },
+        "T10D10": {
+          "feasible": false,
+          "optimal": null,
+          "errors": [
+            "missing_or_bad_format"
+          ]
+        },
+        "E10D7": {
+          "feasible": true,
+          "optimal": false,
+          "errors": []
+        },
+        "E10D10": {
+          "feasible": true,
+          "optimal": false,
+          "errors": []
+        }
+      },
+      "missing_answer_ids": [
+        "T10D1",
+        "T10D10",
+        "T10D11",
+        "T10D12",
+        "T10D2",
+        "T10D3",
+        "T10D4",
+        "T10D5",
+        "T10D6",
+        "T10D7",
+        "T10D8",
+        "T10D9"
+      ],
+      "false_unknown": 0
+    },
+    "root_multiagent": {
+      "correct": {
+        "hit": 89,
+        "total": 120
+      },
+      "answered": {
+        "hit": 108,
+        "total": 120
+      },
+      "reference_match": {
+        "hit": 23,
+        "total": 120
+      },
+      "complete_form": {
+        "hit": 23,
+        "total": 120
+      },
+      "all_correct_cases": {
+        "hit": 13,
+        "total": 20
+      },
+      "stages": {
+        "A": {
+          "correct": {
+            "hit": 28,
+            "total": 32
+          },
+          "answered": {
+            "hit": 32,
+            "total": 32
+          }
+        },
+        "B": {
+          "correct": {
+            "hit": 39,
+            "total": 48
+          },
+          "answered": {
+            "hit": 48,
+            "total": 48
+          }
+        },
+        "C": {
+          "correct": {
+            "hit": 16,
+            "total": 16
+          },
+          "answered": {
+            "hit": 16,
+            "total": 16
+          }
+        },
+        "D": {
+          "correct": {
+            "hit": 6,
+            "total": 24
+          },
+          "answered": {
+            "hit": 12,
+            "total": 24
+          }
+        }
+      },
+      "projects": {
+        "T": {
+          "correct": {
+            "hit": 41,
+            "total": 60
+          },
+          "answered": {
+            "hit": 48,
+            "total": 60
+          }
+        },
+        "E": {
+          "correct": {
+            "hit": 48,
+            "total": 60
+          },
+          "answered": {
+            "hit": 60,
+            "total": 60
+          }
+        }
+      },
+      "correct_on_108_common_answered": 89,
+      "D_plans": {
+        "T10D7": {
+          "feasible": false,
+          "optimal": null,
+          "errors": [
+            "missing_or_bad_format"
+          ]
+        },
+        "T10D10": {
+          "feasible": false,
+          "optimal": null,
+          "errors": [
+            "missing_or_bad_format"
+          ]
+        },
+        "E10D7": {
+          "feasible": false,
+          "optimal": false,
+          "errors": [
+            "capacity_镜头",
+            "capacity_主板",
+            "capacity_螺丝"
+          ]
+        },
+        "E10D10": {
+          "feasible": false,
+          "optimal": false,
+          "errors": [
+            "capacity_主板",
+            "capacity_螺丝"
+          ]
+        }
+      },
+      "missing_answer_ids": [
+        "T10D1",
+        "T10D10",
+        "T10D11",
+        "T10D12",
+        "T10D2",
+        "T10D3",
+        "T10D4",
+        "T10D5",
+        "T10D6",
+        "T10D7",
+        "T10D8",
+        "T10D9"
+      ],
+      "false_unknown": 0
+    }
+  },
+  "pairwise": {
+    "raw_vs_single_graph_on_108_common_returned": {
+      "n": 108,
+      "a_correct": 86,
+      "b_correct": 94,
+      "a_only_correct": 2,
+      "b_only_correct": 10,
+      "both_same_correctness": 96
+    },
+    "raw_vs_root_multiagent_on_108_common_returned": {
+      "n": 108,
+      "a_correct": 86,
+      "b_correct": 89,
+      "a_only_correct": 5,
+      "b_only_correct": 8,
+      "both_same_correctness": 95
+    },
+    "single_graph_vs_root_multiagent_on_108_common_returned": {
+      "n": 108,
+      "a_correct": 94,
+      "b_correct": 89,
+      "a_only_correct": 7,
+      "b_only_correct": 2,
+      "both_same_correctness": 99
+    }
+  },
+  "model_usage": {
+    "raw": {
+      "model": "glm-5.3",
+      "effort": "low",
+      "calls": 9,
+      "completed_attempts": 8,
+      "failed_attempts": 1,
+      "duration_sum_seconds": 644.8,
+      "input_tokens_reported": 63443,
+      "output_tokens_reported": 43953,
+      "cache_read_tokens_reported": 40960,
+      "cli_reported_cost_usd": 1.670895
+    },
+    "single_graph": {
+      "model": "glm-5.3",
+      "effort": "low",
+      "calls": 11,
+      "completed_attempts": 9,
+      "failed_attempts": 2,
+      "duration_sum_seconds": 893.1,
+      "input_tokens_reported": 38042,
+      "output_tokens_reported": 32765,
+      "cache_read_tokens_reported": 15616,
+      "cli_reported_cost_usd": 1.187093
+    },
+    "root_multiagent": {
+      "model": "glm-5.3",
+      "effort": "low",
+      "calls": 16,
+      "completed_attempts": 13,
+      "failed_attempts": 3,
+      "duration_sum_seconds": 1190.7,
+      "input_tokens_reported": 62188,
+      "output_tokens_reported": 52482,
+      "cache_read_tokens_reported": 11776,
+      "cli_reported_cost_usd": 2.041801
+    }
+  },
+  "frozen_manifest": "verified",
+  "wall_elapsed_seconds": 2731.8,
+  "protocol_note": "Natural pipeline cost is measured, not normalized; every arm receives the same frozen case facts, questions, model name and answer schema. Graph arms receive graphs extracted only from A-stage rule cards.",
+  "model_usage_note": "Token totals and cost are values reported by the Claude CLI; cost was not independently checked against provider billing.",
+  "result_scope": "Business-rule reading and scenario reasoning on rule cards and synthetic business facts; no source-code or dynamic HTTP authorization testing."
+}

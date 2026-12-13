@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "T01",
+        "T02"
+      ],
+      "focus": "折扣票与原价票配额核算：折扣名额耗尽后的余量、余量分配顺序及未占用总配额与实际支付金额核算。",
+      "name": "Agent-A 票务配额组"
+    },
+    {
+      "case_ids": [
+        "T03",
+        "T06"
+      ],
+      "focus": "席位/时段资源争用与组合可行性：套票共享席位下的最大可售份数、重叠工作坊组合的最大新顾客数及时间可行性判断。",
+      "name": "Agent-B 资源冲突组"
+    },
+    {
+      "case_ids": [
+        "T04",
+        "T08"
+      ],
+      "focus": "定价与支付核算：折扣订单金额、礼品卡/优惠券减免额度、现金补差及卡余额核算。",
+      "name": "Agent-C 支付结算组"
+    },
+    {
+      "case_ids": [
+        "T05",
+        "T07"
+      ],
+      "focus": "排班与分时段人数核算：可售场次判定与票面金额合计、早场票配额、晚场收入及季票到访人数可推算性判断。",
+      "name": "Agent-D 排班时段组"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r2_plan_T",
+      "attempt": 1,
+      "request_chars": 2454,
+      "budget_cap_usd": 2.0,
+      "returncode": 0,
+      "stdout_chars": 2616,
+      "stderr_chars": 74,
+      "input_tokens": 141,
+      "output_tokens": 332,
+      "cache_read_input_tokens": 1536,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.009773,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 5.1
+    }
+  ],
+  "request_sha256": "dcc00f6246c8ea42721e5c2904fb8310e9dcf3a054d3d05962db278837c7455d",
+  "plan_source": "root_agent"
+}

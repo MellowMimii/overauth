@@ -1,0 +1,874 @@
+{
+  "project": "E",
+  "model": "glm-5.3",
+  "effort": "low",
+  "input_sha256": "6f643759c92d6bcb23fa424afab14e539e0c1722a21e155fe0be7517407a0377",
+  "grouping_max_chars": 1400,
+  "elapsed_seconds": 105.11,
+  "graph": {
+    "status": "extracted",
+    "summary": "Business concepts and permission claims extracted from application source and project documentation. This graph guides test planning; it is not itself a dynamic authorization finding.",
+    "source_scope": {
+      "application_files": [],
+      "documentation_files": [
+        "field_exam/E/bill-of-materials.md",
+        "field_exam/E/delivery-note.md",
+        "field_exam/E/job-card.md",
+        "field_exam/E/packing-slip.md",
+        "field_exam/E/pick-list.md",
+        "field_exam/E/product-bundle.md",
+        "field_exam/E/production-plan.md",
+        "field_exam/E/projected-quantity.md",
+        "field_exam/E/purchase-receipt.md",
+        "field_exam/E/purchase-return.md",
+        "field_exam/E/putaway-rule.md",
+        "field_exam/E/quality-inspection.md",
+        "field_exam/E/sales-return.md",
+        "field_exam/E/serial-no.md",
+        "field_exam/E/stock-entry.md",
+        "field_exam/E/work-order.md"
+      ],
+      "citation_validation": "each retained citation is checked against the exact local line"
+    },
+    "concepts": [],
+    "rules": [
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Stopping a work order requires first returning raw materials that should be retu",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "Stopping a work order requires first returning raw materials that should be returned to the in-production warehouse; failure to return causes an error. A stopped work order can be reopened.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/work-order.md",
+            "line": 1,
+            "quote": "E313 | 停止工单前须退回转入在制仓而应退的原料，未退会报错。已停止的工单可重新打开。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_018"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "For materials with mandatory quality inspection enabled, an inspection specific ",
+        "action": "documented behavior",
+        "rule_type": "authorization",
+        "condition": "",
+        "result": "For materials with mandatory quality inspection enabled, an inspection specific to a receipt/issue document must be completed before that document can be submitted.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/quality-inspection.md",
+            "line": 2,
+            "quote": "E345 | 启用相应强制质检的物料在收发单提交前必须完成针对该单的检验。抽样数不是整批件数。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_010"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "New packing slips can be created from a delivery note only while the delivery no",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "New packing slips can be created from a delivery note only while the delivery note is in draft status; one delivery note may be split into multiple packing slips, but total packed quantity must not exceed the delivery note quantity.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/delivery-note.md",
+            "line": 1,
+            "quote": "E194 | 一张交货单可拆成多张装箱单，装箱总量不能超过该交货单数量。只有交货单为草稿时可由它新建装箱单。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_014"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Work orders and raw material requests can be generated from a production plan on",
+        "action": "documented behavior",
+        "rule_type": "authorization",
+        "condition": "",
+        "result": "Work orders and raw material requests can be generated from a production plan only after the plan is submitted.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/production-plan.md",
+            "line": 1,
+            "quote": "E877 | 生产计划可勾选展开用料。忽略已有预计量时按全部需求新建申请，不抵扣已订货或已有量。提交计划后才可按计划生成工单和原料申请。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_022"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "A sales picking operation can generate a delivery note; when a parent warehouse ",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "A sales picking operation can generate a delivery note; when a parent warehouse is selected, the system only suggests warehouses under that parent.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/pick-list.md",
+            "line": 1,
+            "quote": "E980 | 销售拣货可生成交货单。选了父仓时，系统只建议该父仓下属的仓库。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_004"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "When putaway rules are enabled, warehouses are assigned in ascending priority or",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "When putaway rules are enabled, warehouses are assigned in ascending priority order starting from 1 until full; at equal priority, the one with more free space is chosen first; if all are full, a message is shown. Putaway rules apply to both purchase receipts and internal stock transfers.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/putaway-rule.md",
+            "line": 1,
+            "quote": "E633 | 启用上架规则后，按优先级从 1 开始依次分配到仓满。同级先选空余更多者。全满则提示。收货和内部调拨均可使用此规则。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_021"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Projected quantity = actual stock + pending production + requested (pending mate",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "Projected quantity = actual stock + pending production + requested (pending material requests) + ordered-not-received − sales reserved − production reserved − subcontract reserved. When a request is converted to the corresponding order, the requested quantity is deducted. Sales reserved counts only the ordered-but-not-yet-delivered portion.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/projected-quantity.md",
+            "line": 1,
+            "quote": "E238 | 预计量＝实存＋待产＋已申请＋已订未收−销售预留−生产预留−委外预留。申请转相应订单后冲减已申请。销售预留只算已下单尚未交付部分。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_016"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "On a work order, planned operation cost comes from the bill of materials; actual",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "On a work order, planned operation cost comes from the bill of materials; actual operation cost comes from job cards; total operation cost = actual operation cost + additional operation cost.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/work-order.md",
+            "line": 2,
+            "quote": "E446 | 计划作业成本来自物料清单。实际作业成本来自工序卡，总作业成本＝实际作业成本＋额外作业成本。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_015"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "When a production work order enables multi-level BOM explosion, transfers are ex",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "When a production work order enables multi-level BOM explosion, transfers are exploded down to raw materials; when planning sub-assemblies separately, explosion can be turned off and sub-assemblies transferred directly. The quantity transferred into the in-process warehouse is updated per the transfer document.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/work-order.md",
+            "line": 3,
+            "quote": "E638 | 生产工单启用多层物料清单时调拨展开到原料，单独计划子装配时可关闭，直接调拨子装配。转入在制仓的数量按调拨单更新。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_020"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "After submitting a purchase receipt, accepted quantity is added to the receiving",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "After submitting a purchase receipt, accepted quantity is added to the receiving warehouse, rejected quantity is recorded separately into the rejected warehouse, and the pending receipt quantity of the linked purchase order is updated.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/purchase-receipt.md",
+            "line": 1,
+            "quote": "E324 | 收货单提交后，验收量加到接受仓，拒收量另记入拒收仓，并更新关联采购单的待收量。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_007"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "A purchase return uses negative line quantities; on submission, stock in the spe",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "A purchase return uses negative line quantities; on submission, stock in the specified warehouse decreases, and the cumulative returned quantity is updated on the original receipt document and the linked purchase order.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/purchase-return.md",
+            "line": 1,
+            "quote": "E247 | 采购退货单用负数行，提交后指定仓库存减少，原收货单和关联采购单更新累计退货数量。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_003"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "A sales return delivery note uses negative line quantities; on submission, stock",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "A sales return delivery note uses negative line quantities; on submission, stock in the specified warehouse increases, and the cumulative returned quantity is updated on the original delivery note and the linked sales order.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/sales-return.md",
+            "line": 1,
+            "quote": "E576 | 销售退货交货单用负数行，提交后指定仓库存增加，原交货单和关联销售单更新累计退货量。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_005"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "A delivery note for the same sales order may be delivered in multiple batches; s",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "A delivery note for the same sales order may be delivered in multiple batches; stock and the sales order's pending delivery quantity are updated only when the delivery note is submitted.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/delivery-note.md",
+            "line": 2,
+            "quote": "E260 | 同一销售单允许分批交付，交货单提交时才更新库存和销售单待交量。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_001"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "For batch/lot products packed into packing slips, a batch number must be selecte",
+        "action": "documented behavior",
+        "rule_type": "validation",
+        "condition": "",
+        "result": "For batch/lot products packed into packing slips, a batch number must be selected; identical-type packing boxes can be represented as a continuous range using start and end box numbers.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/packing-slip.md",
+            "line": 1,
+            "quote": "E769 | 同型包装可以用起止箱号表示连续多箱。批次商品装箱必须选择批号。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_009"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "For numeric quality inspections, each reading is checked individually; if any re",
+        "action": "documented behavior",
+        "rule_type": "validation",
+        "condition": "",
+        "result": "For numeric quality inspections, each reading is checked individually; if any reading falls outside the set range, that inspection line is automatically marked as rejected at save time. The sampling quantity is not the full lot quantity.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/quality-inspection.md",
+            "line": 1,
+            "quote": "E526 | 数值检验逐个检查读数，任一读数超出设定范围，保存时该检验行自动判拒绝。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_011"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "A work order's raw material consumption can be recorded across multiple stock en",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "A work order's raw material consumption can be recorded across multiple stock entries; consumption and transfers should be accounted for separately. Internal stock transfers move materials between warehouses, while production transfers move raw materials to production.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/stock-entry.md",
+            "line": 1,
+            "quote": "E932 | 内部调拨在仓之间移动物料，生产调拨把原料转给生产。一个工单可以分多次记录耗用，耗用与调拨应分别核算。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_006"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Job cards record completed quantities per operation and per time period; a singl",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "Job cards record completed quantities per operation and per time period; a single finished item processed through multiple operations is recorded separately for each operation.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/job-card.md",
+            "line": 1,
+            "quote": "E162 | 工序卡按工序及时段记录完成件数，一件成品在多道工序分别加工，各道工序分别记录。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_013"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "When a production plan has 'generate sub-assembly work orders separately' enable",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "When a production plan has 'generate sub-assembly work orders separately' enabled, the generate-work-order action creates work orders for both the sub-assemblies and the finished product simultaneously.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/production-plan.md",
+            "line": 2,
+            "quote": "E310 | 启用单独生成子装配工单后，生成工单动作会同时为子装配和成品创建工单。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_019"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "A production plan can check 'explode materials for use'. When existing projected",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "A production plan can check 'explode materials for use'. When existing projected quantities are ignored, new requests are created for the full requirement, without deducting already-ordered or on-hand quantities.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/production-plan.md",
+            "line": 1,
+            "quote": "E877 | 生产计划可勾选展开用料。忽略已有预计量时按全部需求新建申请，不抵扣已订货或已有量。提交计划后才可按计划生成工单和原料申请。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_002"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "For virtual product bundles, the parent item holds no stock; on submission of th",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "For virtual product bundles, the parent item holds no stock; on submission of the outbound shipment, child items are deducted from the warehouses specified in the packing list, and serial numbers can be specified on the child items. To maintain physical stock of a parent item, a regular bill of materials must be used instead.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/product-bundle.md",
+            "line": 1,
+            "quote": "E549 | 虚拟套装父项不维护库存，提交出货时按装箱清单指定仓扣减子项，序列号可在子项上指定。要维护父项实物库存应采用常规物料清单。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_012"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Exploding a bill of materials lists the raw materials and quantities required at",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "Exploding a bill of materials lists the raw materials and quantities required at each sub-assembly level; when not exploded, a sub-assembly's internal material usage is not listed.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/bill-of-materials.md",
+            "line": 1,
+            "quote": "E905 | 展开物料清单会列出各级子装配所需的原料及数量，未展开时不列子装配内部用料。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_008"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Serialized items maintain serial number records item by item in physical units.",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "Serialized items maintain serial number records item by item in physical units.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/E/serial-no.md",
+            "line": 1,
+            "quote": "E828 | 序列化物品按实物单位逐件维护序列号记录。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_017"
+      }
+    ],
+    "unknowns": [],
+    "conflicts": [],
+    "root_review_findings": [],
+    "root_review_summary": {
+      "task_count": 1,
+      "completed_task_count": 1,
+      "partial_task_count": 0,
+      "claim_count": 5,
+      "reviewed_claim_count": 5,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 17
+    },
+    "root_plan_source": "root_agent",
+    "root_plan_error": null,
+    "worker_count": 1,
+    "worker_receipts": [
+      {
+        "task": "Inventory & Manufacturing Permissions Analyst",
+        "focus": "Review all 16 inventory and manufacturing modules (stock, purchase, sales/delivery, and production documents) to derive a source-grounded authorization model.",
+        "unit_count": 16,
+        "summary": "Read 5 cited documentation rules.",
+        "concept_count": 0,
+        "rule_count": 22,
+        "unknown_count": 0,
+        "error": null,
+        "root_review_status": "completed",
+        "root_review_error": null,
+        "claim_count": 5,
+        "root_review_recovery_error": null,
+        "root_review_recovery_attempt_count": 0,
+        "reviewed_claim_count": 5,
+        "needs_review_claim_count": 0,
+        "unreviewed_claim_count": 0,
+        "root_addition_count": 17,
+        "removed_claim_count": 0,
+        "rejected_citation_count": 0
+      }
+    ],
+    "grounded_rule_count": 22,
+    "ungrounded_rule_count": 0
+  },
+  "rules": [
+    {
+      "statement": "Stopping a work order requires first returning raw materials that should be returned to the in-production warehouse; failure to return causes an error. A stopped work order can be reopened.",
+      "refs": [
+        "E313"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "For materials with mandatory quality inspection enabled, an inspection specific to a receipt/issue document must be completed before that document can be submitted.",
+      "refs": [
+        "E345"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "New packing slips can be created from a delivery note only while the delivery note is in draft status; one delivery note may be split into multiple packing slips, but total packed quantity must not exceed the delivery note quantity.",
+      "refs": [
+        "E194"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Work orders and raw material requests can be generated from a production plan only after the plan is submitted.",
+      "refs": [
+        "E877"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "A sales picking operation can generate a delivery note; when a parent warehouse is selected, the system only suggests warehouses under that parent.",
+      "refs": [
+        "E980"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "When putaway rules are enabled, warehouses are assigned in ascending priority order starting from 1 until full; at equal priority, the one with more free space is chosen first; if all are full, a message is shown. Putaway rules apply to both purchase receipts and internal stock transfers.",
+      "refs": [
+        "E633"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Projected quantity = actual stock + pending production + requested (pending material requests) + ordered-not-received − sales reserved − production reserved − subcontract reserved. When a request is converted to the corresponding order, the requested quantity is deducted. Sales reserved counts only the ordered-but-not-yet-delivered portion.",
+      "refs": [
+        "E238"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "On a work order, planned operation cost comes from the bill of materials; actual operation cost comes from job cards; total operation cost = actual operation cost + additional operation cost.",
+      "refs": [
+        "E446"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "When a production work order enables multi-level BOM explosion, transfers are exploded down to raw materials; when planning sub-assemblies separately, explosion can be turned off and sub-assemblies transferred directly. The quantity transferred into the in-process warehouse is updated per the transfer document.",
+      "refs": [
+        "E638"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "After submitting a purchase receipt, accepted quantity is added to the receiving warehouse, rejected quantity is recorded separately into the rejected warehouse, and the pending receipt quantity of the linked purchase order is updated.",
+      "refs": [
+        "E324"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "A purchase return uses negative line quantities; on submission, stock in the specified warehouse decreases, and the cumulative returned quantity is updated on the original receipt document and the linked purchase order.",
+      "refs": [
+        "E247"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "A sales return delivery note uses negative line quantities; on submission, stock in the specified warehouse increases, and the cumulative returned quantity is updated on the original delivery note and the linked sales order.",
+      "refs": [
+        "E576"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "A delivery note for the same sales order may be delivered in multiple batches; stock and the sales order's pending delivery quantity are updated only when the delivery note is submitted.",
+      "refs": [
+        "E260"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "For batch/lot products packed into packing slips, a batch number must be selected; identical-type packing boxes can be represented as a continuous range using start and end box numbers.",
+      "refs": [
+        "E769"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "For numeric quality inspections, each reading is checked individually; if any reading falls outside the set range, that inspection line is automatically marked as rejected at save time. The sampling quantity is not the full lot quantity.",
+      "refs": [
+        "E526"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "A work order's raw material consumption can be recorded across multiple stock entries; consumption and transfers should be accounted for separately. Internal stock transfers move materials between warehouses, while production transfers move raw materials to production.",
+      "refs": [
+        "E932"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Job cards record completed quantities per operation and per time period; a single finished item processed through multiple operations is recorded separately for each operation.",
+      "refs": [
+        "E162"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "When a production plan has 'generate sub-assembly work orders separately' enabled, the generate-work-order action creates work orders for both the sub-assemblies and the finished product simultaneously.",
+      "refs": [
+        "E310"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "A production plan can check 'explode materials for use'. When existing projected quantities are ignored, new requests are created for the full requirement, without deducting already-ordered or on-hand quantities.",
+      "refs": [
+        "E877"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "For virtual product bundles, the parent item holds no stock; on submission of the outbound shipment, child items are deducted from the warehouses specified in the packing list, and serial numbers can be specified on the child items. To maintain physical stock of a parent item, a regular bill of materials must be used instead.",
+      "refs": [
+        "E549"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Exploding a bill of materials lists the raw materials and quantities required at each sub-assembly level; when not exploded, a sub-assembly's internal material usage is not listed.",
+      "refs": [
+        "E905"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Serialized items maintain serial number records item by item in physical units.",
+      "refs": [
+        "E828"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    }
+  ],
+  "calls": [
+    {
+      "name": "business_model_root_plan",
+      "attempt": 1,
+      "status": "completed",
+      "duration_seconds": 10.92,
+      "model": "glm-5.3",
+      "input_tokens": 1588,
+      "output_tokens": 659,
+      "cost_usd": 0.024671
+    },
+    {
+      "name": "temporary_document_reader:Inventory & Manufacturing Permissions Analyst",
+      "attempt": 1,
+      "status": "failed",
+      "error_class": "structured_output",
+      "cli_subtype": "error_max_structured_output_retries",
+      "returncode": 1,
+      "stderr_excerpt": null,
+      "duration_seconds": 47.43,
+      "model": "glm-5.3",
+      "input_tokens": 7128,
+      "output_tokens": 5189,
+      "cost_usd": 0.217497
+    },
+    {
+      "name": "temporary_document_reader:Inventory & Manufacturing Permissions Analyst_retry",
+      "attempt": 2,
+      "status": "completed",
+      "duration_seconds": 4.29,
+      "model": "glm-5.3",
+      "input_tokens": 2207,
+      "output_tokens": 327,
+      "cost_usd": 0.019338
+    },
+    {
+      "name": "business_model_document_root_review:Inventory & Manufacturing Permissions Analyst",
+      "attempt": 1,
+      "status": "completed",
+      "duration_seconds": 42.45,
+      "model": "glm-5.3",
+      "input_tokens": 6920,
+      "output_tokens": 5102,
+      "cost_usd": 0.166246
+    }
+  ]
+}

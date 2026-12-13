@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "T01",
+        "T02"
+      ],
+      "focus": "票档配额与折扣名额核算：折扣/原价席位的剩余名额、余量优先售卖顺序及当前可售档位判断",
+      "name": "核算A-票档与配额"
+    },
+    {
+      "case_ids": [
+        "T03",
+        "T06"
+      ],
+      "focus": "资源冲突与组合可行性：席位/物料争用下的组合最大售卖份数、时间冲突可行性判断",
+      "name": "核算B-组合资源冲突"
+    },
+    {
+      "case_ids": [
+        "T04",
+        "T08"
+      ],
+      "focus": "优惠券/礼品卡支付核算：折后金额、现金补差、余额账目与券减免次数计算",
+      "name": "核算C-支付与优惠"
+    },
+    {
+      "case_ids": [
+        "T05",
+        "T07"
+      ],
+      "focus": "场次排班与时段人数：可售场次判断、票面金额合计、早场配额与票型推导",
+      "name": "核算D-排班与时段"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r3_plan_T",
+      "attempt": 1,
+      "request_chars": 2454,
+      "budget_cap_usd": 1.0,
+      "returncode": 0,
+      "stdout_chars": 2506,
+      "stderr_chars": 74,
+      "input_tokens": 653,
+      "output_tokens": 227,
+      "cache_read_input_tokens": 1024,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.009452,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 4.01
+    }
+  ],
+  "request_sha256": "dcc00f6246c8ea42721e5c2904fb8310e9dcf3a054d3d05962db278837c7455d",
+  "plan_source": "root_agent"
+}

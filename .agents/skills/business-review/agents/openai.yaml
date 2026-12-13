@@ -1,0 +1,4 @@
+interface:
+  display_name: "多 Agent 业务复核"
+  short_description: "根据业务材料动态分工，核对规则、事实与例外，整理可追溯的结论"
+  default_prompt: "用 $business-review 组织临时 Agent 复核我给的业务材料，标明依据和仍需确认的问题。"

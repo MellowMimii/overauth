@@ -1,0 +1,44 @@
+{
+  "calls": [
+    {
+      "stage": "matched_r3_single_T",
+      "attempt": 1,
+      "request_chars": 13367,
+      "budget_cap_usd": 2.0,
+      "returncode": 1,
+      "stdout_chars": 2288,
+      "stderr_chars": 74,
+      "input_tokens": 6745,
+      "output_tokens": 5244,
+      "cache_read_input_tokens": 54528,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.193839,
+      "cli_error": true,
+      "cli_subtype": "error_max_structured_output_retries",
+      "error_class": "structured_output",
+      "http_status": null,
+      "status": "failed",
+      "seconds": 66.15
+    },
+    {
+      "stage": "matched_r3_single_T_retry",
+      "attempt": 2,
+      "request_chars": 13468,
+      "budget_cap_usd": 1.806161,
+      "returncode": 0,
+      "stdout_chars": 8143,
+      "stderr_chars": 74,
+      "input_tokens": 7695,
+      "output_tokens": 5084,
+      "cache_read_input_tokens": 3328,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.16723899999999997,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 50.99
+    }
+  ],
+  "model": "glm-5.3",
+  "effort": "low"
+}

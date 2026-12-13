@@ -1,0 +1,214 @@
+{
+  "run_id": "matched-draft-20261213-02",
+  "model": "glm-5.3",
+  "effort": "low",
+  "rounds": 3,
+  "project_and_question_count": "T/E, 48 B-stage scored items per round",
+  "common_draft": "38/48 direct B answers from the prior fixed run",
+  "same_max_budget_per_condition_and_round_usd": 2.0,
+  "actual_reported_usage": {
+    "single_review": {
+      "mean_correct": 45.0,
+      "total_correct_over_repeats": 135,
+      "mean_reported_cost_usd": 0.411275,
+      "total_reported_cost_usd": 1.233825,
+      "mean_fixed_draft_errors": 7.0,
+      "regressions_total": 0,
+      "mean_project_T": 24.0,
+      "mean_project_E": 21.0,
+      "all_runs_within_budget": true
+    },
+    "root_delegated": {
+      "mean_correct": 43.666666666666664,
+      "total_correct_over_repeats": 131,
+      "mean_reported_cost_usd": 0.75938,
+      "total_reported_cost_usd": 2.278141,
+      "mean_fixed_draft_errors": 6.0,
+      "regressions_total": 1,
+      "mean_project_T": 22.666666666666668,
+      "mean_project_E": 21.0,
+      "all_runs_within_budget": true
+    }
+  },
+  "per_round": {
+    "single_review": [
+      {
+        "correct": 46,
+        "total": 48,
+        "answered": 48,
+        "T": 24,
+        "E": 22,
+        "fixed_draft_errors": 8,
+        "regressions": 0,
+        "wrong_ids": [
+          "E01B2",
+          "E01B3"
+        ],
+        "reported_cost_usd": 0.465191,
+        "budget_cap_usd": 2.0,
+        "completed_calls": 2,
+        "failed_calls": 0,
+        "over_budget": false
+      },
+      {
+        "correct": 45,
+        "total": 48,
+        "answered": 48,
+        "T": 24,
+        "E": 21,
+        "fixed_draft_errors": 7,
+        "regressions": 0,
+        "wrong_ids": [
+          "E01B2",
+          "E01B3",
+          "E07B2"
+        ],
+        "reported_cost_usd": 0.264374,
+        "budget_cap_usd": 2.0,
+        "completed_calls": 2,
+        "failed_calls": 0,
+        "over_budget": false
+      },
+      {
+        "correct": 44,
+        "total": 48,
+        "answered": 48,
+        "T": 24,
+        "E": 20,
+        "fixed_draft_errors": 6,
+        "regressions": 0,
+        "wrong_ids": [
+          "E01B2",
+          "E01B3",
+          "E06B2",
+          "E06B3"
+        ],
+        "reported_cost_usd": 0.50426,
+        "budget_cap_usd": 2.0,
+        "completed_calls": 2,
+        "failed_calls": 1,
+        "over_budget": false
+      }
+    ],
+    "root_delegated": [
+      {
+        "correct": 42,
+        "total": 48,
+        "answered": 48,
+        "T": 22,
+        "E": 20,
+        "fixed_draft_errors": 5,
+        "regressions": 1,
+        "wrong_ids": [
+          "E01B2",
+          "E01B3",
+          "E06B2",
+          "E06B3",
+          "T03B2",
+          "T03B3"
+        ],
+        "reported_cost_usd": 0.83102,
+        "budget_cap_usd": 2.0,
+        "completed_calls": 12,
+        "failed_calls": 0,
+        "over_budget": false
+      },
+      {
+        "correct": 44,
+        "total": 48,
+        "answered": 48,
+        "T": 24,
+        "E": 20,
+        "fixed_draft_errors": 6,
+        "regressions": 0,
+        "wrong_ids": [
+          "E01B2",
+          "E01B3",
+          "E06B2",
+          "E07B2"
+        ],
+        "reported_cost_usd": 0.646077,
+        "budget_cap_usd": 2.0,
+        "completed_calls": 12,
+        "failed_calls": 0,
+        "over_budget": false
+      },
+      {
+        "correct": 45,
+        "total": 48,
+        "answered": 48,
+        "T": 22,
+        "E": 23,
+        "fixed_draft_errors": 7,
+        "regressions": 0,
+        "wrong_ids": [
+          "E07B2",
+          "T01B1",
+          "T01B3"
+        ],
+        "reported_cost_usd": 0.801044,
+        "budget_cap_usd": 2.0,
+        "completed_calls": 12,
+        "failed_calls": 0,
+        "over_budget": false
+      }
+    ]
+  },
+  "root_plans": [
+    {
+      "T": {
+        "plan_source": "root_agent",
+        "workers": 4
+      },
+      "E": {
+        "plan_source": "root_agent",
+        "workers": 4
+      }
+    },
+    {
+      "T": {
+        "plan_source": "root_agent",
+        "workers": 4
+      },
+      "E": {
+        "plan_source": "root_agent",
+        "workers": 4
+      }
+    },
+    {
+      "T": {
+        "plan_source": "root_agent",
+        "workers": 4
+      },
+      "E": {
+        "plan_source": "root_agent",
+        "workers": 4
+      }
+    }
+  ],
+  "comparison": {
+    "single_review_scores": [
+      46,
+      45,
+      44
+    ],
+    "root_delegated_scores": [
+      42,
+      44,
+      45
+    ],
+    "root_vs_single_per_round": [
+      -4,
+      -1,
+      1
+    ],
+    "root_wins_rounds": 1,
+    "single_wins_rounds": 2,
+    "ties": 0
+  },
+  "limitations": [
+    "CLI costUSD is reported usage, not verified billing.",
+    "One earlier $1 calibration run exceeded its cap in round 2 and is excluded. The final three rounds use a $2 cap and remain below it.",
+    "The same 48 questions and same initial draft are repeated, so results measure repeatability on this set, not generalization to unseen products."
+  ]
+}

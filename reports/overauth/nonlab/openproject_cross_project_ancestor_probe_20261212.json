@@ -1,0 +1,126 @@
+{
+  "tool": "Overauth HTTP executor; focused multi-object side-effect check",
+  "mode": "cross_project_ancestor_side_effect_probe",
+  "target": "http://localhost:18170",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3"
+  },
+  "source_report": "reports/overauth/nonlab/openproject_full_api_glm53_retest_20261211.json",
+  "fixture_manifest": "/datadisk/zqy/docker/openproject-overauth-cross-project.private.json",
+  "source_routes": [
+    {
+      "method": "PATCH",
+      "path": "/api/v3/work_packages/{id}",
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/work_packages/{id}",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package"
+    }
+  ],
+  "identity_baseline": {
+    "owner_child_http": 200,
+    "owner_parent_http": 200,
+    "member_child_http": 200,
+    "member_parent_http": 404
+  },
+  "test": {
+    "actor": "member",
+    "target_object": "editable child work package",
+    "protected_side_effect_object": "parent in separate private project",
+    "method": "PATCH",
+    "http_status": 200,
+    "parent_field_checked": "derivedEstimatedTime",
+    "parent_field_changed_during_child_update": true,
+    "confirmed_unauthorized_cross_project_side_effect": true,
+    "parent_before": "PT2H",
+    "parent_after_test": "PT3H"
+  },
+  "cleanup": {
+    "attempted": true,
+    "status": 200,
+    "succeeded": true,
+    "parent_verify_http": 200
+  },
+  "final_state": {
+    "child_original_fields_restored": true,
+    "parent_derived_fields_restored": true,
+    "owner_final_child_http": 200,
+    "owner_final_parent_http": 200
+  },
+  "request_count": 10,
+  "request_events": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "status": 200,
+      "source": "owner_control_child",
+      "path_template": "/api/v3/work_packages/{{object:editable_child.id}}"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "status": 200,
+      "source": "owner_control_parent",
+      "path_template": "/api/v3/work_packages/{{object:protected_parent.id}}"
+    },
+    {
+      "actor": "member",
+      "method": "GET",
+      "status": 200,
+      "source": "member_control_child",
+      "path_template": "/api/v3/work_packages/{{object:editable_child.id}}"
+    },
+    {
+      "actor": "member",
+      "method": "GET",
+      "status": 404,
+      "source": "member_control_parent",
+      "path_template": "/api/v3/work_packages/{{object:protected_parent.id}}"
+    },
+    {
+      "actor": "member",
+      "method": "PATCH",
+      "status": 200,
+      "source": "unauthorized_test",
+      "path_template": "/api/v3/work_packages/{{object:editable_child.id}}"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "status": 200,
+      "source": "owner_side_effect_verify",
+      "path_template": "/api/v3/work_packages/{{object:protected_parent.id}}"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "status": 200,
+      "source": "owner_cleanup_baseline",
+      "path_template": "/api/v3/work_packages/{{object:editable_child.id}}"
+    },
+    {
+      "actor": "owner",
+      "method": "PATCH",
+      "status": 200,
+      "source": "cleanup",
+      "path_template": "/api/v3/work_packages/{{object:editable_child.id}}"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "status": 200,
+      "source": "final_verify_child",
+      "path_template": "/api/v3/work_packages/{{object:editable_child.id}}"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "status": 200,
+      "source": "final_verify_parent",
+      "path_template": "/api/v3/work_packages/{{object:protected_parent.id}}"
+    }
+  ]
+}

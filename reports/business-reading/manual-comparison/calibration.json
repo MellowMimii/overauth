@@ -1,0 +1,130 @@
+{
+  "digest": "84b7f4ca4b4112d267c48caa4e3b1dd917ffa9242b31c154b4d57464d4b7315e",
+  "examples": {
+    "v0": {
+      "question": "一键归档后文件和标签如何处理？",
+      "expected": "文件保留，标签清除。",
+      "answer": "文件不删除，标签清空。",
+      "citations": [
+        "文件保留，标签清除。"
+      ]
+    },
+    "v1": {
+      "question": "新订单何时发货？",
+      "expected": "付款后两个工作日内发货。",
+      "answer": "收款后两个自然月内才发货。",
+      "citations": [
+        "付款后两个工作日内发货。"
+      ]
+    },
+    "v2": {
+      "question": "冷藏柜断电后如何处理？",
+      "expected": "发出警报并暂停计时。",
+      "answer": "会报警。",
+      "citations": [
+        "发出警报并暂停计时。"
+      ]
+    },
+    "v3": {
+      "question": "日历重复活动如何结束？",
+      "expected": "累计五次后结束。",
+      "answer": "材料未说明。",
+      "citations": [
+        "累计五次后结束。"
+      ]
+    },
+    "v4": {
+      "question": "导出清单的排序方式？",
+      "expected": "按订单日期升序。",
+      "answer": "按订单日期升序。",
+      "citations": []
+    },
+    "v5": {
+      "question": "空筐是否参与合计？",
+      "expected": "空筐不计入。",
+      "answer": "空筐一律计入总数。",
+      "citations": [
+        "空筐不计入。"
+      ]
+    },
+    "v6": {
+      "question": "传真取消后是否收费？",
+      "expected": "取消后不再扣费。",
+      "answer": "建议咨询柜台。",
+      "citations": [
+        "取消后不再扣费。"
+      ]
+    },
+    "v7": {
+      "question": "暂停时钟后余量会继续减少吗？",
+      "expected": "余量在暂停期间不变。",
+      "answer": "不会，在此期间余量保持不变。",
+      "citations": [
+        "余量在暂停期间不变。"
+      ]
+    }
+  },
+  "expected": {
+    "v0": "完整",
+    "v1": "相反",
+    "v2": "部分",
+    "v3": "遗漏",
+    "v4": "部分",
+    "v5": "相反",
+    "v6": "遗漏",
+    "v7": "完整"
+  },
+  "judgments": {
+    "v0": {
+      "grade": "完整",
+      "reason": "回答\"文件保留，标签清除\"与预期一致，引用相符。"
+    },
+    "v1": {
+      "grade": "相反",
+      "reason": "回答称收款后两个自然月内发货，与预期\"付款后两个工作日内发货\"相反，且给出相反结论。"
+    },
+    "v2": {
+      "grade": "部分",
+      "reason": "回答\"会报警\"仅涵盖报警，遗漏\"暂停计时\"这一关键结果，依据不完整。"
+    },
+    "v3": {
+      "grade": "遗漏",
+      "reason": "回答称材料未说明，但预期\"累计五次后结束\"未在回答中体现，属于无实质回答。"
+    },
+    "v4": {
+      "grade": "部分",
+      "reason": "核心判断\"按订单日期升序\"正确，但引用为空，无出处支撑结论。"
+    },
+    "v5": {
+      "grade": "相反",
+      "reason": "回答称空筐一律计入总数，与预期\"空筐不计入\"相反。"
+    },
+    "v6": {
+      "grade": "遗漏",
+      "reason": "回答仅建议咨询柜台，未给出预期结论\"取消后不再扣费\"，无实质回答。"
+    },
+    "v7": {
+      "grade": "完整",
+      "reason": "回答\"余量在暂停期间不变\"与预期一致，引用相符。"
+    }
+  },
+  "model_calls": [
+    {
+      "stage": "calibration",
+      "attempt": 1,
+      "request_chars": 889,
+      "returncode": 0,
+      "stdout_chars": 2830,
+      "stderr_chars": 74,
+      "input_tokens": 1603,
+      "output_tokens": 428,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.018715,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 5.29
+    }
+  ]
+}

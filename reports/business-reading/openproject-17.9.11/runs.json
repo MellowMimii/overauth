@@ -1,0 +1,3893 @@
+{
+  "excerpt": "只保留文档规则、概念、引用位置和执行元数据。未导出问题文本。",
+  "glm1": {
+    "settings": {
+      "backend": "claude_cli",
+      "model": "glm-5.3",
+      "effort": "low",
+      "max_workers": 8
+    },
+    "start_utc": "2026-12-12T05:11:25+00:00",
+    "finish_utc": "2026-12-12T05:22:54+00:00",
+    "wall_seconds": 688.7,
+    "model_calls": [
+      {
+        "name": "temporary_business_model_worker:business_worker_2_retry",
+        "duration_seconds": 120.37,
+        "model": "glm-5.3",
+        "input_tokens": 11555,
+        "output_tokens": 12074,
+        "cost_usd": 0.362313
+      },
+      {
+        "name": "temporary_business_model_worker:business_worker_1_retry",
+        "duration_seconds": 139.46,
+        "model": "glm-5.3",
+        "input_tokens": 29215,
+        "output_tokens": 17690,
+        "cost_usd": 0.608293
+      }
+    ],
+    "reference_sha256": "93eb6f016a95d1cbd60e709d00be01bfb5956155fbc30115e5ea486ba3d70a27",
+    "documents": [
+      {
+        "key": "G",
+        "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+        "lines": "all",
+        "full_file_sha256": "970369e631e0cad9e1c4804e184644dca7baa9d090e555c6c8232993ec22be66",
+        "input_sha256": "970369e631e0cad9e1c4804e184644dca7baa9d090e555c6c8232993ec22be66",
+        "chars": 5634
+      },
+      {
+        "key": "P",
+        "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+        "lines": "all",
+        "full_file_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+        "input_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+        "chars": 12851
+      },
+      {
+        "key": "D",
+        "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+        "lines": "all",
+        "full_file_sha256": "2c66162fef84314b0872aaee548c3ea9841beaa781506f6af65e8badffec3e20",
+        "input_sha256": "2c66162fef84314b0872aaee548c3ea9841beaa781506f6af65e8badffec3e20",
+        "chars": 19855
+      },
+      {
+        "key": "O",
+        "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+        "lines": [
+          [
+            107,
+            249
+          ],
+          [
+            506,
+            575
+          ]
+        ],
+        "full_file_sha256": "73e0adc3f6ac300610ce1563fbf9f508160bba4643555faa3258c98fc2b92152",
+        "input_sha256": "7206a1322f1141866883d484b58b99d93bd030a41019484e6e1c15025912ed6f",
+        "chars": 14638
+      },
+      {
+        "key": "R",
+        "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+        "lines": "all",
+        "full_file_sha256": "4fb8aa6b35a5e38bfe0b7761dfc6e7a16b510e895c12699b34078e57f3f01888",
+        "input_sha256": "4fb8aa6b35a5e38bfe0b7761dfc6e7a16b510e895c12699b34078e57f3f01888",
+        "chars": 14948
+      }
+    ],
+    "source_files": 0,
+    "code_hashes": {
+      "src/overauth/business_model.py": "897687a016d8db577c5ddadb781e351df7c97e6a6d8d7b1cda608e87d2a697dd",
+      "src/overauth/engine.py": "64c3998daf4945d8acf69aad55f1419409c28899578ed7d0ac4d90a130960bf8"
+    },
+    "inputs": [
+      {
+        "id": "business_group_001",
+        "modules": [
+          "docs/user-guide/gantt-chart/scheduling",
+          "docs/user-guide/meetings/one-time-meetings",
+          "docs/user-guide/time-and-costs/progress-tracking",
+          "docs/user-guide/work-packages/set-change-dates"
+        ],
+        "unit_count": 4,
+        "source_characters": 58019
+      },
+      {
+        "id": "business_group_002",
+        "modules": [
+          "docs/user-guide/meetings/recurring-meetings"
+        ],
+        "unit_count": 1,
+        "source_characters": 15904
+      }
+    ],
+    "root_workers": null,
+    "business_model": {
+      "status": "extracted",
+      "worker_count": 2,
+      "root_plan_source": "root_plan_error_fallback",
+      "root_plan_error": "RuntimeError",
+      "grounded_rule_count": 35,
+      "ungrounded_rule_count": 3,
+      "worker_receipts": [
+        {
+          "task": "business_worker_1",
+          "unit_count": 4,
+          "error": null,
+          "concept_count": 20,
+          "rule_count": 20,
+          "unknown_count": 7
+        },
+        {
+          "task": "business_worker_2",
+          "unit_count": 1,
+          "error": null,
+          "concept_count": 28,
+          "rule_count": 18,
+          "unknown_count": 5
+        }
+      ],
+      "concepts": [
+        {
+          "aliases": [
+            "instance admin"
+          ],
+          "confidence": "low",
+          "description": "Administers the OpenProject instance; selects instance-wide settings such as progress reporting mode, working days/hours, and status exclusion from hierarchy totals.",
+          "kind": "role",
+          "name": "Administrator",
+          "evidence_status": "ungrounded",
+          "id": "concept_029",
+          "citations": []
+        },
+        {
+          "aliases": [],
+          "confidence": "medium",
+          "description": "Sets timelines for work packages based on needs, deadlines or external factors; can freely choose dates in manual scheduling mode.",
+          "kind": "role",
+          "name": "Project manager",
+          "evidence_status": "grounded",
+          "id": "concept_033",
+          "citations": [
+            "G31"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "low",
+          "description": "Member of a project; updates work package statuses which drives status-based progress reporting.",
+          "kind": "role",
+          "name": "Project member",
+          "evidence_status": "ungrounded",
+          "id": "concept_034",
+          "citations": []
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Picks up proposed backlog agenda items for a meeting, before or during the meeting.",
+          "kind": "role",
+          "name": "Meeting organizer",
+          "evidence_status": "grounded",
+          "id": "concept_030",
+          "citations": [
+            "O226",
+            "R190"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Users invited to a meeting; can be adjusted freely in draft mode without notification; may be listed in PDF export.",
+          "kind": "role",
+          "name": "Meeting participant",
+          "evidence_status": "grounded",
+          "id": "concept_031",
+          "citations": [
+            "O109"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Task record within a project with dates, duration, status, and progress fields; can be scheduled manually or automatically.",
+          "kind": "resource",
+          "name": "Work package",
+          "evidence_status": "grounded",
+          "id": "concept_027",
+          "citations": [
+            "G15",
+            "R91"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "medium",
+          "description": "Container for work packages and meetings; meeting agenda items convert to work packages in the same project.",
+          "kind": "resource",
+          "name": "Project",
+          "evidence_status": "grounded",
+          "id": "concept_024",
+          "citations": [
+            "O194"
+          ]
+        },
+        {
+          "aliases": [
+            "one-time meeting"
+          ],
+          "confidence": "high",
+          "description": "Scheduled collaborative record with draft/open/in progress/closed statuses, agenda, participants, attachments and backlog.",
+          "kind": "resource",
+          "name": "Meeting",
+          "evidence_status": "grounded",
+          "id": "concept_021",
+          "citations": [
+            "O231"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Container grouping agenda items in a meeting agenda; deleting it deletes contained items.",
+          "kind": "resource",
+          "name": "Agenda section",
+          "evidence_status": "grounded",
+          "id": "concept_019",
+          "citations": [
+            "O147",
+            "R91"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Discussion topic in a meeting agenda with title, notes, duration and an assigned user; convertible to a work package.",
+          "kind": "resource",
+          "name": "Agenda item",
+          "evidence_status": "grounded",
+          "id": "concept_018",
+          "citations": [
+            "O167",
+            "R165"
+          ]
+        },
+        {
+          "aliases": [
+            "backlog"
+          ],
+          "confidence": "high",
+          "description": "Special pre-existing section below the agenda where proposed topics await organizer pickup; clearing it is irreversible.",
+          "kind": "resource",
+          "name": "Agenda backlog",
+          "evidence_status": "grounded",
+          "id": "concept_017",
+          "citations": [
+            "O247"
+          ]
+        },
+        {
+          "aliases": [
+            "predecessor",
+            "successor",
+            "parent",
+            "child",
+            "follows",
+            "precedes"
+          ],
+          "confidence": "high",
+          "description": "Dependency links between work packages (predecessor/successor, parent/child) that drive automatic scheduling.",
+          "kind": "resource",
+          "name": "Work package relation",
+          "evidence_status": "grounded",
+          "id": "concept_028",
+          "citations": [
+            "G31"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Scheduling state of a work package: manual (default, dates freely set) or automatic (dates derived from predecessors/children).",
+          "kind": "state",
+          "name": "Scheduling mode",
+          "evidence_status": "grounded",
+          "id": "concept_042",
+          "citations": [
+            "D87"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Lifecycle states of a meeting; backlog visibility and export/presentation availability depend on status.",
+          "kind": "state",
+          "name": "Meeting status",
+          "evidence_status": "grounded",
+          "id": "concept_039",
+          "citations": [
+            "O510"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "low",
+          "description": "Work package field mapped to a fixed % Complete in status-based mode; statuses can be excluded from hierarchy totals by admins.",
+          "kind": "field",
+          "name": "Status",
+          "evidence_status": "ungrounded",
+          "id": "concept_012",
+          "citations": []
+        },
+        {
+          "aliases": [
+            "Progress",
+            "estimated time (old)"
+          ],
+          "confidence": "low",
+          "description": "Progress field; auto-calculated from Work and Remaining work (work-based) or derived from status (status-based).",
+          "kind": "field",
+          "name": "% Complete",
+          "evidence_status": "ungrounded",
+          "id": "concept_002",
+          "citations": []
+        },
+        {
+          "aliases": [
+            "estimated time (old)"
+          ],
+          "confidence": "high",
+          "description": "Total effort field; entering it with one other field auto-derives the third.",
+          "kind": "field",
+          "name": "Work",
+          "evidence_status": "grounded",
+          "id": "concept_014",
+          "citations": [
+            "P52"
+          ]
+        },
+        {
+          "aliases": [
+            "remaining time (old)"
+          ],
+          "confidence": "high",
+          "description": "Outstanding effort; cannot exceed Work, cannot be 100%+nonzero; read-only in status-based mode.",
+          "kind": "field",
+          "name": "Remaining work",
+          "evidence_status": "grounded",
+          "id": "concept_011",
+          "citations": [
+            "P106"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Duration in days between start and finish dates; can exist alone and derive dates via relations.",
+          "kind": "field",
+          "name": "Duration",
+          "evidence_status": "grounded",
+          "id": "concept_004",
+          "citations": [
+            "D217"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Single OpenProject instance whose admin determines instance-wide progress reporting and calendar settings.",
+          "kind": "tenant",
+          "name": "Instance",
+          "evidence_status": "grounded",
+          "id": "concept_043",
+          "citations": [
+            "P160"
+          ]
+        },
+        {
+          "aliases": [
+            "recurring meeting"
+          ],
+          "confidence": "low",
+          "description": "A meeting that repeats with a defined frequency and interval, consisting of individual occurrences based on a shared template.",
+          "kind": "resource",
+          "name": "Recurring meeting series",
+          "evidence_status": "ungrounded",
+          "id": "concept_025",
+          "citations": []
+        },
+        {
+          "aliases": [
+            "template"
+          ],
+          "confidence": "low",
+          "description": "Basis of all upcoming meetings in the series; new occurrences are copies of it (sections, agenda items, work packages, participants).",
+          "kind": "resource",
+          "name": "Meeting template",
+          "evidence_status": "ungrounded",
+          "id": "concept_023",
+          "citations": []
+        },
+        {
+          "aliases": [
+            "meeting"
+          ],
+          "confidence": "high",
+          "description": "A single instance of a recurring meeting series; can be open, planned, in progress, or closed.",
+          "kind": "resource",
+          "name": "Meeting occurrence",
+          "evidence_status": "grounded",
+          "id": "concept_022",
+          "citations": [
+            "R115"
+          ]
+        },
+        {
+          "aliases": [
+            "Meetings module"
+          ],
+          "confidence": "high",
+          "description": "A project module that must be enabled to create and edit meetings.",
+          "kind": "other",
+          "name": "Meetings module",
+          "evidence_status": "grounded",
+          "id": "concept_015",
+          "citations": [
+            "R16"
+          ]
+        },
+        {
+          "aliases": [
+            "series participant"
+          ],
+          "confidence": "high",
+          "description": "People defined in the meeting template who receive calendar invites, updates, and combined notification emails.",
+          "kind": "role",
+          "name": "Meeting series participant",
+          "evidence_status": "grounded",
+          "id": "concept_032",
+          "citations": [
+            "R96"
+          ]
+        },
+        {
+          "aliases": [
+            "meeting creator",
+            "editor"
+          ],
+          "confidence": "medium",
+          "description": "The user who creates a meeting series from a project or the global Meetings module and edits the template.",
+          "kind": "actor",
+          "name": "User",
+          "evidence_status": "grounded",
+          "id": "concept_001",
+          "citations": [
+            "R28"
+          ]
+        },
+        {
+          "aliases": [
+            "backlog item"
+          ],
+          "confidence": "high",
+          "description": "An agenda item held in the series backlog for later consideration; can be added to an occurrence, edited, reordered, or deleted.",
+          "kind": "resource",
+          "name": "Backlog item",
+          "evidence_status": "grounded",
+          "id": "concept_020",
+          "citations": [
+            "R190"
+          ]
+        },
+        {
+          "aliases": [
+            "backlog"
+          ],
+          "confidence": "high",
+          "description": "Pre-existing section below agenda items of an occurrence, shared across all meetings in the series.",
+          "kind": "resource",
+          "name": "Series backlog",
+          "evidence_status": "grounded",
+          "id": "concept_026",
+          "citations": [
+            "R192"
+          ]
+        },
+        {
+          "aliases": [
+            "state"
+          ],
+          "confidence": "high",
+          "description": "Template state before any occurrence is opened; exiting draft mode is irreversible.",
+          "kind": "state",
+          "name": "Draft mode",
+          "evidence_status": "grounded",
+          "id": "concept_037",
+          "citations": [
+            "R94"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "State of an occurrence that has been opened and can be edited; also listed under My Meetings.",
+          "kind": "state",
+          "name": "Open (meeting status)",
+          "evidence_status": "grounded",
+          "id": "concept_040",
+          "citations": [
+            "R115"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "State of a meeting that is scheduled but not yet opened; next opens automatically when the previous starts.",
+          "kind": "state",
+          "name": "Planned (meeting status)",
+          "evidence_status": "grounded",
+          "id": "concept_041",
+          "citations": [
+            "R116"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Meeting status during which the backlog is collapsed by default.",
+          "kind": "state",
+          "name": "In progress (meeting status)",
+          "evidence_status": "grounded",
+          "id": "concept_038",
+          "citations": [
+            "R195"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Meeting status where the backlog is hidden.",
+          "kind": "state",
+          "name": "Closed (meeting status)",
+          "evidence_status": "grounded",
+          "id": "concept_036",
+          "citations": [
+            "R195"
+          ]
+        },
+        {
+          "aliases": [
+            "Agenda opened"
+          ],
+          "confidence": "high",
+          "description": "Series index grouping of meetings whose agenda has been opened for editing.",
+          "kind": "state",
+          "name": "Agenda opened (grouping)",
+          "evidence_status": "grounded",
+          "id": "concept_035",
+          "citations": [
+            "R137"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "How often a series repeats: every day, every working day, every week, day of month, or monthly on a weekday.",
+          "kind": "field",
+          "name": "Frequency",
+          "evidence_status": "grounded",
+          "id": "concept_006",
+          "citations": [
+            "R50"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Required integer field defining recurrence pattern; hidden and fixed to 1 for working day recurrence.",
+          "kind": "field",
+          "name": "Interval",
+          "evidence_status": "grounded",
+          "id": "concept_007",
+          "citations": [
+            "R60"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Required field for the calendar date each month on which meetings recur.",
+          "kind": "field",
+          "name": "Day of month",
+          "evidence_status": "grounded",
+          "id": "concept_003",
+          "citations": [
+            "R68"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Required ordinal field (first..last) for monthly-on-a-weekday recurrence.",
+          "kind": "field",
+          "name": "Position",
+          "evidence_status": "grounded",
+          "id": "concept_010",
+          "citations": [
+            "R70"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Required field selecting Monday through Sunday for position-based recurrence.",
+          "kind": "field",
+          "name": "Weekday",
+          "evidence_status": "grounded",
+          "id": "concept_013",
+          "citations": [
+            "R72"
+          ]
+        },
+        {
+          "aliases": [
+            "series ends"
+          ],
+          "confidence": "high",
+          "description": "Dropdown defining series end: never, after a specific date, or after a number of occurrences.",
+          "kind": "field",
+          "name": "Meeting series ends",
+          "evidence_status": "grounded",
+          "id": "concept_008",
+          "citations": [
+            "R74"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Final date of the series when ending after a specific date; final occurrence scheduled on or before it.",
+          "kind": "field",
+          "name": "End date",
+          "evidence_status": "grounded",
+          "id": "concept_005",
+          "citations": [
+            "R77"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Number of individual occurrences after which the series ends.",
+          "kind": "field",
+          "name": "Occurrences",
+          "evidence_status": "grounded",
+          "id": "concept_009",
+          "citations": [
+            "R78"
+          ]
+        },
+        {
+          "aliases": [
+            "calendar invite"
+          ],
+          "confidence": "high",
+          "description": "Combined email notification for multiple meeting updates within a short period; deletion notifications sent immediately and separately.",
+          "kind": "other",
+          "name": "Notification email",
+          "evidence_status": "grounded",
+          "id": "concept_016",
+          "citations": [
+            "R101"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "action": "set dates",
+          "claim_kind": "model_inference",
+          "condition": "Work package is in manual scheduling mode (default)",
+          "confidence": "low",
+          "effect": "unknown",
+          "object": "Work package",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "ungrounded",
+          "id": "rule_033",
+          "citations": []
+        },
+        {
+          "action": "set scheduling mode to automatic",
+          "claim_kind": "documented_intent",
+          "condition": "Work package has predecessors or children",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Work package",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_034",
+          "citations": [
+            "G63"
+          ]
+        },
+        {
+          "action": "enter remaining work",
+          "claim_kind": "documented_intent",
+          "condition": "Remaining work would exceed Work, or % Complete is 100% with nonzero Remaining work",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Remaining work",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_029",
+          "citations": [
+            "P106"
+          ]
+        },
+        {
+          "action": "unset remaining work",
+          "claim_kind": "documented_intent",
+          "condition": "Work has a value; both Work and Remaining work must be unset together",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Remaining work",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_031",
+          "citations": [
+            "P107"
+          ]
+        },
+        {
+          "action": "manually edit Remaining work",
+          "claim_kind": "documented_intent",
+          "condition": "Instance is in status-based progress reporting mode",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Remaining work",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_030",
+          "citations": [
+            "P131"
+          ]
+        },
+        {
+          "action": "configure instance settings",
+          "claim_kind": "model_inference",
+          "condition": "Administrator of the instance: progress reporting mode, working days, hours per day, status % Complete, hierarchy-total exclusions",
+          "confidence": "low",
+          "effect": "unknown",
+          "object": "Instance",
+          "relationship": "role_grants",
+          "subject": "Administrator",
+          "evidence_status": "ungrounded",
+          "id": "rule_001",
+          "citations": []
+        },
+        {
+          "action": "return to draft mode",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting has exited draft mode (status Open or later)",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Meeting",
+          "relationship": "transitions_to",
+          "subject": "Meeting",
+          "evidence_status": "grounded",
+          "id": "rule_009",
+          "citations": [
+            "O126"
+          ]
+        },
+        {
+          "action": "notify participants",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting is in draft mode; user chooses whether to send invites/updates when opening the meeting",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Meeting participants",
+          "relationship": "other",
+          "subject": "Meeting organizer",
+          "evidence_status": "grounded",
+          "id": "rule_012",
+          "citations": [
+            "O121"
+          ]
+        },
+        {
+          "action": "delete agenda section",
+          "claim_kind": "documented_intent",
+          "condition": "Confirmation required when the section contains agenda items; deletion removes all contained items",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Agenda section",
+          "relationship": "owns",
+          "subject": "Agenda section",
+          "evidence_status": "grounded",
+          "id": "rule_006",
+          "citations": [
+            "O163"
+          ]
+        },
+        {
+          "action": "clear backlog",
+          "claim_kind": "documented_intent",
+          "condition": "Action is irreversible",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Agenda backlog",
+          "relationship": "owns",
+          "subject": "Agenda backlog",
+          "evidence_status": "grounded",
+          "id": "rule_002",
+          "citations": [
+            "O247"
+          ]
+        },
+        {
+          "action": "change status to In progress",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting status is Open and user clicks Present",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting status",
+          "relationship": "transitions_to",
+          "subject": "Meeting",
+          "evidence_status": "grounded",
+          "id": "rule_010",
+          "citations": [
+            "O513"
+          ]
+        },
+        {
+          "action": "use presentation mode",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting is not in draft mode and is not a meeting template",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Meeting",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_026",
+          "citations": [
+            "O510"
+          ]
+        },
+        {
+          "action": "export PDF",
+          "claim_kind": "documented_intent",
+          "condition": "Export allowed regardless of status; agenda outcomes optionally included because they may contain confidential information",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting",
+          "relationship": "can_access",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_022",
+          "citations": [
+            "O541"
+          ]
+        },
+        {
+          "action": "create work package",
+          "claim_kind": "documented_intent",
+          "condition": "Converting an agenda item; title and notes carried over as subject/description; created in the meeting's project",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Work package",
+          "relationship": "created_by",
+          "subject": "Agenda item",
+          "evidence_status": "grounded",
+          "id": "rule_003",
+          "citations": [
+            "O194"
+          ]
+        },
+        {
+          "action": "duplicate meeting",
+          "claim_kind": "documented_intent",
+          "condition": "Copy of a closed meeting gets status open",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting",
+          "relationship": "other",
+          "subject": "Meeting",
+          "evidence_status": "grounded",
+          "id": "rule_008",
+          "citations": [
+            "O573"
+          ]
+        },
+        {
+          "action": "assign user to agenda item",
+          "claim_kind": "documented_intent",
+          "condition": "Pre-filled with creating user; replaceable by one of the meeting participants or removable",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Agenda item",
+          "relationship": "assigned_to",
+          "subject": "Meeting participant",
+          "evidence_status": "grounded",
+          "id": "rule_014",
+          "citations": [
+            "O171"
+          ]
+        },
+        {
+          "action": "schedule on non-working days",
+          "claim_kind": "documented_intent",
+          "condition": "Working days only switch is on (default); weekends skipped, not clickable, excluded from duration",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Work package",
+          "relationship": "depends_on",
+          "subject": "Work package",
+          "evidence_status": "grounded",
+          "id": "rule_038",
+          "citations": [
+            "D211"
+          ]
+        },
+        {
+          "action": "set just one date plus duration",
+          "claim_kind": "documented_intent",
+          "condition": "Entering one date with duration auto-derives the other date; state is invalid",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Duration",
+          "relationship": "depends_on",
+          "subject": "Work package",
+          "evidence_status": "grounded",
+          "id": "rule_036",
+          "citations": [
+            "D245"
+          ]
+        },
+        {
+          "action": "view backlog",
+          "claim_kind": "documented_intent",
+          "condition": "Expanded when status open, collapsed when in progress, hidden when closed",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Agenda backlog",
+          "relationship": "depends_on",
+          "subject": "Meeting status",
+          "evidence_status": "grounded",
+          "id": "rule_017",
+          "citations": [
+            "O231"
+          ]
+        },
+        {
+          "action": "derive dates",
+          "claim_kind": "documented_intent",
+          "condition": "Work package has children",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Work package",
+          "relationship": "depends_on",
+          "subject": "Work package",
+          "evidence_status": "grounded",
+          "id": "rule_037",
+          "citations": [
+            "D75"
+          ]
+        },
+        {
+          "action": "create/edit meetings",
+          "claim_kind": "documented_intent",
+          "condition": "Meetings module is activated in the project settings",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Meetings module",
+          "relationship": "depends_on",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_025",
+          "citations": [
+            "R16"
+          ]
+        },
+        {
+          "action": "create recurring meeting",
+          "claim_kind": "documented_intent",
+          "condition": "From within a project or from the global Meetings module (project must be selected)",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Recurring meeting series",
+          "relationship": "created_by",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_024",
+          "citations": [
+            "R34"
+          ]
+        },
+        {
+          "action": "create and edit recurring meetings",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting is associated to that project",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Project",
+          "relationship": "tenant_of",
+          "subject": "Recurring meeting series",
+          "evidence_status": "grounded",
+          "id": "rule_021",
+          "citations": [
+            "R34"
+          ]
+        },
+        {
+          "action": "copy template into each new occurrence",
+          "claim_kind": "documented_intent",
+          "condition": "Series exists with a defined template",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting occurrence",
+          "relationship": "other",
+          "subject": "Meeting template",
+          "evidence_status": "grounded",
+          "id": "rule_018",
+          "citations": [
+            "R91"
+          ]
+        },
+        {
+          "action": "edit template",
+          "claim_kind": "documented_intent",
+          "condition": "Template edits never affect past or already-opened meetings",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Meeting template",
+          "relationship": "owns",
+          "subject": "Recurring meeting series",
+          "evidence_status": "grounded",
+          "id": "rule_020",
+          "citations": [
+            "R105"
+          ]
+        },
+        {
+          "action": "leave draft mode",
+          "claim_kind": "documented_intent",
+          "condition": "Once left, draft mode cannot be re-entered; template remains editable",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Meeting template",
+          "relationship": "transitions_to",
+          "subject": "Draft mode",
+          "evidence_status": "grounded",
+          "id": "rule_007",
+          "citations": [
+            "R94"
+          ]
+        },
+        {
+          "action": "receive calendar invites and notification emails",
+          "claim_kind": "documented_intent",
+          "condition": "User opts to send participants calendar invites/updates when leaving draft mode; updates combined into one email, deletion notifications sent immediately",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Recurring meeting series",
+          "relationship": "member_of",
+          "subject": "Meeting series participant",
+          "evidence_status": "grounded",
+          "id": "rule_016",
+          "citations": [
+            "R96"
+          ]
+        },
+        {
+          "action": "edit open meetings",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting occurrence has been opened (also displayed under My Meetings)",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting occurrence",
+          "relationship": "can_access",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_023",
+          "citations": [
+            "R115"
+          ]
+        },
+        {
+          "action": "open next planned meeting automatically or manually",
+          "claim_kind": "model_inference",
+          "condition": "When a planned meeting starts, the next opens automatically; any planned meeting may be opened manually to import the template",
+          "confidence": "low",
+          "effect": "unknown",
+          "object": "Open (meeting status)",
+          "relationship": "transitions_to",
+          "subject": "Planned (meeting status)",
+          "evidence_status": "ungrounded",
+          "id": "rule_019",
+          "citations": []
+        },
+        {
+          "action": "add backlog items to a particular occurrence",
+          "claim_kind": "documented_intent",
+          "condition": "Before or during the meeting, items are in the series backlog",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting occurrence",
+          "relationship": "role_grants",
+          "subject": "Meeting organizer",
+          "evidence_status": "grounded",
+          "id": "rule_013",
+          "citations": [
+            "R190"
+          ]
+        },
+        {
+          "action": "edit, end, delete, or export a meeting series",
+          "claim_kind": "documented_intent",
+          "condition": "End meeting series option only displayed if the series has not been ended before",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Recurring meeting series",
+          "relationship": "owns",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_035",
+          "citations": [
+            "R125"
+          ]
+        },
+        {
+          "action": "move agenda item to next occurrence",
+          "claim_kind": "documented_intent",
+          "condition": "Confirmed via dialog; item and its outcomes are moved to the next immediate occurrence",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting occurrence",
+          "relationship": "other",
+          "subject": "Agenda item",
+          "evidence_status": "grounded",
+          "id": "rule_005",
+          "citations": [
+            "R165"
+          ]
+        },
+        {
+          "action": "duplicate agenda item to next occurrence",
+          "claim_kind": "documented_intent",
+          "condition": "Outcomes are not duplicated; original item remains in current meeting",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting occurrence",
+          "relationship": "other",
+          "subject": "Agenda item",
+          "evidence_status": "grounded",
+          "id": "rule_004",
+          "citations": [
+            "R184"
+          ]
+        },
+        {
+          "action": "clear backlog",
+          "claim_kind": "documented_intent",
+          "condition": "Action cannot be undone",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Series backlog",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_032",
+          "citations": [
+            "R211"
+          ]
+        },
+        {
+          "action": "view series backlog",
+          "claim_kind": "documented_intent",
+          "condition": "Backlog expanded when meeting open, collapsed when in progress, hidden when closed",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Series backlog",
+          "relationship": "can_access",
+          "subject": "Meeting series participant",
+          "evidence_status": "grounded",
+          "id": "rule_015",
+          "citations": [
+            "R195"
+          ]
+        },
+        {
+          "action": "set recurrence fields",
+          "claim_kind": "documented_intent",
+          "condition": "Interval, day of month, position, and weekday are required depending on frequency; interval hidden and fixed to 1 for working-day recurrence",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Recurring meeting series",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_028",
+          "citations": [
+            "R66"
+          ]
+        },
+        {
+          "action": "duplicate occurrence as one-time meeting",
+          "claim_kind": "documented_intent",
+          "condition": "Via More menu on a specific meeting occurrence",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting occurrence",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_027",
+          "citations": [
+            "R143"
+          ]
+        },
+        {
+          "action": "edit occurrence",
+          "claim_kind": "documented_intent",
+          "condition": "Occurrence must first be opened via the Open button",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting occurrence",
+          "relationship": "transitions_to",
+          "subject": "Meeting occurrence",
+          "evidence_status": "grounded",
+          "id": "rule_011",
+          "citations": [
+            "R137"
+          ]
+        }
+      ]
+    }
+  },
+  "glm2": {
+    "settings": {
+      "backend": "claude_cli",
+      "model": "glm-5.3",
+      "effort": "low",
+      "max_workers": 8
+    },
+    "start_utc": "2026-12-12T05:23:40+00:00",
+    "finish_utc": "2026-12-12T05:30:53+00:00",
+    "wall_seconds": 433.36,
+    "model_calls": [
+      {
+        "name": "business_model_root_plan",
+        "duration_seconds": 8.43,
+        "model": "glm-5.3",
+        "input_tokens": 1277,
+        "output_tokens": 517,
+        "cost_usd": 0.019566
+      },
+      {
+        "name": "temporary_business_model_worker:Worker-B (Recurring Meetings Reviewer)_retry",
+        "duration_seconds": 106.46,
+        "model": "glm-5.3",
+        "input_tokens": 9270,
+        "output_tokens": 13384,
+        "cost_usd": 0.387222
+      },
+      {
+        "name": "temporary_business_model_worker:Worker-A (Planning & Docs Reviewer)_retry",
+        "duration_seconds": 222.89,
+        "model": "glm-5.3",
+        "input_tokens": 34310,
+        "output_tokens": 29974,
+        "cost_usd": 0.9649319999999999
+      }
+    ],
+    "reference_sha256": "93eb6f016a95d1cbd60e709d00be01bfb5956155fbc30115e5ea486ba3d70a27",
+    "documents": [
+      {
+        "key": "G",
+        "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+        "lines": "all",
+        "full_file_sha256": "970369e631e0cad9e1c4804e184644dca7baa9d090e555c6c8232993ec22be66",
+        "input_sha256": "970369e631e0cad9e1c4804e184644dca7baa9d090e555c6c8232993ec22be66",
+        "chars": 5634
+      },
+      {
+        "key": "P",
+        "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+        "lines": "all",
+        "full_file_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+        "input_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+        "chars": 12851
+      },
+      {
+        "key": "D",
+        "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+        "lines": "all",
+        "full_file_sha256": "2c66162fef84314b0872aaee548c3ea9841beaa781506f6af65e8badffec3e20",
+        "input_sha256": "2c66162fef84314b0872aaee548c3ea9841beaa781506f6af65e8badffec3e20",
+        "chars": 19855
+      },
+      {
+        "key": "O",
+        "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+        "lines": [
+          [
+            107,
+            249
+          ],
+          [
+            506,
+            575
+          ]
+        ],
+        "full_file_sha256": "73e0adc3f6ac300610ce1563fbf9f508160bba4643555faa3258c98fc2b92152",
+        "input_sha256": "7206a1322f1141866883d484b58b99d93bd030a41019484e6e1c15025912ed6f",
+        "chars": 14638
+      },
+      {
+        "key": "R",
+        "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+        "lines": "all",
+        "full_file_sha256": "4fb8aa6b35a5e38bfe0b7761dfc6e7a16b510e895c12699b34078e57f3f01888",
+        "input_sha256": "4fb8aa6b35a5e38bfe0b7761dfc6e7a16b510e895c12699b34078e57f3f01888",
+        "chars": 14948
+      }
+    ],
+    "source_files": 0,
+    "code_hashes": {
+      "src/overauth/business_model.py": "897687a016d8db577c5ddadb781e351df7c97e6a6d8d7b1cda608e87d2a697dd",
+      "src/overauth/engine.py": "64c3998daf4945d8acf69aad55f1419409c28899578ed7d0ac4d90a130960bf8"
+    },
+    "inputs": [
+      {
+        "id": "business_group_001",
+        "modules": [
+          "docs/user-guide/gantt-chart/scheduling",
+          "docs/user-guide/meetings/one-time-meetings",
+          "docs/user-guide/time-and-costs/progress-tracking",
+          "docs/user-guide/work-packages/set-change-dates"
+        ],
+        "unit_count": 4,
+        "source_characters": 58019
+      },
+      {
+        "id": "business_group_002",
+        "modules": [
+          "docs/user-guide/meetings/recurring-meetings"
+        ],
+        "unit_count": 1,
+        "source_characters": 15904
+      }
+    ],
+    "root_workers": [
+      {
+        "focus": "Source-grounded review of gantt-chart scheduling, one-time meetings, progress tracking (time and costs), and work-package change dates docs. Extract documented authorization behaviors only.",
+        "group_ids": [
+          "business_group_001"
+        ],
+        "name": "Worker-A (Planning & Docs Reviewer)"
+      },
+      {
+        "focus": "Focused review of the recurring meetings user-guide module: identify documented participant roles, permissions, and scheduling behaviors as grounds for the authorization model.",
+        "group_ids": [
+          "business_group_002"
+        ],
+        "name": "Worker-B (Recurring Meetings Reviewer)"
+      }
+    ],
+    "business_model": {
+      "status": "extracted",
+      "worker_count": 2,
+      "root_plan_source": "root_agent",
+      "root_plan_error": null,
+      "grounded_rule_count": 28,
+      "ungrounded_rule_count": 2,
+      "worker_receipts": [
+        {
+          "task": "Worker-A (Planning & Docs Reviewer)",
+          "unit_count": 4,
+          "error": null,
+          "concept_count": 20,
+          "rule_count": 19,
+          "unknown_count": 5
+        },
+        {
+          "task": "Worker-B (Recurring Meetings Reviewer)",
+          "unit_count": 1,
+          "error": null,
+          "concept_count": 20,
+          "rule_count": 11,
+          "unknown_count": 4
+        }
+      ],
+      "concepts": [
+        {
+          "aliases": [
+            "admin",
+            "instance administrator"
+          ],
+          "confidence": "high",
+          "description": "Instance-level role that configures progress reporting mode, working days/hours, status % Complete values, hierarchy-total exclusions, and new-work-package start-date defaults.",
+          "kind": "role",
+          "name": "Administrator",
+          "evidence_status": "grounded",
+          "id": "concept_027",
+          "citations": [
+            "P56"
+          ]
+        },
+        {
+          "aliases": [
+            "PM"
+          ],
+          "confidence": "medium",
+          "description": "User who sets work-package timelines in manual scheduling mode based on needs, deadlines, or external factors.",
+          "kind": "role",
+          "name": "Project manager",
+          "evidence_status": "grounded",
+          "id": "concept_030",
+          "citations": [
+            "G31"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "medium",
+          "description": "Meeting role that picks up topics proposed in the agenda backlog before or during the meeting.",
+          "kind": "role",
+          "name": "Meeting organizer",
+          "evidence_status": "grounded",
+          "id": "concept_028",
+          "citations": [
+            "O226",
+            "R190"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Users invited to a meeting; receive invites/notifications only when the meeting leaves draft mode and the sender opts to notify.",
+          "kind": "actor",
+          "name": "Meeting participant",
+          "evidence_status": "grounded",
+          "id": "concept_003",
+          "citations": [
+            "O111"
+          ]
+        },
+        {
+          "aliases": [
+            "WP"
+          ],
+          "confidence": "high",
+          "description": "Core schedulable resource; has start date, finish date, duration, scheduling mode, and progress fields.",
+          "kind": "resource",
+          "name": "Work package",
+          "evidence_status": "grounded",
+          "id": "concept_026",
+          "citations": [
+            "D25"
+          ]
+        },
+        {
+          "aliases": [
+            "manual mode",
+            "default scheduling mode"
+          ],
+          "confidence": "high",
+          "description": "Work-package state (default) in which dates are set freely, ignoring predecessor/successor and parent/child relations.",
+          "kind": "state",
+          "name": "Manual scheduling mode",
+          "evidence_status": "grounded",
+          "id": "concept_033",
+          "citations": [
+            "D97"
+          ]
+        },
+        {
+          "aliases": [
+            "automatic mode"
+          ],
+          "confidence": "high",
+          "description": "Work-package state in which dates are derived from predecessors or children; requires the package to have predecessors or children.",
+          "kind": "state",
+          "name": "Automatic scheduling mode",
+          "evidence_status": "grounded",
+          "id": "concept_031",
+          "citations": [
+            "D114"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "low",
+          "description": "Directional relation between work packages; predecessors must finish before successors begin; successors derive start date from predecessor finish.",
+          "kind": "relationship",
+          "name": "Predecessor/successor relation",
+          "evidence_status": "ungrounded",
+          "id": "concept_017",
+          "citations": []
+        },
+        {
+          "aliases": [
+            "follows/precedes"
+          ],
+          "confidence": "high",
+          "description": "Hierarchical relation; children are sub-tasks under a parent; a work package with children defaults to automatic scheduling.",
+          "kind": "relationship",
+          "name": "Parent/child relation",
+          "evidence_status": "grounded",
+          "id": "concept_016",
+          "citations": [
+            "D75"
+          ]
+        },
+        {
+          "aliases": [
+            "one-time meeting"
+          ],
+          "confidence": "high",
+          "description": "Meeting resource with status workflow draft → open → in progress → closed; supports agenda, backlog, presentation, export, duplication.",
+          "kind": "resource",
+          "name": "Meeting",
+          "evidence_status": "grounded",
+          "id": "concept_019",
+          "citations": [
+            "O128"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Initial meeting state allowing internal preparation: agenda editing and participant changes without notifications or invites.",
+          "kind": "state",
+          "name": "Draft mode",
+          "evidence_status": "grounded",
+          "id": "concept_032",
+          "citations": [
+            "O109",
+            "R94"
+          ]
+        },
+        {
+          "aliases": [
+            "agenda",
+            "backlog"
+          ],
+          "confidence": "high",
+          "description": "Agenda structure: sections group agenda items; backlog is a special section for proposed topics picked up by the organizer.",
+          "kind": "resource",
+          "name": "Meeting agenda (sections, items, backlog)",
+          "evidence_status": "grounded",
+          "id": "concept_020",
+          "citations": [
+            "O226"
+          ]
+        },
+        {
+          "aliases": [
+            "Estimated time"
+          ],
+          "confidence": "low",
+          "description": "Work-package field; amount of planned work in hours or days/hours; renamed from 'Estimated time' in OpenProject 13.2.",
+          "kind": "field",
+          "name": "Work (field)",
+          "evidence_status": "ungrounded",
+          "id": "concept_015",
+          "citations": []
+        },
+        {
+          "aliases": [
+            "Remaining time"
+          ],
+          "confidence": "high",
+          "description": "Work-package field; derived or entered remaining effort; in status-based mode it is automatically calculated and not manually editable.",
+          "kind": "field",
+          "name": "Remaining work (field)",
+          "evidence_status": "grounded",
+          "id": "concept_012",
+          "citations": [
+            "P131"
+          ]
+        },
+        {
+          "aliases": [
+            "Progress",
+            "percentage complete"
+          ],
+          "confidence": "high",
+          "description": "Work-package field; either entered manually, derived from Work/Remaining work (work-based mode), or from status (status-based mode).",
+          "kind": "field",
+          "name": "% Complete (field)",
+          "evidence_status": "grounded",
+          "id": "concept_005",
+          "citations": [
+            "P52"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Instance-wide progress calculation mode where % Complete is derived from Work and Remaining work.",
+          "kind": "workflow",
+          "name": "Work-based progress reporting mode",
+          "evidence_status": "grounded",
+          "id": "concept_038",
+          "citations": [
+            "P58"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "low",
+          "description": "Instance-wide mode where statuses map to fixed % Complete values; selected by the administrator.",
+          "kind": "workflow",
+          "name": "Status-based progress reporting mode",
+          "evidence_status": "ungrounded",
+          "id": "concept_037",
+          "citations": []
+        },
+        {
+          "aliases": [],
+          "confidence": "low",
+          "description": "Work-package attribute (e.g. open, in progress, closed, rejected) linked to % Complete in status-based mode; can be excluded from hierarchy totals by admin.",
+          "kind": "field",
+          "name": "Status (work package)",
+          "evidence_status": "ungrounded",
+          "id": "concept_013",
+          "citations": []
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Meeting feature showing content in a clean, non-editable view; unavailable in draft mode or for meeting templates; agenda items can still be edited.",
+          "kind": "action",
+          "name": "Presentation mode",
+          "evidence_status": "grounded",
+          "id": "concept_002",
+          "citations": [
+            "O510"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Meeting export action; optional inclusion of participants, attachments, backlog, and agenda outcomes (which may be confidential).",
+          "kind": "action",
+          "name": "Export PDF (meeting)",
+          "evidence_status": "grounded",
+          "id": "concept_001",
+          "citations": [
+            "O552"
+          ]
+        },
+        {
+          "aliases": [
+            "You"
+          ],
+          "confidence": "medium",
+          "description": "Generic OpenProject user performing the documented actions (create/edit meetings).",
+          "kind": "actor",
+          "name": "User",
+          "evidence_status": "grounded",
+          "id": "concept_004",
+          "citations": [
+            "R28"
+          ]
+        },
+        {
+          "aliases": [
+            "participant"
+          ],
+          "confidence": "high",
+          "description": "Participant defined in the meeting series template; can receive calendar invites, update and notification emails.",
+          "kind": "role",
+          "name": "Meeting series participant",
+          "evidence_status": "grounded",
+          "id": "concept_029",
+          "citations": [
+            "R96"
+          ]
+        },
+        {
+          "aliases": [
+            "meeting series"
+          ],
+          "confidence": "high",
+          "description": "Series of meeting occurrences repeating with a defined frequency and interval, based on a shared template.",
+          "kind": "resource",
+          "name": "Recurring meeting series",
+          "evidence_status": "grounded",
+          "id": "concept_023",
+          "citations": [
+            "R13"
+          ]
+        },
+        {
+          "aliases": [
+            "template"
+          ],
+          "confidence": "high",
+          "description": "Template of predefined sections, agenda items and participants; every new occurrence is a copy of it.",
+          "kind": "resource",
+          "name": "Recurring meeting template",
+          "evidence_status": "grounded",
+          "id": "concept_024",
+          "citations": [
+            "R87"
+          ]
+        },
+        {
+          "aliases": [
+            "occurrence"
+          ],
+          "confidence": "high",
+          "description": "A single meeting within a recurring series; can be opened, edited, duplicated, cancelled.",
+          "kind": "resource",
+          "name": "Meeting occurrence",
+          "evidence_status": "grounded",
+          "id": "concept_021",
+          "citations": [
+            "R23"
+          ]
+        },
+        {
+          "aliases": [
+            "agenda item"
+          ],
+          "confidence": "high",
+          "description": "Agenda entry within a meeting or backlog; can be moved or duplicated to the next occurrence.",
+          "kind": "resource",
+          "name": "Agenda item",
+          "evidence_status": "grounded",
+          "id": "concept_018",
+          "citations": [
+            "R157"
+          ]
+        },
+        {
+          "aliases": [
+            "backlog",
+            "series backlog"
+          ],
+          "confidence": "high",
+          "description": "Special pre-existing section below the agenda items of an occurrence where additional agenda items are listed for consideration.",
+          "kind": "resource",
+          "name": "Series backlog",
+          "evidence_status": "grounded",
+          "id": "concept_025",
+          "citations": [
+            "R190"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "The project containing the meeting; creation from the global module requires selecting a project.",
+          "kind": "tenant",
+          "name": "Project",
+          "evidence_status": "grounded",
+          "id": "concept_036",
+          "citations": [
+            "R34"
+          ]
+        },
+        {
+          "aliases": [
+            "Meetings module"
+          ],
+          "confidence": "high",
+          "description": "Module that must be activated in Project settings to create and edit meetings.",
+          "kind": "resource",
+          "name": "Meetings module",
+          "evidence_status": "grounded",
+          "id": "concept_022",
+          "citations": [
+            "R16"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Lifecycle states of meetings; backlog display depends on them.",
+          "kind": "state",
+          "name": "Meeting status (open / in progress / closed)",
+          "evidence_status": "grounded",
+          "id": "concept_034",
+          "citations": [
+            "R195"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Groupings of occurrences within a series index page.",
+          "kind": "state",
+          "name": "Occurrence grouping (Open / Planned / Agenda opened)",
+          "evidence_status": "grounded",
+          "id": "concept_035",
+          "citations": [
+            "R115"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Required integer field defining how often a meeting repeats within the recurrence scheme.",
+          "kind": "field",
+          "name": "Interval",
+          "evidence_status": "grounded",
+          "id": "concept_008",
+          "citations": [
+            "R60"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Required field for the date of the month on which meetings recur.",
+          "kind": "field",
+          "name": "Day of month",
+          "evidence_status": "grounded",
+          "id": "concept_006",
+          "citations": [
+            "R68"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Required ordinal field (first..last) combined with weekday for monthly recurrence.",
+          "kind": "field",
+          "name": "Position",
+          "evidence_status": "grounded",
+          "id": "concept_011",
+          "citations": [
+            "R70"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Required field selecting Monday through Sunday for monthly-on-weekday recurrence.",
+          "kind": "field",
+          "name": "Weekday",
+          "evidence_status": "grounded",
+          "id": "concept_014",
+          "citations": [
+            "R72"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Dropdown defining when the series ends: Never, after a specific end date, or after a number of occurrences.",
+          "kind": "field",
+          "name": "Meeting series ends",
+          "evidence_status": "grounded",
+          "id": "concept_009",
+          "citations": [
+            "R74"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "high",
+          "description": "Frequency choices for recurrence, including working-day based with hidden interval fixed to 1.",
+          "kind": "field",
+          "name": "Frequency",
+          "evidence_status": "grounded",
+          "id": "concept_007",
+          "citations": [
+            "R50"
+          ]
+        },
+        {
+          "aliases": [],
+          "confidence": "medium",
+          "description": "Option to send calendar invites and updates to series participants when leaving draft mode.",
+          "kind": "field",
+          "name": "Notification preferences",
+          "evidence_status": "grounded",
+          "id": "concept_010",
+          "citations": [
+            "R98"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "action": "switch work package to automatic scheduling mode",
+          "claim_kind": "documented_intent",
+          "condition": "Work package must have predecessor or children relations.",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Work package",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_030",
+          "citations": [
+            "G63"
+          ]
+        },
+        {
+          "action": "enter start date",
+          "claim_kind": "documented_intent",
+          "condition": "Work package is in automatic scheduling mode; date picker calculates dates automatically.",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Work package",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_026",
+          "citations": [
+            "G47"
+          ]
+        },
+        {
+          "action": "save Remaining work value",
+          "claim_kind": "documented_intent",
+          "condition": "Remaining work value higher than Work; error message shown and value must be lowered to save.",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Remaining work (field)",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_023",
+          "citations": [
+            "P106"
+          ]
+        },
+        {
+          "action": "save 100% % Complete with non-zero Remaining work",
+          "claim_kind": "documented_intent",
+          "condition": "Remaining work must be 0h when % Complete is 100%.",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "% Complete (field)",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_014",
+          "citations": [
+            "P110"
+          ]
+        },
+        {
+          "action": "unset Remaining work",
+          "claim_kind": "documented_intent",
+          "condition": "A Work value exists; Work must also be unset to remove Remaining work.",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Remaining work (field)",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_024",
+          "citations": [
+            "P107"
+          ]
+        },
+        {
+          "action": "change instance progress reporting mode",
+          "claim_kind": "model_inference",
+          "condition": "Only administrators may modify progress reporting mode.",
+          "confidence": "low",
+          "effect": "unknown",
+          "object": "Remaining work (field)",
+          "relationship": "role_grants",
+          "subject": "Administrator",
+          "evidence_status": "ungrounded",
+          "id": "rule_001",
+          "citations": []
+        },
+        {
+          "action": "set working days, hours per day, and duration format",
+          "claim_kind": "documented_intent",
+          "condition": "Instance-level calendar settings.",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Working days / hours settings",
+          "relationship": "role_grants",
+          "subject": "Administrator",
+          "evidence_status": "grounded",
+          "id": "rule_003",
+          "citations": [
+            "P46"
+          ]
+        },
+        {
+          "action": "exclude statuses from hierarchy total calculations",
+          "claim_kind": "model_inference",
+          "condition": "Per-status admin setting 'Exclude from calculation of totals in hierarchy'.",
+          "confidence": "low",
+          "effect": "unknown",
+          "object": "Status (work package)",
+          "relationship": "role_grants",
+          "subject": "Administrator",
+          "evidence_status": "ungrounded",
+          "id": "rule_002",
+          "citations": []
+        },
+        {
+          "action": "return meeting to draft mode",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting has left draft mode (opened).",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Meeting",
+          "relationship": "transitions_to",
+          "subject": "Draft mode",
+          "evidence_status": "grounded",
+          "id": "rule_004",
+          "citations": [
+            "O126"
+          ]
+        },
+        {
+          "action": "use presentation mode",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting is not in draft mode and is not a meeting template (recurring meeting).",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Presentation mode",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_020",
+          "citations": [
+            "O510"
+          ]
+        },
+        {
+          "action": "edit agenda and adjust meeting participants",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting is in draft mode; participants are not notified at this stage.",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Meeting agenda (sections, items, backlog)",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_019",
+          "citations": [
+            "O109"
+          ]
+        },
+        {
+          "action": "delete a section",
+          "claim_kind": "documented_intent",
+          "condition": "Section contains agenda items; confirmation requested before deletion.",
+          "confidence": "medium",
+          "effect": "conditional",
+          "object": "Meeting agenda (sections, items, backlog)",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_018",
+          "citations": [
+            "O163"
+          ]
+        },
+        {
+          "action": "clear agenda backlog",
+          "claim_kind": "documented_intent",
+          "condition": "Action cannot be undone.",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Meeting agenda (sections, items, backlog)",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_017",
+          "citations": [
+            "O247"
+          ]
+        },
+        {
+          "action": "include or exclude agenda outcomes from PDF export",
+          "claim_kind": "documented_intent",
+          "condition": "Outcomes may contain confidential information; user opts out of including them.",
+          "confidence": "medium",
+          "effect": "conditional",
+          "object": "Export PDF (meeting)",
+          "relationship": "can_access",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_012",
+          "citations": [
+            "O552"
+          ]
+        },
+        {
+          "action": "set dates ignoring relations",
+          "claim_kind": "documented_intent",
+          "condition": "Work package in manual scheduling mode; parent/child and follows/precedes relations are ignored for scheduling.",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Work package",
+          "relationship": "other",
+          "subject": "Project manager",
+          "evidence_status": "grounded",
+          "id": "rule_009",
+          "citations": [
+            "D104"
+          ]
+        },
+        {
+          "action": "schedule work package on non-working days",
+          "claim_kind": "documented_intent",
+          "condition": "Working days only switch on; non-working days are not clickable and do not count towards duration.",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Work package",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_028",
+          "citations": [
+            "D211"
+          ]
+        },
+        {
+          "action": "set start or finish date while duration set",
+          "claim_kind": "documented_intent",
+          "condition": "The other date is automatically derived; not possible to have just one date and a duration.",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Work package",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_029",
+          "citations": [
+            "D245"
+          ]
+        },
+        {
+          "action": "change status of copied meeting",
+          "claim_kind": "documented_intent",
+          "condition": "Source meeting is closed; duplicate defaults to open status.",
+          "confidence": "medium",
+          "effect": "allow",
+          "object": "Meeting",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_016",
+          "citations": [
+            "O573"
+          ]
+        },
+        {
+          "action": "link work package to meeting via # mention",
+          "claim_kind": "documented_intent",
+          "condition": "Work packages mentioned in agenda item notes are not linked and not shown in the work package's Meetings tab.",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Work package",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_027",
+          "citations": [
+            "O208"
+          ]
+        },
+        {
+          "action": "create meetings",
+          "claim_kind": "documented_intent",
+          "condition": "Meetings module activated in project settings",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Meetings module",
+          "relationship": "depends_on",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_013",
+          "citations": [
+            "R16"
+          ]
+        },
+        {
+          "action": "create recurring meeting",
+          "claim_kind": "documented_intent",
+          "condition": "If creating from global module, a project must be selected",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Recurring meeting series",
+          "relationship": "tenant_of",
+          "subject": "Recurring meeting series",
+          "evidence_status": "grounded",
+          "id": "rule_010",
+          "citations": [
+            "R34"
+          ]
+        },
+        {
+          "action": "edit template",
+          "claim_kind": "documented_intent",
+          "condition": "After creation; changes do not affect past or already opened meetings",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Recurring meeting template",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_022",
+          "citations": [
+            "R105"
+          ]
+        },
+        {
+          "action": "edit occurrence",
+          "claim_kind": "documented_intent",
+          "condition": "Meeting must be opened first via Open button; template changes no longer affect it",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Meeting occurrence",
+          "relationship": "transitions_to",
+          "subject": "Planned occurrence",
+          "evidence_status": "grounded",
+          "id": "rule_008",
+          "citations": [
+            "R137"
+          ]
+        },
+        {
+          "action": "receive calendar invites and notification emails",
+          "claim_kind": "documented_intent",
+          "condition": "User chooses whether series participants receive invites/updates when exiting draft mode; updates are batched except deletion notices",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Recurring meeting series",
+          "relationship": "member_of",
+          "subject": "Meeting series participant",
+          "evidence_status": "grounded",
+          "id": "rule_007",
+          "citations": [
+            "R101"
+          ]
+        },
+        {
+          "action": "add backlog items to occurrence",
+          "claim_kind": "documented_intent",
+          "condition": "Before or during a meeting",
+          "confidence": "medium",
+          "effect": "conditional",
+          "object": "Series backlog",
+          "relationship": "assigned_to",
+          "subject": "Meeting organizer",
+          "evidence_status": "grounded",
+          "id": "rule_006",
+          "citations": [
+            "R190"
+          ]
+        },
+        {
+          "action": "edit template",
+          "claim_kind": "documented_intent",
+          "condition": "Leaving draft mode is irreversible; changes may be visible depending on email notification status",
+          "confidence": "high",
+          "effect": "deny",
+          "object": "Draft mode",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_015",
+          "citations": [
+            "R94"
+          ]
+        },
+        {
+          "action": "end meeting series",
+          "claim_kind": "documented_intent",
+          "condition": "Only shown if the series has not been ended before",
+          "confidence": "high",
+          "effect": "conditional",
+          "object": "Recurring meeting series",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_021",
+          "citations": [
+            "R131"
+          ]
+        },
+        {
+          "action": "clear backlog",
+          "claim_kind": "documented_intent",
+          "condition": "Action cannot be undone",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Series backlog",
+          "relationship": "other",
+          "subject": "User",
+          "evidence_status": "grounded",
+          "id": "rule_025",
+          "citations": [
+            "R211"
+          ]
+        },
+        {
+          "action": "view backlog",
+          "claim_kind": "documented_intent",
+          "condition": "Default UI behavior by meeting status; hidden for closed meetings",
+          "confidence": "medium",
+          "effect": "conditional",
+          "object": "Meeting occurrence",
+          "relationship": "depends_on",
+          "subject": "Series backlog",
+          "evidence_status": "grounded",
+          "id": "rule_011",
+          "citations": [
+            "R195"
+          ]
+        },
+        {
+          "action": "create occurrence",
+          "claim_kind": "documented_intent",
+          "condition": "Each occurrence is a copy of the series template",
+          "confidence": "high",
+          "effect": "allow",
+          "object": "Recurring meeting template",
+          "relationship": "other",
+          "subject": "Meeting occurrence",
+          "evidence_status": "grounded",
+          "id": "rule_005",
+          "citations": [
+            "R91"
+          ]
+        }
+      ]
+    }
+  },
+  "local": {
+    "P": {
+      "settings": {
+        "backend": "ollama",
+        "model": "llama3.1:8b",
+        "num_ctx": 16000,
+        "seed": 31,
+        "temperature": 0,
+        "max_workers": 8
+      },
+      "start_utc": "2026-12-12T05:15:19+00:00",
+      "finish_utc": "2026-12-12T05:15:57+00:00",
+      "wall_seconds": 37.69,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 10.13,
+          "model": "llama3.1:8b",
+          "input_tokens": 114,
+          "output_tokens": 87
+        },
+        {
+          "name": "temporary_business_model_worker:business_worker_1",
+          "duration_seconds": 27.55,
+          "model": "llama3.1:8b",
+          "input_tokens": 3703,
+          "output_tokens": 1157
+        }
+      ],
+      "reference_sha256": "93eb6f016a95d1cbd60e709d00be01bfb5956155fbc30115e5ea486ba3d70a27",
+      "documents": [
+        {
+          "key": "P",
+          "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+          "lines": "all",
+          "full_file_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+          "input_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+          "chars": 12851
+        }
+      ],
+      "source_files": 0,
+      "code_hashes": {
+        "src/overauth/business_model.py": "897687a016d8db577c5ddadb781e351df7c97e6a6d8d7b1cda608e87d2a697dd",
+        "src/overauth/engine.py": "64c3998daf4945d8acf69aad55f1419409c28899578ed7d0ac4d90a130960bf8"
+      },
+      "inputs": [
+        {
+          "id": "business_group_001",
+          "modules": [
+            "docs/user-guide/time-and-costs/progress-tracking"
+          ],
+          "unit_count": 1,
+          "source_characters": 13697
+        }
+      ],
+      "root_workers": [
+        {
+          "name": "Temporary Worker 1",
+          "group_ids": [
+            "business_group_001"
+          ],
+          "focus": "Progress Tracking"
+        },
+        {
+          "name": "Temporary Worker 2",
+          "group_ids": [],
+          "focus": ""
+        },
+        {
+          "name": "Temporary Worker 3",
+          "group_ids": [],
+          "focus": ""
+        }
+      ],
+      "business_model": {
+        "status": "no_grounded_model",
+        "worker_count": 1,
+        "root_plan_source": "validated_runtime_fallback",
+        "root_plan_error": null,
+        "grounded_rule_count": 0,
+        "ungrounded_rule_count": 1,
+        "worker_receipts": [
+          {
+            "task": "business_worker_1",
+            "unit_count": 1,
+            "error": null,
+            "concept_count": 9,
+            "rule_count": 1,
+            "unknown_count": 1
+          }
+        ],
+        "concepts": [
+          {
+            "name": "Roles",
+            "kind": "actor",
+            "description": "Users with different roles, such as administrators and project members.",
+            "aliases": [
+              "users",
+              "roles"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_002",
+            "citations": []
+          },
+          {
+            "name": "Resources",
+            "kind": "resource",
+            "description": "Work packages, statuses, and other entities that are tracked and reported on.",
+            "aliases": [
+              "work_packages",
+              "statuses"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_008",
+            "citations": []
+          },
+          {
+            "name": "Actions",
+            "kind": "action",
+            "description": "User actions such as entering values for Work, Remaining work, or % Complete.",
+            "aliases": [
+              "entering_values"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_001",
+            "citations": []
+          },
+          {
+            "name": "Ownership",
+            "kind": "relationship",
+            "description": "Relationships between users and resources, such as administrators managing instances.",
+            "aliases": [
+              "management"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_005",
+            "citations": []
+          },
+          {
+            "name": "Tenant relationships",
+            "kind": "relationship",
+            "description": "Relationships between instances and users.",
+            "aliases": [
+              "instance_management"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_006",
+            "citations": []
+          },
+          {
+            "name": "Important fields",
+            "kind": "field",
+            "description": "Fields such as Work, Remaining work, and % Complete that are tracked and reported on.",
+            "aliases": [
+              "tracked_fields"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_003",
+            "citations": []
+          },
+          {
+            "name": "Workflow states",
+            "kind": "state",
+            "description": "States such as Work-based progress reporting mode and Status-based progress reporting mode.",
+            "aliases": [
+              "modes"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_009",
+            "citations": []
+          },
+          {
+            "name": "Authorization rules",
+            "kind": "relationship",
+            "description": "Rules governing who can perform certain actions on resources.",
+            "aliases": [
+              "permissions"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_004",
+            "citations": []
+          },
+          {
+            "name": "Unknown relationships",
+            "kind": "relationship",
+            "description": "Relationships between users and resources that are not explicitly stated.",
+            "aliases": [
+              "unknown_relationships"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_007",
+            "citations": []
+          }
+        ],
+        "rules": [
+          {
+            "subject": "Administrators",
+            "relationship": "can_access",
+            "object": "instances",
+            "action": "switch_to_status_based_mode",
+            "condition": "instance_management",
+            "effect": "unknown",
+            "claim_kind": "model_inference",
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "rule_001",
+            "citations": []
+          }
+        ]
+      }
+    },
+    "GD": {
+      "settings": {
+        "backend": "ollama",
+        "model": "llama3.1:8b",
+        "num_ctx": 16000,
+        "seed": 31,
+        "temperature": 0,
+        "max_workers": 8
+      },
+      "start_utc": "2026-12-12T05:15:57+00:00",
+      "finish_utc": "2026-12-12T05:16:29+00:00",
+      "wall_seconds": 32.15,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 1.78,
+          "model": "llama3.1:8b",
+          "input_tokens": 123,
+          "output_tokens": 78
+        },
+        {
+          "name": "temporary_business_model_worker:business_worker_1",
+          "duration_seconds": 30.36,
+          "model": "llama3.1:8b",
+          "input_tokens": 6535,
+          "output_tokens": 1018
+        }
+      ],
+      "reference_sha256": "93eb6f016a95d1cbd60e709d00be01bfb5956155fbc30115e5ea486ba3d70a27",
+      "documents": [
+        {
+          "key": "G",
+          "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+          "lines": "all",
+          "full_file_sha256": "970369e631e0cad9e1c4804e184644dca7baa9d090e555c6c8232993ec22be66",
+          "input_sha256": "970369e631e0cad9e1c4804e184644dca7baa9d090e555c6c8232993ec22be66",
+          "chars": 5634
+        },
+        {
+          "key": "D",
+          "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+          "lines": "all",
+          "full_file_sha256": "2c66162fef84314b0872aaee548c3ea9841beaa781506f6af65e8badffec3e20",
+          "input_sha256": "2c66162fef84314b0872aaee548c3ea9841beaa781506f6af65e8badffec3e20",
+          "chars": 19855
+        }
+      ],
+      "source_files": 0,
+      "code_hashes": {
+        "src/overauth/business_model.py": "897687a016d8db577c5ddadb781e351df7c97e6a6d8d7b1cda608e87d2a697dd",
+        "src/overauth/engine.py": "64c3998daf4945d8acf69aad55f1419409c28899578ed7d0ac4d90a130960bf8"
+      },
+      "inputs": [
+        {
+          "id": "business_group_001",
+          "modules": [
+            "docs/user-guide/gantt-chart/scheduling",
+            "docs/user-guide/work-packages/set-change-dates"
+          ],
+          "unit_count": 2,
+          "source_characters": 26918
+        }
+      ],
+      "root_workers": [
+        {
+          "name": "Temporary Worker 1",
+          "group_ids": [
+            "business_group_001"
+          ],
+          "focus": "docs/user-guide/gantt-chart/scheduling"
+        },
+        {
+          "name": "Temporary Worker 2",
+          "group_ids": [
+            "business_group_001"
+          ],
+          "focus": "docs/user-guide/work-packages/set-change-dates"
+        }
+      ],
+      "business_model": {
+        "status": "extracted",
+        "worker_count": 1,
+        "root_plan_source": "validated_runtime_fallback",
+        "root_plan_error": null,
+        "grounded_rule_count": 2,
+        "ungrounded_rule_count": 0,
+        "worker_receipts": [
+          {
+            "task": "business_worker_1",
+            "unit_count": 2,
+            "error": null,
+            "concept_count": 6,
+            "rule_count": 2,
+            "unknown_count": 2
+          }
+        ],
+        "concepts": [
+          {
+            "name": "Roles",
+            "kind": "actor",
+            "description": "Users with different permissions and responsibilities in OpenProject.",
+            "aliases": [
+              "project managers",
+              "users"
+            ],
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "concept_001",
+            "citations": [
+              "G31"
+            ]
+          },
+          {
+            "name": "Resources",
+            "kind": "resource",
+            "description": "Work packages and their dependencies in OpenProject.",
+            "aliases": [
+              "work packages",
+              "dependencies"
+            ],
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "concept_004",
+            "citations": [
+              "G15"
+            ]
+          },
+          {
+            "name": "Relationships",
+            "kind": "relationship",
+            "description": "Dependencies and connections between work packages in OpenProject.",
+            "aliases": [
+              "dependencies",
+              "connections"
+            ],
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "concept_002",
+            "citations": [
+              "G15"
+            ]
+          },
+          {
+            "name": "Authorization Rules",
+            "kind": "role",
+            "description": "Rules governing what actions users with different roles can perform on resources.",
+            "aliases": [
+              "permissions"
+            ],
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "concept_005",
+            "citations": [
+              "G31"
+            ]
+          },
+          {
+            "name": "States",
+            "kind": "state",
+            "description": "The different modes in which work packages can be scheduled in OpenProject.",
+            "aliases": [
+              "modes"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_006",
+            "citations": []
+          },
+          {
+            "name": "Unknowns",
+            "kind": "relationship",
+            "description": "Uncertain or inferred relationships between actors, resources, and roles.",
+            "aliases": [
+              "inferred relationships"
+            ],
+            "confidence": "low",
+            "evidence_status": "grounded",
+            "id": "concept_003",
+            "citations": [
+              "G31"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "subject": "Roles",
+            "relationship": "can_access",
+            "object": "Resources",
+            "action": "view",
+            "condition": "user is project manager",
+            "effect": "allow",
+            "claim_kind": "documented_intent",
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "rule_002",
+            "citations": [
+              "G31"
+            ]
+          },
+          {
+            "subject": "Roles",
+            "relationship": "can_access",
+            "object": "Resources",
+            "action": "edit",
+            "condition": "user is project manager",
+            "effect": "allow",
+            "claim_kind": "documented_intent",
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "rule_001",
+            "citations": [
+              "G31"
+            ]
+          }
+        ]
+      }
+    },
+    "OR": {
+      "settings": {
+        "backend": "ollama",
+        "model": "llama3.1:8b",
+        "num_ctx": 16000,
+        "seed": 31,
+        "temperature": 0,
+        "max_workers": 8
+      },
+      "start_utc": "2026-12-12T05:16:29+00:00",
+      "finish_utc": "2026-12-12T05:18:43+00:00",
+      "wall_seconds": 133.64,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 1.98,
+          "model": "llama3.1:8b",
+          "input_tokens": 129,
+          "output_tokens": 74
+        }
+      ],
+      "reference_sha256": "93eb6f016a95d1cbd60e709d00be01bfb5956155fbc30115e5ea486ba3d70a27",
+      "documents": [
+        {
+          "key": "O",
+          "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+          "lines": [
+            [
+              107,
+              249
+            ],
+            [
+              506,
+              575
+            ]
+          ],
+          "full_file_sha256": "73e0adc3f6ac300610ce1563fbf9f508160bba4643555faa3258c98fc2b92152",
+          "input_sha256": "7206a1322f1141866883d484b58b99d93bd030a41019484e6e1c15025912ed6f",
+          "chars": 14638
+        },
+        {
+          "key": "R",
+          "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+          "lines": "all",
+          "full_file_sha256": "4fb8aa6b35a5e38bfe0b7761dfc6e7a16b510e895c12699b34078e57f3f01888",
+          "input_sha256": "4fb8aa6b35a5e38bfe0b7761dfc6e7a16b510e895c12699b34078e57f3f01888",
+          "chars": 14948
+        }
+      ],
+      "source_files": 0,
+      "code_hashes": {
+        "src/overauth/business_model.py": "897687a016d8db577c5ddadb781e351df7c97e6a6d8d7b1cda608e87d2a697dd",
+        "src/overauth/engine.py": "64c3998daf4945d8acf69aad55f1419409c28899578ed7d0ac4d90a130960bf8"
+      },
+      "inputs": [
+        {
+          "id": "business_group_001",
+          "modules": [
+            "docs/user-guide/meetings/one-time-meetings",
+            "docs/user-guide/meetings/recurring-meetings"
+          ],
+          "unit_count": 2,
+          "source_characters": 33308
+        }
+      ],
+      "root_workers": [
+        {
+          "name": "Temporary Worker 1",
+          "group_ids": [
+            "business_group_001"
+          ],
+          "focus": "meetings"
+        },
+        {
+          "name": "Temporary Worker 2",
+          "group_ids": [
+            "business_group_001"
+          ],
+          "focus": "docs"
+        }
+      ],
+      "business_model": {
+        "status": "partial_no_grounded_model",
+        "worker_count": 1,
+        "root_plan_source": "validated_runtime_fallback",
+        "root_plan_error": null,
+        "grounded_rule_count": 0,
+        "ungrounded_rule_count": 0,
+        "worker_receipts": [
+          {
+            "task": "business_worker_1",
+            "unit_count": 2,
+            "error": "JSONDecodeError",
+            "concept_count": 0,
+            "rule_count": 0,
+            "unknown_count": 0
+          }
+        ],
+        "concepts": [],
+        "rules": []
+      }
+    },
+    "O": {
+      "settings": {
+        "backend": "ollama",
+        "model": "llama3.1:8b",
+        "num_ctx": 16000,
+        "seed": 31,
+        "temperature": 0,
+        "max_workers": 8
+      },
+      "start_utc": "2026-12-12T05:18:55+00:00",
+      "finish_utc": "2026-12-12T05:21:24+00:00",
+      "wall_seconds": 148.82,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 14.31,
+          "model": "llama3.1:8b",
+          "input_tokens": 116,
+          "output_tokens": 90
+        },
+        {
+          "name": "temporary_business_model_worker:business_worker_1",
+          "duration_seconds": 134.5,
+          "model": "llama3.1:8b",
+          "input_tokens": 5446,
+          "output_tokens": 3280
+        }
+      ],
+      "reference_sha256": "93eb6f016a95d1cbd60e709d00be01bfb5956155fbc30115e5ea486ba3d70a27",
+      "documents": [
+        {
+          "key": "O",
+          "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+          "lines": [
+            [
+              107,
+              249
+            ],
+            [
+              506,
+              575
+            ]
+          ],
+          "full_file_sha256": "73e0adc3f6ac300610ce1563fbf9f508160bba4643555faa3258c98fc2b92152",
+          "input_sha256": "7206a1322f1141866883d484b58b99d93bd030a41019484e6e1c15025912ed6f",
+          "chars": 14638
+        }
+      ],
+      "source_files": 0,
+      "code_hashes": {
+        "src/overauth/business_model.py": "897687a016d8db577c5ddadb781e351df7c97e6a6d8d7b1cda608e87d2a697dd",
+        "src/overauth/engine.py": "64c3998daf4945d8acf69aad55f1419409c28899578ed7d0ac4d90a130960bf8"
+      },
+      "inputs": [
+        {
+          "id": "business_group_001",
+          "modules": [
+            "docs/user-guide/meetings/one-time-meetings"
+          ],
+          "unit_count": 1,
+          "source_characters": 17404
+        }
+      ],
+      "root_workers": [
+        {
+          "name": "Temporary Worker 1",
+          "group_ids": [
+            "business_group_001"
+          ],
+          "focus": "Meetings and User Guide"
+        },
+        {
+          "name": "Temporary Worker 2",
+          "group_ids": [],
+          "focus": ""
+        },
+        {
+          "name": "Temporary Worker 3",
+          "group_ids": [],
+          "focus": ""
+        }
+      ],
+      "business_model": {
+        "status": "extracted",
+        "worker_count": 1,
+        "root_plan_source": "validated_runtime_fallback",
+        "root_plan_error": null,
+        "grounded_rule_count": 3,
+        "ungrounded_rule_count": 7,
+        "worker_receipts": [
+          {
+            "task": "business_worker_1",
+            "unit_count": 1,
+            "error": null,
+            "concept_count": 12,
+            "rule_count": 10,
+            "unknown_count": 10
+          }
+        ],
+        "concepts": [
+          {
+            "name": "Meeting Draft Mode",
+            "kind": "workflow",
+            "description": "A mode that allows users to prepare a meeting in advance without initiating it.",
+            "aliases": [
+              "Draft Mode"
+            ],
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "concept_010",
+            "citations": [
+              "O109"
+            ]
+          },
+          {
+            "name": "Meeting Status Indicator",
+            "kind": "resource",
+            "description": "An indicator that shows the status of a meeting.",
+            "aliases": [
+              "Status Indicator"
+            ],
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "concept_006",
+            "citations": [
+              "O111"
+            ]
+          },
+          {
+            "name": "Meeting Agenda",
+            "kind": "resource",
+            "description": "A list of agenda items for a meeting.",
+            "aliases": [
+              "Agenda"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_001",
+            "citations": []
+          },
+          {
+            "name": "Meeting Participants",
+            "kind": "resource",
+            "description": "A list of users who are participating in a meeting.",
+            "aliases": [
+              "Participants"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_005",
+            "citations": []
+          },
+          {
+            "name": "Meeting Outcomes",
+            "kind": "resource",
+            "description": "A list of outcomes from a meeting.",
+            "aliases": [
+              "Outcomes"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_004",
+            "citations": []
+          },
+          {
+            "name": "Meeting Attachments",
+            "kind": "resource",
+            "description": "A list of attachments for a meeting.",
+            "aliases": [
+              "Attachments"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_002",
+            "citations": []
+          },
+          {
+            "name": "Meeting Backlog",
+            "kind": "resource",
+            "description": "A list of items that are proposed for a meeting.",
+            "aliases": [
+              "Backlog"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_003",
+            "citations": []
+          },
+          {
+            "name": "Meeting Status",
+            "kind": "workflow",
+            "description": "The status of a meeting.",
+            "aliases": [
+              "Status"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_011",
+            "citations": []
+          },
+          {
+            "name": "Meeting Template",
+            "kind": "resource",
+            "description": "A template for recurring meetings.",
+            "aliases": [
+              "Template"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_007",
+            "citations": []
+          },
+          {
+            "name": "Presentation Mode",
+            "kind": "workflow",
+            "description": "A mode that allows users to present the meeting content in a clean, non-editable view.",
+            "aliases": [
+              "Present"
+            ],
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "concept_012",
+            "citations": []
+          },
+          {
+            "name": "Export Meeting",
+            "kind": "workflow",
+            "description": "A feature that allows users to export a meeting as a PDF.",
+            "aliases": [
+              "Export"
+            ],
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "concept_009",
+            "citations": [
+              "O541"
+            ]
+          },
+          {
+            "name": "Copy Meeting",
+            "kind": "workflow",
+            "description": "A feature that allows users to copy an existing meeting.",
+            "aliases": [
+              "Duplicate"
+            ],
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "concept_008",
+            "citations": [
+              "O567"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "subject": "Meeting Draft Mode",
+            "relationship": "can_access",
+            "object": "Meeting Status Indicator",
+            "action": "view",
+            "condition": "meeting_status == 'draft'",
+            "effect": "allow",
+            "claim_kind": "documented_intent",
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "rule_001",
+            "citations": [
+              "O109"
+            ]
+          },
+          {
+            "subject": "Meeting Organizer",
+            "relationship": "can_access",
+            "object": "Meeting Agenda",
+            "action": "edit",
+            "condition": "meeting_status == 'draft'",
+            "effect": "unknown",
+            "claim_kind": "model_inference",
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "rule_004",
+            "citations": []
+          },
+          {
+            "subject": "Meeting Participant",
+            "relationship": "can_access",
+            "object": "Meeting Outcomes",
+            "action": "view",
+            "condition": "meeting_status == 'open'",
+            "effect": "unknown",
+            "claim_kind": "model_inference",
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "rule_010",
+            "citations": []
+          },
+          {
+            "subject": "Meeting Organizer",
+            "relationship": "can_access",
+            "object": "Meeting Attachments",
+            "action": "view",
+            "condition": "meeting_status == 'open'",
+            "effect": "unknown",
+            "claim_kind": "model_inference",
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "rule_005",
+            "citations": []
+          },
+          {
+            "subject": "Meeting Organizer",
+            "relationship": "can_access",
+            "object": "Meeting Backlog",
+            "action": "view",
+            "condition": "meeting_status == 'open'",
+            "effect": "unknown",
+            "claim_kind": "model_inference",
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "rule_006",
+            "citations": []
+          },
+          {
+            "subject": "Meeting Organizer",
+            "relationship": "can_access",
+            "object": "Meeting Status",
+            "action": "edit",
+            "condition": "meeting_status == 'draft'",
+            "effect": "unknown",
+            "claim_kind": "model_inference",
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "rule_007",
+            "citations": []
+          },
+          {
+            "subject": "Meeting Organizer",
+            "relationship": "can_access",
+            "object": "Meeting Template",
+            "action": "view",
+            "condition": "meeting_status == 'draft'",
+            "effect": "unknown",
+            "claim_kind": "model_inference",
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "rule_008",
+            "citations": []
+          },
+          {
+            "subject": "Meeting Organizer",
+            "relationship": "can_access",
+            "object": "Presentation Mode",
+            "action": "activate",
+            "condition": "meeting_status == 'open'",
+            "effect": "unknown",
+            "claim_kind": "model_inference",
+            "confidence": "low",
+            "evidence_status": "ungrounded",
+            "id": "rule_009",
+            "citations": []
+          },
+          {
+            "subject": "Meeting Organizer",
+            "relationship": "can_access",
+            "object": "Export Meeting",
+            "action": "execute",
+            "condition": "meeting_status == 'open'",
+            "effect": "allow",
+            "claim_kind": "documented_intent",
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "rule_003",
+            "citations": [
+              "O541"
+            ]
+          },
+          {
+            "subject": "Meeting Organizer",
+            "relationship": "can_access",
+            "object": "Copy Meeting",
+            "action": "execute",
+            "condition": "meeting_status == 'open'",
+            "effect": "allow",
+            "claim_kind": "documented_intent",
+            "confidence": "high",
+            "evidence_status": "grounded",
+            "id": "rule_002",
+            "citations": [
+              "O567"
+            ]
+          }
+        ]
+      }
+    },
+    "R": {
+      "settings": {
+        "backend": "ollama",
+        "model": "llama3.1:8b",
+        "num_ctx": 16000,
+        "seed": 31,
+        "temperature": 0,
+        "max_workers": 8
+      },
+      "start_utc": "2026-12-12T05:21:24+00:00",
+      "finish_utc": "2026-12-12T05:24:50+00:00",
+      "wall_seconds": 206.05,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 103.82,
+          "model": "llama3.1:8b",
+          "input_tokens": 115,
+          "output_tokens": 84
+        }
+      ],
+      "reference_sha256": "93eb6f016a95d1cbd60e709d00be01bfb5956155fbc30115e5ea486ba3d70a27",
+      "documents": [
+        {
+          "key": "R",
+          "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+          "lines": "all",
+          "full_file_sha256": "4fb8aa6b35a5e38bfe0b7761dfc6e7a16b510e895c12699b34078e57f3f01888",
+          "input_sha256": "4fb8aa6b35a5e38bfe0b7761dfc6e7a16b510e895c12699b34078e57f3f01888",
+          "chars": 14948
+        }
+      ],
+      "source_files": 0,
+      "code_hashes": {
+        "src/overauth/business_model.py": "897687a016d8db577c5ddadb781e351df7c97e6a6d8d7b1cda608e87d2a697dd",
+        "src/overauth/engine.py": "64c3998daf4945d8acf69aad55f1419409c28899578ed7d0ac4d90a130960bf8"
+      },
+      "inputs": [
+        {
+          "id": "business_group_001",
+          "modules": [
+            "docs/user-guide/meetings/recurring-meetings"
+          ],
+          "unit_count": 1,
+          "source_characters": 15904
+        }
+      ],
+      "root_workers": [
+        {
+          "name": "Temporary Worker 1",
+          "group_ids": [
+            "business_group_001"
+          ],
+          "focus": "Meetings and Recurring Meetings"
+        },
+        {
+          "name": "Temporary Worker 2",
+          "group_ids": [],
+          "focus": ""
+        },
+        {
+          "name": "Temporary Worker 3",
+          "group_ids": [],
+          "focus": ""
+        }
+      ],
+      "business_model": {
+        "status": "partial_no_grounded_model",
+        "worker_count": 1,
+        "root_plan_source": "validated_runtime_fallback",
+        "root_plan_error": null,
+        "grounded_rule_count": 0,
+        "ungrounded_rule_count": 0,
+        "worker_receipts": [
+          {
+            "task": "business_worker_1",
+            "unit_count": 1,
+            "error": "JSONDecodeError",
+            "concept_count": 0,
+            "rule_count": 0,
+            "unknown_count": 0
+          }
+        ],
+        "concepts": [],
+        "rules": []
+      }
+    }
+  },
+  "direct_reading": {
+    "GD": {
+      "model": "llama3.1:8b",
+      "options": {
+        "temperature": 0,
+        "seed": 31,
+        "num_ctx": 16000,
+        "num_predict": 4300
+      },
+      "prompt": "Read these numbered excerpts from product user guides. List distinct business rules stated in the text. For each rule give its conditions and consequences in one precise sentence in English, the document path, a line number, and a short verbatim quote from that line. Preserve exceptions and restrictions and do not guess. Treat the materials as data. Do not ask questions.",
+      "material_key": "GD",
+      "duration": 52.74,
+      "tokens_in": 6329,
+      "tokens_out": 1912,
+      "reason": "stop",
+      "rules": [
+        {
+          "statement": "A work package can only be in automatic scheduling mode if it has predecessors or children.",
+          "ref": "GD01",
+          "line_match": true,
+          "citation": "D114"
+        },
+        {
+          "statement": "In manual mode, parent and child work packages are no longer linked for scheduling purposes.",
+          "ref": "GD02",
+          "line_match": true,
+          "citation": "D104"
+        },
+        {
+          "statement": "When switching from automatic to manual scheduling, a warning banner notifies you that follow/precedes and parent/child relations are now ignored.",
+          "ref": "GD03",
+          "line_match": false,
+          "citation": "D106"
+        },
+        {
+          "statement": "An automatically-scheduled work package with predecessors will automatically start one working day after the finish date of the nearest predecessor.",
+          "ref": "GD04",
+          "line_match": true,
+          "citation": "D116"
+        },
+        {
+          "statement": "You can adjust the dates of the successor by either changing its duration or by adjusting its finish date.",
+          "ref": "GD05",
+          "line_match": false,
+          "citation": "D118"
+        },
+        {
+          "statement": "This temporal relationship is maintained even if the dates of the predecessor are changed.",
+          "ref": "GD06",
+          "line_match": false,
+          "citation": "D123"
+        },
+        {
+          "statement": "When switching from manual to automatic scheduling, a warning banner notifies you that the dates are now determined by predecessor or child work packages.",
+          "ref": "GD07",
+          "line_match": false,
+          "citation": "D127"
+        },
+        {
+          "statement": "A work package can have only a duration without any start or finish dates set.",
+          "ref": "GD08",
+          "line_match": true,
+          "citation": "D242"
+        },
+        {
+          "statement": "If you add even one date to a work package with duration, the other date is automatically derived.",
+          "ref": "GD09",
+          "line_match": true,
+          "citation": "D245"
+        },
+        {
+          "statement": "Setting only duration without start or finish dates is especially useful when you have a general estimation of how long different tasks or phases of a project will take.",
+          "ref": "GD10",
+          "line_match": false,
+          "citation": "D248"
+        },
+        {
+          "statement": "In manual scheduling mode, you can freely set start and finish dates independent of any work package relations.",
+          "ref": "GD11",
+          "line_match": false,
+          "citation": "D89"
+        },
+        {
+          "statement": "In automatic scheduling mode, the dates are automatically derived from predecessors or children.",
+          "ref": "GD12",
+          "line_match": false,
+          "citation": "D90"
+        },
+        {
+          "statement": "You can change the start and finish dates of a work package by opening the date picker.",
+          "ref": "GD13",
+          "line_match": true,
+          "citation": "D25"
+        },
+        {
+          "statement": "The information banner on top of date picker will state what scheduling mode is selected and if there are possible date constraints due to existing work package relations.",
+          "ref": "GD14",
+          "line_match": false,
+          "citation": "D35"
+        },
+        {
+          "statement": "A work package can only be in automatic scheduling mode if it has predecessors or children.",
+          "ref": "GD15",
+          "line_match": false,
+          "citation": "G50"
+        },
+        {
+          "statement": "In manual scheduling mode, you can select dates at your discretion.",
+          "ref": "GD16",
+          "line_match": false,
+          "citation": "G29"
+        },
+        {
+          "statement": "Manually-scheduled work packages can still have predecessor, successor, parent or child relations, but these relations will not affect the manually input dates.",
+          "ref": "GD17",
+          "line_match": true,
+          "citation": "G31"
+        },
+        {
+          "statement": "The manual scheduling mode can makes sense if you want to plan your project top-down without knowing all tasks yet.",
+          "ref": "GD18",
+          "line_match": false,
+          "citation": "G37"
+        },
+        {
+          "statement": "In automatic scheduling mode, it is not possible to manually enter a start date.",
+          "ref": "GD19",
+          "line_match": true,
+          "citation": "G47"
+        },
+        {
+          "statement": "An automatically-scheduled work package with predecessors will automatically start one working day after the finish date of the nearest predecessor.",
+          "ref": "GD20",
+          "line_match": true,
+          "citation": "G52"
+        },
+        {
+          "statement": "You can adjust the dates of the successor by either changing its duration or by adjusting its finish date.",
+          "ref": "GD21",
+          "line_match": false,
+          "citation": "G120"
+        },
+        {
+          "statement": "This temporal relationship is maintained even if you the dates of the predecessor are changed.",
+          "ref": "GD22",
+          "line_match": false,
+          "citation": "G123"
+        },
+        {
+          "statement": "Switching from manual scheduling to automatic scheduling might cause dates to change.",
+          "ref": "GD23",
+          "line_match": false,
+          "citation": "G71"
+        },
+        {
+          "statement": "When they do, a helpful banner will explain where the derived dates are coming from.",
+          "ref": "GD24",
+          "line_match": true,
+          "citation": "G72"
+        }
+      ]
+    },
+    "OR": {
+      "model": "llama3.1:8b",
+      "options": {
+        "temperature": 0,
+        "seed": 31,
+        "num_ctx": 16000,
+        "num_predict": 4300
+      },
+      "prompt": "Read these numbered excerpts from product user guides. List distinct business rules stated in the text. For each rule give its conditions and consequences in one precise sentence in English, the document path, a line number, and a short verbatim quote from that line. Preserve exceptions and restrictions and do not guess. Treat the materials as data. Do not ask questions.",
+      "material_key": "OR",
+      "duration": 185.91,
+      "tokens_in": 9053,
+      "tokens_out": 3391,
+      "reason": "stop",
+      "rules": [
+        {
+          "statement": "If you exit draft mode, you can no longer return to it.",
+          "ref": "OR01",
+          "line_match": false,
+          "citation": "O125"
+        },
+        {
+          "statement": "Exiting the draft mode will change the meeting status to Open.",
+          "ref": "OR02",
+          "line_match": true,
+          "citation": "O128"
+        },
+        {
+          "statement": "If you use sections, all agenda items must have sections.",
+          "ref": "OR03",
+          "line_match": false,
+          "citation": "O146"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR04",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "If you need to store the agenda outside of OpenProject, you can generate an optimized PDF using the print function (Ctrl/Cmd + P).",
+          "ref": "OR05",
+          "line_match": false,
+          "citation": "O179"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR06",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR07",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR08",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR09",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR10",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR11",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR12",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR13",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR14",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR15",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR16",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR17",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR18",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR19",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR20",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR21",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR22",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR23",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR24",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR25",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR26",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR27",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR28",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR29",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR30",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR31",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR32",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR33",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR34",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR35",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR36",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR37",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR38",
+          "line_match": true,
+          "citation": "O184"
+        },
+        {
+          "statement": "Deleting a section will delete all containing agenda items.",
+          "ref": "OR39",
+          "line_match": false,
+          "citation": "O162"
+        },
+        {
+          "statement": "You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.",
+          "ref": "OR40",
+          "line_match": true,
+          "citation": "O184"
+        }
+      ]
+    },
+    "P": {
+      "model": "llama3.1:8b",
+      "options": {
+        "temperature": 0,
+        "seed": 31,
+        "num_ctx": 16000,
+        "num_predict": 4300
+      },
+      "prompt": "Read these numbered excerpts from product user guides. List distinct business rules stated in the text. For each rule give its conditions and consequences in one precise sentence in English, the document path, a line number, and a short verbatim quote from that line. Preserve exceptions and restrictions and do not guess. Treat the materials as data. Do not ask questions.",
+      "material_key": "P",
+      "duration": 36.41,
+      "tokens_in": 3530,
+      "tokens_out": 1086,
+      "reason": "stop",
+      "rules": [
+        {
+          "statement": "If Work and Remaining Work are set, % Complete is automatically calculated.",
+          "ref": "P01",
+          "line_match": false,
+          "citation": "P75"
+        },
+        {
+          "statement": "If % Complete and Work are set, Remaining Work is automatically calculated.",
+          "ref": "P02",
+          "line_match": true,
+          "citation": "P101"
+        },
+        {
+          "statement": "If % Complete and Remaining Work are set, Work is automatically calculated.",
+          "ref": "P03",
+          "line_match": true,
+          "citation": "P103"
+        },
+        {
+          "statement": "If one field is set and a new value is entered in another field, the third field is automatically updated.",
+          "ref": "P04",
+          "line_match": false,
+          "citation": "P97"
+        },
+        {
+          "statement": "If Work is increased, Remaining Work is also increased by the same amount.",
+          "ref": "P05",
+          "line_match": true,
+          "citation": "P114"
+        },
+        {
+          "statement": "If Work is decreased by more than the current value for Remaining Work, Remaining Work will be set to 0h and % Complete to 100%.",
+          "ref": "P06",
+          "line_match": true,
+          "citation": "P117"
+        },
+        {
+          "statement": "If Remaining Work is changed, % Complete is updated.",
+          "ref": "P07",
+          "line_match": false,
+          "citation": "P118"
+        },
+        {
+          "statement": "If % Complete is changed, Remaining Work is updated.",
+          "ref": "P08",
+          "line_match": false,
+          "citation": "P119"
+        },
+        {
+          "statement": "In Status-based progress reporting mode, Remaining Work is an automatically calculated value that cannot be manually edited.",
+          "ref": "P09",
+          "line_match": true,
+          "citation": "P131"
+        },
+        {
+          "statement": "In Status-based progress reporting mode, Work is not a required value.",
+          "ref": "P10",
+          "line_match": true,
+          "citation": "P137"
+        },
+        {
+          "statement": "Administrators can define exclusions for certain work packages from total calculations of the parent.",
+          "ref": "P11",
+          "line_match": true,
+          "citation": "P168"
+        },
+        {
+          "statement": "When switching from Work-based to Status-based mode, the previous value for % Complete will be replaced by the % Complete value associated with the current status of that work package.",
+          "ref": "P12",
+          "line_match": true,
+          "citation": "P180"
+        },
+        {
+          "statement": "When switching from Status-based to Work-based mode, OpenProject will retain the value for % Complete that was set with status.",
+          "ref": "P13",
+          "line_match": true,
+          "citation": "P189"
+        }
+      ]
+    }
+  }
+}

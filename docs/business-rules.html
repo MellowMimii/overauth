@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>业务规则台账</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#182e34;background:#f4f6f5;--line:#dde5e3;--green:#116758;--muted:#5a6f73}
+body{margin:0} main{max-width:1180px;margin:auto;padding:36px 28px}
+h1,h2,h3,p{margin:0} h1{font-size:28px}h2{font-size:23px;line-height:1.4}h3{font-size:16px;margin:24px 0 10px}
+small,.muted,dt{font-size:13px;color:var(--muted)}
+header,.row,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:14px}
+svg{background:var(--green);border-radius:13px;padding:10px;width:46px;height:46px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cddad7;border-radius:8px;background:white;padding:8px 13px}
+button{cursor:pointer;font-size:14px;font-weight:550}button:hover{background:#edf5f3}button.primary{background:var(--green);color:white;border-color:transparent}
+:focus-visible{outline:3px solid #5bb7a5;outline-offset:2px}
+#notice{font-size:13px;color:var(--muted);margin:14px 0 20px;min-height:22px}
+#notice.warn,.error{color:#943c1e}
+.layout{display:grid;grid-template-columns:minmax(270px,34%) 1fr;gap:20px;align-items:start}
+aside,article,dialog{background:white;border:1px solid var(--line);border-radius:15px;min-width:0}
+aside{padding:16px}article{padding:26px 30px}
+input,select,textarea{width:100%;min-width:0;font-size:14px}textarea{resize:vertical}
+.filters,.fields,dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.filters{margin:10px 0;gap:8px} .filters select{padding-left:7px}
+#list{max-height:62vh;overflow:auto;margin-top:10px}
+.item{display:block;width:100%;text-align:left;padding:14px 12px;border:1px solid transparent;border-bottom-color:var(--line);border-radius:0;overflow-wrap:anywhere}
+.item strong{display:block;margin:5px 0;font-weight:600}
+.item[aria-pressed=true]{background:#edf7f3;border:1px solid #aed8ca;border-radius:10px}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap;background:#e3ebf2;color:#355474}
+.ALLOW{color:#12624c;background:#e1f4eb}.DENY{color:#a13e37;background:#fceae8}.UNKNOWN{color:#8a571c;background:#fff1d7}
+article h2{margin:13px 0 6px}.box{padding:15px 18px;background:#f3f7f6;border-radius:9px;margin-top:15px}
+.box.question{background:#fff7e7;color:#744615}
+article,dd,summary{overflow-wrap:anywhere}dd{margin:2px 0 0;white-space:pre-wrap}
+dl{border-top:1px solid var(--line);padding-top:17px;margin:16px 0}
+a{color:var(--green)}.box p,article>p{white-space:pre-wrap}
+details{border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
+summary{cursor:pointer;font-weight:550} pre{font:13px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{width:min(800px,95vw);max-height:90vh;padding:24px;color:inherit}dialog::backdrop{background:#14282f80}
+label{display:block;font-size:13px;font-weight:550} label :is(input,select,textarea){margin-top:4px;font-weight:400}
+.full{grid-column:1/-1}.fields{margin:18px 0}.error{margin-bottom:8px}
+footer{font-size:13px;color:var(--muted);margin-top:20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.tools button{font-size:13px;padding:5px 10px}
+#vocabulary section{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#vocabulary section button{padding:4px 10px}
+#vocabulary form{border-top:1px solid var(--line);margin-top:18px}
+#vocabulary p{overflow-wrap:anywhere}
+.welcome{max-width:36em;padding:12px 0}
+.welcome p{margin:10px 0 16px}
+.welcome button{margin:0 8px 8px 0}
+.term{display:block;color:var(--green);font-size:13px;margin:4px 0}
+@media(max-width:760px){main{padding:20px 12px}.layout{grid-template-columns:1fr}#list{max-height:32vh}article,dialog{padding:18px}.fields,dl{grid-template-columns:1fr}nav{gap:6px}button{padding:8px 10px}}
+</style>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="white" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    <div><h1>业务规则台账</h1><small>按业务场景记录权限、依据与待确认事项</small></div>
+  </div>
+  <nav aria-label="台账操作">
+    <button id="glossary">项目词典</button>
+    <button id="load">导入 JSON</button><input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="download">导出全部</button>
+    <button id="add" class="primary">＋ 新建规则</button>
+  </nav>
+</header>
+<p id="notice" role="status"></p>
+<div class="layout">
+  <aside>
+    <input id="query" type="search" aria-label="搜索规则" placeholder="搜索规则、通用概念或项目别名">
+    <div class="filters">
+      <select id="project" aria-label="所属项目"></select>
+      <select id="filter" aria-label="规则结论"><option value="">全部结论</option></select>
+    </div>
+    <div class="tools">
+      <button id="scopeExport" hidden>导出当前项目</button>
+      <button id="sample">查看示例文件</button>
+    </div>
+    <small id="count"></small>
+    <div id="list"></div>
+  </aside>
+  <article id="detail" aria-live="polite"></article>
+</div>
+<footer>本页仅整理业务资料。结论由填写人维护，历史版本随 JSON 一起导出。请勿填写口令、令牌或个人隐私数据。</footer>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+  <form id="form">
+    <div class="row"><h2 id="heading"></h2><button id="cancel" type="button">取消</button></div>
+    <p class="muted">带 * 的字段必填。若依据尚不明确，选择“待确认”并记下要问的问题。</p>
+    <p class="muted" id="copyHint" hidden></p>
+    <div class="fields" id="fields"></div>
+    <p class="error" id="error" role="alert"></p>
+    <div class="row"><small>保存后可在详情中查看版本记录。</small><button class="primary">保存规则</button></div>
+  </form>
+</dialog>
+<dialog id="vocabulary" aria-labelledby="vocabTitle">
+  <div class="row"><h2 id="vocabTitle">项目词典</h2><button id="closeVocab">关闭</button></div>
+  <p class="muted">同一通用概念可以对应不同项目的名称和别名。词典只影响搜索与填写建议。</p>
+  <div class="tools"><select id="vocabProject" aria-label="词典项目"></select></div>
+  <div id="entries"></div>
+  <form id="termForm">
+    <h3 id="termTitle">新增术语</h3>
+    <div class="fields">
+      <label>项目 *<input name="project" list="projects" required></label>
+      <label>概念类别 *<select name="field" required></select></label>
+      <label>项目内术语 *<input name="name" placeholder="例如，请假单" required></label>
+      <label>通用概念 *<input name="concept" list="concepts" placeholder="例如，业务单据" required></label>
+      <label class="full">项目别名<input name="aliases" placeholder="多个名称用逗号分隔"></label>
+      <label class="full">项目内含义 *<textarea name="definition" required></textarea></label>
+    </div>
+    <p class="error" role="alert" id="termError"></p>
+    <div class="row"><button type="button" id="clearTerm">重填</button><button class="primary">保存术语</button></div>
+  </form>
+</dialog>
+<dialog id="importer" aria-labelledby="importTitle">
+  <h2 id="importTitle">导入台账</h2>
+  <p id="importInfo" class="box"></p>
+  <p class="muted">合并保留现有资料，跳过完全相同的记录。遇到编号或术语冲突时会停止合并。</p>
+  <p class="error" id="importError" role="alert"></p>
+  <div class="row">
+    <button id="stopImport">取消</button>
+    <button id="replace">替换全部…</button>
+    <button class="primary" id="merge">合并导入</button>
+  </div>
+</dialog>
+<datalist id="projects"></datalist><datalist id="concepts"></datalist>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const decisions = {UNKNOWN:"待确认",ALLOW:"允许",DENY:"禁止",CONDITIONAL:"有条件允许"};
+const kinds = {direct:"直接操作",delegated:"委托操作",derived:"系统派生"};
+const sources = {
+  policy:"业务规范", owner:"业务负责人确认", configuration:"已批准配置",
+  docs:"产品文档", observation:"实现或运行观察", assumption:"推断", missing:"暂无依据"
+};
+const fields = [
+  ["project","项目",true], ["kind","行为类型",true,kinds],
+  ["title","规则标题",true,"wide"],
+  ["actor","行为主体",true], ["role","业务角色",true],
+  ["resource","业务对象",true], ["action","动作",true],
+  ["relation","主体与对象的关系",true], ["state","业务状态",true],
+  ["context","适用范围",true,"wide"],
+  ["condition","条件、约束或委托范围",false,"text"],
+  ["decision","规则结论",true,decisions], ["source","依据类型",true,sources],
+  ["reference","出处、版本或文档链接",false,"wide"],
+  ["reason","依据说明与适用边界",true,"text"],
+  ["question","待确认的问题",false,"text"],
+  ["author","记录人或复核人",true], ["note","本次记录原因",true]
+];
+const dimensions = Object.fromEntries(fields.slice(3,9).map(([key,label])=>[key,label]));
+const legacyKey = "business-ledger-v1:" + location.pathname;
+const storageKey = "business-ledger-v2:" + location.pathname;
+const current = item => item.versions[item.versions.length-1];
+const controls = {};
+let book = {format:"business-rules/v2",terms:[],items:[]};
+let selected = "", editing = null, copiedFrom = null, pending = null;
+const previousSuggestions = new Map();
+let allowSave = true;
+
+const norm = value => value.normalize("NFKC").trim().toLowerCase();
+const names = term => [term.name,...term.aliases];
+const projectNames = () => [...new Set([...book.items.map(i=>current(i).project),...book.terms.map(t=>t.project)])];
+function lookup(rule,key) {
+  return book.terms.find(t=>t.project===rule.project && t.field===key &&
+    names(t).some(name=>norm(name)===norm(rule[key])));
+}
+function readTerm(t) {
+  const required = ["project","field","name","concept","definition"];
+  if (!required.every(key=>typeof t?.[key]==="string" && t[key].trim()) ||
+      !Object.hasOwn(dimensions,t.field) || !Array.isArray(t.aliases) ||
+      !t.aliases.every(s=>typeof s==="string" && s.trim())) throw Error("术语的必填信息或别名格式不完整。");
+  return {...Object.fromEntries(required.map(key=>[key,t[key].trim()])),aliases:t.aliases.map(s=>s.trim())};
+}
+function checkTerms(terms) {
+  const seen=new Set();
+  for(const t of terms) {
+    for(const name of names(t)) {
+      const key=JSON.stringify([t.project,t.field,norm(name)]);
+      if(seen.has(key)) throw Error(t.project+" 中的“"+name+"”在该类别已使用，请核对名称和别名。");
+      seen.add(key);
+    }
+  }
+}
+function mergeBooks(existing,incoming) {
+  const items = new Map(existing.items.map(i=>[i.id,i]));
+  const terms = new Map(existing.terms.map(t=>[JSON.stringify(t),t]));
+  for(const row of incoming.items) {
+    if(items.has(row.id) && JSON.stringify(items.get(row.id))!==JSON.stringify(row))
+      throw Error("编号 "+row.id+" 对应不同版本。请保留两份备份并人工核对。");
+    items.set(row.id,row);
+  }
+  for(const term of incoming.terms) terms.set(JSON.stringify(term),term);
+  const merged={format:existing.format,items:[...items.values()],terms:[...terms.values()]};
+  checkTerms(merged.terms);
+  return merged;
+}
+function el(tag, value, cls) {
+  const node = document.createElement(tag);
+  if (value != null) node.textContent = value;
+  if (cls) node.className = cls;
+  return node;
+}
+function notice(text,warn=false) {
+  $("notice").textContent = text;
+  $("notice").classList.toggle("warn",warn);
+}
+function issue(r) {
+  for (const [key,label,required,type] of fields) {
+    if (typeof r[key] !== "string" || (required && !r[key].trim())) return "请填写“"+label+"”。";
+    if (typeof type === "object" && !Object.hasOwn(type,r[key])) return label+"不在选项中。";
+  }
+  if (r.kind==="delegated" && !r.condition.trim()) return "请说明委托范围或待确认的委托条件。";
+  if (r.decision==="UNKNOWN") return r.question.trim() ? "" : "请写出仍需业务方确认的问题。";
+  if (["observation","assumption","missing"].includes(r.source)) return "当前依据只能支持待确认。请补充业务依据或保留待确认状态。";
+  if (!r.reference.trim()) return "请注明支持结论的出处。";
+  if (r.decision==="CONDITIONAL" && !r.condition.trim()) return "请注明允许操作的具体条件。";
+  return "";
+}
+function parseBook(text) {
+  const parsed = JSON.parse(text);
+  if (!["business-rules/v1","business-rules/v2"].includes(parsed?.format) || !Array.isArray(parsed.items)) throw Error("请选择本页导出的规则台账。");
+  const rawTerms=parsed.format==="business-rules/v1"?[]:parsed.terms;
+  if(!Array.isArray(rawTerms)) throw Error("缺少项目词典。");
+  const terms=rawTerms.map(readTerm);
+  checkTerms(terms);
+  const ids = new Set();
+  const items = parsed.items.map(item=>{
+    if (typeof item?.id!=="string" || !item.id.trim() || ids.has(item.id) ||
+        !Array.isArray(item.versions) || !item.versions.length) throw Error("记录编号重复或版本资料缺失。");
+    ids.add(item.id);
+    const versions = item.versions.map(r=>{
+      if (!r || typeof r.date!=="string") throw Error("缺少版本日期。");
+      const msg = issue(r);
+      if (msg) throw Error(item.id+" · "+msg);
+      const row={date:r.date,...Object.fromEntries(fields.map(([key])=>[key,r[key]]))};
+      if(r.origin!==undefined) {
+        if(typeof r.origin?.id!=="string" || !r.origin.id.trim() ||
+          !Number.isSafeInteger(r.origin.version) || r.origin.version<1) throw Error("复用来源不完整。");
+        row.origin={id:r.origin.id,version:r.origin.version};
+      }
+      return row;
+    });
+    return {id:item.id,versions};
+  });
+  return {format:"business-rules/v2",terms,items};
+}
+function persist() {
+  if (!allowSave) {
+    notice("原台账未能读取，已暂停覆盖。请导出 JSON 保存本次更改。",true);
+    return;
+  }
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(book));
+    notice("已保存到当前浏览器。换设备或移动页面前，请导出 JSON 备份。");
+  } catch {
+    notice("当前浏览器无法保存本地数据。请在关闭页面前导出 JSON。",true);
+  }
+}
+function exportBook(project="") {
+  let payload=book;
+  if(project) {
+    const items=book.items.filter(i=>current(i).project===project);
+    if(items.some(i=>i.versions.some(v=>v.project!==project))) {
+      notice("旧记录含跨项目版本，已停止单项目导出。可用全量备份保留历史。",true);
+      return;
+    }
+    payload={format:book.format,items,terms:book.terms.filter(t=>t.project===project)};
+  }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+  const a = el("a");
+  a.href=url;
+  a.download=(project || "business-rules")+"-"+Date.now()+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$("download").onclick=()=>exportBook();
+$("scopeExport").onclick=()=>exportBook($("project").value);
+$("sample").onclick=()=>{
+  notice("请将示例 JSON 保存到本地，再点“导入 JSON”选择合并。");
+  const a=el("a"," 打开示例 JSON");
+  a.href="./business-rules-examples.json";
+  a.target="_blank";
+  a.rel="noopener";
+  $("notice").append(a);
+};
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async event=>{
+  const file=event.target.files[0];
+  event.target.value="";
+  if (!file) return;
+  try {
+    pending=parseBook(await file.text());
+    $("importInfo").textContent=file.name+" · "+pending.items.length+" 条规则 · "+pending.terms.length+" 条术语";
+    $("importError").textContent="";
+    $("importer").showModal();
+  } catch(e) { notice("导入失败。"+(e instanceof SyntaxError?"文件格式有误。":e.message),true); }
+};
+$("stopImport").onclick=()=>$("importer").close();
+$("importer").onclose=()=>{pending=null};
+function acceptImport(replace) {
+  if(replace && !confirm("将替换当前所有项目及其版本记录。若需保留，请先导出全部。确认替换？")) return;
+  try {
+    const next=replace?pending:mergeBooks(book,pending);
+    book=next;
+    $("importer").close();
+    resetView();
+    persist();
+  } catch(error) { $("importError").textContent=error.message; }
+}
+$("merge").onclick=()=>acceptImport(false);
+$("replace").onclick=()=>acceptImport(true);
+
+const termFields=$("termForm").elements;
+const tf=key=>termFields.namedItem(key);
+let editingTerm=null;
+function optionsFor(node,values) {
+  node.replaceChildren(...[...new Set(values)].map(v=>new Option(v,v)));
+}
+function projectOptions(node,name,all) {
+  const projects=projectNames();
+  optionsFor(node,projects);
+  node.prepend(new Option(all,""));
+  node.value=projects.includes(name)?name:"";
+}
+function prepareTerm(term=null) {
+  editingTerm=term;
+  $("termError").textContent="";
+  $("termTitle").textContent=term?"编辑术语":"新增术语";
+  $("termForm").reset();
+  for (const key of ["project","name","concept","definition"]) tf(key).value=term?.[key]||"";
+  tf("project").value=term?.project||$("vocabProject").value;
+  tf("field").value=term?.field||"resource";
+  tf("aliases").value=term?.aliases.join("，")||"";
+  for(const key of ["project","field","name"]) tf(key).disabled=Boolean(term);
+  suggestConcepts();
+}
+function suggestConcepts(){
+  optionsFor($("concepts"),book.terms.filter(t=>t.field===tf("field").value).map(t=>t.concept));
+}
+function displayTerms(project) {
+  projectOptions($("vocabProject"),project,"全部项目");
+  const out=$("entries");
+  out.replaceChildren();
+  for(const t of book.terms.filter(t=>!project || t.project===project)) {
+    const section=el("section"),line=el("div",null,"row"),edit=el("button","编辑");
+    edit.onclick=()=>{prepareTerm(t);tf("concept").focus()};
+    line.append(el("strong",t.name+" → "+t.concept),edit);
+    section.append(line,el("small",[t.project,dimensions[t.field],...t.aliases].join(" · ")),el("p",t.definition));
+    out.append(section);
+  }
+  if(!out.children.length) out.append(el("p","还没有术语，可以先在下方填写项目和业务名称。","muted"));
+  prepareTerm();
+}
+for(const [key,label] of Object.entries(dimensions)) tf("field").add(new Option(label,key));
+tf("field").onchange=suggestConcepts;
+$("vocabProject").onchange=()=>displayTerms($("vocabProject").value);
+$("glossary").onclick=()=>{displayTerms($("project").value);$("vocabulary").showModal()};
+$("closeVocab").onclick=()=>$("vocabulary").close();
+$("clearTerm").onclick=()=>prepareTerm();
+$("termForm").onsubmit=e=>{
+  e.preventDefault();
+  try {
+    const term=readTerm({
+      project:tf("project").value,field:tf("field").value,name:tf("name").value,
+      concept:tf("concept").value,definition:tf("definition").value,
+      aliases:tf("aliases").value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)
+    });
+    const terms=editingTerm?book.terms.map(t=>t===editingTerm?term:t):[...book.terms,term];
+    checkTerms(terms);
+    book.terms=terms;
+    refreshProjects($("project").value);
+    render();
+    persist();
+    displayTerms(term.project);
+    $("vocabulary").scrollTop=0;
+  } catch(error) { $("termError").textContent=error.message; }
+};
+function decisionTag(r){return el("span",decisions[r.decision],"tag "+r.decision)}
+function show(item) {
+  const out=$("detail");
+  out.replaceChildren();
+  if (!item) {
+    const welcome=el("div",null,"welcome");
+    const start=el("button","新建规则","primary"),vocab=el("button","维护项目词典");
+    start.onclick=()=>openForm();
+    vocab.onclick=()=>$("glossary").click();
+    const empty=book.items.length===0;
+    welcome.append(el("h2",empty?"从自己的项目开始":"没有匹配的规则"),
+      el("p",empty?"填写一条业务规则，或先把项目用语对应到通用概念。术语可以随时补充。":"试试其他项目、结论或关键词。","muted"),start,vocab);
+    out.append(welcome);
+    return;
+  }
+  const r=current(item);
+  const line=el("div",null,"row");
+  const edit=el("button","编辑并留存版本");
+  edit.onclick=()=>openForm(item);
+  const copy=el("button","复用到新项目");
+  copy.onclick=()=>openForm(null,item);
+  const actions=el("div",null,"row");
+  actions.append(copy,edit);
+  line.append(el("small",item.id+" · "+r.project+" · v"+item.versions.length),actions);
+  out.append(line,el("h2",r.title));
+  const origin=item.versions[0].origin;
+  if(origin) out.append(el("small","结构来源 · "+origin.id+" v"+origin.version));
+  const tags=el("div",null,"row");
+  tags.style.justifyContent="flex-start";
+  tags.append(decisionTag(r),el("span",kinds[r.kind],"tag"),el("small",r.actor+" · "+r.action));
+  out.append(tags);
+  if (r.question) {
+    const q=el("div",null,"box question");
+    q.append(el("strong","待确认的问题"),el("p",r.question));
+    out.append(q);
+  }
+  const facts=el("dl");
+  for (const [key,label] of Object.entries(dimensions)) {
+    const pair=el("div");
+    pair.append(el("dt",label),el("dd",r[key]));
+    const term=lookup(r,key);
+    if(term) {
+      const extra=el("span",term.name+" → "+term.concept,"term");
+      extra.title=term.definition;
+      pair.append(extra);
+    }
+    facts.append(pair);
+  }
+  out.append(facts,el("h3","适用范围"),el("p",r.context));
+  if (r.condition) out.append(el("h3","条件与约束"),el("p",r.condition));
+  const source=el("div",null,"box");
+  source.append(el("strong","依据 · "+sources[r.source]),el("p",r.reason));
+  const ref=el("small",r.reference||"尚无出处");
+  if (/^https?:\/\//i.test(r.reference)) {
+    const link=el("a",r.reference);
+    link.href=r.reference;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    ref.replaceChildren(link);
+  }
+  source.append(ref);
+  out.append(source,el("h3","版本记录"));
+  for (const [index,v] of Array.from(item.versions.entries()).reverse()) {
+    const d=el("details");
+    d.append(el("summary","v"+(index+1)+" · "+v.date+" · "+v.author+" · "+decisions[v.decision]),
+        el("p",v.note),el("pre",fields.slice(0,-2).map(([key,label])=>label+"　"+(v[key]||"—")).join("\n")));
+    out.append(d);
+  }
+}
+function render() {
+  const term=norm($("query").value);
+  $("scopeExport").hidden=!$("project").value;
+  const matches=book.items.filter(i=>{
+    const r=current(i);
+    return (!$("project").value || r.project===$("project").value) &&
+           (!$("filter").value || r.decision===$("filter").value) &&
+           ([i.id,...Object.values(r)].some(s=>norm(s).includes(term)) ||
+            Object.keys(dimensions).some(key=>{
+              const t=lookup(r,key);
+              return t && [t.concept,...names(t)].some(s=>norm(s).includes(term));
+            }));
+  });
+  $("count").textContent="显示 "+matches.length+" / "+book.items.length+" 条，其中 "+matches.filter(i=>current(i).decision==="UNKNOWN").length+" 条待确认";
+  const active=matches.find(i=>i.id===selected)||matches[0];
+  selected=active?.id||"";
+  $("list").replaceChildren();
+  for (const i of matches) {
+    const r=current(i);
+    const button=el("button",null,"item");
+    button.setAttribute("aria-pressed",String(i===active));
+    const row=el("div",null,"row");
+    row.append(el("small",i.id),decisionTag(r));
+    button.append(row,el("strong",r.title),el("small",r.project+" · "+kinds[r.kind]));
+    button.onclick=()=>{
+      selected=i.id;
+      for(const b of $("list").children) b.setAttribute("aria-pressed",String(b===button));
+      show(i);
+      if(matchMedia("(max-width:760px)").matches) $("detail").scrollIntoView({block:"start"});
+    };
+    $("list").append(button);
+  }
+  show(active);
+}
+function refreshProjects(project) {
+  projectOptions($("project"),project,"全部项目");
+  optionsFor($("projects"),projectNames());
+}
+function resetView(id="",project="") {
+  selected=id;
+  $("query").value=$("filter").value="";
+  refreshProjects(project);
+  render();
+}
+for (const [key,label,required,type] of fields) {
+  const wrapper=el("label",label+(required?" *":""));
+  const options=typeof type==="object";
+  const input=el(options?"select":type==="text"?"textarea":"input");
+  if (options) for (const [value,name] of Object.entries(type)) input.add(new Option(name,value));
+  if (type==="text" || type==="wide") wrapper.className="full";
+  if(key==="project") input.setAttribute("list","projects");
+  if(Object.hasOwn(dimensions,key)){
+    const list=el("datalist");
+    list.id="suggest-"+key;
+    input.setAttribute("list",list.id);
+    $("editor").append(list);
+  }
+  input.required=required;
+  input.name=key;
+  wrapper.append(input);
+  $("fields").append(wrapper);
+  controls[key]=input;
+}
+function suggestTerms(){
+  const project=controls.project.value.trim();
+  let translated=0;
+  for(const key of Object.keys(dimensions)){
+    const terms=book.terms.filter(t=>t.project===project && t.field===key);
+    optionsFor($("suggest-"+key),terms.flatMap(names));
+    if(!copiedFrom) continue;
+    const concept=lookup(current(copiedFrom),key)?.concept;
+    if(!concept || controls[key].value!==previousSuggestions.get(key)) continue;
+    const choices=terms.filter(t=>norm(t.concept)===norm(concept));
+    const name=choices.length===1?choices[0].name:"";
+    controls[key].value=name;
+    previousSuggestions.set(key,name);
+    if(name) translated++;
+  }
+  $("copyHint").hidden=!copiedFrom;
+  if(copiedFrom) $("copyHint").textContent="输入目标项目后，按同类别和同概念给出唯一匹配的术语。当前匹配 "+translated+" 项。请核对标题，重新填写范围、依据和结论。";
+}
+controls.project.oninput=suggestTerms;
+function openForm(item=null,template=null) {
+  editing=item;
+  copiedFrom=template;
+  previousSuggestions.clear();
+  controls.project.readOnly=Boolean(item);
+  $("heading").textContent=item?"编辑 "+item.id:template?"复用 "+template.id+" 的结构":"新建规则";
+  $("error").textContent="";
+  const values=item?current(item):{source:"missing",decision:"UNKNOWN",project:$("project").value,kind:"direct"};
+  if(template) {
+    const r=current(template);
+    Object.assign(values,{project:"",title:r.title,kind:r.kind,
+      question:"本项目的适用范围、条件和业务依据是什么？",
+      note:"结构参考 "+template.id+" v"+template.versions.length});
+    for(const key of Object.keys(dimensions)) previousSuggestions.set(key,"");
+  }
+  for (const [key,ctrl] of Object.entries(controls)) ctrl.value=values[key]||"";
+  suggestTerms();
+  if(item) controls.author.value=controls.note.value="";
+  $("editor").showModal();
+  $("editor").scrollTop=0;
+  controls.project.focus();
+}
+$("form").onsubmit=e=>{
+  e.preventDefault();
+  const values=Object.fromEntries(fields.map(([key])=>[key,controls[key].value.trim()]));
+  const msg=(copiedFrom && norm(values.project)===norm(current(copiedFrom).project))
+    ?"请填写与原规则不同的项目。":issue(values);
+  if (msg) {
+    $("error").textContent=msg;
+    $("error").scrollIntoView({block:"nearest"});
+    return;
+  }
+  const version={...values,date:new Date().toISOString()};
+  if(copiedFrom) version.origin={id:copiedFrom.id,version:copiedFrom.versions.length};
+  let item=editing;
+  if(!item) {
+    const random=crypto.getRandomValues(new Uint32Array(2));
+    const id="BR-"+Array.from(random,n=>n.toString(16).padStart(8,"0")).join("");
+    item={id,versions:[]};
+    book.items.unshift(item);
+  }
+  item.versions.push(version);
+  $("editor").close();
+  resetView(item.id,version.project);
+  persist();
+};
+$("cancel").onclick=()=>$("editor").close();
+$("add").onclick=()=>openForm();
+for (const [key,name] of Object.entries(decisions)) $("filter").add(new Option(name,key));
+for (const id of ["query","filter","project"]) $(id).oninput=render;
+try {
+  const saved=localStorage.getItem(storageKey);
+  const legacy=saved===null?localStorage.getItem(legacyKey):null;
+  if(saved!==null || legacy!==null) book=parseBook(saved??legacy);
+  notice(legacy!==null?"已读取旧版资料。下次保存时将使用新版格式，保留旧版备份。":
+    saved!==null?"已读取当前浏览器保存的规则和词典。":"台账仅保存在本地。可以从空白开始，或导入示例 JSON。");
+} catch {
+  allowSave=false;
+  notice("当前浏览器未能读取保存的台账，现显示空白页。可从 JSON 备份导入。",true);
+}
+resetView();
+</script>
+</html>

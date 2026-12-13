@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "E01",
+        "E07"
+      ],
+      "focus": "采购/生产侧的滚动预计量与两级装配物料申请的重复申请核算",
+      "name": "临时核算组A"
+    },
+    {
+      "case_ids": [
+        "E02",
+        "E03"
+      ],
+      "focus": "检验样本、入库过账与同级上架、二次内部调拨的数量链路核算",
+      "name": "临时核算组B"
+    },
+    {
+      "case_ids": [
+        "E04",
+        "E05"
+      ],
+      "focus": "草稿装箱、分批交付余量与套装拣货、序列号对应的可发量核算",
+      "name": "临时核算组C"
+    },
+    {
+      "case_ids": [
+        "E06",
+        "E08"
+      ],
+      "focus": "同仓采购与销售两类退货对账，以及工单工序成本与返料停工判定",
+      "name": "临时核算组D"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r2_plan_E",
+      "attempt": 1,
+      "request_chars": 2456,
+      "budget_cap_usd": 0.648227,
+      "returncode": 0,
+      "stdout_chars": 2414,
+      "stderr_chars": 74,
+      "input_tokens": 143,
+      "output_tokens": 267,
+      "cache_read_input_tokens": 1536,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.008158,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 7.48
+    }
+  ],
+  "request_sha256": "e37177000006875d2e08dedc293e0f50ddc49c6ac45db41fcdce62772d463b45",
+  "plan_source": "root_agent"
+}

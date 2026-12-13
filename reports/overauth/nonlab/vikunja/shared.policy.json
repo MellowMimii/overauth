@@ -1,0 +1,12 @@
+{
+  "snapshot": "vikunja-share-qa-shared",
+  "permission_expectations": [
+    {
+      "actor": "B",
+      "resource": "qa_project",
+      "action": "GET /projects",
+      "expected": "allow",
+      "basis": "A explicitly grants B read-only access to the same project."
+    }
+  ]
+}

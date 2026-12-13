@@ -1,0 +1,57 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "T01",
+        "T02"
+      ],
+      "focus": "票务余量与配额：折扣席位余量（T01 原价/折扣票最大可售张数、先散客后原价顺序影响）、早鸟票档位与全场未占用总配额（T02 可售档位、用卡购一张另付金额、总配额），核对 T933/T525/T901/T220/T386 与 T394/T320/T222/T598/T759。",
+      "name": "worker-票额配额A"
+    },
+    {
+      "case_ids": [
+        "T03",
+        "T06"
+      ],
+      "focus": "资源争用与排班：三日套 vs 周五加周日两日套席位争用（T03 组合最大份数、承诺能否全部兑现）、重叠工作坊组合容量与时间可行性（T06 木工+陶艺/木工+印刷容量、全程时间冲突判定），核对 T471/T263/T695/T595/T507 与 T870/T161/T687/T640/T459。",
+      "name": "worker-席位排程B"
+    },
+    {
+      "case_ids": [
+        "T04",
+        "T08"
+      ],
+      "focus": "支付结算：折后订单金额与现金补差、东场恢复礼品卡后再节省额（T04）、优惠券完整减免单数与储值卡应有余额、连买3单先券后卡仍需现金（T08），核对 T257/T362/T803/T229/T335 与 T557/T304/T178/T807/T980。",
+      "name": "worker-支付结算C"
+    },
+    {
+      "case_ids": [
+        "T05",
+        "T07"
+      ],
+      "focus": "排班与分时段统计：讲解员排班下可售场次、提案生效后资源未齐的可售票场次数、各售一张合计票面金额（T05）、早场意向配额与晚场散客最大收入、单票型C下能否推算季票到访人数（T07），核对 T503/T656/T534/T941/T128 与 T725/T469/T408/T118/T397。",
+      "name": "worker-排班统计D"
+    }
+  ],
+  "plan_source": "root_agent",
+  "call_records": [
+    {
+      "stage": "b_collab_root_plan_T",
+      "attempt": 1,
+      "request_chars": 1748,
+      "returncode": 0,
+      "stdout_chars": 3350,
+      "stderr_chars": 74,
+      "input_tokens": 2337,
+      "output_tokens": 991,
+      "cache_read_input_tokens": 1280,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.0371,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 12.65
+    }
+  ],
+  "outline_sha256": "7352537a26cd8434e4b4653dc9fb1af2aa6e7c09bc71bb83cb9faea19c603341"
+}

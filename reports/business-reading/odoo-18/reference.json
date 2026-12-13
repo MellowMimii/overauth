@@ -1,0 +1,252 @@
+{
+  "title": "Odoo 18.0 产品手册阅读留出集",
+  "commit": "956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4",
+  "materials": {
+    "I": {
+      "file": "content/applications/sales/sales/invoicing/invoicing_policy.rst",
+      "url": "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/sales/sales/invoicing/invoicing_policy.rst",
+      "range": "all"
+    },
+    "S": {
+      "file": "content/applications/sales/sales/products_prices/prices/discounts.rst",
+      "url": "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/sales/sales/products_prices/prices/discounts.rst",
+      "range": "all"
+    },
+    "R": {
+      "file": "content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.rst",
+      "url": "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.rst",
+      "range": "all"
+    },
+    "A": {
+      "file": "content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.rst",
+      "url": "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.rst",
+      "range": "all"
+    },
+    "C": {
+      "file": "content/applications/sales/sales/products_prices/returns.rst",
+      "url": "https://github.com/odoo/documentation/blob/956dc6e45fe64ab4bf64e1b2ec3bdeeac468b9a4/content/applications/sales/sales/products_prices/returns.rst",
+      "range": "all"
+    }
+  },
+  "grading": {
+    "complete": "明确覆盖给定情境下全部关键条件和结果，引用足够。允许等价出处和同义改写。",
+    "partial": "有实质命中，缺条件、结果或相符依据。",
+    "wrong": "给出与关键规则冲突的判断，或同时给出未消解的相反判断。",
+    "missing": "未给出实质结论，或只说材料未说明。"
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "scenario": "销售设置切换为按交付量开票，已有商品和随后新建的商品分别如何生效？",
+      "expected": "新商品自动沿用新设置，已有商品需要逐个在商品表单手动更新。",
+      "refs": [
+        "I18",
+        "I19",
+        "I20"
+      ]
+    },
+    {
+      "id": "S02",
+      "scenario": "采用按交付量开票时，能否同时开启在线付款确认后自动生成发票的功能？",
+      "expected": "按交付量开票与该自动开票选项不能同时启用。",
+      "refs": [
+        "I26",
+        "I27",
+        "I28"
+      ]
+    },
+    {
+      "id": "S03",
+      "scenario": "订单已确认但尚未交付，按订购量和按交付量两种策略分别何时能开出首张发票？",
+      "expected": "按订购量在订单确认后即可开票，按交付量至少要确认部分交付。",
+      "refs": [
+        "I46",
+        "I47",
+        "I48",
+        "I49",
+        "I98",
+        "I102",
+        "I103",
+        "I104"
+      ]
+    },
+    {
+      "id": "S04",
+      "scenario": "销售人员给订单行输入负的折扣百分比，实际价格和客户看到的内容会怎样？",
+      "expected": "价格升高，客户看不到负折扣列的加价，体现在单价上。",
+      "refs": [
+        "S33",
+        "S34",
+        "S37",
+        "S38",
+        "S39"
+      ]
+    },
+    {
+      "id": "S05",
+      "scenario": "订单加了全局折扣行后再增删商品，金额会怎么变？想把变动纳入折扣要怎么办？",
+      "expected": "已有全局折扣金额不随商品增删变化，需删除旧折扣行并重新应用。",
+      "refs": [
+        "S68",
+        "S69",
+        "S70"
+      ]
+    },
+    {
+      "id": "S06",
+      "scenario": "客户退货时，发票已确认并发给客户。只做逆向调拨能完成退款处理吗？原因和配套处理是什么？",
+      "expected": "不足，已确认或发出的发票不能修改，逆向调拨还要配合贷项通知单。",
+      "refs": [
+        "C62",
+        "C63",
+        "C64",
+        "C66",
+        "C67"
+      ]
+    },
+    {
+      "id": "R01",
+      "scenario": "自动补货规则的预测库存正好等于最低量，之后确认销售订单又让它低于最低量。这两个时点分别会不会触发？",
+      "expected": "等于最低量不触发，确认销售订单使预测量低于最低量会触发。",
+      "refs": [
+        "R111",
+        "R112",
+        "R113",
+        "R237",
+        "R239",
+        "R240"
+      ]
+    },
+    {
+      "id": "R02",
+      "scenario": "最大库存 20，预测库存 7，补货倍数 3。按手册的例子，理论缺口与实际补货量分别是多少，为什么？",
+      "expected": "缺口 13，按 3 的倍数且不超过上限，实际补 12。",
+      "refs": [
+        "R115",
+        "R116",
+        "R117",
+        "R119",
+        "R120",
+        "R121"
+      ]
+    },
+    {
+      "id": "R03",
+      "scenario": "某客户订单通过 0/0/1 规则触发了补货。到货是否专为它保留，补货单是否自动关联到原销售单？",
+      "expected": "不为触发订单专门预留，也不会自动关联原销售单。",
+      "refs": [
+        "R166",
+        "R167",
+        "R170",
+        "R171"
+      ]
+    },
+    {
+      "id": "R04",
+      "scenario": "同一产品同时启用采购和制造两种路线，补货规则没设首选路线。默认先用哪条，再用哪条？",
+      "expected": "优先采购，其次制造。",
+      "refs": [
+        "R320",
+        "R321"
+      ]
+    },
+    {
+      "id": "R05",
+      "scenario": "配置了可见天数，预测日当天库存未低于最小值，但之后几天有额外需求。这会提前触发补货或推迟预测日吗？",
+      "expected": "不会，只有预测日低于最小值才考虑额外需求，可见天数不改变预测日。",
+      "refs": [
+        "R495",
+        "R496",
+        "R497",
+        "R498",
+        "R511",
+        "R512"
+      ]
+    },
+    {
+      "id": "R06",
+      "scenario": "一笔销售订单的交期晚于预测日。补货规则中的 Forecast 和图表打开的长期预测报告会怎样处理它？",
+      "expected": "规则的 Forecast 不计入该订单，长期预测报告仍会计入。",
+      "refs": [
+        "R470",
+        "R471",
+        "R473",
+        "R474",
+        "R475"
+      ]
+    },
+    {
+      "id": "A01",
+      "scenario": "仓库刚保存了实盘数与账面数不同的调整行，尚未应用，账面在手量会更新吗？",
+      "expected": "只记录了盘点结果，在手量还没更新。",
+      "refs": [
+        "A119",
+        "A120",
+        "A131",
+        "A132",
+        "A133"
+      ]
+    },
+    {
+      "id": "A02",
+      "scenario": "实盘量高于账面量、低于账面量、相等且完全未改动三种情况，差异栏分别如何显示？",
+      "expected": "高于显示绿色，低于显示红色，相等且未改动时为空。",
+      "refs": [
+        "A122",
+        "A123",
+        "A124",
+        "A125",
+        "A126"
+      ]
+    },
+    {
+      "id": "A03",
+      "scenario": "账实相符时点击 Set 再应用。实盘字段、差异、历史移动数量分别会怎样？",
+      "expected": "把在手量复制给实盘字段，差异为 0，应用后仍记录数量为 0 的库存移动。",
+      "refs": [
+        "A200",
+        "A201",
+        "A202",
+        "A204",
+        "A205",
+        "A206",
+        "A207"
+      ]
+    },
+    {
+      "id": "A04",
+      "scenario": "实盘后暂未应用，这期间发生了出入库，账面数量发生了变化。应用前系统如何处理，原因是什么？",
+      "expected": "此时在手量可能已与实盘数不一致，应用前会要求确认。",
+      "refs": [
+        "A245",
+        "A246",
+        "A247",
+        "A248",
+        "A249"
+      ]
+    },
+    {
+      "id": "A05",
+      "scenario": "撤销已应用的盘点调整时，移动历史中的原记录和新记录分别如何处理？",
+      "expected": "原记录保留，新增一条记录，在引用栏标记 [reverted]。",
+      "refs": [
+        "A262",
+        "A263",
+        "A264"
+      ]
+    },
+    {
+      "id": "A06",
+      "scenario": "发起盘点请求时，Leave Empty 和 Set Current Value 对盘点员后续录入有什么区别？",
+      "expected": "前者留空并要求手动录入，后者预填当前数量，盘点员核对后应用即可。",
+      "refs": [
+        "A317",
+        "A318",
+        "A319",
+        "A322",
+        "A323",
+        "A324"
+      ]
+    }
+  ]
+}

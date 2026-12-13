@@ -1,0 +1,3230 @@
+{
+  "title": "OpenProject revised business model evaluation",
+  "created_utc": "2026-12-12T16:31:59.608498+00:00",
+  "model": "glm-5.3",
+  "effort": "low",
+  "repeats": 3,
+  "reference_sha256": "3aa95a2bf6e30bf9d237b47d18e4c189b91a559986aa177b489f7309c5c6be43",
+  "source_sha256": "16ff12e6112012036f1fa3db3a5dd7e94f78f353ac55dc55ddd87395e5de6d7c",
+  "conditions": {
+    "D_new_multiagent_graph": {
+      "run_1": {
+        "status": "completed",
+        "duration_seconds": 53.14,
+        "input_sha256": "445be62c4ab4e21cf36c59cbc19c3e5c90e4b818d31db0c0a022ad1fb4e7829a",
+        "prompt_sha256": "c591d009e410d0e6b0ea7855cb46aaf586f88b6d99268d73a19933ac0e8db54d",
+        "input_tokens": 17471,
+        "output_tokens": 5727,
+        "cost_usd": 0.251778,
+        "answers": [
+          {
+            "answer": "OpenProject 会在任何含子项的父项层级自动显示 Work、Remaining work 和 % Complete 的层级总计，父子均纳入聚合。",
+            "evidence_refs": [
+              "docs/user-guide/time-and-costs/progress-tracking/README.md:146",
+              "concept_006"
+            ],
+            "id": "P01"
+          },
+          {
+            "answer": "材料仅提及实例管理员可配置从层级总计中排除状态（total exclusions），但勾选排除后对聚合计算的具体影响材料未说明。",
+            "evidence_refs": [
+              "concept_023 (Administrator; progress-tracking/README.md:56)"
+            ],
+            "id": "P02"
+          },
+          {
+            "answer": "材料未说明。文档只规定简单平均下空 % Complete 按 0% 计；按 Work 加权且子项 Work 为空时的处理未说明。",
+            "evidence_refs": [
+              "docs/user-guide/time-and-costs/progress-tracking/README.md:157",
+              "review_gap_003"
+            ],
+            "id": "P03"
+          },
+          {
+            "answer": "按状态报告进度模式下，Remaining work 为自动计算的值，不能手动编辑（与按工时模式不同）。",
+            "evidence_refs": [
+              "docs/user-guide/time-and-costs/progress-tracking/README.md:131",
+              "concept_007"
+            ],
+            "id": "P04"
+          },
+          {
+            "answer": "按工时模式且三字段均空时，仅填 % Complete 不会推导其他字段，Work 与 Remaining work 保持为空。",
+            "evidence_refs": [
+              "docs/user-guide/time-and-costs/progress-tracking/README.md:91",
+              "rule_011"
+            ],
+            "id": "P05"
+          },
+          {
+            "answer": "简单平均模式下，% Complete 为空的直接子项按 0% 计入层级完成度平均。",
+            "evidence_refs": [
+              "docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+            ],
+            "id": "P06"
+          },
+          {
+            "answer": "无前置也无子工单的工单不能切换到自动排期（切回手动总是允许）；新建工单默认手动排期，可自由设置日期。",
+            "evidence_refs": [
+              "docs/user-guide/gantt-chart/scheduling/README.md:63",
+              "docs/user-guide/gantt-chart/scheduling/README.md:29"
+            ],
+            "id": "D01"
+          },
+          {
+            "answer": "手动排期模式下，前置/后继/父子关系的变化都不影响已手动输入的日期；前置后移不会改变该工单的日期。",
+            "evidence_refs": [
+              "docs/user-guide/gantt-chart/scheduling/README.md:31",
+              "rule_013"
+            ],
+            "id": "D02"
+          },
+          {
+            "answer": "自动排期且有子工单的父工单：开始日期取最早开始的子工单，结束日期取最晚结束的子工单；父日期覆盖所有子工单。",
+            "evidence_refs": [
+              "docs/user-guide/gantt-chart/scheduling/README.md:57",
+              "docs/user-guide/work-packages/set-change-dates/README.md:76"
+            ],
+            "id": "D03"
+          },
+          {
+            "answer": "日期范围模式下工单不能只有一个日期加工期：输入/修改工期会更新另一日期，另一日期自动推导。",
+            "evidence_refs": [
+              "docs/user-guide/work-packages/set-change-dates/README.md:236",
+              "docs/user-guide/work-packages/set-change-dates/README.md:229"
+            ],
+            "id": "D04"
+          },
+          {
+            "answer": "开启仅工作日时，工期只按工作日计算，跳过周末/非工作日，结束日期相应后移。",
+            "evidence_refs": [
+              "rule_033",
+              "docs/user-guide/work-packages/set-change-dates/README.md:231"
+            ],
+            "id": "D05"
+          },
+          {
+            "answer": "工单可不带起止日期而仅有工期；一旦设置其中一个日期，另一个日期将自动推导。",
+            "evidence_refs": [
+              "docs/user-guide/work-packages/set-change-dates/README.md:245",
+              "rule_033"
+            ],
+            "id": "D06"
+          },
+          {
+            "answer": "草稿模式下不发送任何邮件通知或邀请，参会人可自由调整而不触发通知。",
+            "evidence_refs": [
+              "docs/user-guide/meetings/one-time-meetings/README.md:111",
+              "rule_016"
+            ],
+            "id": "M01"
+          },
+          {
+            "answer": "退出草稿后会议状态变为 Open，且为单向转换，无法再回到草稿模式；打开时可选择是否发送邀请/更新。",
+            "evidence_refs": [
+              "docs/user-guide/meetings/one-time-meetings/README.md:126",
+              "docs/user-guide/meetings/one-time-meetings/README.md:128"
+            ],
+            "id": "M02"
+          },
+          {
+            "answer": "复制已关闭会议：新会议日期默认设为次日，状态自动设为 Open；可选择是否复制议程、附件和参会人列表。",
+            "evidence_refs": [
+              "docs/user-guide/meetings/one-time-meetings/README.md:571",
+              "docs/user-guide/meetings/one-time-meetings/README.md:573"
+            ],
+            "id": "M03"
+          },
+          {
+            "answer": "模板修改只影响尚未打开的未来场次，不会影响已打开（已创建）或过去的会议。",
+            "evidence_refs": [
+              "docs/user-guide/meetings/recurring-meetings/README.md:105",
+              "docs/user-guide/meetings/recurring-meetings/README.md:119"
+            ],
+            "id": "M04"
+          },
+          {
+            "answer": "复制（duplicate）议程项到下次系列会议时，会议结论（outcomes）不会被复制，原议题保留在当前会议。",
+            "evidence_refs": [
+              "docs/user-guide/meetings/recurring-meetings/README.md:184",
+              "rule_004"
+            ],
+            "id": "M05"
+          },
+          {
+            "answer": "移动（move）议程项到下次系列会议时，会议结论（outcomes）会随议题一起复制到目标场次；需确认对话框并选择分区或 backlog。",
+            "evidence_refs": [
+              "docs/user-guide/meetings/recurring-meetings/README.md:184",
+              "rule_004"
+            ],
+            "id": "M06"
+          }
+        ]
+      }
+    },
+    "E_new_multiagent_graph_plus_sources": {
+      "run_1": {
+        "status": "completed",
+        "duration_seconds": 27.4,
+        "input_sha256": "15186aab9d79932f6284aaf9c4c1d336a58fd8f3020eede46f96c702758516e3",
+        "prompt_sha256": "1da0b5b0e9545cd00231ab78448ef16cd1f85ffe8b07ebbec18ef60a43f804b4",
+        "input_tokens": 13642,
+        "output_tokens": 2479,
+        "cost_usd": 0.136329,
+        "answers": [
+          {
+            "id": "P01",
+            "answer": "对含子项的层级，系统会自动显示 Work、Remaining work 和 % Complete 的层级总计（以Σ标识，合计父项和子项的值）。因此父项上会自动出现 Work 总计=父项与子项预估工时之和。",
+            "evidence_refs": [
+              "concept_006: docs/user-guide/time-and-costs/progress-tracking/README.md:146"
+            ]
+          },
+          {
+            "id": "P02",
+            "answer": "材料仅在管理员概念中提及管理员可配置“总计排除”，但未说明勾选某状态排除后层级总计具体如何计算/变化。材料未说明。",
+            "evidence_refs": [
+              "concept_023: docs/user-guide/time-and-costs/progress-tracking/README.md:56"
+            ]
+          },
+          {
+            "id": "P03",
+            "answer": "材料未说明：按 Work 加权的层级完成度聚合中，子项 Work 为空时如何处理没有规定（材料仅指出该边缘情形未被文档覆盖）。",
+            "evidence_refs": [
+              "review_gap_003: docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+            ]
+          },
+          {
+            "id": "P04",
+            "answer": "按状态报告进度的模式下，Remaining work 是自动计算值，不能手动编辑。已填写的 Work 字段在该模式下的处理方式材料未说明。",
+            "evidence_refs": [
+              "concept_007: docs/user-guide/time-and-costs/progress-tracking/README.md:131"
+            ]
+          },
+          {
+            "id": "P05",
+            "answer": "按工时报告且三个字段均空时，首个填写的字段决定其他字段的计算；若只填写 % Complete，则不会推导出任何其他字段，Work 与 Remaining work 保持为空。",
+            "evidence_refs": [
+              "rule_011: docs/user-guide/time-and-costs/progress-tracking/README.md:91",
+              "rule_011: docs/user-guide/time-and-costs/progress-tracking/README.md:94"
+            ]
+          },
+          {
+            "id": "P06",
+            "answer": "简单平均模式下，Work 被忽略，总 % Complete 为各直接子项 % Complete 的简单平均；对无子项的直接子项使用其 % Complete 值，若该值为空则按 0% 计入平均。",
+            "evidence_refs": [
+              "review_gap_003: docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+            ]
+          },
+          {
+            "id": "D01",
+            "answer": "该工单默认为手动排期（所有新建工单默认手动）；由于无前置也无子工单，不能被切换到自动排期模式（自动模式要求有前置或子项），切换到手动模式则始终可行。",
+            "evidence_refs": [
+              "rule_013: docs/user-guide/gantt-chart/scheduling/README.md:29",
+              "rule_036: docs/user-guide/gantt-chart/scheduling/README.md:63"
+            ]
+          },
+          {
+            "id": "D02",
+            "answer": "手动排期工单可保留前置/后继等关系，但这些关系不会影响手动输入的日期；前置工单向后移动不会改变该工单已输入的日期。",
+            "evidence_refs": [
+              "rule_013: docs/user-guide/gantt-chart/scheduling/README.md:31"
+            ]
+          },
+          {
+            "id": "D03",
+            "answer": "有子项的工单默认为自动排期模式；自动排期的父工单其开始日期由最早开始的子工单决定，结束日期由最晚结束的子工单决定，父项日期覆盖所有子项日期。",
+            "evidence_refs": [
+              "rule_035: docs/user-guide/work-packages/set-change-dates/README.md:75",
+              "rule_008: docs/user-guide/gantt-chart/scheduling/README.md:57"
+            ]
+          },
+          {
+            "id": "D04",
+            "answer": "工单不能只拥有一个日期加工期；在日期范围模式下，另一个日期会由已给定的日期和工期自动推导（填入其中一个日期即推导出另一个）。",
+            "evidence_refs": [
+              "rule_033: docs/user-guide/work-packages/set-change-dates/README.md:236"
+            ]
+          },
+          {
+            "id": "D05",
+            "answer": "在起止日期均已设定的范围模式下修改工期会更新结束日期；开启“仅工作日”时，结束日期只按工作日计算，跳过周末/非工作日（即使工期跨过非工作日）。",
+            "evidence_refs": [
+              "rule_033: docs/user-guide/work-packages/set-change-dates/README.md:229"
+            ]
+          },
+          {
+            "id": "D06",
+            "answer": "未设置起止日期时工单仍可拥有工期：Duration 字段与起止日期直接相关但不要求必须有日期，可以仅有工期而无日期；此后填入一个日期会推导出另一个。",
+            "evidence_refs": [
+              "concept_005: docs/user-guide/work-packages/set-change-dates/README.md:217",
+              "rule_033: docs/user-guide/work-packages/set-change-dates/README.md:245"
+            ]
+          },
+          {
+            "id": "M01",
+            "answer": "草稿模式下不发送任何邮件通知或邀请；参会人可自由调整而不产生通知，且会议状态指示器没有下拉选项（无状态可选）。",
+            "evidence_refs": [
+              "rule_016: docs/user-guide/meetings/one-time-meetings/README.md:111"
+            ]
+          },
+          {
+            "id": "M02",
+            "answer": "打开会议退出草稿模式后，状态变为 Open；该转换是单向的，退出草稿后无法再回到草稿模式。",
+            "evidence_refs": [
+              "rule_015: docs/user-guide/meetings/one-time-meetings/README.md:126",
+              "rule_015: docs/user-guide/meetings/one-time-meetings/README.md:128"
+            ]
+          },
+          {
+            "id": "M03",
+            "answer": "复制已关闭的会议时，新会议状态自动设为 open；默认日期设为次日；议程、附件和参会人列表为可选复制项。",
+            "evidence_refs": [
+              "rule_010: docs/user-guide/meetings/one-time-meetings/README.md:573",
+              "rule_010: docs/user-guide/meetings/one-time-meetings/README.md:571"
+            ]
+          },
+          {
+            "id": "M04",
+            "answer": "对模板的修改只影响尚未打开的未来场次；不会影响过去或已创建（已打开）的会议——该已打开场次保持不变。",
+            "evidence_refs": [
+              "rule_019: docs/user-guide/meetings/recurring-meetings/README.md:105",
+              "rule_019: docs/user-guide/meetings/recurring-meetings/README.md:119"
+            ]
+          },
+          {
+            "id": "M05",
+            "answer": "复制（duplicate）议程项到下一场会议时，会议结论不会被复制；副本不含 outcomes，原议题仍留在当前会议。",
+            "evidence_refs": [
+              "rule_004: docs/user-guide/meetings/recurring-meetings/README.md:184"
+            ]
+          },
+          {
+            "id": "M06",
+            "answer": "移动（move）议程项到下一场会议时，会议结论会被一并复制/转移到目标场次（移动时 outcomes 才被复制）。",
+            "evidence_refs": [
+              "rule_004: docs/user-guide/meetings/recurring-meetings/README.md:184"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "business_model_runs": {
+    "run_1": {
+      "status": "partial",
+      "duration_seconds": 864.9,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 2.74,
+          "model": "glm-5.3",
+          "input_tokens": 684,
+          "output_tokens": 93,
+          "cost_usd": 0.005745
+        },
+        {
+          "name": "temporary_business_model_worker:Worker 1_retry",
+          "duration_seconds": 238.06,
+          "model": "glm-5.3",
+          "input_tokens": 44565,
+          "output_tokens": 36377,
+          "cost_usd": 1.160282
+        },
+        {
+          "name": "business_model_root_review:Worker 1",
+          "duration_seconds": 224.46,
+          "model": "glm-5.3",
+          "input_tokens": 58240,
+          "output_tokens": 32318,
+          "cost_usd": 1.140622
+        }
+      ],
+      "business_model": {
+        "status": "partial",
+        "summary": "Business concepts and permission claims extracted from application source and project documentation. This graph guides test planning; it is not itself a dynamic authorization finding.",
+        "source_scope": {
+          "application_files": [],
+          "documentation_files": [
+            "docs/user-guide/gantt-chart/scheduling/README.md",
+            "docs/user-guide/meetings/one-time-meetings/README.md",
+            "docs/user-guide/meetings/recurring-meetings/README.md",
+            "docs/user-guide/time-and-costs/progress-tracking/README.md",
+            "docs/user-guide/work-packages/set-change-dates/README.md"
+          ],
+          "citation_validation": "each retained citation is checked against the exact local line"
+        },
+        "concepts": [
+          {
+            "aliases": [
+              "WP",
+              "task"
+            ],
+            "confidence": "high",
+            "description": "Core schedulable record with dates, duration, scheduling mode, progress fields, and relations.",
+            "kind": "resource",
+            "name": "Work package",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 29,
+                "quote": "By default, all work packages in OpenProject are manually scheduled."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "needs_review",
+            "root_review_reason": "Citation misaligned: quoted description text is at line 5, not line 10 (line 10 is blank); second citation is valid.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 5,
+                "quote": "description: How to use the date picker to set and update the start date, finish date and duration of a work packages"
+              }
+            ],
+            "id": "concept_022"
+          },
+          {
+            "aliases": [
+              "manual scheduling"
+            ],
+            "confidence": "low",
+            "description": "Default mode where dates are entered at discretion; relations do not affect manually set dates.",
+            "kind": "state",
+            "name": "Manual scheduling mode",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Quote at line 31 supports the manual scheduling description; relations not affecting dates confirmed.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 31,
+                "quote": "In this mode you can select dates at your discretion. Project managers can set timelines based on specific needs, deadlines, or external factors."
+              }
+            ],
+            "id": "concept_028"
+          },
+          {
+            "aliases": [
+              "automatic scheduling"
+            ],
+            "confidence": "high",
+            "description": "Mode where start/finish dates are derived from predecessors or children; only allowed if the WP has predecessors or children.",
+            "kind": "state",
+            "name": "Automatic scheduling mode",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 50,
+                "quote": "A work package can only be in automatic mode if it has predecessors or children."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 50 supports the predecessor/children precondition for automatic mode.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 50,
+                "quote": "A work package can only be in automatic mode if it has predecessors or children."
+              }
+            ],
+            "id": "concept_026"
+          },
+          {
+            "aliases": [
+              "follows",
+              "follows relation"
+            ],
+            "confidence": "low",
+            "description": "Task that must be completed before the current one begins; in automatic mode drives the derived start date.",
+            "kind": "relationship",
+            "name": "Predecessor",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 66 exactly defines predecessors as tasks completed before the current one.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 66,
+                "quote": "_Predecessors_ are tasks that must be completed before the current one can begin."
+              }
+            ],
+            "id": "concept_012"
+          },
+          {
+            "aliases": [
+              "proceeds",
+              "precedes"
+            ],
+            "confidence": "high",
+            "description": "Task commencing after the current one; its start date is affected by the current WP's finish date in automatic mode.",
+            "kind": "relationship",
+            "name": "Successor",
+            "evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 71,
+                "quote": "In automatic mode, the start dates of successors are affected by the current work package’s finish date."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 71 confirms successor start dates affected by current WP finish date in automatic mode.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 71,
+                "quote": "In automatic mode, the start dates of successors are affected by the current work package’s finish date."
+              }
+            ],
+            "id": "concept_013"
+          },
+          {
+            "aliases": [
+              "parent phase",
+              "child work package",
+              "hierarchy"
+            ],
+            "confidence": "high",
+            "description": "Parent/child hierarchy relation; in automatic mode parent dates cover children; manual mode decouples them.",
+            "kind": "relationship",
+            "name": "Parent/child relation",
+            "evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 76,
+                "quote": "The start and finish dates of the parent work package will cover the dates of all its child work packages."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 76 supports parent dates covering children in automatic mode; manual-mode decoupling at line 104 of same file.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 76,
+                "quote": "The start and finish dates of the parent work package will cover the dates of all its child work packages."
+              }
+            ],
+            "id": "concept_011"
+          },
+          {
+            "aliases": [
+              "working days only"
+            ],
+            "confidence": "low",
+            "description": "On by default: non-working days (default Mon–Fri working) are skipped and do not count toward duration.",
+            "kind": "field",
+            "name": "Working days only switch",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 211 confirms default on and non-working day behavior.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 211,
+                "quote": "The **Working days only** switch is on by default, and the date picker skips over the weekend (or the days defined as non-working days) when scheduling work packages and deriving duration."
+              }
+            ],
+            "id": "concept_010"
+          },
+          {
+            "aliases": [],
+            "confidence": "high",
+            "description": "Total number of days between start and finish dates (inclusive); derived from or driving the dates.",
+            "kind": "field",
+            "name": "Duration",
+            "evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 217,
+                "quote": "Duration is always expressed in days, and is the total number of days between the start and finish dates (inclusive)."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 217 exactly defines duration inclusively between start and finish.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 217,
+                "quote": "Duration is always expressed in days, and is the total number of days between the start and finish dates (inclusive)."
+              }
+            ],
+            "id": "concept_005"
+          },
+          {
+            "aliases": [
+              "% Complete",
+              "percentage complete",
+              "Progress"
+            ],
+            "confidence": "low",
+            "description": "Progress field; in work-based mode calculated as (Work - Remaining work)/Work, or manually entered.",
+            "kind": "field",
+            "name": "% Complete",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 75 gives the exact formula and confirms manual entry possibility elsewhere.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 75,
+                "quote": "**%&nbsp;Complete** is work done (**Work** - **Remaining work**) divided by **Work**, expressed as a percentage."
+              }
+            ],
+            "id": "concept_003"
+          },
+          {
+            "aliases": [
+              "Estimated time"
+            ],
+            "confidence": "low",
+            "description": "Effort field measured in hours or days+hours; renamed from Estimated time in OpenProject 13.2.",
+            "kind": "field",
+            "name": "Work",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "not_reviewed",
+            "root_review_reason": "Line 20 shows the Estimated time → Work rename in the 13.2 term table.",
+            "root_review_evidence": [],
+            "id": "concept_009"
+          },
+          {
+            "aliases": [
+              "Remaining time"
+            ],
+            "confidence": "high",
+            "description": "Remaining effort; derived in both modes; cannot be manually edited in status-based mode.",
+            "kind": "field",
+            "name": "Remaining work",
+            "evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 131,
+                "quote": "Unlike in work-based progress reporting mode, in status-based mode, Remaining work is an automatically calculated value that cannot be manually edited."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 131 confirms Remaining work auto-calculated and non-editable in status-based mode.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 131,
+                "quote": "Unlike in work-based progress reporting mode, in status-based mode, Remaining work is an automatically calculated value that cannot be manually edited."
+              }
+            ],
+            "id": "concept_007"
+          },
+          {
+            "aliases": [],
+            "confidence": "low",
+            "description": "Instance-wide mode where % Complete is manually enterable and derivable from Work/Remaining work.",
+            "kind": "workflow",
+            "name": "Work-based progress reporting mode",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 52 defines work-based progress reporting.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 52,
+                "quote": "**Work-based progress reporting** enables you to automatically derive progress based on the values you enter for Work and Remaining work. You can also manually enter a value for % Complete."
+              }
+            ],
+            "id": "concept_033"
+          },
+          {
+            "aliases": [],
+            "confidence": "low",
+            "description": "Instance-wide mode where statuses carry fixed % Complete values and Remaining work is derived from Work.",
+            "kind": "workflow",
+            "name": "Status-based progress reporting mode",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 53 defines status-based mode with fixed status % values and derived Remaining work.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 53,
+                "quote": "**Status-based progress reporting** allows you to assign fixed % Complete values to statuses, and automatically derive Remaining work based on the values for Work you can enter."
+              }
+            ],
+            "id": "concept_032"
+          },
+          {
+            "aliases": [
+              "instance admin",
+              "system admin"
+            ],
+            "confidence": "high",
+            "description": "Instance-level role configuring progress mode, working days, hours per day, status % values, and total exclusions.",
+            "kind": "role",
+            "name": "Administrator",
+            "evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 56,
+                "quote": "The administrator of your instance will have selected a mode for the entire instance."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 56 confirms instance-level admin selection of progress mode; other admin duties cited elsewhere in file.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 56,
+                "quote": "The administrator of your instance will have selected a mode for the entire instance."
+              }
+            ],
+            "id": "concept_023"
+          },
+          {
+            "aliases": [
+              "work package status"
+            ],
+            "confidence": "low",
+            "description": "Work package status; in status-based mode maps to fixed % Complete; can be excluded from hierarchy totals.",
+            "kind": "state",
+            "name": "Status",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 127 confirms fixed % per status; exclusion option documented at line 168.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 127,
+                "quote": "each status is associated with a fixed %&nbsp;Complete value in the [admin settings for each one](../../../system-admin-guide/manage-work-packages/work-package-status/)"
+              }
+            ],
+            "id": "concept_030"
+          },
+          {
+            "aliases": [
+              "hierarchy totals",
+              "Σ totals"
+            ],
+            "confidence": "high",
+            "description": "Aggregated Work, Remaining work, % Complete across parent and children, weighted by work or simple average.",
+            "kind": "field",
+            "name": "Hierarchy totals",
+            "evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 146,
+                "quote": "OpenProject will automatically show totals for Work, Remaining work and % Complete in a work package hierarchy (any parent with children)."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 146 confirms automatic totals for all three fields in hierarchies with children.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 146,
+                "quote": "OpenProject will automatically show totals for Work, Remaining work and % Complete in a work package hierarchy (any parent with children)."
+              }
+            ],
+            "id": "concept_006"
+          },
+          {
+            "aliases": [],
+            "confidence": "high",
+            "description": "Project-level actor who can set timelines and activate the Meetings module in project settings.",
+            "kind": "role",
+            "name": "Project manager",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 31,
+                "quote": "Project managers can set timelines based on specific needs, deadlines, or external factors."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Both citations verified; project manager role described only functionally (setting timelines), module activation in project settings confirmed.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 31,
+                "quote": "Project managers can set timelines based on specific needs, deadlines, or external factors."
+              },
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 16,
+                "quote": "> The **Meetings module needs to be activated** in the [Project settings](../../projects/project-settings/modules/) to be able to create and edit meetings."
+              }
+            ],
+            "id": "concept_025"
+          },
+          {
+            "aliases": [],
+            "confidence": "low",
+            "description": "Record with agenda, participants, status, and attachments; distinct one-time vs recurring types since 15.3.",
+            "kind": "resource",
+            "name": "Meeting",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 11 confirms one-time vs recurring distinction since 15.3.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 11,
+                "quote": "meetings were enhanced by introducing a clear distinction between **one-time meetings** and **recurring meetings**."
+              }
+            ],
+            "id": "concept_017"
+          },
+          {
+            "aliases": [],
+            "confidence": "high",
+            "description": "Meeting lifecycle state: preparation without notifications; one-way exit to Open.",
+            "kind": "state",
+            "name": "Draft mode",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 126,
+                "quote": "Once you exit draft mode (by opening a meeting), you can no longer return to it."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 126 confirms one-way draft exit; no-notification behavior at line 111.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 126,
+                "quote": "Once you exit draft mode (by opening a meeting), you can no longer return to it."
+              }
+            ],
+            "id": "concept_027"
+          },
+          {
+            "aliases": [
+              "meeting status"
+            ],
+            "confidence": "low",
+            "description": "Status states; backlog default visibility depends on status (expanded/collapsed/hidden).",
+            "kind": "state",
+            "name": "Meeting status (open, in progress, closed)",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 231 documents backlog visibility by meeting status.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 231,
+                "quote": "By default, the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_, and hidden if the meeting is _closed_."
+              }
+            ],
+            "id": "concept_029"
+          },
+          {
+            "aliases": [
+              "agenda structure"
+            ],
+            "confidence": "high",
+            "description": "Grouping block for agenda items; deleting a section deletes its contained items; if sections are used all items must have sections.",
+            "kind": "resource",
+            "name": "Agenda section",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 163,
+                "quote": "Deleting a section will delete all containing agenda items."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 163 confirms cascading deletion of contained items; all-items-need-sections rule at line 147.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 163,
+                "quote": "Deleting a section will delete all containing agenda items. If a section contains agenda items, you will be asked for confirmation before deletion."
+              }
+            ],
+            "id": "concept_015"
+          },
+          {
+            "aliases": [],
+            "confidence": "high",
+            "description": "Named discussion topic with notes, duration in minutes, and an assigned presenter (pre-filled with creating user).",
+            "kind": "resource",
+            "name": "Agenda item",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 167,
+                "quote": "you can name that item, add notes, set the anticipated duration in minutes and select a user to be displayed next to the agenda item."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 167 confirms name, notes, duration in minutes, and user assignment.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 167,
+                "quote": "you can name that item, add notes, set the anticipated duration in minutes and select a user to be displayed next to the agenda item."
+              }
+            ],
+            "id": "concept_014"
+          },
+          {
+            "aliases": [
+              "agenda backlog",
+              "series backlog"
+            ],
+            "confidence": "low",
+            "description": "Special pre-existing section where proposed items await pickup by the meeting organizer; clearable (not undoable).",
+            "kind": "resource",
+            "name": "Backlog",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 226 defines the backlog; clear-backlog irreversibility at line 247.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 226,
+                "quote": "An **agenda backlog** is a special pre-existing section below the actual meeting agenda where additional agenda items can be listed before being added to that particular meeting."
+              }
+            ],
+            "id": "concept_016"
+          },
+          {
+            "aliases": [
+              "attendee",
+              "invitee"
+            ],
+            "confidence": "medium",
+            "description": "User invited to a meeting; not notified while in draft mode; receives invites/updates on opening (optional).",
+            "kind": "actor",
+            "name": "Meeting participant",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 111,
+                "quote": "No email notifications or invites are sent out in draft mode."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 111 supports non-notification in draft mode; optional invites on open at line 121.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 111,
+                "quote": "No email notifications or invites are sent out in draft mode."
+              }
+            ],
+            "id": "concept_002"
+          },
+          {
+            "aliases": [
+              "organizer",
+              "meeting organizer"
+            ],
+            "confidence": "medium",
+            "description": "User who manages the meeting, picks up backlog items before or during a meeting; agenda items default to this user.",
+            "kind": "role",
+            "name": "Meeting creator/organizer",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 171,
+                "quote": "when creating an agenda item, this will be pre-filled with the name of the user adding the agenda item"
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 171 supports pre-fill with adding user; organizer pickup role at line 226; medium confidence appropriate since no explicit role definition.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 171,
+                "quote": "By default, when creating an agenda item, this will be pre-filled with the name of the user adding the agenda item, but it can either be removed or replaced by one of the other meeting participants."
+              }
+            ],
+            "id": "concept_024"
+          },
+          {
+            "aliases": [],
+            "confidence": "high",
+            "description": "Template of sections, agenda items and participants from which each occurrence is copied; opened in draft mode.",
+            "kind": "resource",
+            "name": "Meeting template",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 87,
+                "quote": "all new iterations of meetings in the series will be a copy of this template."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 87 confirms occurrences are copies of the template; draft mode default same line.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 87,
+                "quote": "all new iterations of meetings in the series will be a copy of this template."
+              }
+            ],
+            "id": "concept_018"
+          },
+          {
+            "aliases": [
+              "meeting series",
+              "recurring meeting"
+            ],
+            "confidence": "high",
+            "description": "Series defined by frequency, interval and end condition (never, after date, after N occurrences).",
+            "kind": "resource",
+            "name": "Recurring meeting series",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 13,
+                "quote": "They consist of individual occurrences that repeat with a defined frequency and interval"
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 13 defines series by frequency, interval and structure; end conditions at lines 74-78.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 13,
+                "quote": "They consist of individual occurrences that repeat with a defined frequency and interval, and are all based on a meeting template consisting of predefined sections, agenda items and participants."
+              }
+            ],
+            "id": "concept_021"
+          },
+          {
+            "aliases": [
+              "meeting occurrence"
+            ],
+            "confidence": "high",
+            "description": "Individual meeting in a series; grouped Open vs Planned; planned opens automatically when the previous starts.",
+            "kind": "resource",
+            "name": "Occurrence",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 116,
+                "quote": "Every time a planned meeting starts, the next one will open automatically."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 116 confirms automatic opening of next occurrence; Open vs Planned grouping at lines 115-116.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 116,
+                "quote": "Every time a planned meeting starts, the next one will open automatically. You can also open any of the planned  meetings manually to import the template and start editing the agenda."
+              }
+            ],
+            "id": "concept_019"
+          },
+          {
+            "aliases": [],
+            "confidence": "high",
+            "description": "Read-focused, mostly non-editable view for presenting agenda; not available in draft mode or for templates; can change status Open→In progress.",
+            "kind": "workflow",
+            "name": "Presentation mode",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 510,
+                "quote": "a presentation mode is not available in a draft mode or for a meeting template (recurring meetings)."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 510 confirms unavailability in draft mode and for templates; Open→In progress at line 513.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 510,
+                "quote": "However, a presentation mode is not available in a draft mode or for a meeting template (recurring meetings)."
+              }
+            ],
+            "id": "concept_031"
+          },
+          {
+            "aliases": [
+              "PDF export"
+            ],
+            "confidence": "high",
+            "description": "Exports meeting to PDF with optional participants list, attachments list, backlog, agenda outcomes; footer defaults to project name.",
+            "kind": "action",
+            "name": "Meeting PDF export",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 541,
+                "quote": "A meeting can be exported regardless of the meeting state (open, in progress or closed)."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 541 confirms export in any state; options and footer default at lines 547-554.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 541,
+                "quote": "A meeting can be exported regardless of the meeting state (open, in progress or closed)."
+              }
+            ],
+            "id": "concept_001"
+          },
+          {
+            "aliases": [
+              "agenda outcomes"
+            ],
+            "confidence": "medium",
+            "description": "Result notes recorded on agenda items; may be confidential, excluded from PDF export at user choice; duplicated only on move, not duplication.",
+            "kind": "field",
+            "name": "Agenda outcomes",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 184,
+                "quote": "Meeting outcomes will not be duplicated if a meeting agenda item is duplicated. The outcomes will only be copied if a meeting agenda item is moved."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 184 confirms move-vs-duplicate outcome behavior; confidentiality option at line 552.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 184,
+                "quote": "Meeting outcomes will not be duplicated if a meeting agenda item is duplicated. The outcomes will only be copied if a meeting agenda item is moved."
+              }
+            ],
+            "id": "concept_004"
+          },
+          {
+            "aliases": [],
+            "confidence": "low",
+            "description": "Work packages record date changes in Activity; converted agenda items become WPs in the meeting's project.",
+            "kind": "resource",
+            "name": "Project",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Both citations verified: activity logging and same-project WP creation.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 178,
+                "quote": "Date changes are documented in the work package [Activity](../../activity/)."
+              },
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 194,
+                "quote": "Click **Create** to create the work package in the same project as the meeting."
+              }
+            ],
+            "id": "concept_020"
+          },
+          {
+            "aliases": [
+              "logged time",
+              "time logged"
+            ],
+            "confidence": "low",
+            "description": "Actual time logged on a work package; explicitly independent of and unrelated to the % Complete calculation (which is based only on Work and Remaining work).",
+            "evidence": [],
+            "kind": "field",
+            "name": "Spent time",
+            "evidence_status": "ungrounded",
+            "extraction_stage": "root_review",
+            "root_review_status": "root_added",
+            "id": "concept_008"
+          }
+        ],
+        "rules": [
+          {
+            "action": "switch to automatic scheduling mode",
+            "claim_kind": "documented_intent",
+            "condition": "Work package has no predecessor relations and no children",
+            "confidence": "high",
+            "dynamic_question": "Does the API return an error when setting scheduling mode to automatic on a WP without predecessors or children?",
+            "effect": "deny",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 63,
+                "quote": "While switching to manual mode is always possible, a work package can only be set to automatic mode if it has predecessors or children."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "scheduling mode",
+              "predecessors",
+              "children"
+            ],
+            "object": "work package",
+            "relationship": "other",
+            "result": "Automatic mode cannot be enabled",
+            "rule_type": "validation",
+            "subject": "work package without relations",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 63 directly supports the precondition and always-possible switch to manual.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 63,
+                "quote": "While switching to manual mode is always possible, a work package can only be set to automatic mode if it has predecessors or children."
+              }
+            ],
+            "id": "rule_036"
+          },
+          {
+            "action": "derive start date",
+            "claim_kind": "documented_intent",
+            "condition": "Work package is in automatic scheduling mode with predecessors",
+            "confidence": "high",
+            "dynamic_question": "Does the derived start date equal nearest predecessor finish + 1 working day (with lag default 0)?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 52,
+                "quote": "An automatically-scheduled work package with predecessors will automatically start one working day after the finish date of the nearest predecessor."
+              }
+            ],
+            "exceptions": "Lag/gap between predecessor end and successor start can be edited in the Relations tab",
+            "fields_involved": [
+              "start date",
+              "finish date",
+              "lag",
+              "scheduling mode"
+            ],
+            "object": "nearest predecessor finish date",
+            "relationship": "depends_on",
+            "result": "Start date = one working day after nearest predecessor's finish date; recalculated when predecessor finish or duration changes",
+            "rule_type": "calculation",
+            "subject": "automatically-scheduled work package with predecessors",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 52 supports derived start = one working day after nearest predecessor finish; lag exception from line 55.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 52,
+                "quote": "An automatically-scheduled work package with predecessors will automatically start one working day after the finish date of the nearest predecessor."
+              }
+            ],
+            "id": "rule_009"
+          },
+          {
+            "action": "derive parent dates",
+            "claim_kind": "documented_intent",
+            "condition": "Work package is in automatic scheduling mode and has children",
+            "confidence": "high",
+            "dynamic_question": "Do parent dates equal min(child start) and max(child finish) via API?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 57,
+                "quote": "For automatically-scheduled work packages with children, the start and finish dates are determined by the earliest-starting and latest-ending children respectively."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "start date",
+              "finish date",
+              "children",
+              "scheduling mode"
+            ],
+            "object": "child work packages",
+            "relationship": "depends_on",
+            "result": "Start = earliest-starting child; finish = latest-ending child",
+            "rule_type": "calculation",
+            "subject": "automatically-scheduled work package with children",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 57 exactly states earliest-starting / latest-ending children determine parent dates.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 57,
+                "quote": "For automatically-scheduled work packages with children, the start and finish dates are determined by the earliest-starting and latest-ending children respectively."
+              }
+            ],
+            "id": "rule_008"
+          },
+          {
+            "action": "set dates freely",
+            "claim_kind": "documented_intent",
+            "condition": "Work package is in manual scheduling mode (the default for all new work packages)",
+            "confidence": "high",
+            "dynamic_question": "Does saving a manual WP with dates conflicting with relations succeed without server-side recalculation?",
+            "effect": "allow",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 29,
+                "quote": "By default, all work packages in OpenProject are manually scheduled."
+              },
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 31,
+                "quote": "these relations will not affect the manually input dates."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "start date",
+              "finish date",
+              "scheduling mode"
+            ],
+            "object": "work package dates",
+            "relationship": "other",
+            "result": "Predecessor, successor, parent and child changes do not alter the manual dates; children may fall outside parent range",
+            "rule_type": "configuration",
+            "subject": "manually-scheduled work package",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 29 and 31 support default manual mode and relation-independence; children outside parent range at line 104 of set-change-dates.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 29,
+                "quote": "By default, all work packages in OpenProject are manually scheduled. "
+              },
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 31,
+                "quote": "these relations will not affect the manually input dates."
+              }
+            ],
+            "id": "rule_013"
+          },
+          {
+            "action": "calculate % Complete",
+            "claim_kind": "model_inference",
+            "condition": "Work-based progress reporting mode with Work and Remaining work set",
+            "confidence": "low",
+            "dynamic_question": "Does the API recompute % Complete from work and remainingWork on save?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "Calculation is independent of Spent time; if % Complete and one other field entered, third is derived so never just two values",
+            "fields_involved": [
+              "% Complete",
+              "Work",
+              "Remaining work"
+            ],
+            "object": "% Complete",
+            "relationship": "other",
+            "result": "% Complete = (Work - Remaining work) / Work × 100%",
+            "rule_type": "calculation",
+            "subject": "work-based progress fields",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 75 gives formula; exception regarding Spent time independence and never-just-two-values (line 73) verified.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 75,
+                "quote": "**%&nbsp;Complete** is work done (**Work** - **Remaining work**) divided by **Work**, expressed as a percentage."
+              }
+            ],
+            "id": "rule_038"
+          },
+          {
+            "action": "save remaining work > work",
+            "claim_kind": "documented_intent",
+            "condition": "Work-based mode; entered Remaining work value is higher than Work",
+            "confidence": "high",
+            "dynamic_question": "What HTTP error/status does the API return for remainingWork > work?",
+            "effect": "deny",
+            "evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 106,
+                "quote": "If you enter a value for Remaining work that is higher than Work, you will see an error message telling you that this is not possible."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "Remaining work",
+              "Work"
+            ],
+            "object": "work package progress fields",
+            "relationship": "other",
+            "result": "Error; value cannot be saved until it is lower than Work",
+            "rule_type": "validation",
+            "subject": "remaining work value",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 106 exactly supports the remaining > work error.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 106,
+                "quote": "If you enter a value for Remaining work that is higher than Work, you will see an error message telling you that this is not possible."
+              }
+            ],
+            "id": "rule_028"
+          },
+          {
+            "action": "set % Complete to 100",
+            "claim_kind": "model_inference",
+            "condition": "Remaining work has a non-zero value and user sets % Complete to 100%",
+            "confidence": "low",
+            "dynamic_question": "Does setting percentageDone=100 with remainingWork>0 fail on the API?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "",
+            "fields_involved": [
+              "% Complete",
+              "Remaining work"
+            ],
+            "object": "progress fields",
+            "relationship": "other",
+            "result": "Error; Remaining work must be 0h when % Complete is 100%",
+            "rule_type": "validation",
+            "subject": "% Complete of 100%",
+            "evidence_status": "ungrounded",
+            "root_review_status": "not_reviewed",
+            "root_review_reason": "Line 110 exactly supports the 100% with remaining work error.",
+            "root_review_evidence": [],
+            "id": "rule_001"
+          },
+          {
+            "action": "unset remaining work",
+            "claim_kind": "documented_intent",
+            "condition": "Work has a value and user tries to remove Remaining work",
+            "confidence": "high",
+            "dynamic_question": "Does clearing remainingWork while work is set fail or recompute?",
+            "effect": "deny",
+            "evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 107,
+                "quote": "the value for Remaining work cannot be removed if a value for Work exists. If you wish to unset Remaining work, you need to also unset Work."
+              }
+            ],
+            "exceptions": "Unsetting both Work and Remaining work together is allowed",
+            "fields_involved": [
+              "Remaining work",
+              "Work"
+            ],
+            "object": "remaining work field",
+            "relationship": "other",
+            "result": "Denied unless Work is also unset",
+            "rule_type": "validation",
+            "subject": "remaining work",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 107 supports the unset restriction and the unset-both exception.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 107,
+                "quote": "Additionally, the value for Remaining work cannot be removed if a value for Work exists. If you wish to unset Remaining work, you need to also unset Work."
+              }
+            ],
+            "id": "rule_027"
+          },
+          {
+            "action": "enter first progress field",
+            "claim_kind": "documented_intent",
+            "condition": "Work-based mode with all three fields empty; user fills exactly one field",
+            "confidence": "high",
+            "dynamic_question": "Does saving work-only set remainingWork=work and percentageDone=0 via API?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 91,
+                "quote": "the field you fill in first will determine how the others are calculated"
+              },
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 94,
+                "quote": "If you enter Work only, Remaining Work will automatically match the Work value, and % Complete will be set to 0%."
+              }
+            ],
+            "exceptions": "% Complete alone leaves other fields empty; derived values can be manually cleared",
+            "fields_involved": [
+              "% Complete",
+              "Work",
+              "Remaining work"
+            ],
+            "object": "other progress fields",
+            "relationship": "other",
+            "result": "% Complete only: nothing derived. Work only: Remaining work = Work, % Complete = 0%. Remaining work only: Work = Remaining work, % Complete = 0%",
+            "rule_type": "calculation",
+            "subject": "empty progress fields",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 91 and 94 verified; remaining-work-only case at line 95 also matches result.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 91,
+                "quote": "When none of the three fields (% Complete, Work, or Remaining Work) have values set, the field you fill in first will determine how the others are calculated:"
+              },
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 94,
+                "quote": "If you enter Work only, Remaining Work will automatically match the Work value, and % Complete will be set to 0%."
+              }
+            ],
+            "id": "rule_011"
+          },
+          {
+            "action": "modify Work when all fields set",
+            "claim_kind": "documented_intent",
+            "condition": "Work-based mode; Work, Remaining work and % Complete all set; Work value changed",
+            "confidence": "high",
+            "dynamic_question": "Does the API apply the additive/zero-clamp rules for work changes?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 114,
+                "quote": "When you increase the value of Work, the same amount is added to Remaining Work"
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "Work",
+              "Remaining work",
+              "% Complete"
+            ],
+            "object": "Remaining work and % Complete",
+            "relationship": "other",
+            "result": "Increase: same amount added to Remaining work; decrease: lowered by same amount, clamped at 0h with % Complete = 100% if decrease exceeds Remaining work",
+            "rule_type": "calculation",
+            "subject": "work-based progress",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 114 and 117 support the additive increase and clamp-to-zero/100% decrease behavior.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 114,
+                "quote": "**Increasing Work**: When you increase the value of Work, the same amount is added to Remaining Work (since the total Work has increased)."
+              },
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 117,
+                "quote": "If you decrease _Work_ by more than the current value for _Remaining work_, then _Remaining work_ will be set to 0h and _% Complete_ to 100%"
+              }
+            ],
+            "id": "rule_037"
+          },
+          {
+            "action": "calculate remaining work",
+            "claim_kind": "model_inference",
+            "condition": "Status-based progress reporting mode; Work is set (Work is not required); % Complete fixed by status",
+            "confidence": "low",
+            "dynamic_question": "Does API derive remainingWork = work*(1-percentageDone/100)?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "If Work is empty, Work and Remaining work remain empty; Remaining work cannot be manually edited in this mode",
+            "fields_involved": [
+              "Remaining work",
+              "Work",
+              "% Complete",
+              "status"
+            ],
+            "object": "remaining work",
+            "relationship": "other",
+            "result": "Remaining work = Work × (100% − % Complete)",
+            "rule_type": "calculation",
+            "subject": "status-based progress",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 133 gives the status-based remaining work formula; exception lines 137 and 183 verified.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 133,
+                "quote": "**Remaining work** is **Work** times **(100% - %&nbsp;Complete)**, expressed in hours."
+              }
+            ],
+            "id": "rule_029"
+          },
+          {
+            "action": "save empty status %",
+            "claim_kind": "model_inference",
+            "condition": "Status-based progress reporting mode (upcoming version)",
+            "confidence": "low",
+            "dynamic_question": "Do status records reject empty percentage values in status-based mode?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "Existing statuses without value get default 0% on upgrade",
+            "fields_involved": [
+              "status",
+              "% Complete"
+            ],
+            "object": "status % Complete",
+            "relationship": "other",
+            "result": "Empty % values not allowed; default 0%",
+            "rule_type": "validation",
+            "subject": "statuses in status-based mode",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 142 supports upcoming non-empty requirement with 0% default on upgrade; forward-looking statement, medium confidence appropriate.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 142,
+                "quote": "In the upcoming version, statuses cannot have an empty %&nbsp;Complete value in status-based progress reporting mode. When upgrading, all statuses that do not have a value will take the default value of 0%."
+              }
+            ],
+            "id": "rule_030"
+          },
+          {
+            "action": "aggregate hierarchy % Complete",
+            "claim_kind": "model_inference",
+            "condition": "Parent work package has children; admin-selected mode (weighted by work or simple average)",
+            "confidence": "low",
+            "dynamic_question": "Which computation does the API apply for parent percentageDone totals?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "Weighted mode ignores work packages without Work; simple average treats empty child % as 0%; statuses marked excluded are excluded from all totals",
+            "fields_involved": [
+              "% Complete",
+              "Work",
+              "Remaining work",
+              "status",
+              "children"
+            ],
+            "object": "parent % Complete total",
+            "relationship": "other",
+            "result": "Weighted: weighted average by Work. Simple: average of direct children's total % (or own % or 0% if empty)",
+            "rule_type": "calculation",
+            "subject": "hierarchy totals",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 152 and 157 support both modes; exceptions (ignore no-Work, empty-as-0%, excluded statuses) verified at lines 155, 157, 168.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 152,
+                "quote": "The total %&nbsp;Complete value of a hierarchy is a weighted average tied to Work."
+              }
+            ],
+            "id": "rule_012"
+          },
+          {
+            "action": "exclude work packages from totals",
+            "claim_kind": "model_inference",
+            "condition": "Administrator checks 'Exclude from calculation of totals in hierarchy' on a status",
+            "confidence": "low",
+            "dynamic_question": "Are excluded-status WPs omitted from parent totals via API?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "",
+            "fields_involved": [
+              "status",
+              "Work",
+              "Remaining work",
+              "% Complete"
+            ],
+            "object": "parent totals",
+            "relationship": "other",
+            "result": "Excluded for Work, Remaining work and % Complete totals; info icon shown next to excluded values",
+            "rule_type": "configuration",
+            "subject": "statuses with exclusion option",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 168 supports admin-configured status exclusion from all three field totals.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 168,
+                "quote": "All work packages with this status will then be excluded when calculating the total value for the parent (for all fields: Work, Remaining work and %&nbsp;Complete)."
+              }
+            ],
+            "id": "rule_031"
+          },
+          {
+            "action": "send notifications",
+            "claim_kind": "documented_intent",
+            "condition": "Meeting (or recurring template) is in draft mode",
+            "confidence": "high",
+            "dynamic_question": "Does inviting a participant while in draft mode trigger any notification API call?",
+            "effect": "deny",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 111,
+                "quote": "No email notifications or invites are sent out in draft mode."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "meeting status",
+              "email notification",
+              "participants"
+            ],
+            "object": "meeting participants",
+            "relationship": "other",
+            "result": "No email notifications or invites sent; participants can be adjusted freely without notification; status has no drop-down options",
+            "rule_type": "notification",
+            "subject": "meeting in draft mode",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 111 supports no notifications/invites in draft mode; participant adjustment freedom at line 109.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 111,
+                "quote": "No email notifications or invites are sent out in draft mode."
+              }
+            ],
+            "id": "rule_016"
+          },
+          {
+            "action": "exit draft mode",
+            "claim_kind": "documented_intent",
+            "condition": "User clicks Open meeting; optionally chooses to send invite and updates or not",
+            "confidence": "high",
+            "dynamic_question": "Is there any API action that returns a meeting to draft state after opening?",
+            "effect": "allow",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 126,
+                "quote": "Once you exit draft mode (by opening a meeting), you can no longer return to it."
+              },
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 128,
+                "quote": "Exiting the draft mode will change the meeting status to Open."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "meeting status",
+              "email notification",
+              "participants"
+            ],
+            "object": "meeting",
+            "relationship": "transitions_to",
+            "result": "Status changes to Open; one-way transition; invite/updates optionally sent with banner explaining action",
+            "rule_type": "workflow",
+            "subject": "meeting in draft",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 126 and 128 verified; optional invite/updates choice at line 121.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 126,
+                "quote": "Once you exit draft mode (by opening a meeting), you can no longer return to it."
+              },
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 128,
+                "quote": "Exiting the draft mode will change the meeting status to Open."
+              }
+            ],
+            "id": "rule_015"
+          },
+          {
+            "action": "start presentation mode",
+            "claim_kind": "documented_intent",
+            "condition": "Meeting is not in draft mode and is not a meeting template",
+            "confidence": "high",
+            "dynamic_question": "Does the present action change meeting state from open to in progress server-side?",
+            "effect": "allow",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 510,
+                "quote": "a presentation mode is not available in a draft mode or for a meeting template (recurring meetings)."
+              }
+            ],
+            "exceptions": "Works for open, in progress or closed meetings; agenda items remain editable in presentation mode",
+            "fields_involved": [
+              "meeting status",
+              "presentation mode"
+            ],
+            "object": "meeting status",
+            "relationship": "transitions_to",
+            "result": "If status Open, changes to In progress; otherwise status unchanged",
+            "rule_type": "workflow",
+            "subject": "meeting in open status",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 513 and 510 verified; editable-in-presentation caveat at line 508.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 513,
+                "quote": "If a meeting has the status _Open_, clicking the _Present_ button will automatically change the meeting status to _In progress_. "
+              },
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 510,
+                "quote": "However, a presentation mode is not available in a draft mode or for a meeting template (recurring meetings)."
+              }
+            ],
+            "id": "rule_017"
+          },
+          {
+            "action": "copy a meeting",
+            "claim_kind": "documented_intent",
+            "condition": "User duplicates an existing meeting",
+            "confidence": "high",
+            "dynamic_question": "Does duplicate default the date to +1 day and status open?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 571,
+                "quote": "By default, the date for the copied meeting will be set to the next day."
+              },
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 573,
+                "quote": "If you copy a closed meeting, the new meeting status will automatically be set to open."
+              }
+            ],
+            "exceptions": "Agenda, attachments and participant list copying is optional; unsaved copy is lost unless Create meeting clicked",
+            "fields_involved": [
+              "date",
+              "meeting status",
+              "agenda",
+              "attachments",
+              "participants"
+            ],
+            "object": "new meeting",
+            "relationship": "other",
+            "result": "New meeting date defaults to next day; copied status forced to open; optional copy of agenda, attachments, participants",
+            "rule_type": "configuration",
+            "subject": "copied meeting",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 571 and 573 verified; optional agenda/attachments/participants copy at line 571.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 571,
+                "quote": "By default, the date for the copied meeting will be set to the next day. You also have an option of copying the agenda, attachments and the list of participants."
+              },
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 573,
+                "quote": "If you copy a closed meeting, the new meeting status will automatically be set to open."
+              }
+            ],
+            "id": "rule_010"
+          },
+          {
+            "action": "convert agenda item",
+            "claim_kind": "documented_intent",
+            "condition": "User selects Convert to work package from an agenda item's More menu",
+            "confidence": "high",
+            "dynamic_question": "Does the created WP API payload prefill subject/description from the agenda item?",
+            "effect": "allow",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 190,
+                "quote": "The agenda item title is used as the work package subject, and the agenda item notes are added as the work package description."
+              }
+            ],
+            "exceptions": "Values can be reviewed and adjusted before creation",
+            "fields_involved": [
+              "agenda item title",
+              "agenda item notes",
+              "subject",
+              "description",
+              "project"
+            ],
+            "object": "work package",
+            "relationship": "other",
+            "result": "WP created in the meeting's project; title→subject, notes→description; item becomes a work package agenda item in the agenda",
+            "rule_type": "workflow",
+            "subject": "agenda item",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 190 supports title→subject, notes→description prefill; line 194 same-project creation; line 196 preserved notes.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 190,
+                "quote": "The agenda item title is used as the work package subject, and the agenda item notes are added as the work package description. You can review and adjust these values before creating the work package."
+              }
+            ],
+            "id": "rule_002"
+          },
+          {
+            "action": "link work package to meeting",
+            "claim_kind": "model_inference",
+            "condition": "Work package added via the + Add → Work package option (vs # mention in notes)",
+            "confidence": "low",
+            "dynamic_question": "Is a meeting relation created only when adding via the work package option?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "# mentions do not create a link",
+            "fields_involved": [
+              "work package",
+              "meeting",
+              "Meetings tab"
+            ],
+            "object": "work package",
+            "relationship": "other",
+            "result": "Meeting listed under the work package's Meetings tab; # mention creates no link",
+            "rule_type": "configuration",
+            "subject": "meeting agenda",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 206 and 208 verified: linking vs # mention distinction.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 206,
+                "quote": "The meeting will appear under the _Meetings_ tab of the linked work package. "
+              },
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 208,
+                "quote": "In this case the meeting will not be linked to the work package and will not be displayed under the _Meetings_ tab of mentioned work packages."
+              }
+            ],
+            "id": "rule_014"
+          },
+          {
+            "action": "delete agenda section",
+            "claim_kind": "documented_intent",
+            "condition": "Section contains agenda items",
+            "confidence": "high",
+            "dynamic_question": "Does section deletion cascade-delete child items without confirmation bypass?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 163,
+                "quote": "Deleting a section will delete all containing agenda items. If a section contains agenda items, you will be asked for confirmation before deletion."
+              }
+            ],
+            "exceptions": "Confirmation required before deletion when items exist",
+            "fields_involved": [
+              "section",
+              "agenda items"
+            ],
+            "object": "contained agenda items",
+            "relationship": "other",
+            "result": "All containing items deleted after confirmation; moving a section moves its items along",
+            "rule_type": "workflow",
+            "subject": "agenda section",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 163 verified; section move carrying items at line 157.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 163,
+                "quote": "Deleting a section will delete all containing agenda items. If a section contains agenda items, you will be asked for confirmation before deletion."
+              }
+            ],
+            "id": "rule_006"
+          },
+          {
+            "action": "sum agenda item durations",
+            "claim_kind": "model_inference",
+            "condition": "Agenda item durations sum exceeds the planned duration in Meeting Details",
+            "confidence": "low",
+            "dynamic_question": "Is the over-duration only a visual warning or also a server validation?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "",
+            "fields_involved": [
+              "agenda item duration",
+              "meeting duration"
+            ],
+            "object": "agenda items",
+            "relationship": "other",
+            "result": "Durations exceeding planned duration displayed in red as warning; sections show the sum of item durations",
+            "rule_type": "validation",
+            "subject": "agenda item durations",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 220 verified; described as a visual warning only — worker correctly flags this; section sums at line 175.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 220,
+                "quote": "If that sum exceeds the planned duration entered in _Meeting Details_, the duration of those agenda times that exceed the planned duration will appear in red to warn you of the fact."
+              }
+            ],
+            "id": "rule_003"
+          },
+          {
+            "action": "create meetings",
+            "claim_kind": "model_inference",
+            "condition": "Meetings module is activated in Project settings (activation itself requires project settings permission)",
+            "confidence": "low",
+            "dynamic_question": "Does the meetings API return 403 for a project without the meetings module enabled?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "",
+            "fields_involved": [
+              "Meetings module",
+              "project settings"
+            ],
+            "object": "meetings",
+            "relationship": "can_access",
+            "result": "Meetings can be created and edited",
+            "rule_type": "authorization",
+            "subject": "project with meetings module enabled",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 16 verified; note the parenthetical about permissions is worker inference, not documented — core condition is supported.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 16,
+                "quote": "> The **Meetings module needs to be activated** in the [Project settings](../../projects/project-settings/modules/) to be able to create and edit meetings."
+              }
+            ],
+            "id": "rule_023"
+          },
+          {
+            "action": "create recurring meeting",
+            "claim_kind": "documented_intent",
+            "condition": "New recurring meeting created (no prior time entered)",
+            "confidence": "high",
+            "dynamic_question": "Does the create form/API round start time up to next half hour?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 40,
+                "quote": "The date is set to the present day by default, while the start time is automatically rounded up to the next half-hour."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "date",
+              "start time"
+            ],
+            "object": "start time",
+            "relationship": "other",
+            "result": "Date = today; start time rounded up to next half-hour (e.g. 10:09 → 10:30)",
+            "rule_type": "configuration",
+            "subject": "recurring meeting form",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 40 verified including the 10:09→10:30 example.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 40,
+                "quote": "The date is set to the present day by default, while the start time is automatically rounded up to the next half-hour. For example, if the current time is 10:09, the start time is set to 10:30."
+              }
+            ],
+            "id": "rule_024"
+          },
+          {
+            "action": "set recurrence interval",
+            "claim_kind": "model_inference",
+            "condition": "Recurrence frequency chosen; frequency is every day, every working day, every week, day of month, or monthly on a weekday",
+            "confidence": "low",
+            "dynamic_question": "Does the API enforce required interval/position/weekday per frequency and force interval=1 for working-day recurrence?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "Series end options: Never, after a specific end date (final occurrence on or before it), or after N occurrences",
+            "fields_involved": [
+              "interval",
+              "frequency",
+              "day of month",
+              "position",
+              "weekday",
+              "series end",
+              "end date",
+              "occurrences"
+            ],
+            "object": "recurrence pattern",
+            "relationship": "other",
+            "result": "Interval required integer (hidden and fixed to 1 for working-day recurrence); Day of month, Position and Weekday required when applicable",
+            "rule_type": "validation",
+            "subject": "recurring meeting series",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 60 and 66 verified; series end options at lines 76-78; required day-of-month/position/weekday at lines 68-72.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 60,
+                "quote": "**Interval** is a **required** integer field that defines the recurrence pattern of a meeting series."
+              },
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 66,
+                "quote": "For **working day-based recurrence**, the **Interval** field is hidden and always set to 1, meaning the meeting occurs on every working day without customization."
+              }
+            ],
+            "id": "rule_026"
+          },
+          {
+            "action": "open next planned occurrence",
+            "claim_kind": "model_inference",
+            "condition": "A planned meeting in a recurring series starts, or user manually opens it",
+            "confidence": "low",
+            "dynamic_question": "Does occurrence opening import the current template content server-side?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "",
+            "fields_involved": [
+              "occurrence status",
+              "template"
+            ],
+            "object": "next planned occurrence",
+            "relationship": "transitions_to",
+            "result": "Next occurrence opens automatically, importing the template; manual open also imports template",
+            "rule_type": "workflow",
+            "subject": "planned meeting occurrence",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 116 verified including template import on manual open.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 116,
+                "quote": "Every time a planned meeting starts, the next one will open automatically. You can also open any of the planned  meetings manually to import the template and start editing the agenda."
+              }
+            ],
+            "id": "rule_021"
+          },
+          {
+            "action": "edit meeting template",
+            "claim_kind": "documented_intent",
+            "condition": "Meeting is already open, or a template is edited after occurrences exist",
+            "confidence": "high",
+            "dynamic_question": "Do template edits propagate to any already-opened occurrence?",
+            "effect": "deny",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 105,
+                "quote": "These changes will not affect past or already created (opened) meetings."
+              },
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 119,
+                "quote": "Once a meeting is open, changes to the template do not affect it."
+              }
+            ],
+            "exceptions": "After leaving draft mode the template remains editable but changes may be visible depending on e-mail notification status",
+            "fields_involved": [
+              "template",
+              "occurrence",
+              "email notification"
+            ],
+            "object": "opened meeting occurrences",
+            "relationship": "other",
+            "result": "Template edits affect only future not-yet-opened occurrences",
+            "rule_type": "workflow",
+            "subject": "meeting template changes",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 105 and 119 verified; the draft-mode template editability caveat at line 94 correctly captured as exception.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 105,
+                "quote": "These changes will not affect past or already created (opened) meetings. "
+              },
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 119,
+                "quote": "Once a meeting is open, changes to the template do not affect it. "
+              }
+            ],
+            "id": "rule_019"
+          },
+          {
+            "action": "move agenda item to next meeting",
+            "claim_kind": "documented_intent",
+            "condition": "User moves vs duplicates an agenda item to the next occurrence in a series",
+            "confidence": "high",
+            "dynamic_question": "Does the move API copy outcomes while duplicate does not?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 184,
+                "quote": "Meeting outcomes will not be duplicated if a meeting agenda item is duplicated. The outcomes will only be copied if a meeting agenda item is moved."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "agenda item",
+              "outcomes",
+              "next occurrence",
+              "section",
+              "backlog"
+            ],
+            "object": "next meeting occurrence",
+            "relationship": "other",
+            "result": "Move transfers item and outcomes (confirmation dialog, choose section or backlog); Duplicate creates a copy without outcomes, original stays in current meeting",
+            "rule_type": "workflow",
+            "subject": "agenda item move/duplicate",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Line 184 verified; move with outcomes at lines 161-165, duplicate at lines 177-181.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 184,
+                "quote": "Meeting outcomes will not be duplicated if a meeting agenda item is duplicated. The outcomes will only be copied if a meeting agenda item is moved."
+              }
+            ],
+            "id": "rule_004"
+          },
+          {
+            "action": "send meeting notifications",
+            "claim_kind": "documented_intent",
+            "condition": "Multiple meeting updates made within a short period of time in a recurring series",
+            "confidence": "high",
+            "dynamic_question": "Can multiple update notifications be observed to be batched into one email?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 101,
+                "quote": "Multiple meeting updates made within a short period of time are combined into a single notification email."
+              },
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 103,
+                "quote": "Exception: Meeting deletion notifications are sent immediately and separately."
+              }
+            ],
+            "exceptions": "Deletion notifications sent immediately and separately",
+            "fields_involved": [
+              "email notification",
+              "meeting updates",
+              "participants"
+            ],
+            "object": "meeting participants",
+            "relationship": "other",
+            "result": "One combined email with all changes; deletion notified immediately and separately",
+            "rule_type": "notification",
+            "subject": "meeting series updates",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 101 and 103 verified including the immediate deletion exception.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 101,
+                "quote": "Multiple meeting updates made within a short period of time are combined into a single notification email."
+              },
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 103,
+                "quote": "> Exception: Meeting deletion notifications are sent immediately and separately."
+              }
+            ],
+            "id": "rule_018"
+          },
+          {
+            "action": "set duration",
+            "claim_kind": "documented_intent",
+            "condition": "Both start and finish dates set (range mode); duration entered manually",
+            "confidence": "high",
+            "dynamic_question": "Does the API recompute finishDate from duration honoring the workingDays setting?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 229,
+                "quote": "Changing the duration when both start and finish dates are already set will then update the finish date."
+              }
+            ],
+            "exceptions": "In single-date mode the duration field is not available; a WP can have duration with no dates, but adding one date derives the other",
+            "fields_involved": [
+              "duration",
+              "start date",
+              "finish date",
+              "working days only"
+            ],
+            "object": "finish date",
+            "relationship": "other",
+            "result": "Finish date updated counting working days only (skip weekends/non-working) or all calendar days depending on switch; WP cannot have exactly one date plus duration",
+            "rule_type": "calculation",
+            "subject": "work package duration",
+            "evidence_status": "grounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 229 and 236 verified; working-days on/off finish date examples at lines 231-232; duration-without-dates at line 245.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 229,
+                "quote": "Changing the duration when both start and finish dates are already set will then update the finish date."
+              },
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 236,
+                "quote": "A work package cannot have only one date _and_ a duration; in range mode, the other date is automatically derived"
+              }
+            ],
+            "id": "rule_033"
+          },
+          {
+            "action": "set dates on new work package",
+            "claim_kind": "model_inference",
+            "condition": "New work package created; admin setting 'use current date as start date for new work packages' inactive (default) or active",
+            "confidence": "low",
+            "dynamic_question": "Does the create payload default to finish-only vs start-only per the admin setting?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "One-date WPs are one-day events; picking the same date twice sets start = finish (milestones)",
+            "fields_involved": [
+              "start date",
+              "finish date",
+              "date mode"
+            ],
+            "object": "date fields",
+            "relationship": "other",
+            "result": "Default single-date mode shows only finish date; with admin setting active, start date set to current date and finish addable; manual scheduling is the default mode",
+            "rule_type": "configuration",
+            "subject": "new work package",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 137 and 143 verified; one-day event rule at line 149 (milestone same-date-twice).",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 137,
+                "quote": "By default, new work packages start in single-date mode, with only the **Finish date** field active. This makes it easy to quickly set a deadline for a task."
+              },
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 143,
+                "quote": "If the [use current date as start date for new work packages](../../../system-admin-guide/manage-work-packages/work-package-settings/) setting is active, the start date will always be set"
+              }
+            ],
+            "id": "rule_020"
+          },
+          {
+            "action": "convert progress mode",
+            "claim_kind": "model_inference",
+            "condition": "Administrator switches instance mode between work-based and status-based",
+            "confidence": "low",
+            "dynamic_question": "Do stored values transform exactly per these migration rules when the setting changes?",
+            "effect": "unknown",
+            "evidence": [],
+            "exceptions": "",
+            "fields_involved": [
+              "% Complete",
+              "Work",
+              "Remaining work",
+              "status"
+            ],
+            "object": "work package progress values",
+            "relationship": "other",
+            "result": "To status-based: % replaced by status value; Work retained → Remaining work recalculated; Work empty → Work and Remaining work stay empty. To work-based: % retained and becomes freely editable",
+            "rule_type": "workflow",
+            "subject": "progress mode switch",
+            "evidence_status": "ungrounded",
+            "root_review_status": "supported",
+            "root_review_reason": "Lines 180 and 189 verified; work retained/empty cases at lines 182-183 and 187-191.",
+            "root_review_evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 180,
+                "quote": "the previous value for %&nbsp;Complete will be replaced by the the %&nbsp;Complete value associated with the current status of that work package."
+              },
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 189,
+                "quote": "When switching to Work-based mode, OpenProject will retain the value for %&nbsp;Complete that was set with status. "
+              }
+            ],
+            "id": "rule_022"
+          },
+          {
+            "action": "assign scheduling mode",
+            "claim_kind": "documented_intent",
+            "condition": "A work package has child work packages",
+            "confidence": "high",
+            "dynamic_question": "Does a newly-created parent automatically get schedulingMode=automatic server-side?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 75,
+                "quote": "If a work package has children, it will **default to automatic scheduling mode**."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "scheduling mode",
+              "children"
+            ],
+            "object": "scheduling mode",
+            "relationship": "other",
+            "result": "Parent defaults to automatic scheduling mode and its dates cover all children",
+            "rule_type": "configuration",
+            "subject": "work package with children",
+            "evidence_status": "grounded",
+            "extraction_stage": "root_review",
+            "root_review_status": "root_added",
+            "id": "rule_035"
+          },
+          {
+            "action": "create agenda items without section",
+            "claim_kind": "documented_intent",
+            "condition": "Meeting agenda already uses sections",
+            "confidence": "high",
+            "dynamic_question": "Does the API reject an agenda item without a section when sections exist?",
+            "effect": "deny",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 147,
+                "quote": "If you use sections, all agenda items must have sections."
+              }
+            ],
+            "exceptions": "Pre-existing items before the first section are auto-placed in an 'Untitled section'",
+            "fields_involved": [
+              "section",
+              "agenda item"
+            ],
+            "object": "agenda items",
+            "relationship": "other",
+            "result": "Agenda items must belong to a section once sections are used",
+            "rule_type": "validation",
+            "subject": "agenda items",
+            "evidence_status": "grounded",
+            "extraction_stage": "root_review",
+            "root_review_status": "root_added",
+            "id": "rule_005"
+          },
+          {
+            "action": "type a date into date fields",
+            "claim_kind": "documented_intent",
+            "condition": "User types a date into the start or finish date field instead of using the calendar",
+            "confidence": "high",
+            "dynamic_question": "Does the API reject date strings not in YYYY-MM-DD format regardless of display locale?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 162,
+                "quote": "Typed dates need to be in the standard ISO 8601 format: **YYYY-MM-DD** (so 12 October 2022 would be 2022-10-12). They will nevertheless be displayed in your desired format (usually depending by your region or language)."
+              }
+            ],
+            "exceptions": "Display format differs from input format",
+            "fields_involved": [
+              "start date",
+              "finish date"
+            ],
+            "object": "date fields",
+            "relationship": "other",
+            "result": "Input must be ISO 8601 YYYY-MM-DD; display is locale-based",
+            "rule_type": "validation",
+            "subject": "typed dates",
+            "evidence_status": "grounded",
+            "extraction_stage": "root_review",
+            "root_review_status": "root_added",
+            "id": "rule_032"
+          },
+          {
+            "action": "set finish date on auto-scheduled work package",
+            "claim_kind": "documented_intent",
+            "condition": "Work package in automatic scheduling mode with predecessors; user adjusts finish date or duration",
+            "confidence": "high",
+            "dynamic_question": "Are dates before the derived start date rejected server-side or only disabled in the UI?",
+            "effect": "deny",
+            "evidence": [
+              {
+                "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+                "line": 121,
+                "quote": "Please note that the dates before the automatically derived start date will be inactive, i.e. the finish date must be set on or after the start date."
+              }
+            ],
+            "exceptions": "Duration can still be freely entered, changing the finish date",
+            "fields_involved": [
+              "finish date",
+              "start date",
+              "duration",
+              "scheduling mode"
+            ],
+            "object": "finish date",
+            "relationship": "other",
+            "result": "Finish date must be on or after the derived start date; earlier dates are inactive",
+            "rule_type": "validation",
+            "subject": "automatically-scheduled work package",
+            "evidence_status": "grounded",
+            "extraction_stage": "root_review",
+            "root_review_status": "root_added",
+            "id": "rule_007"
+          },
+          {
+            "action": "cancel a meeting occurrence",
+            "claim_kind": "documented_intent",
+            "condition": "User selects 'Cancel this occurrence' from a recurring meeting occurrence's More menu",
+            "confidence": "medium",
+            "dynamic_question": "Does canceling an occurrence mark it cancelled and does the next planned occurrence still open automatically?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 153,
+                "quote": "Cancel this occurrence"
+              }
+            ],
+            "exceptions": "Doc does not describe effect on the automatic opening of the next occurrence",
+            "fields_involved": [
+              "occurrence status",
+              "meeting series"
+            ],
+            "object": "meeting occurrence",
+            "relationship": "transitions_to",
+            "result": "Occurrence is cancelled (state transition); downstream effects undocumented",
+            "rule_type": "workflow",
+            "subject": "recurring meeting occurrence",
+            "evidence_status": "grounded",
+            "extraction_stage": "root_review",
+            "root_review_status": "root_added",
+            "id": "rule_025"
+          },
+          {
+            "action": "switch scheduling mode to automatic",
+            "claim_kind": "documented_intent",
+            "condition": "User switches a work package from manual to automatic scheduling mode",
+            "confidence": "high",
+            "dynamic_question": "Does the API recompute dates on the schedulingMode patch and expose derivation info?",
+            "effect": "conditional",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 72,
+                "quote": "Switching from manual scheduling to automatic scheduling might cause dates to change. When they do, a helpful banner will explain where the derived dates are coming from."
+              }
+            ],
+            "exceptions": "",
+            "fields_involved": [
+              "scheduling mode",
+              "start date",
+              "finish date",
+              "relations"
+            ],
+            "object": "work package dates",
+            "relationship": "other",
+            "result": "Dates may change; UI banner explains derived-date sources and 'Show relations' lists directly-related work packages",
+            "rule_type": "calculation",
+            "subject": "work package scheduling mode",
+            "evidence_status": "grounded",
+            "extraction_stage": "root_review",
+            "root_review_status": "root_added",
+            "id": "rule_034"
+          }
+        ],
+        "unknowns": [
+          {
+            "question": "Which roles or permissions govern who may create, edit, open, cancel, or delete meetings and meeting series?",
+            "related_concepts": [
+              "Meeting",
+              "Recurring meeting series",
+              "Project manager",
+              "Administrator",
+              "Meeting participant"
+            ],
+            "why_it_matters": "Docs describe actions but never state per-role permission requirements, so an authorization model cannot be built without HTTP evidence.",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "confidence": "low",
+            "root_review_status": "not_reviewed",
+            "id": "unknown_006"
+          },
+          {
+            "question": "Who can edit agenda items, backlogs, and convert items to work packages — any participant or only the organizer/creator?",
+            "related_concepts": [
+              "Agenda item",
+              "Backlog",
+              "Meeting organizer",
+              "Meeting participant"
+            ],
+            "why_it_matters": "Docs describe these actions in second person without permission boundaries; the actual server-side authorization is unverified.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 226,
+                "quote": "This allows users to propose topics that are then picked up by the meeting organizer either before or during the actual meeting."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "not_reviewed",
+            "id": "unknown_007"
+          },
+          {
+            "question": "Who can set work package dates/progress or change scheduling mode, and which work package permissions exist?",
+            "related_concepts": [
+              "Work package",
+              "Manual scheduling mode",
+              "% Complete",
+              "Project manager",
+              "Administrator"
+            ],
+            "why_it_matters": "Docs mention project managers setting timelines but never define role-based constraints on date or progress edits.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+                "line": 31,
+                "quote": "Project managers can set timelines based on specific needs, deadlines, or external factors."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "not_reviewed",
+            "id": "unknown_008"
+          },
+          {
+            "question": "Are project-membership boundaries enforced on meeting viewing, PDF export, and work package linking?",
+            "related_concepts": [
+              "Project",
+              "Meeting",
+              "Meeting PDF export",
+              "Meeting participant"
+            ],
+            "why_it_matters": "Docs note confidential agenda outcomes can be excluded from export by the exporter, but no access-control rules for viewers are documented.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 552,
+                "quote": "if your agenda outcomes contain confidential information, you can choose to not include them in the export"
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "not_reviewed",
+            "id": "unknown_001"
+          },
+          {
+            "question": "How are hierarchy totals computed for children with empty % Complete in weighted mode or children in other projects?",
+            "related_concepts": [
+              "Hierarchy totals",
+              "% Complete",
+              "Work"
+            ],
+            "why_it_matters": "Simple-average empty handling (0%) is documented, but weighted-mode empty-% and cross-project aggregation behavior is not.",
+            "evidence": [],
+            "evidence_status": "ungrounded",
+            "confidence": "low",
+            "root_review_status": "not_reviewed",
+            "id": "unknown_003"
+          },
+          {
+            "question": "Does automatic opening of the next planned occurrence depend on scheduled jobs, and does canceling an occurrence affect it?",
+            "related_concepts": [
+              "Occurrence",
+              "Recurring meeting series",
+              "Cancel this occurrence"
+            ],
+            "why_it_matters": "The transition trigger and its interaction with 'Cancel this occurrence' are undocumented, affecting workflow state modeling.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 116,
+                "quote": "Every time a planned meeting starts, the next one will open automatically."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "not_reviewed",
+            "id": "unknown_002"
+          },
+          {
+            "question": "What does 'depending on the e-mail notification status' mean for visibility of template edits after leaving draft mode?",
+            "related_concepts": [
+              "Meeting template",
+              "Meeting participant",
+              "Email notification"
+            ],
+            "why_it_matters": "The conditional visibility of template changes to participants is vague and may imply per-series notification preferences.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 94,
+                "quote": "you can still edit your template, but the changes may be visible (depending on the e-mail notification status)."
+              }
+            ],
+            "evidence_status": "grounded",
+            "root_review_status": "not_reviewed",
+            "id": "unknown_004"
+          },
+          {
+            "question": "What happens when a recurring meeting series reaches its end date or occurrence count, and what does 'End meeting series' do to planned occurrences?",
+            "related_concepts": [
+              "Recurring meeting series",
+              "Occurrence",
+              "Meeting status"
+            ],
+            "why_it_matters": "Series termination semantics and interaction with planned occurrences are undocumented, affecting state modeling of the series lifecycle.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 131,
+                "quote": "End meeting series (this option is only displayed if the series has not been ended before)"
+              }
+            ],
+            "evidence_status": "grounded",
+            "extraction_stage": "root_review",
+            "root_review_status": "root_added",
+            "id": "unknown_005"
+          }
+        ],
+        "conflicts": [],
+        "root_review_findings": [
+          {
+            "task": "Worker 1",
+            "dimension": "Meeting status lifecycle and minutes documentation",
+            "description": "One-time meetings doc has a blank region (lines ~250-505); status management, minutes, and participant invitation details are missing from the provided units.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+                "line": 506,
+                "quote": "## Present a meeting"
+              }
+            ],
+            "id": "review_gap_001"
+          },
+          {
+            "task": "Worker 1",
+            "dimension": "Role-based permissions",
+            "description": "No document defines role-based permissions; all actions described in second person, so the authorization layer cannot be modeled from these sources.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+                "line": 16,
+                "quote": "> The **Meetings module needs to be activated** in the [Project settings](../../projects/project-settings/modules/) to be able to create and edit meetings."
+              }
+            ],
+            "id": "review_gap_002"
+          },
+          {
+            "task": "Worker 1",
+            "dimension": "Hierarchy aggregation edge cases",
+            "description": "Weighted-by-work aggregation for children with empty % Complete (vs documented 0% rule for simple average) is not specified, nor cross-project aggregation.",
+            "evidence": [
+              {
+                "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+                "line": 157,
+                "quote": "or 0% if its _% Complete_ value is empty."
+              }
+            ],
+            "id": "review_gap_003"
+          }
+        ],
+        "root_review_summary": {
+          "task_count": 1,
+          "completed_task_count": 0,
+          "partial_task_count": 1,
+          "claim_count": 71,
+          "reviewed_claim_count": 62,
+          "needs_review_claim_count": 1,
+          "unreviewed_claim_count": 9,
+          "added_claim_count": 8
+        },
+        "root_plan_source": "root_agent",
+        "root_plan_error": null,
+        "worker_count": 1,
+        "worker_receipts": [
+          {
+            "task": "Worker 1",
+            "focus": "Analyze authorization-related behavior across scheduling, one-time meetings, progress tracking, set-change-dates, and recurring meetings modules; distinguish intended permissions from implementation details.",
+            "unit_count": 5,
+            "summary": "Model from OpenProject docs: manual/automatic WP scheduling and date derivation, work-based vs status-based % Complete and hierarchy totals, date/duration rules, one-time meetings (draft, agenda, backlog, presentation, export), recurring meetings (series, templates, occurrences, notifications). All claims are documented_intent; no runtime HTTP evidence, so per-role permissions are unresolved.",
+            "concept_count": 33,
+            "rule_count": 38,
+            "unknown_count": 8,
+            "error": null,
+            "root_review_status": "incomplete",
+            "root_review_error": null,
+            "claim_count": 71,
+            "reviewed_claim_count": 62,
+            "needs_review_claim_count": 1,
+            "unreviewed_claim_count": 9,
+            "root_addition_count": 8
+          }
+        ],
+        "grounded_rule_count": 25,
+        "ungrounded_rule_count": 13
+      }
+    },
+    "run_2": {
+      "status": "partial_no_grounded_model",
+      "duration_seconds": 666.78,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 4.07,
+          "model": "glm-5.3",
+          "input_tokens": 684,
+          "output_tokens": 144,
+          "cost_usd": 0.00702
+        }
+      ],
+      "business_model": {
+        "status": "partial_no_grounded_model",
+        "summary": "Business concepts and permission claims extracted from application source and project documentation. This graph guides test planning; it is not itself a dynamic authorization finding.",
+        "source_scope": {
+          "application_files": [],
+          "documentation_files": [
+            "docs/user-guide/gantt-chart/scheduling/README.md",
+            "docs/user-guide/meetings/one-time-meetings/README.md",
+            "docs/user-guide/meetings/recurring-meetings/README.md",
+            "docs/user-guide/time-and-costs/progress-tracking/README.md",
+            "docs/user-guide/work-packages/set-change-dates/README.md"
+          ],
+          "citation_validation": "each retained citation is checked against the exact local line"
+        },
+        "concepts": [],
+        "rules": [],
+        "unknowns": [],
+        "conflicts": [],
+        "root_review_findings": [],
+        "root_review_summary": {
+          "task_count": 1,
+          "completed_task_count": 0,
+          "partial_task_count": 1,
+          "claim_count": 0,
+          "reviewed_claim_count": 0,
+          "needs_review_claim_count": 0,
+          "unreviewed_claim_count": 0,
+          "added_claim_count": 0
+        },
+        "root_plan_source": "root_agent",
+        "root_plan_error": null,
+        "worker_count": 1,
+        "worker_receipts": [
+          {
+            "task": "docs-domain-modeler-1",
+            "unit_count": 5,
+            "error": "RuntimeError",
+            "concept_count": 0,
+            "rule_count": 0,
+            "unknown_count": 0
+          }
+        ],
+        "grounded_rule_count": 0,
+        "ungrounded_rule_count": 0
+      }
+    },
+    "run_3": {
+      "status": "partial_no_grounded_model",
+      "duration_seconds": 859.73,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 9.66,
+          "model": "glm-5.3",
+          "input_tokens": 1605,
+          "output_tokens": 407,
+          "cost_usd": 0.019223999999999998
+        }
+      ],
+      "business_model": {
+        "status": "partial_no_grounded_model",
+        "summary": "Business concepts and permission claims extracted from application source and project documentation. This graph guides test planning; it is not itself a dynamic authorization finding.",
+        "source_scope": {
+          "application_files": [],
+          "documentation_files": [
+            "docs/user-guide/gantt-chart/scheduling/README.md",
+            "docs/user-guide/meetings/one-time-meetings/README.md",
+            "docs/user-guide/meetings/recurring-meetings/README.md",
+            "docs/user-guide/time-and-costs/progress-tracking/README.md",
+            "docs/user-guide/work-packages/set-change-dates/README.md"
+          ],
+          "citation_validation": "each retained citation is checked against the exact local line"
+        },
+        "concepts": [],
+        "rules": [],
+        "unknowns": [],
+        "conflicts": [],
+        "root_review_findings": [],
+        "root_review_summary": {
+          "task_count": 1,
+          "completed_task_count": 0,
+          "partial_task_count": 1,
+          "claim_count": 0,
+          "reviewed_claim_count": 0,
+          "needs_review_claim_count": 0,
+          "unreviewed_claim_count": 0,
+          "added_claim_count": 0
+        },
+        "root_plan_source": "root_agent",
+        "root_plan_error": null,
+        "worker_count": 1,
+        "worker_receipts": [
+          {
+            "task": "temp_worker_docs_mapping",
+            "unit_count": 5,
+            "error": "RuntimeError",
+            "concept_count": 0,
+            "rule_count": 0,
+            "unknown_count": 0
+          }
+        ],
+        "grounded_rule_count": 0,
+        "ungrounded_rule_count": 0
+      }
+    }
+  },
+  "excluded_answer_attempts": {
+    "reason": "system_prompt_punctuation_differed_from_historical_baseline",
+    "answers": {
+      "D_new_multiagent_graph": {
+        "run_1": {
+          "status": "completed",
+          "duration_seconds": 20.87,
+          "input_sha256": "445be62c4ab4e21cf36c59cbc19c3e5c90e4b818d31db0c0a022ad1fb4e7829a",
+          "prompt_sha256": "c591d009e410d0e6b0ea7855cb46aaf586f88b6d99268d73a19933ac0e8db54d",
+          "input_tokens": 12613,
+          "output_tokens": 2162,
+          "cost_usd": 0.117115,
+          "answers": [
+            {
+              "id": "P01",
+              "answer": "只要存在父子层级（任何有子项的父项），系统会自动显示 Work、Remaining work 和 % Complete 的层级总计；父项与子项各有预估工时会纳入总计聚合。",
+              "evidence_refs": [
+                "concept_006, docs/user-guide/time-and-costs/progress-tracking/README.md:146"
+              ]
+            },
+            {
+              "id": "P02",
+              "answer": "材料未说明勾选从层级总计中排除某状态后总计如何计算；材料仅提到实例管理员可配置总计排除项，无具体规则。",
+              "evidence_refs": [
+                "concept_023, docs/user-guide/time-and-costs/progress-tracking/README.md:56"
+              ]
+            },
+            {
+              "id": "P03",
+              "answer": "材料未说明按 Work 加权聚合时子工单 Work 为空的处理方式（文档仅给出简单平均下 % Complete 为空按 0% 计算的规则）。",
+              "evidence_refs": [
+                "review_gap_003, docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+              ]
+            },
+            {
+              "id": "P04",
+              "answer": "按状态报告进度模式下，已填写 Work 时，Remaining work 是自动计算的值，不能手动编辑。",
+              "evidence_refs": [
+                "concept_007, docs/user-guide/time-and-costs/progress-tracking/README.md:131"
+              ]
+            },
+            {
+              "id": "P05",
+              "answer": "按工时报告进度且三个字段原本都为空时，首先填写的字段决定其他字段的计算方式；若仅填写 % Complete，则不推导其他字段，Work 和 Remaining work 保持为空。",
+              "evidence_refs": [
+                "rule_011, docs/user-guide/time-and-costs/progress-tracking/README.md:91",
+                "rule_011, docs/user-guide/time-and-costs/progress-tracking/README.md:94"
+              ]
+            },
+            {
+              "id": "P06",
+              "answer": "层级完成度使用简单平均时，若某直接子项的 % Complete 为空，则按 0% 计算。",
+              "evidence_refs": [
+                "docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+              ]
+            },
+            {
+              "id": "D01",
+              "answer": "该工单不能切换到自动排期模式（自动模式仅在有前置工单或子工单时才允许）；所有新建工单默认为手动排期，日期可自由设置。",
+              "evidence_refs": [
+                "rule_036, docs/user-guide/gantt-chart/scheduling/README.md:63",
+                "rule_013, docs/user-guide/gantt-chart/scheduling/README.md:29"
+              ]
+            },
+            {
+              "id": "D02",
+              "answer": "手动排期工单的日期不受前置、后继、父子关系变化影响；前置工单向后移动不会改变该工单已手动输入的日期。",
+              "evidence_refs": [
+                "rule_013, docs/user-guide/gantt-chart/scheduling/README.md:31"
+              ]
+            },
+            {
+              "id": "D03",
+              "answer": "自动排期的父工单，其开始日期由最早开始的子工单决定，结束日期由最晚结束的子工单决定；父项日期覆盖所有子项日期。",
+              "evidence_refs": [
+                "rule_008, docs/user-guide/gantt-chart/scheduling/README.md:57",
+                "concept_011, docs/user-guide/work-packages/set-change-dates/README.md:76"
+              ]
+            },
+            {
+              "id": "D04",
+              "answer": "工单不能只有单个日期加上工期；在日期范围模式下设置其中一个日期和工期时，另一个日期会被自动推导。",
+              "evidence_refs": [
+                "rule_033, docs/user-guide/work-packages/set-change-dates/README.md:236"
+              ]
+            },
+            {
+              "id": "D05",
+              "answer": "开启仅工作日选项后，根据工期推算结束日期时只计算工作日，跳过周末/非工作日；关闭该选项则按所有日历天数计算。",
+              "evidence_refs": [
+                "rule_033, docs/user-guide/work-packages/set-change-dates/README.md:229",
+                "rule_033, docs/user-guide/work-packages/set-change-dates/README.md:231"
+              ]
+            },
+            {
+              "id": "D06",
+              "answer": "未设置起止日期的工单可以只设置工期而不设置任何日期；之后添加任一日期时会自动推导出另一个日期（单个日期模式工期字段不可用）。",
+              "evidence_refs": [
+                "rule_033, docs/user-guide/work-packages/set-change-dates/README.md:245"
+              ]
+            },
+            {
+              "id": "M01",
+              "answer": "会议处于草稿模式时不发送任何邮件通知或邀请；参与者可自由调整而不会触发通知。",
+              "evidence_refs": [
+                "rule_016, docs/user-guide/meetings/one-time-meetings/README.md:111"
+              ]
+            },
+            {
+              "id": "M02",
+              "answer": "从草稿打开后会议状态变为 Open，且是不可逆的单向转换，无法再回到草稿模式；可选择是否发送邀请和更新。",
+              "evidence_refs": [
+                "rule_015, docs/user-guide/meetings/one-time-meetings/README.md:126",
+                "rule_015, docs/user-guide/meetings/one-time-meetings/README.md:128"
+              ]
+            },
+            {
+              "id": "M03",
+              "answer": "复制已关闭的单次会议时，新会议的状态自动设为 Open，日期默认设为下一天；可选择性复制议程、附件和参与者列表。",
+              "evidence_refs": [
+                "rule_010, docs/user-guide/meetings/one-time-meetings/README.md:571",
+                "rule_010, docs/user-guide/meetings/one-time-meetings/README.md:573"
+              ]
+            },
+            {
+              "id": "M04",
+              "answer": "系列中某次会议已打开后，对会议模板的修改不会影响该已打开的会议（也不影响过去的会议）；修改仅影响未来尚未打开的会议。",
+              "evidence_refs": [
+                "rule_019, docs/user-guide/meetings/recurring-meetings/README.md:105",
+                "rule_019, docs/user-guide/meetings/recurring-meetings/README.md:119"
+              ]
+            },
+            {
+              "id": "M05",
+              "answer": "把带有会议结论的议题复制（duplicate）到下一次系列会议时，会议结论不会被复制；复制生成的新议题不包含结论，原议题保留在当前会议中。",
+              "evidence_refs": [
+                "rule_004, docs/user-guide/meetings/recurring-meetings/README.md:184"
+              ]
+            },
+            {
+              "id": "M06",
+              "answer": "把带有会议结论的议题移动（move）到下一次系列会议时，会议结论会被一并复制（移动会转移议题及其结论，可确认后选择放入某章节或 backlog）。",
+              "evidence_refs": [
+                "rule_004, docs/user-guide/meetings/recurring-meetings/README.md:184",
+                "rule_004, docs/user-guide/meetings/recurring-meetings/README.md:161"
+              ]
+            }
+          ]
+        }
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "run_1": {
+          "status": "completed",
+          "duration_seconds": 25.66,
+          "input_sha256": "15186aab9d79932f6284aaf9c4c1d336a58fd8f3020eede46f96c702758516e3",
+          "prompt_sha256": "1da0b5b0e9545cd00231ab78448ef16cd1f85ffe8b07ebbec18ef60a43f804b4",
+          "input_tokens": 15659,
+          "output_tokens": 3025,
+          "cost_usd": 0.17299199999999998,
+          "answers": [
+            {
+              "answer": "只要存在父子层级（任何有子项的父项），系统会自动为 Work、Remaining work 和 % Complete 显示 Σ 总计，总计是父项和子项值的合计；% Complete 按工时加权或简单平均（由管理员配置）。",
+              "evidence_refs": [
+                "docs/user-guide/time-and-costs/progress-tracking/README.md:146"
+              ],
+              "id": "P01"
+            },
+            {
+              "answer": "材料未说明勾选从层级总计中排除某状态后的具体计算规则；材料仅提及管理员可配置 total exclusions，未说明其效果。",
+              "evidence_refs": [
+                "docs/user-guide/time-and-costs/progress-tracking/README.md:56"
+              ],
+              "id": "P02"
+            },
+            {
+              "answer": "材料未说明按 Work 加权聚合时子项 Work 为空的处理方式（仅明确简单平均时空 % Complete 计为 0%）。",
+              "evidence_refs": [
+                "docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+              ],
+              "id": "P03"
+            },
+            {
+              "answer": "状态（status-based）模式下，Remaining work 是自动计算的值，不能手动编辑；Work 可填写。",
+              "evidence_refs": [
+                "docs/user-guide/time-and-costs/progress-tracking/README.md:131"
+              ],
+              "id": "P04"
+            },
+            {
+              "answer": "按工时模式且三个字段均空时，仅填写 % Complete 不会派生其他字段——Work 和 Remaining work 保持为空。",
+              "evidence_refs": [
+                "docs/user-guide/time-and-costs/progress-tracking/README.md:91",
+                "docs/user-guide/time-and-costs/progress-tracking/README.md:94"
+              ],
+              "id": "P05"
+            },
+            {
+              "answer": "简单平均模式下，% Complete 为空的直接子项按 0% 计入平均值（叶子子项使用其 % Complete 值，为空则计 0%）。",
+              "evidence_refs": [
+                "docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+              ],
+              "id": "P06"
+            },
+            {
+              "answer": "既无前置也无子项的工单无法切换到自动排期模式，只能使用手动排期（手动模式是新工单的默认模式）。",
+              "evidence_refs": [
+                "docs/user-guide/gantt-chart/scheduling/README.md:63",
+                "docs/user-guide/gantt-chart/scheduling/README.md:29"
+              ],
+              "id": "D01"
+            },
+            {
+              "answer": "手动排期模式下，前置/后继/父子关系的变化（如前置工单后移）不会影响已手动输入的日期，工单保持原有日期不变。",
+              "evidence_refs": [
+                "docs/user-guide/gantt-chart/scheduling/README.md:31"
+              ],
+              "id": "D02"
+            },
+            {
+              "answer": "自动排期且有子项的父工单，其开始日期由最早开始的子项决定，结束日期由最晚结束的子项决定；父项日期覆盖所有子项日期。",
+              "evidence_refs": [
+                "docs/user-guide/gantt-chart/scheduling/README.md:57",
+                "docs/user-guide/work-packages/set-change-dates/README.md:76"
+              ],
+              "id": "D03"
+            },
+            {
+              "answer": "工单不能只设置一个日期加工期；在日期范围模式下，给出其中一个日期时另一个日期会自动派生。",
+              "evidence_refs": [
+                "docs/user-guide/work-packages/set-change-dates/README.md:236"
+              ],
+              "id": "D04"
+            },
+            {
+              "answer": "开启仅工作日选项时，修改工期后更新的结束日期只按工作日计算（跳过周末/非工作日）。",
+              "evidence_refs": [
+                "docs/user-guide/work-packages/set-change-dates/README.md:229"
+              ],
+              "id": "D05"
+            },
+            {
+              "answer": "未设置起止日期时，工单可以单独有工期值（Duration 字段与日期相关但不要求日期）；之后添加任一日期会自动派生另一日期。",
+              "evidence_refs": [
+                "docs/user-guide/work-packages/set-change-dates/README.md:217",
+                "docs/user-guide/work-packages/set-change-dates/README.md:245"
+              ],
+              "id": "D06"
+            },
+            {
+              "answer": "草稿模式下不发送任何邮件通知或邀请，参与者可随意调整而不触发通知，状态指示器无下拉选项。",
+              "evidence_refs": [
+                "docs/user-guide/meetings/one-time-meetings/README.md:111"
+              ],
+              "id": "M01"
+            },
+            {
+              "answer": "已从草稿打开的会议不能再回到草稿模式（单向转换），状态变更为 Open。",
+              "evidence_refs": [
+                "docs/user-guide/meetings/one-time-meetings/README.md:126",
+                "docs/user-guide/meetings/one-time-meetings/README.md:128"
+              ],
+              "id": "M02"
+            },
+            {
+              "answer": "复制已关闭会议时，新会议状态自动设为 open；日期默认设为下一天，可选择是否复制议程、附件和参与者列表。",
+              "evidence_refs": [
+                "docs/user-guide/meetings/one-time-meetings/README.md:573",
+                "docs/user-guide/meetings/one-time-meetings/README.md:571"
+              ],
+              "id": "M03"
+            },
+            {
+              "answer": "模板修改不会影响已打开（或已创建）的会议，只影响尚未打开的未来场次。",
+              "evidence_refs": [
+                "docs/user-guide/meetings/recurring-meetings/README.md:105",
+                "docs/user-guide/meetings/recurring-meetings/README.md:119"
+              ],
+              "id": "M04"
+            },
+            {
+              "answer": "复制（duplicate）议程项到下一次会议时，会议结论（outcomes）不会被复制；新副本不含结论，原议题保留在当前会议。",
+              "evidence_refs": [
+                "docs/user-guide/meetings/recurring-meetings/README.md:184"
+              ],
+              "id": "M05"
+            },
+            {
+              "answer": "移动（move）议程项到下一次会议时，会议结论会随议题一起被复制到下一场次。",
+              "evidence_refs": [
+                "docs/user-guide/meetings/recurring-meetings/README.md:184"
+              ],
+              "id": "M06"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "excluded_runs": {
+    "run_2": {
+      "reason": "no_usable_cited_business_model",
+      "graph_status": "partial_no_grounded_model",
+      "worker_errors": [
+        "RuntimeError"
+      ],
+      "grounded_rule_count": 0,
+      "root_review_summary": {
+        "task_count": 1,
+        "completed_task_count": 0,
+        "partial_task_count": 1,
+        "claim_count": 0,
+        "reviewed_claim_count": 0,
+        "needs_review_claim_count": 0,
+        "unreviewed_claim_count": 0,
+        "added_claim_count": 0
+      }
+    },
+    "run_3": {
+      "reason": "no_usable_cited_business_model",
+      "graph_status": "partial_no_grounded_model",
+      "worker_errors": [
+        "RuntimeError"
+      ],
+      "grounded_rule_count": 0,
+      "root_review_summary": {
+        "task_count": 1,
+        "completed_task_count": 0,
+        "partial_task_count": 1,
+        "claim_count": 0,
+        "reviewed_claim_count": 0,
+        "needs_review_claim_count": 0,
+        "unreviewed_claim_count": 0,
+        "added_claim_count": 0
+      }
+    }
+  }
+}

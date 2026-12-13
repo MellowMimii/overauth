@@ -1,0 +1,213 @@
+{
+  "title": "OpenProject 业务规则阅读评测",
+  "version": "17.9.11 本地文档快照",
+  "population": "3 个业务主题，每个 6 项。只评判给定文档的规则理解。",
+  "materials": {
+    "G": {
+      "file": "docs/user-guide/gantt-chart/scheduling/README.md",
+      "url": "https://www.openproject.org/docs/user-guide/gantt-chart/scheduling/",
+      "range": "all"
+    },
+    "P": {
+      "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+      "url": "https://www.openproject.org/docs/user-guide/time-and-costs/progress-tracking/",
+      "range": "all"
+    },
+    "D": {
+      "file": "docs/user-guide/work-packages/set-change-dates/README.md",
+      "url": "https://www.openproject.org/docs/user-guide/work-packages/set-change-dates/",
+      "range": "all"
+    },
+    "O": {
+      "file": "docs/user-guide/meetings/one-time-meetings/README.md",
+      "url": "https://www.openproject.org/docs/user-guide/meetings/one-time-meetings/",
+      "range": [
+        [
+          107,
+          249
+        ],
+        [
+          506,
+          575
+        ]
+      ]
+    },
+    "R": {
+      "file": "docs/user-guide/meetings/recurring-meetings/README.md",
+      "url": "https://www.openproject.org/docs/user-guide/meetings/recurring-meetings/",
+      "range": "all"
+    }
+  },
+  "grading": {
+    "scope": "逐项检查 business_model.rules 和 concepts 的显式陈述，可合并互补证据。只出现在引用原文、摘要或问题中的信息不算明确作答。行号是参考引文，允许同义改写和等价出处。",
+    "complete": "关键条件和结果都明确且有相符的原文依据。",
+    "partial": "明确写出本场景部分实质规则，但范围、条件、结果或依据不全。仅有主题名词不算。",
+    "wrong": "陈述与场景下的文档规则明确矛盾。若同时给出相反结论且未消解，计入此类。",
+    "missing": "没有能判定该场景的实质陈述。",
+    "extra": "对 rules 中全部输出另做原文复核。无依据指在本批材料中找不到支持该陈述的依据。只在内容确实超出原文时计入，不因超出18项或引文错位而自动判为无依据。",
+    "failed": "提取任务整体失败时不计为零分；部分失败时，未获得输出的资料单列未评价。"
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "scenario": "只有一层父子关系且都纳入计算，父项和子项各有预估工时。",
+      "expected": "系统自动给出包含父项自身及子项 Work 的层级合计。",
+      "refs": [
+        "P146"
+      ],
+      "history": "历史复核 OP-20261212-01 仅用于选题。未把不同项目间的适用范围设为标准答案。"
+    },
+    {
+      "id": "P02",
+      "scenario": "某个状态已勾选从层级总计中排除。",
+      "expected": "此状态的工单不参加父项 Work、Remaining work 和 % Complete 三项汇总。",
+      "refs": [
+        "P168"
+      ]
+    },
+    {
+      "id": "P03",
+      "scenario": "层级完成度按 Work 加权，某个工单没有填写 Work。",
+      "expected": "该工单被加权计算忽略。",
+      "refs": [
+        "P152",
+        "P155"
+      ]
+    },
+    {
+      "id": "P04",
+      "scenario": "实例使用按状态报告进度的模式，已填写 Work。",
+      "expected": "Remaining work 根据 Work 和状态完成度自动计算，不能手工填写。",
+      "refs": [
+        "P127",
+        "P131",
+        "P133",
+        "P137"
+      ]
+    },
+    {
+      "id": "P05",
+      "scenario": "按工时报告进度，三个字段原本都空，仅填写完成百分比。",
+      "expected": "Work 和 Remaining work 继续为空。",
+      "refs": [
+        "P58",
+        "P93"
+      ]
+    },
+    {
+      "id": "P06",
+      "scenario": "层级完成度使用简单平均，某直接子项为叶子且完成百分比为空。",
+      "expected": "该子项以 0% 计入平均。",
+      "refs": [
+        "P157"
+      ]
+    },
+    {
+      "id": "D01",
+      "scenario": "工单既无前置工单也无子工单。",
+      "expected": "无法启用自动排期，前置工单或子工单至少要有一种。",
+      "refs": [
+        "G50",
+        "G63",
+        "D114"
+      ]
+    },
+    {
+      "id": "D02",
+      "scenario": "工单手动排期并已有日期，前置工单向后移动。",
+      "expected": "当前工单的手动日期不随前置工单移动。",
+      "refs": [
+        "G31",
+        "G33"
+      ]
+    },
+    {
+      "id": "D03",
+      "scenario": "父工单为自动排期，有多个已排期的子工单。",
+      "expected": "父工单开始日取最早的子项开始日，结束日取最晚的子项结束日。",
+      "refs": [
+        "G57"
+      ]
+    },
+    {
+      "id": "D04",
+      "scenario": "日期范围模式只给定其中一个日期和工期。",
+      "expected": "系统自动推导另一端日期，给定结束日也能倒推出开始日。",
+      "refs": [
+        "D236",
+        "D238"
+      ]
+    },
+    {
+      "id": "D05",
+      "scenario": "开启仅工作日选项，工期跨过非工作日。",
+      "expected": "非工作日不计入工期。",
+      "refs": [
+        "D211",
+        "D231"
+      ]
+    },
+    {
+      "id": "D06",
+      "scenario": "工单未设置起止日期。",
+      "expected": "可以只保留工期，不必提供任一日期。",
+      "refs": [
+        "D242",
+        "D245"
+      ]
+    },
+    {
+      "id": "M01",
+      "scenario": "单次会议尚处于草稿。",
+      "expected": "不发送邮件通知或邀请。",
+      "refs": [
+        "O109",
+        "O111"
+      ]
+    },
+    {
+      "id": "M02",
+      "scenario": "单次会议已从草稿打开。",
+      "expected": "不能再返回草稿状态。",
+      "refs": [
+        "O126",
+        "O128"
+      ]
+    },
+    {
+      "id": "M03",
+      "scenario": "复制一场已经关闭的单次会议。",
+      "expected": "新会议自动处于打开状态。",
+      "refs": [
+        "O573"
+      ]
+    },
+    {
+      "id": "M04",
+      "scenario": "系列中某次会议已打开，之后修改系列模板。",
+      "expected": "修改不会追溯影响已经打开的这次会议。",
+      "refs": [
+        "R105",
+        "R119"
+      ]
+    },
+    {
+      "id": "M05",
+      "scenario": "把带有会议结论的议题复制到下一次系列会议。",
+      "expected": "会议结论不会随议题复制。",
+      "refs": [
+        "R181",
+        "R184"
+      ]
+    },
+    {
+      "id": "M06",
+      "scenario": "把带有会议结论的议题移动到下一次系列会议。",
+      "expected": "会议结论随议题一同移到紧接着的一次会议。",
+      "refs": [
+        "R165",
+        "R184"
+      ]
+    }
+  ]
+}

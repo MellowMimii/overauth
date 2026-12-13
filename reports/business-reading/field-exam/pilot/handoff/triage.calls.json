@@ -1,0 +1,19 @@
+[
+  {
+    "stage": "triage",
+    "attempt": 1,
+    "request_chars": 12014,
+    "returncode": 0,
+    "stdout_chars": 6997,
+    "stderr_chars": 74,
+    "input_tokens": 9934,
+    "output_tokens": 6670,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cost_usd": 0.21641999999999997,
+    "cli_error": false,
+    "cli_subtype": "success",
+    "status": "completed",
+    "seconds": 73.03
+  }
+]

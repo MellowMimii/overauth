@@ -1,0 +1,176 @@
+{
+  "manifest": "03ccee32be78866df16c51584a59263835815f352c412a6c0d1a7b35b6817738",
+  "model": "glm-5.3",
+  "effort": "low",
+  "input_sha256": "423a7f118cbf345dce172a3561f280f0712000c7835b5cfdca70474cba87849c",
+  "prompt_sha256": "00cea4a8cada97b9f78718bbd507b8aca89e5269165ea2b2dd4d20dda9487dbc",
+  "status": "completed",
+  "answers": [
+    {
+      "answer": "OpenProject 自动在工单层级（任何有子项的父项）显示 Work、Remaining work 和 % Complete 的总计，以带 Σ 符号的数字呈现，表示父项与子项数值之和。",
+      "evidence_refs": [
+        "P144",
+        "P146"
+      ],
+      "id": "P01"
+    },
+    {
+      "answer": "若管理员在状态设置中勾选了\"从层级总计计算中排除\"，则所有该状态的工单在计算父项总计（Work、Remaining work 和 % Complete 所有字段）时都会被排除，且排除值旁会出现提示图标。",
+      "evidence_refs": [
+        "P168",
+        "P170"
+      ],
+      "id": "P02"
+    },
+    {
+      "answer": "按 Work 加权模式下，层级总 % Complete 是与 Work 挂钩的加权平均；未填写 Work 的工单会被忽略，不参与计算。",
+      "evidence_refs": [
+        "P152",
+        "P155"
+      ],
+      "id": "P03"
+    },
+    {
+      "answer": "按状态模式下 % Complete 由状态对应固定值决定；若已填 Work，Remaining work 自动计算：Work × (100% - % Complete)（小时），且为不可手动编辑的自动值。",
+      "evidence_refs": [
+        "P127",
+        "P131",
+        "P133",
+        "P137"
+      ],
+      "id": "P04"
+    },
+    {
+      "answer": "按工时报告且三个字段均空时，若只输入 % Complete，其他字段不会自动更新，Work 和 Remaining Work 保持为空。",
+      "evidence_refs": [
+        "P91",
+        "P93"
+      ],
+      "id": "P05"
+    },
+    {
+      "answer": "简单平均模式下 Work 被忽略，总 % Complete 取直接子项的简单平均；每个直接子项取其总 % Complete 值，或叶子时取自身 % Complete 值，若为空则取 0%。故该叶子子项按 0% 计入。",
+      "evidence_refs": [
+        "P157"
+      ],
+      "id": "P06"
+    },
+    {
+      "answer": "工单只有在拥有前置工单或子工单时才能设为自动排期。既无前置也无子工单的工单无法切换到自动模式（手动为默认且随时可用）。",
+      "evidence_refs": [
+        "G50",
+        "G63",
+        "D114"
+      ],
+      "id": "D01"
+    },
+    {
+      "answer": "手动排期工单可保留前置关系但不受其影响：即使前置工单在时间上前移，手动排期工单的日期保持不变。",
+      "evidence_refs": [
+        "G31",
+        "G33",
+        "D104"
+      ],
+      "id": "D02"
+    },
+    {
+      "answer": "有子工单的自动排期父工单，其开始与结束日期分别由最早开始的子工单和最晚结束的子工单决定。",
+      "evidence_refs": [
+        "G57"
+      ],
+      "id": "D03"
+    },
+    {
+      "answer": "工单不能只有一个日期加工期：范围模式下另一日期会自动推导。如开始周三+3 天推导出周五结束；设周五结束+3 天则倒推出周三开始。",
+      "evidence_refs": [
+        "D236",
+        "D238"
+      ],
+      "id": "D04"
+    },
+    {
+      "answer": "开启仅工作日时，排期和工期推导会跳过周末等非工作日；非工作日不可点击、不计入工期。例：开始 2022-10-12（周三）改为 4 天，结束日期自动设为 2022-10-17（周一）。",
+      "evidence_refs": [
+        "D211",
+        "D231"
+      ],
+      "id": "D05"
+    },
+    {
+      "answer": "工单可只设工期而无起止日期；但一旦添加任一日期，另一日期会自动推导，不能只保留一个日期加工期。若只设工期的工单经关系推导出开始日期，结束日期也会随之推导。",
+      "evidence_refs": [
+        "D242",
+        "D245"
+      ],
+      "id": "D06"
+    },
+    {
+      "answer": "草稿模式用于提前准备会议：可自由调整与会者而不通知，状态指示器无下拉选项，不发送任何邮件通知或邀请；可搭建并随时编辑议程。",
+      "evidence_refs": [
+        "O107",
+        "O111",
+        "O113"
+      ],
+      "id": "M01"
+    },
+    {
+      "answer": "一旦退出草稿模式（打开会议），就无法再返回草稿；会议状态将变为 Open（打开）。",
+      "evidence_refs": [
+        "O126",
+        "O128"
+      ],
+      "id": "M02"
+    },
+    {
+      "answer": "复制已关闭的单次会议时，新会议的状态会自动设为 Open；需点击 Create meeting 按钮保存复制出的会议。",
+      "evidence_refs": [
+        "O573"
+      ],
+      "id": "M03"
+    },
+    {
+      "answer": "修改模板的变更不会影响过去或已创建（已打开）的会议；一旦某次会议被打开，模板的更改对该会议不再生效。",
+      "evidence_refs": [
+        "R105",
+        "R119"
+      ],
+      "id": "M04"
+    },
+    {
+      "answer": "复制议题到下一次系列会议时，会议结论不会被复制，仅复制议题本身；结论只有在移动议题时才会被带走。",
+      "evidence_refs": [
+        "R183",
+        "R184"
+      ],
+      "id": "M05"
+    },
+    {
+      "answer": "移动议题时会将议题连同其会议结论（如有）一起移入下一个紧邻的会议系列场次，确认对话框中可选择移入议程的某一部分或 backlog。",
+      "evidence_refs": [
+        "R161",
+        "R165",
+        "R183"
+      ],
+      "id": "M06"
+    }
+  ],
+  "model_calls": [
+    {
+      "stage": "run_1_manual",
+      "attempt": 1,
+      "request_chars": 72324,
+      "returncode": 0,
+      "stdout_chars": 6546,
+      "stderr_chars": 74,
+      "input_tokens": 18975,
+      "output_tokens": 3170,
+      "cache_read_input_tokens": 17152,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.182701,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 28.68
+    }
+  ]
+}

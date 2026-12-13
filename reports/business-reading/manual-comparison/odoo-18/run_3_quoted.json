@@ -1,0 +1,178 @@
+{
+  "manifest": "03ccee32be78866df16c51584a59263835815f352c412a6c0d1a7b35b6817738",
+  "model": "glm-5.3",
+  "effort": "low",
+  "input_sha256": "4b725469363f5d1a6b6de73925fa9e257a6a66c0ad8d1815ea9b360e1c6f9e71",
+  "prompt_sha256": "e3e335a00998910ced4071648242ab2f15d1610d157b4e34d848f595b90be0ed",
+  "status": "completed",
+  "answers": [
+    {
+      "answer": "激活策略仅自动应用于之后新建的商品；已存在的商品必须在商品表单上手动更新其开票策略才会生效。",
+      "evidence_refs": [
+        "I18",
+        "I19",
+        "I33"
+      ],
+      "id": "S01"
+    },
+    {
+      "answer": "不能。若选择“按交付量开票”，则无法激活“在线付款确认后自动生成发票”的 Automatic Invoice 功能。",
+      "evidence_refs": [
+        "I26"
+      ],
+      "id": "S02"
+    },
+    {
+      "answer": "按订购量：报价确认形成销售订单后即可立即开票，点击 Create Invoice 创建。按交付量：销售订单确认后必须先交付（并确认交付）才能开票，否则系统报错。",
+      "evidence_refs": [
+        "I46",
+        "I58",
+        "I98",
+        "I107"
+      ],
+      "id": "S03"
+    },
+    {
+      "answer": "负的 Disc.% 值会提高价格（正值为折扣）。负值对客户不显示为折扣，而是直接改变产品的单价。",
+      "evidence_refs": [
+        "S33",
+        "S37",
+        "S39"
+      ],
+      "id": "S04"
+    },
+    {
+      "answer": "在添加全局折扣行之后新增或删除的产品不会影响该折扣行金额。要把变动纳入折扣，须删除当前全局折扣行并重新按步骤添加折扣。",
+      "evidence_refs": [
+        "S68",
+        "S70"
+      ],
+      "id": "S05"
+    },
+    {
+      "answer": "不能。已确认/已发送的发票无法更改，仅做逆向调拨不足以完成退款；需将逆向调拨与贷记单（Credit Note）配合使用：在发票上点击 Credit Note 按钮，填写原因、日记账、冲销日期，确认贷记单，之后出现“有未结贷项”提示可用于标记发票为已付款。",
+      "evidence_refs": [
+        "C62",
+        "C91",
+        "C105",
+        "C113"
+      ],
+      "id": "S06"
+    },
+    {
+      "answer": "预测库存正好等于最低量时不触发，规则只在预测库存“低于”最低量时触发补货订单；之后确认销售订单使预测量跌破最低值时会触发（调度器运行时或 SO 确认使预测低于最小值时自动生成采购/制造订单）。",
+      "evidence_refs": [
+        "R111",
+        "R217",
+        "R237"
+      ],
+      "id": "R01"
+    },
+    {
+      "answer": "理论缺口为 13（20-7）；但 13 不是 3 的倍数，Odoo 向下取整到不大于 Max 的最近倍数，实际补货 12。",
+      "evidence_refs": [
+        "R119",
+        "R120",
+        "R121"
+      ],
+      "id": "R02"
+    },
+    {
+      "answer": "到货不专为触发它的销售订单保留，可按需使用或留给其他订单；补货订单虽会创建，但不会通过智能按钮自动关联到原销售订单（这是与 Replenish on Order/MTO 路线的关键区别）。",
+      "evidence_refs": [
+        "R166",
+        "R167",
+        "R169",
+        "R171"
+      ],
+      "id": "R03"
+    },
+    {
+      "answer": "未设首选路线时，先用采购（Buy）路线补货，然后再用制造（Manufacture）路线。",
+      "evidence_refs": [
+        "R320"
+      ],
+      "id": "R04"
+    },
+    {
+      "answer": "都不会。可见天数只有在预测日当天库存跌破最小值时才去检查其后若干天的额外需求；预测日绝不会被推迟或延长，预测日库存未低于最小值就不会提前触发补货。",
+      "evidence_refs": [
+        "R495",
+        "R511"
+      ],
+      "id": "R05"
+    },
+    {
+      "answer": "交期晚于预测日的销售订单不计入补货规则中的 Forecast（及 To Order）数量，其 Forecast/To Order 为零；但通过预测报告（图表图标）打开的长期预测报告会将其计入长期预测数量。",
+      "evidence_refs": [
+        "R470",
+        "R473",
+        "R482"
+      ],
+      "id": "R06"
+    },
+    {
+      "answer": "不会更新。保存的盘点调整只是被“记录”，尚未“应用”，账面在手量尚未更新为实盘数。",
+      "evidence_refs": [
+        "A131"
+      ],
+      "id": "A01"
+    },
+    {
+      "answer": "实盘量高于账面量：差异值显示为绿色；低于账面量：显示为红色；相等且从未改动：差异栏不显示任何值。",
+      "evidence_refs": [
+        "A122"
+      ],
+      "id": "A02"
+    },
+    {
+      "answer": "点击 Set 会把账面在手量复制到实盘数量栏，差异栏置为 0.00；应用后在产品盘点历史中记录一条 Quantity Done 为 0.00 的库存移动。",
+      "evidence_refs": [
+        "A204",
+        "A206"
+      ],
+      "id": "A03"
+    },
+    {
+      "answer": "应用前系统会弹出确认请求让用户确认后才应用。原因：实际盘点与应用之间在手量可能已发生变化，Odoo 以此作为额外预防措施。",
+      "evidence_refs": [
+        "A248"
+      ],
+      "id": "A04"
+    },
+    {
+      "answer": "原记录不会被删除，仍保留在移动历史中；撤销会额外新增一条记录，其 Reference 栏追加“[reverted]”标记。",
+      "evidence_refs": [
+        "A262"
+      ],
+      "id": "A05"
+    },
+    {
+      "answer": "Leave Empty：各产品行的账面数量留空，盘点员必须手动输入实际清点数量。Set Current Value：行内预填数据库当前值，盘点员只需核对数量无误后直接点击 Apply 即可。",
+      "evidence_refs": [
+        "A317",
+        "A322"
+      ],
+      "id": "A06"
+    }
+  ],
+  "model_calls": [
+    {
+      "stage": "run_3_quoted",
+      "attempt": 1,
+      "request_chars": 65498,
+      "returncode": 0,
+      "stdout_chars": 6624,
+      "stderr_chars": 74,
+      "input_tokens": 16633,
+      "output_tokens": 1740,
+      "cache_read_input_tokens": 256,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.12679299999999996,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 15.92
+    }
+  ]
+}

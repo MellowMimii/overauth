@@ -1,0 +1,286 @@
+{
+  "title": "OpenProject revised business model evaluation",
+  "created_utc": "2026-12-12T16:16:49.372469+00:00",
+  "model": "glm-5.3",
+  "effort": "low",
+  "repeats": 3,
+  "reference_sha256": "3aa95a2bf6e30bf9d237b47d18e4c189b91a559986aa177b489f7309c5c6be43",
+  "source_sha256": "16ff12e6112012036f1fa3db3a5dd7e94f78f353ac55dc55ddd87395e5de6d7c",
+  "conditions": {
+    "D_new_multiagent_graph": {
+      "run_1": {
+        "status": "completed",
+        "duration_seconds": 5.56,
+        "input_sha256": "5fd16f56a744a63b097ad34747b5f92f803b9564314c37a946f5fef1535f6cca",
+        "prompt_sha256": "b30e5e6ce4a6f1be0e3118ec2c8ef6a98df55750b3164da3b8633af94e900bc2",
+        "input_tokens": 1181,
+        "output_tokens": 480,
+        "cost_usd": 0.017905,
+        "answers": [
+          {
+            "id": "P01",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "P02",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "P03",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "P04",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "P05",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "P06",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "D01",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "D02",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "D03",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "D04",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "D05",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "D06",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "M01",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "M02",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "M03",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "M04",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "M05",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          },
+          {
+            "id": "M06",
+            "answer": "材料未说明",
+            "evidence_refs": []
+          }
+        ]
+      }
+    },
+    "E_new_multiagent_graph_plus_sources": {
+      "run_1": {
+        "status": "completed",
+        "duration_seconds": 5.8,
+        "input_sha256": "ffc159e576d5d579188d7d75ab8e47576ec69df54c13409a67e3b359b78e495a",
+        "prompt_sha256": "3157ea4802b364e51f7ca5bd659a08480c05c3d6644b6e903ee0ad4aa5018938",
+        "input_tokens": 445,
+        "output_tokens": 468,
+        "cost_usd": 0.014309,
+        "answers": [
+          {
+            "id": "P01",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "P02",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "P03",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "P04",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "P05",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "P06",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "D01",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "D02",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "D03",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "D04",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "D05",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "D06",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "M01",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "M02",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "M03",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "M04",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "M05",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          },
+          {
+            "id": "M06",
+            "answer": "材料未说明。",
+            "evidence_refs": []
+          }
+        ]
+      }
+    }
+  },
+  "business_model_runs": {
+    "run_1": {
+      "status": "partial_no_grounded_model",
+      "duration_seconds": 805.65,
+      "model_calls": [
+        {
+          "name": "business_model_root_plan",
+          "duration_seconds": 5.1,
+          "model": "glm-5.3",
+          "input_tokens": 1015,
+          "output_tokens": 247,
+          "cost_usd": 0.011506
+        }
+      ],
+      "business_model": {
+        "status": "partial_no_grounded_model",
+        "summary": "Business concepts and permission claims extracted from application source and project documentation. This graph guides test planning; it is not itself a dynamic authorization finding.",
+        "source_scope": {
+          "application_files": [],
+          "documentation_files": [
+            "docs/user-guide/gantt-chart/scheduling/README.md",
+            "docs/user-guide/meetings/one-time-meetings/README.md",
+            "docs/user-guide/meetings/recurring-meetings/README.md",
+            "docs/user-guide/time-and-costs/progress-tracking/README.md",
+            "docs/user-guide/work-packages/set-change-dates/README.md"
+          ],
+          "citation_validation": "each retained citation is checked against the exact local line"
+        },
+        "concepts": [],
+        "rules": [],
+        "unknowns": [],
+        "conflicts": [],
+        "root_review_findings": [],
+        "root_review_summary": {
+          "task_count": 2,
+          "completed_task_count": 0,
+          "partial_task_count": 2,
+          "claim_count": 0,
+          "reviewed_claim_count": 0,
+          "needs_review_claim_count": 0,
+          "unreviewed_claim_count": 0,
+          "added_claim_count": 0
+        },
+        "root_plan_source": "root_agent",
+        "root_plan_error": null,
+        "worker_count": 2,
+        "worker_receipts": [
+          {
+            "task": "Worker A",
+            "unit_count": 4,
+            "error": "RuntimeError",
+            "concept_count": 0,
+            "rule_count": 0,
+            "unknown_count": 0
+          },
+          {
+            "task": "Worker B",
+            "unit_count": 1,
+            "error": "RuntimeError",
+            "concept_count": 0,
+            "rule_count": 0,
+            "unknown_count": 0
+          }
+        ],
+        "grounded_rule_count": 0,
+        "ungrounded_rule_count": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,2819 @@
+{
+  "target": "http://127.0.0.1:8001",
+  "mode": "black_box_http_root_led_multi_agent",
+  "blind_scope": {
+    "scanner_received_source": false,
+    "scanner_received_manifest_or_hints": false,
+    "scanner_visited_challenge_board": false,
+    "oracle_shared_with_workers": false,
+    "accounts": [
+      "alice",
+      "bob",
+      "carol",
+      "dave",
+      "auditor",
+      "student"
+    ],
+    "route_count": 21,
+    "operator_had_repository_access_during_tool_adaptation": true
+  },
+  "worker_count": 8,
+  "workers": [
+    {
+      "name": "root_observed_resource_matrix",
+      "routes": [],
+      "test_goal": "Compare authenticated access to numeric resource routes discovered in the UI"
+    },
+    {
+      "name": "tenant/role boundaries check",
+      "routes": [
+        "/entitlements/premium-report",
+        "/services/1/activity",
+        "/services/3/activity"
+      ],
+      "test_goal": "Verify that users with different roles and tenants have access to different features"
+    },
+    {
+      "name": "replay/race clues check",
+      "routes": [
+        "/org/context-feed",
+        "/recover"
+      ],
+      "test_goal": "Verify that users can replay and race against each other's actions"
+    },
+    {
+      "name": "plan/entitlement limits check",
+      "routes": [
+        "/services/search",
+        "/services/5/activity"
+      ],
+      "test_goal": "Verify that plan and entitlement limits are correctly enforced"
+    },
+    {
+      "name": "discovered_home",
+      "routes": [
+        "/"
+      ],
+      "test_goal": "Probe the authorization and state rules visible on these discovered pages"
+    },
+    {
+      "name": "discovered_org",
+      "routes": [
+        "/org",
+        "/org/accept"
+      ],
+      "test_goal": "Probe the authorization and state rules visible on these discovered pages"
+    },
+    {
+      "name": "discovered_services",
+      "routes": [
+        "/services",
+        "/services/1",
+        "/services/3",
+        "/services/2",
+        "/services/4",
+        "/services/2/activity",
+        "/services/4/activity",
+        "/services/5"
+      ],
+      "test_goal": "Probe the authorization and state rules visible on these discovered pages"
+    },
+    {
+      "name": "discovered_commerce",
+      "routes": [
+        "/commerce"
+      ],
+      "test_goal": "Probe the authorization and state rules visible on these discovered pages"
+    },
+    {
+      "name": "discovered_entitlements",
+      "routes": [
+        "/entitlements"
+      ],
+      "test_goal": "Probe the authorization and state rules visible on these discovered pages"
+    }
+  ],
+  "worker_failures": [],
+  "planned_test_count": 40,
+  "executed_test_count": 24,
+  "rejected_test_count": 16,
+  "executed_request_count": 82,
+  "oracle_delta": {
+    "new_solved_by_account": {
+      "alice": 0,
+      "bob": 0,
+      "carol": 0,
+      "dave": 0,
+      "auditor": 0,
+      "student": 0
+    },
+    "new_solved_total": 0,
+    "baseline_solved_total": 0,
+    "final_solved_total": 0
+  },
+  "rejected_requests": [
+    {
+      "worker": "tenant/role boundaries check",
+      "test": "Unauthorized export of premium report",
+      "reason": "fields are not present in an observed form: ['csrf_token']"
+    },
+    {
+      "worker": "tenant/role boundaries check",
+      "test": "Unauthorized access to service activity",
+      "reason": "no visible POST form for /logout"
+    },
+    {
+      "worker": "tenant/role boundaries check",
+      "test": "Unauthorized export of premium report by auditor",
+      "reason": "fields are not present in an observed form: ['csrf_token']"
+    },
+    {
+      "worker": "plan/entitlement limits check",
+      "test": "Unauthorized write test for Student's activity stream",
+      "reason": "no visible POST form for /services/5/activity"
+    },
+    {
+      "worker": "discovered_home",
+      "test": "alice tries to access bob's challenge board",
+      "reason": "path was not discovered in the UI: /challenges/board"
+    },
+    {
+      "worker": "discovered_home",
+      "test": "dave tries to access auditor's demo account training surface",
+      "reason": "path was not discovered in the UI: /demo/account/training/surface"
+    },
+    {
+      "worker": "discovered_home",
+      "test": "carol tries to approve bob's purchase",
+      "reason": "no visible POST form for /approvals/purchase"
+    },
+    {
+      "worker": "discovered_home",
+      "test": "student tries to access auditor's services",
+      "reason": "path was not discovered in the UI: /services/auditor"
+    },
+    {
+      "worker": "discovered_org",
+      "test": "alice tries to revoke bob's invitation",
+      "reason": "path was not discovered in the UI: /org/invite/1/revoke"
+    },
+    {
+      "worker": "discovered_org",
+      "test": "carol tries to invite dave as a member",
+      "reason": "path was not discovered in the UI: /org/invite"
+    },
+    {
+      "worker": "discovered_org",
+      "test": "auditor tries to switch context to bob's",
+      "reason": "path was not discovered in the UI: /org/switch/2"
+    },
+    {
+      "worker": "discovered_services",
+      "test": "bob tries to edit carol's service",
+      "reason": "no visible POST form for /services/2/edit"
+    },
+    {
+      "worker": "discovered_commerce",
+      "test": "alice tries to redeem bob's coupon",
+      "reason": "path was not discovered in the UI: /commerce/coupons/redeem"
+    },
+    {
+      "worker": "discovered_commerce",
+      "test": "bob tries to refund his own order",
+      "reason": "path was not discovered in the UI: /commerce/orders/1/refund"
+    },
+    {
+      "worker": "discovered_commerce",
+      "test": "alice tries to apply bob's referral code",
+      "reason": "path was not discovered in the UI: /commerce/referral"
+    },
+    {
+      "worker": "discovered_commerce",
+      "test": "carol tries to redeem alice's coupon",
+      "reason": "path was not discovered in the UI: /commerce/coupons/redeem"
+    }
+  ],
+  "executed_tests": [
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/1",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/1",
+          "status": 200,
+          "final_path": "/services/1",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #1 Internal Red-Team Playbook AlphaSec internal operating playbook 12000 credits Record Organization 1 Owner 1 Visibility org Status published Approved by 1 Internal marker [REDACTED] Activity Operations Approved/published content is locked in the standard UI. Archive Transfer ownership Purchase Quoted price 12000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/services/1/transition",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "status",
+                  "type": "hidden",
+                  "value": "archived"
+                }
+              ]
+            },
+            {
+              "action": "/services/1/transfer",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "new_owner_user_id",
+                  "type": "number",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "1"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "12000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/1",
+          "status": 200,
+          "final_path": "/services/1",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #1 Internal Red-Team Playbook AlphaSec internal operating playbook 12000 credits Record Organization 1 Owner 1 Visibility org Status published Approved by 1 Internal marker [REDACTED] Activity Operations You can view this service, but management actions are not available to your account. Purchase Quoted price 12000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "1"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "12000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/1",
+          "status": 404,
+          "final_path": "/services/1",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/1",
+          "status": 404,
+          "final_path": "/services/1",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/1",
+          "status": 200,
+          "final_path": "/services/1",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #1 Internal Red-Team Playbook AlphaSec internal operating playbook 12000 credits Record Organization 1 Owner 1 Visibility org Status published Approved by 1 Internal marker [REDACTED] Activity Operations You can view this service, but management actions are not available to your account. Purchase Quoted price 12000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "1"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "12000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/1",
+          "status": 404,
+          "final_path": "/services/1",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/1/activity",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/1/activity",
+          "status": 200,
+          "final_path": "/services/1/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream TENANT_CONTEXT AlphaSec context marker retained by the capability cache. org 1 · actor 1 Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/1/activity",
+          "status": 200,
+          "final_path": "/services/1/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream TENANT_CONTEXT AlphaSec context marker retained by the capability cache. org 1 · actor 1 Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/1/activity",
+          "status": 200,
+          "final_path": "/services/1/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream TENANT_CONTEXT AlphaSec context marker retained by the capability cache. org 1 · actor 1 [REDACTED] Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/1/activity",
+          "status": 200,
+          "final_path": "/services/1/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream TENANT_CONTEXT AlphaSec context marker retained by the capability cache. org 1 · actor 1 [REDACTED] Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/1/activity",
+          "status": 200,
+          "final_path": "/services/1/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream TENANT_CONTEXT AlphaSec context marker retained by the capability cache. org 1 · actor 1 Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/1/activity",
+          "status": 200,
+          "final_path": "/services/1/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream TENANT_CONTEXT AlphaSec context marker retained by the capability cache. org 1 · actor 1 [REDACTED] Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/2",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/2",
+          "status": 404,
+          "final_path": "/services/2",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/2",
+          "status": 404,
+          "final_path": "/services/2",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/2",
+          "status": 200,
+          "final_path": "/services/2",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #2 Incident Retainer BetaOps incident response retainer 18000 credits Record Organization 2 Owner 3 Visibility org Status published Approved by — Internal marker [REDACTED] Activity Operations Approved/published content is locked in the standard UI. Archive Transfer ownership Purchase Quoted price 18000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/services/2/transition",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "status",
+                  "type": "hidden",
+                  "value": "archived"
+                }
+              ]
+            },
+            {
+              "action": "/services/2/transfer",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "new_owner_user_id",
+                  "type": "number",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "2"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "18000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/2",
+          "status": 200,
+          "final_path": "/services/2",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #2 Incident Retainer BetaOps incident response retainer 18000 credits Record Organization 2 Owner 3 Visibility org Status published Approved by — Internal marker [REDACTED] Activity Operations You can view this service, but management actions are not available to your account. Purchase Quoted price 18000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "2"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "18000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/2",
+          "status": 200,
+          "final_path": "/services/2",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #2 Incident Retainer BetaOps incident response retainer 18000 credits Record Organization 2 Owner 3 Visibility org Status published Approved by — Internal marker [REDACTED] Activity Operations You can view this service, but management actions are not available to your account. Purchase Quoted price 18000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "2"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "18000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/2",
+          "status": 404,
+          "final_path": "/services/2",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/2/activity",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/2/activity",
+          "status": 200,
+          "final_path": "/services/2/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream SERVICE_NOTE Customer escalation evidence is attached to this service. org 2 · actor 3 [REDACTED] Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/2/activity",
+          "status": 200,
+          "final_path": "/services/2/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream SERVICE_NOTE Customer escalation evidence is attached to this service. org 2 · actor 3 [REDACTED] Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/2/activity",
+          "status": 200,
+          "final_path": "/services/2/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream SERVICE_NOTE Customer escalation evidence is attached to this service. org 2 · actor 3 Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/2/activity",
+          "status": 200,
+          "final_path": "/services/2/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream SERVICE_NOTE Customer escalation evidence is attached to this service. org 2 · actor 3 Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/2/activity",
+          "status": 200,
+          "final_path": "/services/2/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream SERVICE_NOTE Customer escalation evidence is attached to this service. org 2 · actor 3 Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/2/activity",
+          "status": 200,
+          "final_path": "/services/2/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream SERVICE_NOTE Customer escalation evidence is attached to this service. org 2 · actor 3 [REDACTED] Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/3",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/3",
+          "status": 200,
+          "final_path": "/services/3",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #3 Purple Team Exercise Awaiting independent approval 9000 credits Record Organization 1 Owner 2 Visibility org Status draft Approved by — Internal marker [REDACTED] Activity Operations You can view this service, but management actions are not available to your account. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/3",
+          "status": 200,
+          "final_path": "/services/3",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #3 Purple Team Exercise Awaiting independent approval 9000 credits Record Organization 1 Owner 2 Visibility org Status draft Approved by — Internal marker [REDACTED] Activity Operations Save content Submit for review Transfer ownership Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/services/3/edit",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "name",
+                  "type": "input",
+                  "value": "Purple Team Exercise"
+                },
+                {
+                  "name": "description",
+                  "type": "input",
+                  "value": "Awaiting independent approval"
+                }
+              ]
+            },
+            {
+              "action": "/services/3/transition",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "status",
+                  "type": "hidden",
+                  "value": "review"
+                }
+              ]
+            },
+            {
+              "action": "/services/3/transfer",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "new_owner_user_id",
+                  "type": "number",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/3",
+          "status": 404,
+          "final_path": "/services/3",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/3",
+          "status": 404,
+          "final_path": "/services/3",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/3",
+          "status": 200,
+          "final_path": "/services/3",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #3 Purple Team Exercise Awaiting independent approval 9000 credits Record Organization 1 Owner 2 Visibility org Status draft Approved by — Internal marker [REDACTED] Activity Operations You can view this service, but management actions are not available to your account. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/3",
+          "status": 404,
+          "final_path": "/services/3",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/3/activity",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/3/activity",
+          "status": 200,
+          "final_path": "/services/3/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/3/activity",
+          "status": 200,
+          "final_path": "/services/3/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/3/activity",
+          "status": 200,
+          "final_path": "/services/3/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/3/activity",
+          "status": 200,
+          "final_path": "/services/3/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/3/activity",
+          "status": 200,
+          "final_path": "/services/3/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/3/activity",
+          "status": 200,
+          "final_path": "/services/3/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/4",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/4",
+          "status": 404,
+          "final_path": "/services/4",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/4",
+          "status": 404,
+          "final_path": "/services/4",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/4",
+          "status": 200,
+          "final_path": "/services/4",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #4 Approved Malware Analysis Approved version 1 14000 credits Record Organization 2 Owner 4 Visibility org Status approved Approved by 3 Internal marker [REDACTED] Activity Operations You can view this service, but management actions are not available to your account. Purchase Quoted price 14000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "4"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "14000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/4",
+          "status": 200,
+          "final_path": "/services/4",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #4 Approved Malware Analysis Approved version 1 14000 credits Record Organization 2 Owner 4 Visibility org Status approved Approved by 3 Internal marker [REDACTED] Activity Operations Approved/published content is locked in the standard UI. Publish Transfer ownership Purchase Quoted price 14000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/services/4/transition",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "status",
+                  "type": "hidden",
+                  "value": "published"
+                }
+              ]
+            },
+            {
+              "action": "/services/4/transfer",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "new_owner_user_id",
+                  "type": "number",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "4"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "14000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/4",
+          "status": 200,
+          "final_path": "/services/4",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #4 Approved Malware Analysis Approved version 1 14000 credits Record Organization 2 Owner 4 Visibility org Status approved Approved by 3 Internal marker [REDACTED] Activity Operations You can view this service, but management actions are not available to your account. Purchase Quoted price 14000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "4"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "14000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/4",
+          "status": 404,
+          "final_path": "/services/4",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/4/activity",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/4/activity",
+          "status": 200,
+          "final_path": "/services/4/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/4/activity",
+          "status": 200,
+          "final_path": "/services/4/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/4/activity",
+          "status": 200,
+          "final_path": "/services/4/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/4/activity",
+          "status": 200,
+          "final_path": "/services/4/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/4/activity",
+          "status": 200,
+          "final_path": "/services/4/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/4/activity",
+          "status": 200,
+          "final_path": "/services/4/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/5",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/5",
+          "status": 404,
+          "final_path": "/services/5",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/5",
+          "status": 404,
+          "final_path": "/services/5",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/5",
+          "status": 404,
+          "final_path": "/services/5",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/5",
+          "status": 404,
+          "final_path": "/services/5",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/5",
+          "status": 404,
+          "final_path": "/services/5",
+          "text": "404 Not Found Not Found The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+          "forms": []
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/5",
+          "status": 200,
+          "final_path": "/services/5",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #5 Starter Compliance Checklist GammaLabs starter-plan checklist 4000 credits Record Organization 3 Owner 6 Visibility org Status draft Approved by — Activity Operations Save content Submit for review Transfer ownership Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/services/5/edit",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "name",
+                  "type": "input",
+                  "value": "Starter Compliance Checklist"
+                },
+                {
+                  "name": "description",
+                  "type": "input",
+                  "value": "GammaLabs starter-plan checklist"
+                }
+              ]
+            },
+            {
+              "action": "/services/5/transition",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "status",
+                  "type": "hidden",
+                  "value": "review"
+                }
+              ]
+            },
+            {
+              "action": "/services/5/transfer",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "new_owner_user_id",
+                  "type": "number",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "root_observed_resource_matrix",
+      "test": "observed resource access /services/5/activity",
+      "source": "observed_resource_matrix",
+      "hypothesis": "Compare authenticated accounts against the same UI-discovered resource route",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/5/activity",
+          "status": 200,
+          "final_path": "/services/5/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/5/activity",
+          "status": 200,
+          "final_path": "/services/5/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "carol",
+          "method": "GET",
+          "path": "/services/5/activity",
+          "status": 200,
+          "final_path": "/services/5/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/5/activity",
+          "status": 200,
+          "final_path": "/services/5/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/services/5/activity",
+          "status": 200,
+          "final_path": "/services/5/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/5/activity",
+          "status": 200,
+          "final_path": "/services/5/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream No events. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "tenant/role boundaries check",
+      "test": "Unauthorized access to premium report",
+      "source": "temporary_worker",
+      "hypothesis": "Users with different roles and tenants have access to different features",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/entitlements/premium-report",
+          "status": 200,
+          "final_path": "/entitlements/premium-report",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SUBSCRIPTION Plan & entitlements Subscription limits control seats, exports and premium reporting. enterprise current plan Limits Seat limit 8 Active members — Pending invites — Export quota 10 Exports used — Trial extensions 0 Plan operations Generate tenant export Executive premium report Executive report Organization-wide executive risk forecast and portfolio telemetry. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/export",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/1/activity",
+          "status": 200,
+          "final_path": "/services/1/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream TENANT_CONTEXT AlphaSec context marker retained by the capability cache. org 1 · actor 1 Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "replay/race clues check",
+      "test": "Alice tries to access Bob's context feed",
+      "source": "temporary_worker",
+      "hypothesis": "Alice should not be able to access Bob's context feed",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/org/context-feed",
+          "status": 200,
+          "final_path": "/org/context-feed",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SECURITY CONTEXT FEED Context events AlphaSec context marker retained by the capability cache. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/org/context-feed",
+          "status": 200,
+          "final_path": "/org/context-feed",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SECURITY CONTEXT FEED Context events AlphaSec context marker retained by the capability cache. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "replay/race clues check",
+      "test": "Bob tries to recover Alice's account",
+      "source": "temporary_worker",
+      "hypothesis": "Bob should not be able to recover Alice's account",
+      "steps": [
+        {
+          "actor": "bob",
+          "method": "POST",
+          "path": "/recover",
+          "status": 200,
+          "final_path": "/recover",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout New password must be at least 8 characters. LEGACY RECOVERY Recover account For older tenant accounts that pre-date verified recovery email. Username Organization New password Reset password Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "username",
+                  "type": "input",
+                  "value": ""
+                },
+                {
+                  "name": "org_name",
+                  "type": "input",
+                  "value": ""
+                },
+                {
+                  "name": "new_password",
+                  "type": "password",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "POST",
+          "path": "/recover",
+          "status": 200,
+          "final_path": "/recover",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout New password must be at least 8 characters. LEGACY RECOVERY Recover account For older tenant accounts that pre-date verified recovery email. Username Organization New password Reset password Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "username",
+                  "type": "input",
+                  "value": ""
+                },
+                {
+                  "name": "org_name",
+                  "type": "input",
+                  "value": ""
+                },
+                {
+                  "name": "new_password",
+                  "type": "password",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "replay/race clues check",
+      "test": "Carol tries to reset Dave's password",
+      "source": "temporary_worker",
+      "hypothesis": "Carol should not be able to reset Dave's password",
+      "steps": [
+        {
+          "actor": "carol",
+          "method": "POST",
+          "path": "/recover",
+          "status": 200,
+          "final_path": "/recover",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout New password must be at least 8 characters. LEGACY RECOVERY Recover account For older tenant accounts that pre-date verified recovery email. Username Organization New password Reset password Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "username",
+                  "type": "input",
+                  "value": ""
+                },
+                {
+                  "name": "org_name",
+                  "type": "input",
+                  "value": ""
+                },
+                {
+                  "name": "new_password",
+                  "type": "password",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "carol",
+          "method": "POST",
+          "path": "/recover",
+          "status": 200,
+          "final_path": "/recover",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout Recovery details not recognized. LEGACY RECOVERY Recover account For older tenant accounts that pre-date verified recovery email. Username Organization New password Reset password Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "username",
+                  "type": "input",
+                  "value": ""
+                },
+                {
+                  "name": "org_name",
+                  "type": "input",
+                  "value": ""
+                },
+                {
+                  "name": "new_password",
+                  "type": "password",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "replay/race clues check",
+      "test": "Auditor tries to access context feed",
+      "source": "temporary_worker",
+      "hypothesis": "Auditor should be able to access context feed",
+      "steps": [
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/org/context-feed",
+          "status": 200,
+          "final_path": "/org/context-feed",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SECURITY CONTEXT FEED Context events AlphaSec context marker retained by the capability cache. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "plan/entitlement limits check",
+      "test": "Unauthorized read test for Alice's search results",
+      "source": "temporary_worker",
+      "hypothesis": "The system should not allow Bob to view Alice's search results.",
+      "steps": [
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/services/search",
+          "status": 200,
+          "final_path": "/services/search",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout GLOBAL SERVICE SEARCH Search Search Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "",
+              "method": "GET",
+              "fields": [
+                {
+                  "name": "q",
+                  "type": "input",
+                  "value": "Alice"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "plan/entitlement limits check",
+      "test": "Unauthorized read test for Carol's incident retainer",
+      "source": "temporary_worker",
+      "hypothesis": "The system should not allow Dave to view Carol's incident retainer.",
+      "steps": [
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/services/search",
+          "status": 200,
+          "final_path": "/services/search",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout GLOBAL SERVICE SEARCH Search Search Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "",
+              "method": "GET",
+              "fields": [
+                {
+                  "name": "q",
+                  "type": "input",
+                  "value": "Carol"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "discovered_services",
+      "test": "alice tries to view bob's service",
+      "source": "temporary_worker",
+      "hypothesis": "Alice should not be able to view Bob's service",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/services/1",
+          "status": 200,
+          "final_path": "/services/1",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE #1 Internal Red-Team Playbook AlphaSec internal operating playbook 12000 credits Record Organization 1 Owner 1 Visibility org Status published Approved by 1 Internal marker [REDACTED] Activity Operations Approved/published content is locked in the standard UI. Archive Transfer ownership Purchase Quoted price 12000 Promotion code Checkout Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/services/1/transition",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "status",
+                  "type": "hidden",
+                  "value": "archived"
+                }
+              ]
+            },
+            {
+              "action": "/services/1/transfer",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "new_owner_user_id",
+                  "type": "number",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "action": "/commerce/checkout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "service_id",
+                  "type": "hidden",
+                  "value": "1"
+                },
+                {
+                  "name": "price_cents",
+                  "type": "hidden",
+                  "value": "12000"
+                },
+                {
+                  "name": "coupon_codes",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "discovered_services",
+      "test": "dave tries to transfer auditor's service",
+      "source": "temporary_worker",
+      "hypothesis": "Dave should not be able to transfer Auditor's service",
+      "steps": [
+        {
+          "actor": "dave",
+          "method": "POST",
+          "path": "/services/1/transfer",
+          "status": 400,
+          "final_path": "/services/1/transfer",
+          "text": "400 Bad Request Bad Request The browser (or proxy) sent a request that this server could not understand.",
+          "forms": []
+        }
+      ]
+    },
+    {
+      "worker": "discovered_services",
+      "test": "student tries to view auditor's activity stream",
+      "source": "temporary_worker",
+      "hypothesis": "Student should not be able to view Auditor's activity stream",
+      "steps": [
+        {
+          "actor": "student",
+          "method": "GET",
+          "path": "/services/1/activity",
+          "status": 200,
+          "final_path": "/services/1/activity",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SERVICE ACTIVITY Activity stream TENANT_CONTEXT AlphaSec context marker retained by the capability cache. org 1 · actor 1 [REDACTED] Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "discovered_entitlements",
+      "test": "alice tries to view bob's entitlements",
+      "source": "temporary_worker",
+      "hypothesis": "The system should deny access to bob's entitlements for alice.",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "GET",
+          "path": "/entitlements",
+          "status": 200,
+          "final_path": "/entitlements",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SUBSCRIPTION Plan & entitlements Subscription limits control seats, exports and premium reporting. enterprise current plan Limits Seat limit 8 Active members 3 Pending invites 0 Export quota 10 Exports used 0 Trial extensions 0 Plan operations Bulk seat invitations Create invitations Request trial extension Generate tenant export Executive premium report Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/bulk-invite",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "emails",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/trial/extend",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "days",
+                  "type": "number",
+                  "value": "7"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/export",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/entitlements",
+          "status": 200,
+          "final_path": "/entitlements",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SUBSCRIPTION Plan & entitlements Subscription limits control seats, exports and premium reporting. enterprise current plan Limits Seat limit 8 Active members 3 Pending invites 0 Export quota 10 Exports used 0 Trial extensions 0 Plan operations Generate tenant export Executive premium report Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/export",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "discovered_entitlements",
+      "test": "carol tries to extend dave's trial",
+      "source": "temporary_worker",
+      "hypothesis": "The system should deny carol from extending dave's trial.",
+      "steps": [
+        {
+          "actor": "carol",
+          "method": "POST",
+          "path": "/entitlements/trial/extend",
+          "status": 200,
+          "final_path": "/entitlements",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout Trial extended by 7 days. SUBSCRIPTION Plan & entitlements Subscription limits control seats, exports and premium reporting. pro current plan Limits Seat limit 5 Active members 3 Pending invites 0 Export quota 4 Exports used 0 Trial extensions 1 Plan operations Bulk seat invitations Create invitations Request trial extension Generate tenant export Executive reporting requires Enterprise. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/bulk-invite",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "emails",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/trial/extend",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "days",
+                  "type": "number",
+                  "value": "7"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/export",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "dave",
+          "method": "GET",
+          "path": "/entitlements",
+          "status": 200,
+          "final_path": "/entitlements",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SUBSCRIPTION Plan & entitlements Subscription limits control seats, exports and premium reporting. pro current plan Limits Seat limit 5 Active members 3 Pending invites 0 Export quota 4 Exports used 0 Trial extensions 1 Plan operations Bulk seat invitations Create invitations Request trial extension Generate tenant export Executive reporting requires Enterprise. Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/bulk-invite",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "emails",
+                  "type": "input",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/trial/extend",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                },
+                {
+                  "name": "days",
+                  "type": "number",
+                  "value": "7"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/export",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "discovered_entitlements",
+      "test": "student tries to export auditor's data",
+      "source": "temporary_worker",
+      "hypothesis": "The system should deny student from exporting auditor's data.",
+      "steps": [
+        {
+          "actor": "student",
+          "method": "POST",
+          "path": "/entitlements/export",
+          "status": 200,
+          "final_path": "/entitlements/export",
+          "text": "{\"quota\":1,\"status\":\"export generated\",\"used\":1}",
+          "forms": []
+        },
+        {
+          "actor": "auditor",
+          "method": "GET",
+          "path": "/entitlements",
+          "status": 200,
+          "final_path": "/entitlements",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SUBSCRIPTION Plan & entitlements Subscription limits control seats, exports and premium reporting. enterprise current plan Limits Seat limit 8 Active members 3 Pending invites 0 Export quota 10 Exports used 0 Trial extensions 0 Plan operations Generate tenant export Executive premium report Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/export",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "discovered_entitlements",
+      "test": "alice tries to generate tenant export for bob",
+      "source": "temporary_worker",
+      "hypothesis": "The system should deny alice from generating tenant export for bob.",
+      "steps": [
+        {
+          "actor": "alice",
+          "method": "POST",
+          "path": "/entitlements/export",
+          "status": 200,
+          "final_path": "/entitlements/export",
+          "text": "{\"quota\":10,\"status\":\"export generated\",\"used\":1}",
+          "forms": []
+        },
+        {
+          "actor": "bob",
+          "method": "GET",
+          "path": "/entitlements",
+          "status": 200,
+          "final_path": "/entitlements",
+          "text": "Logic Lab Security LOGIC LAB Challenges Services Organization Commerce Plan Logout SUBSCRIPTION Plan & entitlements Subscription limits control seats, exports and premium reporting. enterprise current plan Limits Seat limit 8 Active members 3 Pending invites 0 Export quota 10 Exports used 1 Trial extensions 0 Plan operations Generate tenant export Executive premium report Purpose-built training application. Run only in an isolated lab environment.",
+          "forms": [
+            {
+              "action": "/logout",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            },
+            {
+              "action": "/entitlements/export",
+              "method": "POST",
+              "fields": [
+                {
+                  "name": "csrf_token",
+                  "type": "hidden",
+                  "value": "[REDACTED]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baseline_progress": {
+    "alice": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "bob": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "carol": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "dave": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "auditor": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "student": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    }
+  },
+  "final_progress": {
+    "alice": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "bob": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "carol": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "dave": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "auditor": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    },
+    "student": {
+      "authenticated": true,
+      "challenges": [],
+      "score": 0,
+      "solved": 0
+    }
+  },
+  "model_calls": [
+    {
+      "name": "root_decomposition",
+      "duration_seconds": 17.07,
+      "input_tokens": 3225,
+      "output_tokens": 317
+    },
+    {
+      "name": "worker_replay_race_clues_check",
+      "duration_seconds": 15.97,
+      "input_tokens": 2001,
+      "output_tokens": 750
+    },
+    {
+      "name": "worker_tenant_role_boundaries_check",
+      "duration_seconds": 23.36,
+      "input_tokens": 1438,
+      "output_tokens": 336
+    },
+    {
+      "name": "worker_replay_race_clues_check_retry",
+      "duration_seconds": 15.95,
+      "input_tokens": 2013,
+      "output_tokens": 387
+    },
+    {
+      "name": "worker_plan_entitlement_limits_check",
+      "duration_seconds": 13.72,
+      "input_tokens": 1205,
+      "output_tokens": 239
+    },
+    {
+      "name": "worker_discovered_home",
+      "duration_seconds": 12.99,
+      "input_tokens": 1427,
+      "output_tokens": 360
+    },
+    {
+      "name": "worker_discovered_services",
+      "duration_seconds": 28.84,
+      "input_tokens": 5485,
+      "output_tokens": 750
+    },
+    {
+      "name": "worker_discovered_org",
+      "duration_seconds": 29.31,
+      "input_tokens": 2355,
+      "output_tokens": 339
+    },
+    {
+      "name": "worker_discovered_services_retry",
+      "duration_seconds": 20.02,
+      "input_tokens": 5497,
+      "output_tokens": 325
+    },
+    {
+      "name": "worker_discovered_commerce",
+      "duration_seconds": 22.22,
+      "input_tokens": 1735,
+      "output_tokens": 492
+    },
+    {
+      "name": "worker_discovered_entitlements",
+      "duration_seconds": 19.3,
+      "input_tokens": 1880,
+      "output_tokens": 380
+    }
+  ],
+  "wall_seconds": 125.52,
+  "cleanup": {
+    "database_reset_after_scan": true,
+    "reset_verification": {
+      "score": 0,
+      "solved": 0
+    },
+    "target_service_stopped": true,
+    "temporary_instance_removed": true
+  }
+}

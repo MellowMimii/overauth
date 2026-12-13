@@ -1,0 +1,44 @@
+{
+  "stage": "D",
+  "request_sha256": "df10f3286f1cf4195b4cbf1434511c71aa1c2eb4030d1f0213193443d233c2b8",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "field_exam_raw_T_D",
+      "attempt": 1,
+      "request_chars": 4767,
+      "returncode": 1,
+      "stdout_chars": 2262,
+      "stderr_chars": 74,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.234375,
+      "cli_error": true,
+      "cli_subtype": "error_max_structured_output_retries",
+      "error_class": "structured_output",
+      "http_status": null,
+      "status": "failed",
+      "seconds": 162.48
+    },
+    {
+      "stage": "field_exam_raw_T_D",
+      "attempt": 2,
+      "request_chars": 4848,
+      "returncode": 0,
+      "stdout_chars": 5481,
+      "stderr_chars": 74,
+      "input_tokens": 14541,
+      "output_tokens": 12372,
+      "cache_read_input_tokens": 6400,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.385205,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 137.06
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "B": {
+    "progress_doc": {
+      "key": "P",
+      "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+      "lines": "all",
+      "full_file_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+      "input_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+      "chars": 12851
+    },
+    "worker_hashes": [
+      "367594e4018897c91407199b39254fcd295c57278f9a2e720b9dffa9a5a6d43c",
+      "58168c992d25fe26935a474fa95d4a155586492c2ece94c74d17b80536b9be7d"
+    ],
+    "entries": [
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          56
+        ],
+        "original": {
+          "name": "Administrator",
+          "description": "Administers the OpenProject instance; selects instance-wide settings such as progress reporting mode, working days/hours, and status exclusion from hierarchy totals.",
+          "aliases": [
+            "instance admin"
+          ]
+        },
+        "retained_ids": [
+          "concept_029"
+        ],
+        "retained_citations": []
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          129
+        ],
+        "original": {
+          "name": "Project member",
+          "description": "Member of a project; updates work package statuses which drives status-based progress reporting.",
+          "aliases": []
+        },
+        "retained_ids": [
+          "concept_034"
+        ],
+        "retained_citations": []
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          127
+        ],
+        "original": {
+          "name": "Status",
+          "description": "Work package field mapped to a fixed % Complete in status-based mode; statuses can be excluded from hierarchy totals by admins.",
+          "aliases": []
+        },
+        "retained_ids": [
+          "concept_012"
+        ],
+        "retained_citations": []
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          75
+        ],
+        "original": {
+          "name": "% Complete",
+          "description": "Progress field; auto-calculated from Work and Remaining work (work-based) or derived from status (status-based).",
+          "aliases": [
+            "Progress",
+            "estimated time (old)"
+          ]
+        },
+        "retained_ids": [
+          "concept_002"
+        ],
+        "retained_citations": []
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          52
+        ],
+        "original": {
+          "name": "Work",
+          "description": "Total effort field; entering it with one other field auto-derives the third.",
+          "aliases": [
+            "estimated time (old)"
+          ]
+        },
+        "retained_ids": [
+          "concept_014"
+        ],
+        "retained_citations": [
+          "P52"
+        ]
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          106
+        ],
+        "original": {
+          "name": "Remaining work",
+          "description": "Outstanding effort; cannot exceed Work, cannot be 100%+nonzero; read-only in status-based mode.",
+          "aliases": [
+            "remaining time (old)"
+          ]
+        },
+        "retained_ids": [
+          "concept_011"
+        ],
+        "retained_citations": [
+          "P106"
+        ]
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          160
+        ],
+        "original": {
+          "name": "Instance",
+          "description": "Single OpenProject instance whose admin determines instance-wide progress reporting and calendar settings.",
+          "aliases": []
+        },
+        "retained_ids": [
+          "concept_043"
+        ],
+        "retained_citations": [
+          "P160"
+        ]
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          106
+        ],
+        "original": {
+          "condition": "Remaining work would exceed Work, or % Complete is 100% with nonzero Remaining work",
+          "action": "enter remaining work",
+          "subject": "User",
+          "object": "Remaining work",
+          "relationship": "other"
+        },
+        "retained_ids": [
+          "rule_029"
+        ],
+        "retained_citations": [
+          "P106"
+        ]
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          107
+        ],
+        "original": {
+          "condition": "Work has a value; both Work and Remaining work must be unset together",
+          "action": "unset remaining work",
+          "subject": "User",
+          "object": "Remaining work",
+          "relationship": "other"
+        },
+        "retained_ids": [
+          "rule_031"
+        ],
+        "retained_citations": [
+          "P107"
+        ]
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          131
+        ],
+        "original": {
+          "condition": "Instance is in status-based progress reporting mode",
+          "action": "manually edit Remaining work",
+          "subject": "User",
+          "object": "Remaining work",
+          "relationship": "other"
+        },
+        "retained_ids": [
+          "rule_030"
+        ],
+        "retained_citations": [
+          "P131"
+        ]
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          46
+        ],
+        "original": {
+          "condition": "Administrator of the instance: progress reporting mode, working days, hours per day, status % Complete, hierarchy-total exclusions",
+          "action": "configure instance settings",
+          "subject": "Administrator",
+          "object": "Instance",
+          "relationship": "role_grants"
+        },
+        "retained_ids": [
+          "rule_001"
+        ],
+        "retained_citations": []
+      }
+    ],
+    "raw_entries": {
+      "concepts": 48,
+      "rules": 38
+    },
+    "omitted_at_merge": [
+      {
+        "name": "Project",
+        "description": "The project a meeting belongs to; the Meetings module must be activated in project settings.",
+        "aliases": [
+          "Project"
+        ]
+      },
+      {
+        "name": "Meeting organizer",
+        "description": "The person who can add backlog items to a particular occurrence before or during a meeting.",
+        "aliases": [
+          "organizer"
+        ]
+      },
+      {
+        "name": "Agenda section",
+        "description": "A structured part of a meeting agenda holding agenda items; selectable destination when moving/duplicating items.",
+        "aliases": [
+          "section"
+        ]
+      },
+      {
+        "name": "Agenda item",
+        "description": "An item in a meeting agenda; can be moved or duplicated to the next meeting occurrence, with outcomes only copied when moved.",
+        "aliases": [
+          "agenda point"
+        ]
+      },
+      {
+        "name": "Work package",
+        "description": "Project work packages that can be linked into a meeting agenda or backlog.",
+        "aliases": [
+          "work package"
+        ]
+      }
+    ],
+    "retained_entries": {
+      "concepts": 43,
+      "rules": 38
+    }
+  },
+  "C": {
+    "progress_doc": {
+      "key": "P",
+      "file": "docs/user-guide/time-and-costs/progress-tracking/README.md",
+      "lines": "all",
+      "full_file_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+      "input_sha256": "9aec062470806acf90d8dec1eab6f90d61377ec1ef20f7217fe5c3ed89ee27f9",
+      "chars": 12851
+    },
+    "worker_hashes": [
+      "da6ec3badafb53b644424cadaea39cf4ff3631b67f77ff94a71408d6c1cc34a1",
+      "c14c30d66809c2a09a0dba6b30d8d376bbbd3891858546497ad3e53293e7c874"
+    ],
+    "entries": [
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          56
+        ],
+        "original": {
+          "name": "Administrator",
+          "description": "Instance-level role that configures progress reporting mode, working days/hours, status % Complete values, hierarchy-total exclusions, and new-work-package start-date defaults.",
+          "aliases": [
+            "admin",
+            "instance administrator"
+          ]
+        },
+        "retained_ids": [
+          "concept_027"
+        ],
+        "retained_citations": [
+          "P56"
+        ]
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          21
+        ],
+        "original": {
+          "name": "Work (field)",
+          "description": "Work-package field; amount of planned work in hours or days/hours; renamed from 'Estimated time' in OpenProject 13.2.",
+          "aliases": [
+            "Estimated time"
+          ]
+        },
+        "retained_ids": [
+          "concept_015"
+        ],
+        "retained_citations": []
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          131
+        ],
+        "original": {
+          "name": "Remaining work (field)",
+          "description": "Work-package field; derived or entered remaining effort; in status-based mode it is automatically calculated and not manually editable.",
+          "aliases": [
+            "Remaining time"
+          ]
+        },
+        "retained_ids": [
+          "concept_012"
+        ],
+        "retained_citations": [
+          "P131"
+        ]
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          52
+        ],
+        "original": {
+          "name": "% Complete (field)",
+          "description": "Work-package field; either entered manually, derived from Work/Remaining work (work-based mode), or from status (status-based mode).",
+          "aliases": [
+            "Progress",
+            "percentage complete"
+          ]
+        },
+        "retained_ids": [
+          "concept_005"
+        ],
+        "retained_citations": [
+          "P52"
+        ]
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          58
+        ],
+        "original": {
+          "name": "Work-based progress reporting mode",
+          "description": "Instance-wide progress calculation mode where % Complete is derived from Work and Remaining work.",
+          "aliases": []
+        },
+        "retained_ids": [
+          "concept_038"
+        ],
+        "retained_citations": [
+          "P58"
+        ]
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          125
+        ],
+        "original": {
+          "name": "Status-based progress reporting mode",
+          "description": "Instance-wide mode where statuses map to fixed % Complete values; selected by the administrator.",
+          "aliases": []
+        },
+        "retained_ids": [
+          "concept_037"
+        ],
+        "retained_citations": []
+      },
+      {
+        "type": "concepts",
+        "claimed_lines": [
+          127
+        ],
+        "original": {
+          "name": "Status (work package)",
+          "description": "Work-package attribute (e.g. open, in progress, closed, rejected) linked to % Complete in status-based mode; can be excluded from hierarchy totals by admin.",
+          "aliases": []
+        },
+        "retained_ids": [
+          "concept_013"
+        ],
+        "retained_citations": []
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          106
+        ],
+        "original": {
+          "condition": "Remaining work value higher than Work; error message shown and value must be lowered to save.",
+          "action": "save Remaining work value",
+          "subject": "User",
+          "object": "Remaining work (field)",
+          "relationship": "other"
+        },
+        "retained_ids": [
+          "rule_023"
+        ],
+        "retained_citations": [
+          "P106"
+        ]
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          110
+        ],
+        "original": {
+          "condition": "Remaining work must be 0h when % Complete is 100%.",
+          "action": "save 100% % Complete with non-zero Remaining work",
+          "subject": "User",
+          "object": "% Complete (field)",
+          "relationship": "other"
+        },
+        "retained_ids": [
+          "rule_014"
+        ],
+        "retained_citations": [
+          "P110"
+        ]
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          107
+        ],
+        "original": {
+          "condition": "A Work value exists; Work must also be unset to remove Remaining work.",
+          "action": "unset Remaining work",
+          "subject": "User",
+          "object": "Remaining work (field)",
+          "relationship": "other"
+        },
+        "retained_ids": [
+          "rule_024"
+        ],
+        "retained_citations": [
+          "P107"
+        ]
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          125
+        ],
+        "original": {
+          "condition": "Only administrators may modify progress reporting mode.",
+          "action": "change instance progress reporting mode",
+          "subject": "Administrator",
+          "object": "Remaining work (field)",
+          "relationship": "role_grants"
+        },
+        "retained_ids": [
+          "rule_001"
+        ],
+        "retained_citations": []
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          46
+        ],
+        "original": {
+          "condition": "Instance-level calendar settings.",
+          "action": "set working days, hours per day, and duration format",
+          "subject": "Administrator",
+          "object": "Working days / hours settings",
+          "relationship": "role_grants"
+        },
+        "retained_ids": [
+          "rule_003"
+        ],
+        "retained_citations": [
+          "P46"
+        ]
+      },
+      {
+        "type": "rules",
+        "claimed_lines": [
+          168
+        ],
+        "original": {
+          "condition": "Per-status admin setting 'Exclude from calculation of totals in hierarchy'.",
+          "action": "exclude statuses from hierarchy total calculations",
+          "subject": "Administrator",
+          "object": "Status (work package)",
+          "relationship": "role_grants"
+        },
+        "retained_ids": [
+          "rule_002"
+        ],
+        "retained_citations": []
+      }
+    ],
+    "raw_entries": {
+      "concepts": 40,
+      "rules": 30
+    },
+    "omitted_at_merge": [
+      {
+        "name": "Meeting organizer",
+        "description": "Role that adds backlog items to a particular occurrence before or during a meeting.",
+        "aliases": [
+          "organizer"
+        ]
+      },
+      {
+        "name": "Draft mode",
+        "description": "Draft state of a newly created meeting template; leaving it is irreversible.",
+        "aliases": []
+      }
+    ],
+    "retained_entries": {
+      "concepts": 38,
+      "rules": 30
+    }
+  }
+}

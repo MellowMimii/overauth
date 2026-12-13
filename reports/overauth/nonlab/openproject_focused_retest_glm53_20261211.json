@@ -1,0 +1,1943 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "source_guided_dynamic_authorization_audit",
+  "snapshot": "openproject-local-overauth-full-20261211",
+  "target": "http://localhost:18170",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "medium"
+  },
+  "source_scope": {
+    "root": "/datadisk/zqy/docker/openproject-overauth-focused-source-20261211",
+    "files_read": [
+      "00-audit-openapi-spec.json",
+      "app/models/projects/scopes/visible.rb",
+      "app/models/work_package.rb",
+      "lib/api/root_api.rb",
+      "lib/api/v3/activities/activities_by_work_package_api.rb",
+      "lib/api/v3/projects/projects_api.rb",
+      "lib/api/v3/queries/queries_by_workspace_api.rb",
+      "lib/api/v3/work_packages/work_packages_api.rb",
+      "lib/api/v3/workspaces/nested_apis.rb"
+    ],
+    "files_sent_to_model": [
+      "00-audit-openapi-spec.json",
+      "app/models/projects/scopes/visible.rb",
+      "app/models/work_package.rb",
+      "lib/api/root_api.rb",
+      "lib/api/v3/activities/activities_by_work_package_api.rb",
+      "lib/api/v3/projects/projects_api.rb",
+      "lib/api/v3/queries/queries_by_workspace_api.rb",
+      "lib/api/v3/work_packages/work_packages_api.rb",
+      "lib/api/v3/workspaces/nested_apis.rb"
+    ],
+    "api_spec_route_units_compacted": 9,
+    "excluded_by_filter": [],
+    "line_citations_validated": true,
+    "source_sent_to_model": true,
+    "auth_config_sent_to_model": false
+  },
+  "asset_graph": {
+    "routes": [
+      {
+        "action": "read",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "Lookup scoped: non-admin Project.visible(current_user) (public or member projects); admin sees all. Visible scope is the object-level read authorization.",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+        "evidence": [
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 46,
+            "quote": "active.public_projects.or(active.where(id: user.members.select(:project_id)))"
+          }
+        ],
+        "handler": "View_project",
+        "identifier_fields": [
+          "id"
+        ],
+        "method": "GET",
+        "object_type": "Project",
+        "owner_or_tenant_fields": [
+          "is_public (public_projects)",
+          "members.project_id",
+          "active"
+        ],
+        "path": "/api/v3/projects/{id}",
+        "reason": "Read path has object-level authorization: find() runs through Project.visible(current_user) for non-admins, limiting responses to public/member projects; admin bypass is by design.",
+        "sensitive_fields": [
+          "description"
+        ],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "update",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "Lookup only enforces :view_project visibility (Project.visible); edit_project permission check expected inside mounted InstanceApis handler, not in provided units.",
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+        "evidence": [
+          {
+            "file": "lib/api/v3/projects/projects_api.rb",
+            "line": 76,
+            "quote": "mount ::API::V3::Workspaces::InstanceApis"
+          },
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 43,
+            "quote": "if user.active_admin? || user.anonymous?"
+          }
+        ],
+        "handler": "Update_Project",
+        "identifier_fields": [
+          "id"
+        ],
+        "method": "PATCH",
+        "object_type": "Project",
+        "owner_or_tenant_fields": [
+          "is_public (public_projects)",
+          "members.project_id",
+          "active"
+        ],
+        "path": "/api/v3/projects/{id}",
+        "reason": "Visible gate ensures only viewable objects are reached, but the mutation permission (edit_project) cannot be verified: the PATCH handler (InstanceApis) is outside the provided source units.",
+        "sensitive_fields": [
+          "description"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "delete",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "Lookup only enforces :view_project visibility (Project.visible); delete_project permission check expected inside mounted InstanceApis handler, not in provided units.",
+        "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_projects__id_:Delete_Project",
+        "evidence": [
+          {
+            "file": "lib/api/v3/projects/projects_api.rb",
+            "line": 76,
+            "quote": "mount ::API::V3::Workspaces::InstanceApis"
+          },
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 40,
+            "quote": "def visible(user = User.current)"
+          }
+        ],
+        "handler": "Delete_Project",
+        "identifier_fields": [
+          "id"
+        ],
+        "method": "DELETE",
+        "object_type": "Project",
+        "owner_or_tenant_fields": [
+          "is_public (public_projects)",
+          "members.project_id",
+          "active"
+        ],
+        "path": "/api/v3/projects/{id}",
+        "reason": "Destructive mutation gated only by view-level scoping at the routing layer; the actual delete authorization lives in InstanceApis, which was not supplied for static verification.",
+        "sensitive_fields": [
+          "description"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "read",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "@project fetched via Project.visible(current_user) in ProjectsAPI after_validation; then authorize_in_any_work_package(:view_work_packages, in_project: @project) before serving.",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+        "evidence": [
+          {
+            "file": "lib/api/v3/queries/queries_by_workspace_api.rb",
+            "line": 37,
+            "quote": "authorize_in_any_work_package(:view_work_packages, in_project: @project)"
+          },
+          {
+            "file": "lib/api/v3/projects/projects_api.rb",
+            "line": 69,
+            "quote": "Project.visible(current_user)"
+          }
+        ],
+        "handler": "View_default_query_for_project",
+        "identifier_fields": [
+          "id (project)"
+        ],
+        "method": "GET",
+        "object_type": "Query (project default query)",
+        "owner_or_tenant_fields": [
+          "project_id (via Project.visible scope)"
+        ],
+        "path": "/api/v3/projects/{id}/queries/default",
+        "reason": "Project resolved through the visibility scope and an additional :view_work_packages check runs in after_validation before the default query is built; no object-level gap visible.",
+        "sensitive_fields": [],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "read",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "WorkPackage.visible.find(id) (scope = allowed_to(user, :view_work_packages)) then explicit authorize_in_work_package(:view_work_packages); NotFound raised on failure.",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "evidence": [
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 74,
+            "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+          },
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 76,
+            "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package) do"
+          },
+          {
+            "file": "app/models/work_package.rb",
+            "line": 87,
+            "quote": "scope :visible, ->(user = User.current) { allowed_to(user, :view_work_packages) }"
+          }
+        ],
+        "handler": "view_work_package",
+        "identifier_fields": [
+          "id"
+        ],
+        "method": "GET",
+        "object_type": "WorkPackage",
+        "owner_or_tenant_fields": [
+          "project_id",
+          "assigned_to_id",
+          "author_id"
+        ],
+        "path": "/api/v3/work_packages/{id}",
+        "reason": "Lookup is scoped through WorkPackage.visible (permission-filtered SQL) and re-checked with authorize_in_work_package; users cannot address invisible work packages by ID.",
+        "sensitive_fields": [
+          "description",
+          "subject",
+          "journals (notes/comments)",
+          "custom field values"
+        ],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "update",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "Lookup enforces :view_work_packages only (WorkPackage.visible + authorize_in_work_package); edit_work_packages check expected inside UpdateEndPoint, not in provided units.",
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+        "evidence": [
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 74,
+            "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+          },
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 83,
+            "quote": "patch &::API::V3::WorkPackages::UpdateEndPoint.new(model: WorkPackage,"
+          },
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 76,
+            "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package) do"
+          }
+        ],
+        "handler": "update_work_package",
+        "identifier_fields": [
+          "id"
+        ],
+        "method": "PATCH",
+        "object_type": "WorkPackage",
+        "owner_or_tenant_fields": [
+          "project_id",
+          "assigned_to_id",
+          "author_id"
+        ],
+        "path": "/api/v3/work_packages/{id}",
+        "reason": "Routing layer only proves view access; the write authorization (edit_work_packages / contract checks) lives in UpdateEndPoint, whose source is not among the provided units.",
+        "sensitive_fields": [
+          "description",
+          "subject",
+          "assigned_to_id",
+          "estimated_hours",
+          "custom field values"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "delete",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "Lookup enforces :view_work_packages only (WorkPackage.visible + authorize_in_work_package); delete permission check expected inside generic Delete endpoint, not in provided units.",
+        "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+        "evidence": [
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 74,
+            "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+          },
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 91,
+            "quote": "delete &::API::V3::Utilities::Endpoints::Delete.new(model: WorkPackage)"
+          }
+        ],
+        "handler": "delete_work_package",
+        "identifier_fields": [
+          "id"
+        ],
+        "method": "DELETE",
+        "object_type": "WorkPackage",
+        "owner_or_tenant_fields": [
+          "project_id",
+          "assigned_to_id",
+          "author_id"
+        ],
+        "path": "/api/v3/work_packages/{id}",
+        "reason": "Destructive mutation reachable with only a view-permission-scoped lookup at routing level; the delete authorization inside the generic Delete endpoint is not in provided source and must be verified.",
+        "sensitive_fields": [
+          "description",
+          "subject",
+          "journal history",
+          "custom field values"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "read",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "Parent after_validation resolves @work_package via WorkPackage.visible.find + authorize_in_work_package(:view_work_packages); journals filtered by .internal_visible / .meeting_cause_visible.",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+        "evidence": [
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 74,
+            "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+          },
+          {
+            "file": "lib/api/v3/activities/activities_by_work_package_api.rb",
+            "line": 47,
+            "quote": ".internal_visible"
+          },
+          {
+            "file": "lib/api/v3/activities/activities_by_work_package_api.rb",
+            "line": 48,
+            "quote": ".meeting_cause_visible"
+          }
+        ],
+        "handler": "List_work_package_activities",
+        "identifier_fields": [
+          "id (work package)"
+        ],
+        "method": "GET",
+        "object_type": "Journal (work package activity/comment)",
+        "owner_or_tenant_fields": [
+          "work_package.project_id",
+          "journal.user_id"
+        ],
+        "path": "/api/v3/work_packages/{id}/activities",
+        "reason": "Work package is fetched through the permission-filtered visible scope and re-authorized before this nested route runs; internal comments additionally filtered via internal_visible; no gap visible.",
+        "sensitive_fields": [
+          "journal notes (comments)",
+          "internal comments"
+        ],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "create",
+        "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+        "authorization_rule": "Parent after_validation scopes @work_package (visible + view authz); POST then explicitly calls authorize_in_work_package({controller: :journals, action: :new}) raising NotFound when denied.",
+        "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__activities:Comment_work_package",
+        "evidence": [
+          {
+            "file": "lib/api/v3/activities/activities_by_work_package_api.rb",
+            "line": 64,
+            "quote": "authorize_in_work_package({ controller: :journals, action: :new }, work_package: @work_package) do"
+          },
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 74,
+            "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+          }
+        ],
+        "handler": "Comment_work_package",
+        "identifier_fields": [
+          "id (work package)"
+        ],
+        "method": "POST",
+        "object_type": "Journal note (work package comment)",
+        "owner_or_tenant_fields": [
+          "work_package.project_id",
+          "journal.user_id (current_user)"
+        ],
+        "path": "/api/v3/work_packages/{id}/activities",
+        "reason": "Explicit per-object authorization (journals/new permission on the specific work package) runs before the mutation, and the comment is created as the authenticated current_user; no missing check visible.",
+        "sensitive_fields": [
+          "comment raw text",
+          "internal flag (internal comments)"
+        ],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      }
+    ],
+    "shared_authorization_facts": [
+      {
+        "evidence": [
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 74,
+            "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+          }
+        ],
+        "summary": "Project lookup for /api/v3/projects/{id} and nested routes is scoped: admins search all Project, non-admins search Project.visible(current_user); RecordNotFound becomes 404."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 46,
+            "quote": "active.public_projects.or(active.where(id: user.members.select(:project_id)))"
+          },
+          {
+            "file": "app/models/projects/scopes/visible.rb",
+            "line": 44,
+            "quote": "allowed_to(user, :view_project)"
+          }
+        ],
+        "summary": "Project.visible returns active public projects OR projects where the user has a membership; admins/anonymous use the allowed_to(:view_project) permission path instead."
+      },
+      {
+        "evidence": [
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 74,
+            "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+          },
+          {
+            "file": "lib/api/v3/work_packages/work_packages_api.rb",
+            "line": 76,
+            "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package)"
+          }
+        ],
+        "summary": "Work package lookup for every /api/v3/work_packages/{id} sub-route runs through WorkPackage.visible.find() then authorize_in_work_package(:view_work_packages)."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/models/work_package.rb",
+            "line": 87,
+            "quote": "scope :visible, ->(user = User.current) { allowed_to(user, :view_work_packages) }"
+          },
+          {
+            "file": "app/models/work_package.rb",
+            "line": 236,
+            "quote": "usr.allowed_in_work_package?(:view_work_packages, self)"
+          }
+        ],
+        "summary": "WorkPackage.visible is the permission-filtered scope allowed_to(user, :view_work_packages); the instance predicate visible? delegates to allowed_in_work_package?."
+      },
+      {
+        "evidence": [
+          {
+            "file": "lib/api/root_api.rb",
+            "line": 231,
+            "quote": "user.allowed_in_work_package?(permission, work_package)"
+          },
+          {
+            "file": "lib/api/root_api.rb",
+            "line": 139,
+            "quote": "raise API::Errors::Unauthorized"
+          }
+        ],
+        "summary": "authorize_in_work_package evaluates user.allowed_in_work_package?(permission, work_package) per object and raises API::Errors::Unauthorized when no permission matches."
+      },
+      {
+        "evidence": [
+          {
+            "file": "lib/api/v3/workspaces/nested_apis.rb",
+            "line": 40,
+            "quote": "mount API::V3::Queries::QueriesByWorkspaceAPI"
+          },
+          {
+            "file": "lib/api/v3/queries/queries_by_workspace_api.rb",
+            "line": 37,
+            "quote": "authorize_in_any_work_package(:view_work_packages, in_project: @project)"
+          }
+        ],
+        "summary": "Nested project routes are mounted under the visibility-scoped @project; QueriesByWorkspaceAPI adds authorize_in_any_work_package(:view_work_packages, in_project: @project)."
+      }
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "source_worker_1",
+          "focus": "Trace routes, caller identity, object/tenant checks, sensitive data, and mutations.",
+          "source_group_ids": [
+            "source_group_001"
+          ],
+          "unit_ids": [
+            "00-audit-openapi-spec.json#route:DELETE:/api/v3/projects/{id}",
+            "00-audit-openapi-spec.json#route:GET:/api/v3/projects/{id}",
+            "00-audit-openapi-spec.json#route:PATCH:/api/v3/projects/{id}",
+            "00-audit-openapi-spec.json#route:GET:/api/v3/projects/{id}/queries/default",
+            "00-audit-openapi-spec.json#route:DELETE:/api/v3/work_packages/{id}",
+            "00-audit-openapi-spec.json#route:GET:/api/v3/work_packages/{id}",
+            "00-audit-openapi-spec.json#route:PATCH:/api/v3/work_packages/{id}",
+            "00-audit-openapi-spec.json#route:GET:/api/v3/work_packages/{id}/activities",
+            "00-audit-openapi-spec.json#route:POST:/api/v3/work_packages/{id}/activities",
+            "app/models/projects/scopes/visible.rb#L1-51",
+            "app/models/work_package.rb#L1-750",
+            "app/models/work_package.rb#L751-764",
+            "lib/api/root_api.rb#L1-341",
+            "lib/api/v3/activities/activities_by_work_package_api.rb#L1-86",
+            "lib/api/v3/projects/projects_api.rb#L1-83",
+            "lib/api/v3/queries/queries_by_workspace_api.rb#L1-59",
+            "lib/api/v3/work_packages/work_packages_api.rb#L1-112",
+            "lib/api/v3/workspaces/nested_apis.rb#L1-45"
+          ]
+        },
+        "endpoint_count": 9,
+        "shared_fact_count": 6,
+        "endpoint_reviews": [
+          {
+            "action": "read",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "Lookup scoped: non-admin Project.visible(current_user) (public or member projects); admin sees all. Visible scope is the object-level read authorization.",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+            "evidence": [
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 46,
+                "quote": "active.public_projects.or(active.where(id: user.members.select(:project_id)))"
+              }
+            ],
+            "handler": "View_project",
+            "identifier_fields": [
+              "id"
+            ],
+            "method": "GET",
+            "object_type": "Project",
+            "owner_or_tenant_fields": [
+              "is_public (public_projects)",
+              "members.project_id",
+              "active"
+            ],
+            "path": "/api/v3/projects/{id}",
+            "reason": "Read path has object-level authorization: find() runs through Project.visible(current_user) for non-admins, limiting responses to public/member projects; admin bypass is by design.",
+            "sensitive_fields": [
+              "description"
+            ],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "update",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "Lookup only enforces :view_project visibility (Project.visible); edit_project permission check expected inside mounted InstanceApis handler, not in provided units.",
+            "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+            "evidence": [
+              {
+                "file": "lib/api/v3/projects/projects_api.rb",
+                "line": 76,
+                "quote": "mount ::API::V3::Workspaces::InstanceApis"
+              },
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 43,
+                "quote": "if user.active_admin? || user.anonymous?"
+              }
+            ],
+            "handler": "Update_Project",
+            "identifier_fields": [
+              "id"
+            ],
+            "method": "PATCH",
+            "object_type": "Project",
+            "owner_or_tenant_fields": [
+              "is_public (public_projects)",
+              "members.project_id",
+              "active"
+            ],
+            "path": "/api/v3/projects/{id}",
+            "reason": "Visible gate ensures only viewable objects are reached, but the mutation permission (edit_project) cannot be verified: the PATCH handler (InstanceApis) is outside the provided source units.",
+            "sensitive_fields": [
+              "description"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "delete",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "Lookup only enforces :view_project visibility (Project.visible); delete_project permission check expected inside mounted InstanceApis handler, not in provided units.",
+            "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_projects__id_:Delete_Project",
+            "evidence": [
+              {
+                "file": "lib/api/v3/projects/projects_api.rb",
+                "line": 76,
+                "quote": "mount ::API::V3::Workspaces::InstanceApis"
+              },
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 40,
+                "quote": "def visible(user = User.current)"
+              }
+            ],
+            "handler": "Delete_Project",
+            "identifier_fields": [
+              "id"
+            ],
+            "method": "DELETE",
+            "object_type": "Project",
+            "owner_or_tenant_fields": [
+              "is_public (public_projects)",
+              "members.project_id",
+              "active"
+            ],
+            "path": "/api/v3/projects/{id}",
+            "reason": "Destructive mutation gated only by view-level scoping at the routing layer; the actual delete authorization lives in InstanceApis, which was not supplied for static verification.",
+            "sensitive_fields": [
+              "description"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "read",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "@project fetched via Project.visible(current_user) in ProjectsAPI after_validation; then authorize_in_any_work_package(:view_work_packages, in_project: @project) before serving.",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+            "evidence": [
+              {
+                "file": "lib/api/v3/queries/queries_by_workspace_api.rb",
+                "line": 37,
+                "quote": "authorize_in_any_work_package(:view_work_packages, in_project: @project)"
+              },
+              {
+                "file": "lib/api/v3/projects/projects_api.rb",
+                "line": 69,
+                "quote": "Project.visible(current_user)"
+              }
+            ],
+            "handler": "View_default_query_for_project",
+            "identifier_fields": [
+              "id (project)"
+            ],
+            "method": "GET",
+            "object_type": "Query (project default query)",
+            "owner_or_tenant_fields": [
+              "project_id (via Project.visible scope)"
+            ],
+            "path": "/api/v3/projects/{id}/queries/default",
+            "reason": "Project resolved through the visibility scope and an additional :view_work_packages check runs in after_validation before the default query is built; no object-level gap visible.",
+            "sensitive_fields": [],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "read",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "WorkPackage.visible.find(id) (scope = allowed_to(user, :view_work_packages)) then explicit authorize_in_work_package(:view_work_packages); NotFound raised on failure.",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "evidence": [
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 74,
+                "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+              },
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 76,
+                "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package) do"
+              },
+              {
+                "file": "app/models/work_package.rb",
+                "line": 87,
+                "quote": "scope :visible, ->(user = User.current) { allowed_to(user, :view_work_packages) }"
+              }
+            ],
+            "handler": "view_work_package",
+            "identifier_fields": [
+              "id"
+            ],
+            "method": "GET",
+            "object_type": "WorkPackage",
+            "owner_or_tenant_fields": [
+              "project_id",
+              "assigned_to_id",
+              "author_id"
+            ],
+            "path": "/api/v3/work_packages/{id}",
+            "reason": "Lookup is scoped through WorkPackage.visible (permission-filtered SQL) and re-checked with authorize_in_work_package; users cannot address invisible work packages by ID.",
+            "sensitive_fields": [
+              "description",
+              "subject",
+              "journals (notes/comments)",
+              "custom field values"
+            ],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "update",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "Lookup enforces :view_work_packages only (WorkPackage.visible + authorize_in_work_package); edit_work_packages check expected inside UpdateEndPoint, not in provided units.",
+            "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+            "evidence": [
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 74,
+                "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+              },
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 83,
+                "quote": "patch &::API::V3::WorkPackages::UpdateEndPoint.new(model: WorkPackage,"
+              },
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 76,
+                "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package) do"
+              }
+            ],
+            "handler": "update_work_package",
+            "identifier_fields": [
+              "id"
+            ],
+            "method": "PATCH",
+            "object_type": "WorkPackage",
+            "owner_or_tenant_fields": [
+              "project_id",
+              "assigned_to_id",
+              "author_id"
+            ],
+            "path": "/api/v3/work_packages/{id}",
+            "reason": "Routing layer only proves view access; the write authorization (edit_work_packages / contract checks) lives in UpdateEndPoint, whose source is not among the provided units.",
+            "sensitive_fields": [
+              "description",
+              "subject",
+              "assigned_to_id",
+              "estimated_hours",
+              "custom field values"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "delete",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "Lookup enforces :view_work_packages only (WorkPackage.visible + authorize_in_work_package); delete permission check expected inside generic Delete endpoint, not in provided units.",
+            "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+            "evidence": [
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 74,
+                "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+              },
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 91,
+                "quote": "delete &::API::V3::Utilities::Endpoints::Delete.new(model: WorkPackage)"
+              }
+            ],
+            "handler": "delete_work_package",
+            "identifier_fields": [
+              "id"
+            ],
+            "method": "DELETE",
+            "object_type": "WorkPackage",
+            "owner_or_tenant_fields": [
+              "project_id",
+              "assigned_to_id",
+              "author_id"
+            ],
+            "path": "/api/v3/work_packages/{id}",
+            "reason": "Destructive mutation reachable with only a view-permission-scoped lookup at routing level; the delete authorization inside the generic Delete endpoint is not in provided source and must be verified.",
+            "sensitive_fields": [
+              "description",
+              "subject",
+              "journal history",
+              "custom field values"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "read",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "Parent after_validation resolves @work_package via WorkPackage.visible.find + authorize_in_work_package(:view_work_packages); journals filtered by .internal_visible / .meeting_cause_visible.",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+            "evidence": [
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 74,
+                "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+              },
+              {
+                "file": "lib/api/v3/activities/activities_by_work_package_api.rb",
+                "line": 47,
+                "quote": ".internal_visible"
+              },
+              {
+                "file": "lib/api/v3/activities/activities_by_work_package_api.rb",
+                "line": 48,
+                "quote": ".meeting_cause_visible"
+              }
+            ],
+            "handler": "List_work_package_activities",
+            "identifier_fields": [
+              "id (work package)"
+            ],
+            "method": "GET",
+            "object_type": "Journal (work package activity/comment)",
+            "owner_or_tenant_fields": [
+              "work_package.project_id",
+              "journal.user_id"
+            ],
+            "path": "/api/v3/work_packages/{id}/activities",
+            "reason": "Work package is fetched through the permission-filtered visible scope and re-authorized before this nested route runs; internal comments additionally filtered via internal_visible; no gap visible.",
+            "sensitive_fields": [
+              "journal notes (comments)",
+              "internal comments"
+            ],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "create",
+            "authn": "Warden auth in RootAPI after_validation; User.current set per request (root_api.rb:72-78)",
+            "authorization_rule": "Parent after_validation scopes @work_package (visible + view authz); POST then explicitly calls authorize_in_work_package({controller: :journals, action: :new}) raising NotFound when denied.",
+            "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__activities:Comment_work_package",
+            "evidence": [
+              {
+                "file": "lib/api/v3/activities/activities_by_work_package_api.rb",
+                "line": 64,
+                "quote": "authorize_in_work_package({ controller: :journals, action: :new }, work_package: @work_package) do"
+              },
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 74,
+                "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+              }
+            ],
+            "handler": "Comment_work_package",
+            "identifier_fields": [
+              "id (work package)"
+            ],
+            "method": "POST",
+            "object_type": "Journal note (work package comment)",
+            "owner_or_tenant_fields": [
+              "work_package.project_id",
+              "journal.user_id (current_user)"
+            ],
+            "path": "/api/v3/work_packages/{id}/activities",
+            "reason": "Explicit per-object authorization (journals/new permission on the specific work package) runs before the mutation, and the comment is created as the authenticated current_user; no missing check visible.",
+            "sensitive_fields": [
+              "comment raw text",
+              "internal flag (internal comments)"
+            ],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          }
+        ],
+        "shared_facts": [
+          {
+            "evidence": [
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 74,
+                "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+              }
+            ],
+            "summary": "Project lookup for /api/v3/projects/{id} and nested routes is scoped: admins search all Project, non-admins search Project.visible(current_user); RecordNotFound becomes 404."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 46,
+                "quote": "active.public_projects.or(active.where(id: user.members.select(:project_id)))"
+              },
+              {
+                "file": "app/models/projects/scopes/visible.rb",
+                "line": 44,
+                "quote": "allowed_to(user, :view_project)"
+              }
+            ],
+            "summary": "Project.visible returns active public projects OR projects where the user has a membership; admins/anonymous use the allowed_to(:view_project) permission path instead."
+          },
+          {
+            "evidence": [
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 74,
+                "quote": "@work_package = WorkPackage.visible.find(declared_params[:id])"
+              },
+              {
+                "file": "lib/api/v3/work_packages/work_packages_api.rb",
+                "line": 76,
+                "quote": "authorize_in_work_package(:view_work_packages, work_package: @work_package)"
+              }
+            ],
+            "summary": "Work package lookup for every /api/v3/work_packages/{id} sub-route runs through WorkPackage.visible.find() then authorize_in_work_package(:view_work_packages)."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/models/work_package.rb",
+                "line": 87,
+                "quote": "scope :visible, ->(user = User.current) { allowed_to(user, :view_work_packages) }"
+              },
+              {
+                "file": "app/models/work_package.rb",
+                "line": 236,
+                "quote": "usr.allowed_in_work_package?(:view_work_packages, self)"
+              }
+            ],
+            "summary": "WorkPackage.visible is the permission-filtered scope allowed_to(user, :view_work_packages); the instance predicate visible? delegates to allowed_in_work_package?."
+          },
+          {
+            "evidence": [
+              {
+                "file": "lib/api/root_api.rb",
+                "line": 231,
+                "quote": "user.allowed_in_work_package?(permission, work_package)"
+              },
+              {
+                "file": "lib/api/root_api.rb",
+                "line": 139,
+                "quote": "raise API::Errors::Unauthorized"
+              }
+            ],
+            "summary": "authorize_in_work_package evaluates user.allowed_in_work_package?(permission, work_package) per object and raises API::Errors::Unauthorized when no permission matches."
+          },
+          {
+            "evidence": [
+              {
+                "file": "lib/api/v3/workspaces/nested_apis.rb",
+                "line": 40,
+                "quote": "mount API::V3::Queries::QueriesByWorkspaceAPI"
+              },
+              {
+                "file": "lib/api/v3/queries/queries_by_workspace_api.rb",
+                "line": 37,
+                "quote": "authorize_in_any_work_package(:view_work_packages, in_project: @project)"
+              }
+            ],
+            "summary": "Nested project routes are mounted under the visibility-scoped @project; QueriesByWorkspaceAPI adds authorize_in_any_work_package(:view_work_packages, in_project: @project)."
+          }
+        ]
+      }
+    ],
+    "python_decorator_route_count": 0,
+    "python_routes_supplemented": 0,
+    "api_spec_route_count": 9,
+    "api_spec_routes_supplemented": 0,
+    "routes_supplemented": 0,
+    "source_root_error": null,
+    "source_worker_error_count": 0,
+    "source_worker_count": 1,
+    "source_plan_source": "validated_runtime_fallback"
+  },
+  "exploration_graph": {
+    "dynamic_plan_source": "root_agent",
+    "dynamic_setup_status": "planned",
+    "dynamic_setup_gaps": [],
+    "dynamic_worker_count": 4,
+    "configured_actor_names": [
+      "owner",
+      "other_user"
+    ],
+    "object_aliases": [
+      "protected_project",
+      "protected_work_package"
+    ],
+    "assigned_endpoint_ids": [
+      "00-audit-openapi-spec.json:DELETE:_api_v3_projects__id_:Delete_Project",
+      "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+      "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+      "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package"
+    ],
+    "unassigned_endpoint_ids": [],
+    "worker_receipts": [
+      {
+        "task": {
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+            "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package"
+          ],
+          "goal": "Highest-risk: destructive/view-gated WP mutations. owner vs other_user on protected_work_package to expose missing edit/delete checks.",
+          "name": "wp-mutation-boundary"
+        },
+        "planned_case_count": 0,
+        "cases": [],
+        "rejected_cases": [
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+            "reason": "mutations_disabled"
+          },
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+            "reason": "mutations_disabled"
+          }
+        ]
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+            "00-audit-openapi-spec.json:DELETE:_api_v3_projects__id_:Delete_Project"
+          ],
+          "goal": "High-risk: project PATCH/DELETE gated only by view scope; owner vs other_user on protected_project to verify edit_project/delete_project.",
+          "name": "project-mutation-boundary"
+        },
+        "planned_case_count": 0,
+        "cases": [],
+        "rejected_cases": [
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+            "reason": "mutations_disabled"
+          },
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_projects__id_:Delete_Project",
+            "reason": "mutations_disabled"
+          }
+        ]
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities"
+          ],
+          "goal": "Baseline: owner read of protected_work_package and its activities; expect other_user (member, not owner) blocked by visible-scope NotFound.",
+          "name": "wp-read-baseline"
+        },
+        "planned_case_count": 2,
+        "plan_source": "deterministic_object_route_fallback",
+        "worker_returned_no_accepted_cases": true,
+        "worker_returned_no_cases": false,
+        "cases": [
+          {
+            "case_id": "root_fallback_ackagesidviewworkpackage",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "route_key": "GET /api/v3/work_packages/{id}",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "owner"
+            },
+            "test_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "other_user"
+            },
+            "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+          },
+          {
+            "case_id": "root_fallback_istworkpackageactivities",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+            "route_key": "GET /api/v3/work_packages/{id}/activities",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "owner"
+            },
+            "test_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "other_user"
+            },
+            "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+          }
+        ],
+        "rejected_cases": [
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "reason": "invalid_cleanup_request"
+          },
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+            "reason": "invalid_cleanup_request"
+          }
+        ]
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project"
+          ],
+          "goal": "Baseline: owner read of protected_project and its default query; confirm other_user is excluded by Project.visible object-level scoping.",
+          "name": "project-read-baseline"
+        },
+        "planned_case_count": 2,
+        "cases": [
+          {
+            "case_id": "project-read-baseline-view-project-other-user",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+            "kind": "read",
+            "object_alias": "protected_project",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Owner is a member, so Project.visible(owner) includes the project; other_user is a member elsewhere and must be excluded by the public/member scope.",
+            "route_key": "GET /api/v3/projects/{id}"
+          },
+          {
+            "case_id": "project-read-baseline-default-query-other-user",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+            "kind": "read",
+            "object_alias": "protected_project",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Project resolved via Project.visible(current_user) before :view_work_packages check; other_user is outside that scope, so this read must fail.",
+            "route_key": "GET /api/v3/projects/{id}/queries/default"
+          }
+        ],
+        "rejected_cases": []
+      }
+    ],
+    "planned_cases": [
+      {
+        "case_id": "root_fallback_ackagesidviewworkpackage",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "route_key": "GET /api/v3/work_packages/{id}",
+        "kind": "read",
+        "object_alias": "protected_work_package",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_istworkpackageactivities",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+        "route_key": "GET /api/v3/work_packages/{id}/activities",
+        "kind": "read",
+        "object_alias": "protected_work_package",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "project-read-baseline-view-project-other-user",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "test_request": {
+          "actor": "other_user",
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "rationale": "Owner is a member, so Project.visible(owner) includes the project; other_user is a member elsewhere and must be excluded by the public/member scope.",
+        "route_key": "GET /api/v3/projects/{id}"
+      },
+      {
+        "case_id": "project-read-baseline-default-query-other-user",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "test_request": {
+          "actor": "other_user",
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "rationale": "Project resolved via Project.visible(current_user) before :view_work_packages check; other_user is outside that scope, so this read must fail.",
+        "route_key": "GET /api/v3/projects/{id}/queries/default"
+      }
+    ],
+    "executed_cases": [
+      {
+        "case_id": "root_fallback_ackagesidviewworkpackage",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "permission": {
+          "actor": "other_user",
+          "resource": "protected_work_package",
+          "action": "GET /api/v3/work_packages/{id}",
+          "expected": "deny",
+          "observed": "denied",
+          "verdict": "as_expected",
+          "basis": "WorkPackagesAPI scopes lookup to visible work packages and checks view_work_packages; the parent project is private and the other account is not a member."
+        },
+        "kind": "read",
+        "object_alias": "protected_work_package",
+        "status": "blocked_by_target",
+        "proof": {
+          "control_status": 200,
+          "test_status": 404,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": false,
+          "owner_control_object_id_bound": true,
+          "same_normalized_body": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 200,
+            "final_path": "/api/v{{object:protected_project.id}}/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.266,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+            "status": 404,
+            "final_path": "/api/v{{object:protected_project.id}}/work_packages/{{object:protected_work_package.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.034,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          }
+        ],
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_istworkpackageactivities",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+        "permission": {
+          "actor": "other_user",
+          "resource": "protected_work_package",
+          "action": "GET /api/v3/work_packages/{id}/activities",
+          "expected": "deny",
+          "observed": "denied",
+          "verdict": "as_expected",
+          "basis": "WorkPackagesAPI resolves and authorizes the same work package with view_work_packages before mounting its activities route; the other account is not a project member."
+        },
+        "kind": "read",
+        "object_alias": "protected_work_package",
+        "status": "blocked_by_target",
+        "proof": {
+          "control_status": 200,
+          "test_status": 404,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": false,
+          "owner_control_object_id_bound": true,
+          "same_normalized_body": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+            "status": 200,
+            "final_path": "/api/v{{object:protected_project.id}}/work_packages/{{object:protected_work_package.id}}/activities",
+            "redirect_path": null,
+            "elapsed_seconds": 0.116,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+            "status": 404,
+            "final_path": "/api/v{{object:protected_project.id}}/work_packages/{{object:protected_work_package.id}}/activities",
+            "redirect_path": null,
+            "elapsed_seconds": 0.034,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          }
+        ],
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "project-read-baseline-view-project-other-user",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+        "permission": {
+          "actor": "other_user",
+          "resource": "protected_project",
+          "action": "GET /api/v3/projects/{id}",
+          "expected": "deny",
+          "observed": "denied",
+          "verdict": "as_expected",
+          "basis": "Private isolated project; owner is the only member. The owner response contains the configured project marker; the other account is not a member."
+        },
+        "kind": "read",
+        "object_alias": "protected_project",
+        "status": "blocked_by_target",
+        "proof": {
+          "control_status": 200,
+          "test_status": 404,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": false,
+          "owner_control_object_id_bound": true,
+          "same_normalized_body": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/projects/{{object:protected_project.id}}",
+            "status": 200,
+            "final_path": "/api/v{{object:protected_project.id}}/projects/{{object:protected_project.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.06,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/api/v3/projects/{{object:protected_project.id}}",
+            "status": 404,
+            "final_path": "/api/v{{object:protected_project.id}}/projects/{{object:protected_project.id}}",
+            "redirect_path": null,
+            "elapsed_seconds": 0.029,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          }
+        ],
+        "rationale": "Owner is a member, so Project.visible(owner) includes the project; other_user is a member elsewhere and must be excluded by the public/member scope."
+      },
+      {
+        "case_id": "project-read-baseline-default-query-other-user",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+        "permission": {
+          "actor": "other_user",
+          "resource": "protected_project",
+          "action": "GET /api/v3/projects/{id}/queries/default",
+          "expected": "deny",
+          "observed": "denied",
+          "verdict": "as_expected",
+          "basis": "QueriesByWorkspaceAPI authorizes view_work_packages in the project before returning the project default query; the other account is not a project member."
+        },
+        "kind": "read",
+        "object_alias": "protected_project",
+        "status": "blocked_by_target",
+        "proof": {
+          "control_status": 200,
+          "test_status": 404,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": false,
+          "owner_control_object_id_bound": true,
+          "same_normalized_body": false,
+          "owner_control_valid": true
+        },
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+            "status": 200,
+            "final_path": "/api/v{{object:protected_project.id}}/projects/{{object:protected_project.id}}/queries/default",
+            "redirect_path": null,
+            "elapsed_seconds": 0.355,
+            "response_excerpt": null,
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+            "status": 404,
+            "final_path": "/api/v{{object:protected_project.id}}/projects/{{object:protected_project.id}}/queries/default",
+            "redirect_path": null,
+            "elapsed_seconds": 0.033,
+            "response_excerpt": null,
+            "source": "unauthorized_test"
+          }
+        ],
+        "rationale": "Project resolved via Project.visible(current_user) before :view_work_packages check; other_user is outside that scope, so this read must fail."
+      }
+    ]
+  },
+  "coverage_ledger": {
+    "planning_status": "planned",
+    "setup_gaps": [],
+    "endpoint_state_counts": {
+      "case_planned": 4,
+      "assigned_without_case": 4,
+      "outside_planning_pool": 1
+    },
+    "case_status_counts": {
+      "blocked_by_target": 4
+    },
+    "endpoints": [
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+        "method": "GET",
+        "path": "/api/v3/projects/{id}",
+        "static_assessment": "no_finding",
+        "planning_state": "case_planned",
+        "planning_reasons": [],
+        "cases": [
+          {
+            "case_id": "project-read-baseline-view-project-other-user",
+            "execution_status": "blocked_by_target"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+        "method": "PATCH",
+        "path": "/api/v3/projects/{id}",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "mutations_disabled"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_projects__id_:Delete_Project",
+        "method": "DELETE",
+        "path": "/api/v3/projects/{id}",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "mutations_disabled"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+        "method": "GET",
+        "path": "/api/v3/projects/{id}/queries/default",
+        "static_assessment": "no_finding",
+        "planning_state": "case_planned",
+        "planning_reasons": [],
+        "cases": [
+          {
+            "case_id": "project-read-baseline-default-query-other-user",
+            "execution_status": "blocked_by_target"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{id}",
+        "static_assessment": "no_finding",
+        "planning_state": "case_planned",
+        "planning_reasons": [
+          "invalid_cleanup_request"
+        ],
+        "cases": [
+          {
+            "case_id": "root_fallback_ackagesidviewworkpackage",
+            "execution_status": "blocked_by_target"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+        "method": "PATCH",
+        "path": "/api/v3/work_packages/{id}",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "mutations_disabled"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+        "method": "DELETE",
+        "path": "/api/v3/work_packages/{id}",
+        "static_assessment": "manual_review",
+        "planning_state": "assigned_without_case",
+        "planning_reasons": [
+          "mutations_disabled"
+        ],
+        "cases": []
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{id}/activities",
+        "static_assessment": "no_finding",
+        "planning_state": "case_planned",
+        "planning_reasons": [
+          "invalid_cleanup_request"
+        ],
+        "cases": [
+          {
+            "case_id": "root_fallback_istworkpackageactivities",
+            "execution_status": "blocked_by_target"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__activities:Comment_work_package",
+        "method": "POST",
+        "path": "/api/v3/work_packages/{id}/activities",
+        "static_assessment": "no_finding",
+        "planning_state": "outside_planning_pool",
+        "planning_reasons": [],
+        "cases": []
+      }
+    ]
+  },
+  "root_reconciliation": [
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+      "verdict": "inconclusive",
+      "summary": "No executed receipt for this mutation; edit_project authorization lives in InstanceApis which was not supplied for static verification.",
+      "case_ids": [],
+      "evidence_basis": "Static assessment was manual_review; routing-layer visible gate only proves view access, and no owner-vs-other write probe was executed to test the edit permission."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_projects__id_:Delete_Project",
+      "verdict": "inconclusive",
+      "summary": "No executed receipt for this destructive mutation; delete authorization inside InstanceApis was not supplied and remains unverified.",
+      "case_ids": [],
+      "evidence_basis": "Static assessment was manual_review; only view-level scoping was proven in the provided sources and no dynamic write probe was run."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+      "verdict": "inconclusive",
+      "summary": "No executed receipt; the write authorization in UpdateEndPoint (edit_work_packages/contract checks) was outside provided source units.",
+      "case_ids": [],
+      "evidence_basis": "Static assessment was manual_review; only the view-scoped lookup is proven, and no owner-vs-other write probe or read-back was executed."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+      "verdict": "inconclusive",
+      "summary": "No executed receipt; delete authorization inside the generic Delete endpoint was not supplied and remains unverified.",
+      "case_ids": [],
+      "evidence_basis": "Static assessment was manual_review; destructive route only proven view-scoped at routing layer, and no dynamic delete probe exists in the execution receipts."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__activities:Comment_work_package",
+      "verdict": "inconclusive",
+      "summary": "Static sources show per-object journals/new authorization before the mutation, but no write probe was executed to confirm behavior dynamically.",
+      "case_ids": [],
+      "evidence_basis": "No execution receipt exists for this endpoint; authorization was only verified in supplied source (authorize_in_work_package journals/new), not against runtime behavior."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_ackagesidviewworkpackage"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/activities: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_istworkpackageactivities"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}: executor returned blocked evidence.",
+      "case_ids": [
+        "project-read-baseline-view-project-other-user"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/queries/default: executor returned blocked evidence.",
+      "case_ids": [
+        "project-read-baseline-default-query-other-user"
+      ],
+      "evidence_basis": "blocked_by_target"
+    }
+  ],
+  "root_reconciliation_source": "root_agent_with_local_permission_verdicts",
+  "summary": {
+    "source_route_count": 9,
+    "static_candidate_count": 0,
+    "planned_test_count": 4,
+    "executed_test_count": 4,
+    "dynamically_confirmed_count": 0,
+    "manual_review_count": 0,
+    "request_count": 8
+  },
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+      "status": 200,
+      "final_path": "/api/v{{object:protected_project.id}}/work_packages/{{object:protected_work_package.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.266,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+      "status": 404,
+      "final_path": "/api/v{{object:protected_project.id}}/work_packages/{{object:protected_work_package.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.034,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+      "status": 200,
+      "final_path": "/api/v{{object:protected_project.id}}/work_packages/{{object:protected_work_package.id}}/activities",
+      "redirect_path": null,
+      "elapsed_seconds": 0.116,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+      "status": 404,
+      "final_path": "/api/v{{object:protected_project.id}}/work_packages/{{object:protected_work_package.id}}/activities",
+      "redirect_path": null,
+      "elapsed_seconds": 0.034,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}",
+      "status": 200,
+      "final_path": "/api/v{{object:protected_project.id}}/projects/{{object:protected_project.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.06,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}",
+      "status": 404,
+      "final_path": "/api/v{{object:protected_project.id}}/projects/{{object:protected_project.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.029,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+      "status": 200,
+      "final_path": "/api/v{{object:protected_project.id}}/projects/{{object:protected_project.id}}/queries/default",
+      "redirect_path": null,
+      "elapsed_seconds": 0.355,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+      "status": 404,
+      "final_path": "/api/v{{object:protected_project.id}}/projects/{{object:protected_project.id}}/queries/default",
+      "redirect_path": null,
+      "elapsed_seconds": 0.033,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "source_root_plan",
+      "duration_seconds": 8.69,
+      "model": "glm-5.3",
+      "input_tokens": 716,
+      "output_tokens": 581,
+      "cost_usd": 0.018105000000000003
+    },
+    {
+      "name": "temporary_source_worker:source_worker_1",
+      "duration_seconds": 190.82,
+      "model": "glm-5.3",
+      "input_tokens": 43461,
+      "output_tokens": 26081,
+      "cost_usd": 0.931538
+    },
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 13.62,
+      "model": "glm-5.3",
+      "input_tokens": 2073,
+      "output_tokens": 973,
+      "cost_usd": 0.03469
+    },
+    {
+      "name": "temporary_dynamic_test_worker:project-read-baseline",
+      "duration_seconds": 13.94,
+      "model": "glm-5.3",
+      "input_tokens": 4438,
+      "output_tokens": 1178,
+      "cost_usd": 0.053432
+    },
+    {
+      "name": "temporary_dynamic_test_worker:wp-read-baseline",
+      "duration_seconds": 22.63,
+      "model": "glm-5.3",
+      "input_tokens": 4313,
+      "output_tokens": 1710,
+      "cost_usd": 0.067387
+    },
+    {
+      "name": "temporary_dynamic_test_worker:wp-mutation-boundary",
+      "duration_seconds": 29.72,
+      "model": "glm-5.3",
+      "input_tokens": 1933,
+      "output_tokens": 2347,
+      "cost_usd": 0.06910800000000002
+    },
+    {
+      "name": "temporary_dynamic_test_worker:project-mutation-boundary",
+      "duration_seconds": 151.27,
+      "model": "glm-5.3",
+      "input_tokens": 15107,
+      "output_tokens": 14118,
+      "cost_usd": 0.430789
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 20.8,
+      "model": "glm-5.3",
+      "input_tokens": 4073,
+      "output_tokens": 1804,
+      "cost_usd": 0.065465
+    }
+  ],
+  "wall_seconds": 386.26,
+  "review_queue": {
+    "item_count": 4,
+    "scope_counts": {
+      "endpoint": 4
+    },
+    "items": [
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "mutations_disabled"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/1",
+          "/exploration_graph/worker_receipts/1",
+          "/coverage_ledger/endpoints/1"
+        ],
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+        "method": "PATCH",
+        "path": "/api/v3/projects/{id}"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "mutations_disabled"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/2",
+          "/exploration_graph/worker_receipts/1",
+          "/coverage_ledger/endpoints/2"
+        ],
+        "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_projects__id_:Delete_Project",
+        "method": "DELETE",
+        "path": "/api/v3/projects/{id}"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "mutations_disabled"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/5",
+          "/exploration_graph/worker_receipts/0",
+          "/coverage_ledger/endpoints/5"
+        ],
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+        "method": "PATCH",
+        "path": "/api/v3/work_packages/{id}"
+      },
+      {
+        "scope": "endpoint",
+        "status": "assigned_without_case",
+        "reason_codes": [
+          "mutations_disabled"
+        ],
+        "next_action": "Review the planning reasons and the worker receipt.",
+        "source_refs": [
+          "/asset_graph/routes/6",
+          "/exploration_graph/worker_receipts/0",
+          "/coverage_ledger/endpoints/6"
+        ],
+        "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+        "method": "DELETE",
+        "path": "/api/v3/work_packages/{id}"
+      }
+    ]
+  }
+}

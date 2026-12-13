@@ -1,0 +1,169 @@
+{
+  "id": "CQ1",
+  "model": "glm-5.3",
+  "effort": "low",
+  "qa_system_hash": "c1ef85ed08ef508c588f6050b368a04d9ee59e6a854c485040e977905a9d6df3",
+  "qa": {
+    "status": "completed",
+    "duration_seconds": 27.28,
+    "attempt": 1,
+    "input_sha256": "c7d4645ddcf6af1fb334e0701133941d24e5382e33d7bb1b1ce32e2442c9f753",
+    "prompt_sha256": "7cf34751e00d6bf239e245b78ff666fe40216c2072acf0b8d5bdc3ca154319be",
+    "input_tokens": 9679,
+    "output_tokens": 3009,
+    "cost_usd": 0.128228,
+    "answers": [
+      {
+        "id": "P01",
+        "answer": "材料未说明父子层级的总计/汇总具体如何计算（如父项工时是否为子项之和）。材料仅涉及状态排除设置与父子排期关系，未给出父子均纳入计算且各有工时时总计的算法。",
+        "evidence_refs": [
+          "concept_013",
+          "rule_002"
+        ]
+      },
+      {
+        "id": "P02",
+        "answer": "材料表明存在按状态的管理员设置“Exclude from calculation of totals in hierarchy”，勾选后该状态的工单不纳入层级总计计算。该规则在材料中标注为 ungrounded 模型推断，置信度低。",
+        "evidence_refs": [
+          "concept_013",
+          "rule_002"
+        ]
+      },
+      {
+        "id": "P03",
+        "answer": "材料未说明层级完成度的 Work 加权计算规则，也未说明某个工单 Work 为空时的处理方式。材料只说明 Work-based 模式下 % Complete 由 Work 和 Remaining work 推导。",
+        "evidence_refs": [
+          "concept_005",
+          "P52"
+        ]
+      },
+      {
+        "id": "P04",
+        "answer": "状态模式下 % Complete 由工单状态映射到固定百分比值推导（该状态映射规则本身在材料中为 ungrounded）；同时材料明确：与工时模式不同，状态模式下 Remaining work 为自动计算值，不可手动编辑。",
+        "evidence_refs": [
+          "concept_037",
+          "concept_012",
+          "P131"
+        ]
+      },
+      {
+        "id": "P05",
+        "answer": "材料说明工时模式下进度是根据你输入的 Work 和 Remaining work 值自动推导的（% Complete 是派生值）；关于仅填写完成百分比而 Work/Remaining 均空时的具体结果，材料未说明。",
+        "evidence_refs": [
+          "concept_005",
+          "P52"
+        ]
+      },
+      {
+        "id": "P06",
+        "answer": "材料未说明层级完成度的简单平均计算规则及叶子子项完成百分比为空时的处理方式。",
+        "evidence_refs": [
+          "rule_002"
+        ]
+      },
+      {
+        "id": "D01",
+        "answer": "该工单无法切换到自动排期模式：材料规定工单只有在拥有前置或子工单关系时才可设为自动模式；无前置也无子工单时只能停留在（默认的）手动排期模式。",
+        "evidence_refs": [
+          "rule_030",
+          "G63",
+          "concept_031"
+        ]
+      },
+      {
+        "id": "D02",
+        "answer": "手动排期模式下可自由设置任何起止日期，忽略 follows/precedes 与父子关系；前置工单向后移动不会影响该手动排期工单的日期。",
+        "evidence_refs": [
+          "rule_009",
+          "D104",
+          "concept_033"
+        ]
+      },
+      {
+        "id": "D03",
+        "answer": "拥有子工单的父工单默认采用自动排期模式；其日期由前置或子工单推导，不能手动输入开始日期，日期选择器会自动计算相应日期。",
+        "evidence_refs": [
+          "concept_016",
+          "D75",
+          "rule_026",
+          "G47"
+        ]
+      },
+      {
+        "id": "D04",
+        "answer": "不能只设置一个日期加工期：材料规定不可能只保留开始或结束日期之一并同时设置工期，另一日期会被自动推导（起止+工期三者需一致）。",
+        "evidence_refs": [
+          "rule_029",
+          "D245"
+        ]
+      },
+      {
+        "id": "D05",
+        "answer": "仅工作日选项开启时，工单不能在非工作日开始或结束，非工作日不可点击，且不计入工期计算（工期跨越的非工作日被跳过）。",
+        "evidence_refs": [
+          "rule_028",
+          "D211"
+        ]
+      },
+      {
+        "id": "D06",
+        "answer": "材料未说明工单未设置起止日期时的排期行为。材料仅在管理员概念中提到新工单开始日期默认值可由管理员配置，但无具体规则原文。",
+        "evidence_refs": [
+          "concept_027"
+        ]
+      },
+      {
+        "id": "M01",
+        "answer": "草稿模式下可进行内部准备：可自由编辑议程并调整参会人，而不会向其发送通知或邀请；此阶段不发送任何邮件通知或邀请。",
+        "evidence_refs": [
+          "rule_019",
+          "O109",
+          "O111"
+        ]
+      },
+      {
+        "id": "M02",
+        "answer": "会议一旦退出草稿（打开），不能再返回草稿模式；退出草稿会使会议状态变为 Open，之后仍可编辑模板，但改动是否可见取决于邮件通知状态。",
+        "evidence_refs": [
+          "rule_004",
+          "O126",
+          "O128",
+          "R94"
+        ]
+      },
+      {
+        "id": "M03",
+        "answer": "复制已关闭的会议时，新会议的状态会自动设置为 open。",
+        "evidence_refs": [
+          "rule_016",
+          "O573"
+        ]
+      },
+      {
+        "id": "M04",
+        "answer": "可以编辑系列模板，但模板的修改不会影响过去的或已创建（已打开）的会议；因此该已打开的会议不受后续模板修改影响。",
+        "evidence_refs": [
+          "rule_022",
+          "R105",
+          "concept_024"
+        ]
+      },
+      {
+        "id": "M05",
+        "answer": "材料说明存在将议程项复制到系列下一次会议的选项，但关于复制时是否连同会议结论一并复制，材料未说明。",
+        "evidence_refs": [
+          "concept_018",
+          "R157"
+        ]
+      },
+      {
+        "id": "M06",
+        "answer": "材料说明存在将议程项移动到系列下一次会议的选项，但关于移动时是否保留会议结论，材料未说明。",
+        "evidence_refs": [
+          "concept_018",
+          "R157"
+        ]
+      }
+    ]
+  }
+}

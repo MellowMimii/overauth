@@ -1,0 +1,25 @@
+{
+  "stage": "C",
+  "request_sha256": "d71ad055bb283dc4a37cc78fd392c0c15aa1fb02e557b47dbc2bce025e373981",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "field_exam_root_multiagent_T_C",
+      "attempt": 1,
+      "request_chars": 7308,
+      "returncode": 0,
+      "stdout_chars": 3753,
+      "stderr_chars": 74,
+      "input_tokens": 3872,
+      "output_tokens": 1855,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.065735,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 23.1
+    }
+  ]
+}

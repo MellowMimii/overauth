@@ -1,0 +1,3882 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "expanded_safe_object_read_coverage",
+  "source_report": "/datadisk/zqy/overaudit/reports/overauth/nonlab/openproject_full_api_glm53_retest_20261211.json",
+  "target": "http://localhost:18170",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "medium"
+  },
+  "config": {
+    "permission_expectation_count": 25,
+    "route_marker_count": 1
+  },
+  "mutations_enabled": false,
+  "planning": {
+    "status": "planned",
+    "plan_source": "root_agent",
+    "assigned_endpoint_ids": [
+      "00-audit-openapi-spec.json:DELETE:_api_v3_relations__id_:delete_relation",
+      "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+      "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id__watchers__user_id_:Remove_watcher",
+      "00-audit-openapi-spec.json:GET:_api_v3_attachments__id__uploaded:complete_attachment_upload",
+      "00-audit-openapi-spec.json:GET:_api_v3_capabilities:List_capabilities",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__available_assignees:Project_Available_assignees",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__budgets:view_Budgets_of_a_Project",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__categories:List_categories_of_a_project",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__configuration:View_project_configuration",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_filter_instance_schemas:List_Query_Filt",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_schema:View_schema_for_project_queries",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__sprints:List_sprints_in_project",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__types:List_types_available_in_a_project",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__versions:List_versions_available_in_a_project",
+      "00-audit-openapi-spec.json:GET:_api_v3_projects__id__work_packages:Get_Project_Work_Package_Collecti",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities_emoji_reactions:list_work_packa",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__attachments:list_work_package_attachments",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_assignees:Work_Package_Available",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_projects:Available_projects_for_",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_relation_candidates:list_availab",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_watchers:Available_watchers",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__file_links:list_work_package_file_links",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__revisions:Revisions",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__watchers:List_watchers",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages__work_package_id__reminders:list_work_package_r",
+      "00-audit-openapi-spec.json:GET:_api_v3_work_packages_schemas:list_work_package_schemas",
+      "00-audit-openapi-spec.json:GET:_api_v3_workspaces:list_workspace",
+      "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+      "00-audit-openapi-spec.json:PATCH:_api_v3_relations__id_:update_relation",
+      "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+      "00-audit-openapi-spec.json:POST:_api_v3_attachments:create_attachment",
+      "00-audit-openapi-spec.json:POST:_api_v3_projects__id__copy:Create_project_copy",
+      "00-audit-openapi-spec.json:POST:_api_v3_versions__id__form:Version_update_form",
+      "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__relations:create_relation",
+      "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__watchers:Add_watcher",
+      "00-audit-openapi-spec.json:POST:_api_v3_workspaces__id__work_packages:Create_Workspace_Work_Package",
+      "app_services_projects_archive_service.rb:POST:_api_v3_projects__id__archive:ProjectsApi_POST",
+      "app_services_work_packages_bulk_copy_service.rb:POST:_work_packages_bulk__mount_point_not_in_provide",
+      "lib_api_helpers_attachment_renderer.rb:GET:_generic_attachment_content_endpoint_built_via_API::Helpe",
+      "lib_api_mcp.rb:POST:___API::Mcp_root__external_mount_path_not_present_in_this_source_group_:API::Mcp",
+      "lib_api_v3_work_packages_schema_typed_schema_contract.rb:GET:_api_v3_work_packages_schemas_:project-"
+    ],
+    "unassigned_endpoint_ids": [],
+    "coverage_fallback_cases": [
+      {
+        "case_id": "root_fallback_iv3projectsidViewproject",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+        "route_key": "GET /api/v3/projects/{id}",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_etsviewBudgetsofaProject",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__budgets:view_Budgets_of_a_Project",
+        "route_key": "GET /api/v3/projects/{id}/budgets",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/budgets",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/budgets",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_ewdefaultqueryforproject",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+        "route_key": "GET /api/v3/projects/{id}/queries/default",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_rojectAvailableassignees",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__available_assignees:Project_Available_assignees",
+        "route_key": "GET /api/v3/projects/{id}/available_assignees",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_intsListsprintsinproject",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__sprints:List_sprints_in_project",
+        "route_key": "GET /api/v3/projects/{id}/sprints",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_typesavailableinaproject",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__types:List_types_available_in_a_project",
+        "route_key": "GET /api/v3/projects/{id}/types",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/types",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/types",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_Viewprojectconfiguration",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__configuration:View_project_configuration",
+        "route_key": "GET /api/v3/projects/{id}/configuration",
+        "kind": "read",
+        "object_alias": "protected_project",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_jireactionslistworkpacka",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities_emoji_reactions:list_work_packa",
+        "route_key": "GET /api/v3/work_packages/{id}/activities_emoji_reactions",
+        "kind": "read",
+        "object_alias": "protected_work_package",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_listworkpackagefilelinks",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__file_links:list_work_package_file_links",
+        "route_key": "GET /api/v3/work_packages/{id}/file_links",
+        "kind": "read",
+        "object_alias": "protected_work_package",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      },
+      {
+        "case_id": "root_fallback_eminderslistworkpackager",
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__work_package_id__reminders:list_work_package_r",
+        "route_key": "GET /api/v3/work_packages/{work_package_id}/reminders",
+        "kind": "read",
+        "object_alias": "protected_work_package",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+      }
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "project-mutation-authz",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+            "app_services_projects_archive_service.rb:POST:_api_v3_projects__id__archive:ProjectsApi_POST",
+            "00-audit-openapi-spec.json:POST:_api_v3_projects__id__copy:Create_project_copy"
+          ],
+          "goal": "Owner mutates protected_project; other_user must be blocked. Watch EmptyContract after-hooks: membership changes, subproject archive, background copy steps."
+        },
+        "planned_case_count": 0,
+        "cases": [],
+        "rejected_cases": [
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+            "reason": "mutations_disabled"
+          },
+          {
+            "endpoint_id": "app_services_projects_archive_service.rb:POST:_api_v3_projects__id__archive:ProjectsApi_POST",
+            "reason": "mutations_disabled"
+          },
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_projects__id__copy:Create_project_copy",
+            "reason": "mutations_disabled"
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "wp-mutation-authz",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+            "app_services_work_packages_bulk_copy_service.rb:POST:_work_packages_bulk__mount_point_not_in_provide",
+            "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package"
+          ],
+          "goal": "Ownership boundary on protected_work_package: owner authorized, other_user denied. Probe descendant detach, share copy, ancestor writes lacking per-item authz."
+        },
+        "planned_case_count": 0,
+        "plan_source": "deterministic_object_route_fallback",
+        "model_error": "TimeoutExpired",
+        "cases": []
+      },
+      {
+        "task": {
+          "name": "mcp-root-authz",
+          "endpoint_ids": [
+            "lib_api_mcp.rb:POST:___API::Mcp_root__external_mount_path_not_present_in_this_source_group_:API::Mcp"
+          ],
+          "goal": "Verify MCP root Enterprise gate and that resource reads thread current_user; other_user must not read owner-visible resources. Use only documented mount, no invented paths."
+        },
+        "planned_case_count": 0,
+        "cases": [],
+        "rejected_cases": [
+          {
+            "endpoint_id": "lib_api_mcp.rb:POST:___API::Mcp_root__external_mount_path_not_present_in_this_source_group_:API::Mcp",
+            "reason": "object_type_mismatch"
+          },
+          {
+            "endpoint_id": "lib_api_mcp.rb:POST:___API::Mcp_root__external_mount_path_not_present_in_this_source_group_:API::Mcp",
+            "reason": "object_type_mismatch"
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "attachment-lifecycle",
+          "endpoint_ids": [
+            "lib_api_helpers_attachment_renderer.rb:GET:_generic_attachment_content_endpoint_built_via_API::Helpe",
+            "00-audit-openapi-spec.json:POST:_api_v3_attachments:create_attachment",
+            "00-audit-openapi-spec.json:GET:_api_v3_attachments__id__uploaded:complete_attachment_upload"
+          ],
+          "goal": "other_user must not finish owner's pending upload or fetch content; author-only staged path 404; verify 403/404 filename differential on quarantined files."
+        },
+        "planned_case_count": 0,
+        "plan_source": "deterministic_object_route_fallback",
+        "model_error": "TimeoutExpired",
+        "cases": []
+      },
+      {
+        "task": {
+          "name": "disclosure-reads",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_capabilities:List_capabilities",
+            "00-audit-openapi-spec.json:GET:_api_v3_workspaces:list_workspace",
+            "00-audit-openapi-spec.json:POST:_api_v3_workspaces__id__work_packages:Create_Workspace_Work_Package"
+          ],
+          "goal": "Check Capability index is principal-scoped and workspace list visibility-filtered; other_user must not see owner's permissions/projects; workspace WP create needs rights."
+        },
+        "planned_case_count": 0,
+        "cases": [],
+        "rejected_cases": [
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_capabilities:List_capabilities",
+            "reason": "invalid_cleanup_request"
+          },
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_workspaces:list_workspace",
+            "reason": "object_type_mismatch"
+          },
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_workspaces__id__work_packages:Create_Workspace_Work_Package",
+            "reason": "object_type_mismatch"
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "relation-boundaries",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:PATCH:_api_v3_relations__id_:update_relation",
+            "00-audit-openapi-spec.json:DELETE:_api_v3_relations__id_:delete_relation",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_relation_candidates:list_availab",
+            "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__relations:create_relation"
+          ],
+          "goal": "Relation CRUD on protected_work_package: owner vs other_user; verify re-pointing to invisible WPs and cross-project relation injection are blocked."
+        },
+        "planned_case_count": 1,
+        "plan_source": "deterministic_object_route_fallback",
+        "model_error": "TimeoutExpired",
+        "cases": [
+          {
+            "case_id": "root_fallback_ioncandidateslistavailab",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_relation_candidates:list_availab",
+            "route_key": "GET /api/v3/work_packages/{id}/available_relation_candidates",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "owner"
+            },
+            "test_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "other_user"
+            },
+            "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "version-schema-gates",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:POST:_api_v3_versions__id__form:Version_update_form",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages_schemas:list_work_package_schemas",
+            "lib_api_v3_work_packages_schema_typed_schema_contract.rb:GET:_api_v3_work_packages_schemas_:project-"
+          ],
+          "goal": "Version form gate is any-project manage_versions: permission in one project must not unlock forms of merely-visible versions; schema must not leak writable attrs."
+        },
+        "planned_case_count": 0,
+        "plan_source": "deterministic_object_route_fallback",
+        "model_error": "TimeoutExpired",
+        "cases": []
+      },
+      {
+        "task": {
+          "name": "watcher-branches",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__watchers:Add_watcher",
+            "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id__watchers__user_id_:Remove_watcher",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_watchers:Available_watchers",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__watchers:List_watchers"
+          ],
+          "goal": "Self vs other watcher branches on protected_work_package: other_user cannot add/remove other users or list watchers without project permission; owner baseline succeeds."
+        },
+        "planned_case_count": 2,
+        "cases": [
+          {
+            "case_id": "watcher-branches-list-watchers-other-user-denied",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__watchers:List_watchers",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "List_watchers needs view_work_package_watchers project permission. Owner succeeds; other_user without it must be denied (403), not given an empty list.",
+            "route_key": "GET /api/v3/work_packages/{id}/watchers"
+          },
+          {
+            "case_id": "watcher-branches-available-watchers-other-user-denied",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_watchers:Available_watchers",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Available_watchers needs add_work_package_watchers permission. Owner baseline succeeds; other_user must be blocked from enumerating watcher candidates.",
+            "route_key": "GET /api/v3/work_packages/{id}/available_watchers"
+          }
+        ],
+        "rejected_cases": []
+      },
+      {
+        "task": {
+          "name": "unreviewed-project-reads",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_filter_instance_schemas:List_Query_Filt",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_schema:View_schema_for_project_queries",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__budgets:view_Budgets_of_a_Project",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__work_packages:Get_Project_Work_Package_Collecti",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__available_assignees:Project_Available_assignees",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__sprints:List_sprints_in_project",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__types:List_types_available_in_a_project",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__configuration:View_project_configuration"
+          ],
+          "goal": "First review omitted routes' authz, then probe as other_user on protected_project expecting 403/404; owner reads succeed. No invented object IDs."
+        },
+        "planned_case_count": 3,
+        "cases": [
+          {
+            "case_id": "proj-queries-filter-instance-schemas-cross-actor-read",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_filter_instance_schemas:List_Query_Filt",
+            "kind": "read",
+            "object_alias": "protected_project",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Resource has no authorize call; relies on project nesting. Other_user must get 403/404 on the same project the owner can read.",
+            "route_key": "GET /api/v3/projects/{id}/queries/filter_instance_schemas"
+          },
+          {
+            "case_id": "proj-queries-schema-cross-actor-read",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_schema:View_schema_for_project_queries",
+            "kind": "read",
+            "object_alias": "protected_project",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "No explicit authorize; project-scoped schema leaks member/permission metadata. Other_user on same project should be denied 403/404.",
+            "route_key": "GET /api/v3/projects/{id}/queries/schema"
+          },
+          {
+            "case_id": "proj-work-packages-cross-actor-read",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__work_packages:Get_Project_Work_Package_Collecti",
+            "kind": "read",
+            "object_alias": "protected_project",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Omitted route returning actual project work package data, the highest-exposure project subresource. Other_user must receive 403/404 here.",
+            "route_key": "GET /api/v3/projects/{id}/work_packages"
+          }
+        ],
+        "rejected_cases": []
+      },
+      {
+        "task": {
+          "name": "unreviewed-wp-reads",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities_emoji_reactions:list_work_packa",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__file_links:list_work_package_file_links",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__revisions:Revisions",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__work_package_id__reminders:list_work_package_r",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__attachments:list_work_package_attachments"
+          ],
+          "goal": "Review then probe protected_work_package sub-resources (activities, file links, revisions, reminders, attachments) as other_user; owner baseline must succeed."
+        },
+        "planned_case_count": 3,
+        "cases": [
+          {
+            "case_id": "wp-attachments-other-user-read",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__attachments:list_work_package_attachments",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "rationale": "Owner baseline must list attachments; other_user (member, no access to protected WP) must be denied, not leak filename/digest of the container's files.",
+            "route_key": "GET /api/v3/work_packages/{id}/attachments"
+          },
+          {
+            "case_id": "wp-activities-other-user-read",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "rationale": "Route omitted by source worker; activities expose comment/journal content. Owner baseline must succeed; other_user must receive 403/404, not activity data.",
+            "route_key": "GET /api/v3/work_packages/{id}/activities"
+          },
+          {
+            "case_id": "wp-revisions-other-user-read",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__revisions:Revisions",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "rationale": "Unreviewed route; revisions can reveal linked repository history for the protected WP. Owner must succeed; other_user must be denied access to the collection.",
+            "route_key": "GET /api/v3/work_packages/{id}/revisions"
+          }
+        ],
+        "rejected_cases": []
+      },
+      {
+        "task": {
+          "name": "wp-read-dependency",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_assignees:Work_Package_Available",
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_projects:Available_projects_for_"
+          ],
+          "goal": "Verify parent-route load gates @work_package: other_user gets 404 on protected_work_package view/available_*; owner succeeds; confirm cache isolation per user."
+        },
+        "planned_case_count": 3,
+        "plan_source": "deterministic_object_route_fallback",
+        "worker_returned_no_accepted_cases": true,
+        "worker_returned_no_cases": false,
+        "cases": [
+          {
+            "case_id": "root_fallback_ackagesidviewworkpackage",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "route_key": "GET /api/v3/work_packages/{id}",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "owner"
+            },
+            "test_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "other_user"
+            },
+            "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+          },
+          {
+            "case_id": "root_fallback_neesWorkPackageAvailable",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_assignees:Work_Package_Available",
+            "route_key": "GET /api/v3/work_packages/{id}/available_assignees",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "owner"
+            },
+            "test_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "other_user"
+            },
+            "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+          },
+          {
+            "case_id": "root_fallback_ectsAvailableprojectsfor",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_projects:Available_projects_for_",
+            "route_key": "GET /api/v3/work_packages/{id}/available_projects",
+            "kind": "read",
+            "object_alias": "protected_work_package",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "owner"
+            },
+            "test_request": {
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "other_user"
+            },
+            "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+          }
+        ],
+        "rejected_cases": [
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "reason": "invalid_cleanup_request"
+          },
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_assignees:Work_Package_Available",
+            "reason": "invalid_cleanup_request"
+          },
+          {
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_projects:Available_projects_for_",
+            "reason": "invalid_cleanup_request"
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "safe-baselines",
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__versions:List_versions_available_in_a_project",
+            "00-audit-openapi-spec.json:GET:_api_v3_projects__id__categories:List_categories_of_a_project"
+          ],
+          "goal": "Easy safe baselines last: owner lists categories and versions of protected_project; other_user denied. Validates harness correctness after high-risk probes."
+        },
+        "planned_case_count": 2,
+        "cases": [
+          {
+            "case_id": "versions-list-baseline-owner-vs-other",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__versions:List_versions_available_in_a_project",
+            "kind": "read",
+            "object_alias": "protected_project",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/versions",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/versions",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Safe baseline: owner lists versions; other_user does the same GET to confirm denial.",
+            "route_key": "GET /api/v3/projects/{id}/versions"
+          },
+          {
+            "case_id": "categories-list-baseline-owner-vs-other",
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__categories:List_categories_of_a_project",
+            "kind": "read",
+            "object_alias": "protected_project",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/categories",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/v3/projects/{{object:protected_project.id}}/categories",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Safe baseline: owner lists categories; other_user does the same GET to verify scoping/denial.",
+            "route_key": "GET /api/v3/projects/{id}/categories"
+          }
+        ],
+        "rejected_cases": []
+      }
+    ]
+  },
+  "summary": {
+    "source_routes": 351,
+    "candidate_routes": 45,
+    "root_plan_source": "root_agent",
+    "temporary_workers": 12,
+    "deterministic_coverage_cases_added": 10,
+    "planned_cases": 24,
+    "executed_cases": 24,
+    "request_count": 47,
+    "status_counts": {
+      "blocked_by_target": 23,
+      "inconclusive": 1
+    },
+    "owner_control_valid": 23,
+    "confirmed_unauthorized": 0,
+    "reconciliation_source": "root_agent_with_local_permission_verdicts",
+    "reconciliation_counts": {
+      "candidate": 21,
+      "blocked": 23,
+      "inconclusive": 1
+    },
+    "wall_seconds": 315.3
+  },
+  "planned_cases": [
+    {
+      "case_id": "root_fallback_ioncandidateslistavailab",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_relation_candidates:list_availab",
+      "route_key": "GET /api/v3/work_packages/{id}/available_relation_candidates",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "watcher-branches-list-watchers-other-user-denied",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__watchers:List_watchers",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "List_watchers needs view_work_package_watchers project permission. Owner succeeds; other_user without it must be denied (403), not given an empty list.",
+      "route_key": "GET /api/v3/work_packages/{id}/watchers"
+    },
+    {
+      "case_id": "watcher-branches-available-watchers-other-user-denied",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_watchers:Available_watchers",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "Available_watchers needs add_work_package_watchers permission. Owner baseline succeeds; other_user must be blocked from enumerating watcher candidates.",
+      "route_key": "GET /api/v3/work_packages/{id}/available_watchers"
+    },
+    {
+      "case_id": "proj-queries-filter-instance-schemas-cross-actor-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_filter_instance_schemas:List_Query_Filt",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "Resource has no authorize call; relies on project nesting. Other_user must get 403/404 on the same project the owner can read.",
+      "route_key": "GET /api/v3/projects/{id}/queries/filter_instance_schemas"
+    },
+    {
+      "case_id": "proj-queries-schema-cross-actor-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_schema:View_schema_for_project_queries",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "No explicit authorize; project-scoped schema leaks member/permission metadata. Other_user on same project should be denied 403/404.",
+      "route_key": "GET /api/v3/projects/{id}/queries/schema"
+    },
+    {
+      "case_id": "proj-work-packages-cross-actor-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__work_packages:Get_Project_Work_Package_Collecti",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "Omitted route returning actual project work package data, the highest-exposure project subresource. Other_user must receive 403/404 here.",
+      "route_key": "GET /api/v3/projects/{id}/work_packages"
+    },
+    {
+      "case_id": "wp-attachments-other-user-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__attachments:list_work_package_attachments",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "rationale": "Owner baseline must list attachments; other_user (member, no access to protected WP) must be denied, not leak filename/digest of the container's files.",
+      "route_key": "GET /api/v3/work_packages/{id}/attachments"
+    },
+    {
+      "case_id": "wp-activities-other-user-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "rationale": "Route omitted by source worker; activities expose comment/journal content. Owner baseline must succeed; other_user must receive 403/404, not activity data.",
+      "route_key": "GET /api/v3/work_packages/{id}/activities"
+    },
+    {
+      "case_id": "wp-revisions-other-user-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__revisions:Revisions",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "rationale": "Unreviewed route; revisions can reveal linked repository history for the protected WP. Owner must succeed; other_user must be denied access to the collection.",
+      "route_key": "GET /api/v3/work_packages/{id}/revisions"
+    },
+    {
+      "case_id": "root_fallback_ackagesidviewworkpackage",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "route_key": "GET /api/v3/work_packages/{id}",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_neesWorkPackageAvailable",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_assignees:Work_Package_Available",
+      "route_key": "GET /api/v3/work_packages/{id}/available_assignees",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_ectsAvailableprojectsfor",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_projects:Available_projects_for_",
+      "route_key": "GET /api/v3/work_packages/{id}/available_projects",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "versions-list-baseline-owner-vs-other",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__versions:List_versions_available_in_a_project",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/versions",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/versions",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "Safe baseline: owner lists versions; other_user does the same GET to confirm denial.",
+      "route_key": "GET /api/v3/projects/{id}/versions"
+    },
+    {
+      "case_id": "categories-list-baseline-owner-vs-other",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__categories:List_categories_of_a_project",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/categories",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/categories",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "Safe baseline: owner lists categories; other_user does the same GET to verify scoping/denial.",
+      "route_key": "GET /api/v3/projects/{id}/categories"
+    },
+    {
+      "case_id": "root_fallback_iv3projectsidViewproject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+      "route_key": "GET /api/v3/projects/{id}",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_etsviewBudgetsofaProject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__budgets:view_Budgets_of_a_Project",
+      "route_key": "GET /api/v3/projects/{id}/budgets",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/budgets",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/budgets",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_ewdefaultqueryforproject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+      "route_key": "GET /api/v3/projects/{id}/queries/default",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_rojectAvailableassignees",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__available_assignees:Project_Available_assignees",
+      "route_key": "GET /api/v3/projects/{id}/available_assignees",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_intsListsprintsinproject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__sprints:List_sprints_in_project",
+      "route_key": "GET /api/v3/projects/{id}/sprints",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_typesavailableinaproject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__types:List_types_available_in_a_project",
+      "route_key": "GET /api/v3/projects/{id}/types",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/types",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/types",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_Viewprojectconfiguration",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__configuration:View_project_configuration",
+      "route_key": "GET /api/v3/projects/{id}/configuration",
+      "kind": "read",
+      "object_alias": "protected_project",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_jireactionslistworkpacka",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities_emoji_reactions:list_work_packa",
+      "route_key": "GET /api/v3/work_packages/{id}/activities_emoji_reactions",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_listworkpackagefilelinks",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__file_links:list_work_package_file_links",
+      "route_key": "GET /api/v3/work_packages/{id}/file_links",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_eminderslistworkpackager",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__work_package_id__reminders:list_work_package_r",
+      "route_key": "GET /api/v3/work_packages/{work_package_id}/reminders",
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "owner"
+      },
+      "test_request": {
+        "method": "GET",
+        "path": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {},
+        "actor": "other_user"
+      },
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    }
+  ],
+  "executed_cases": [
+    {
+      "case_id": "root_fallback_ioncandidateslistavailab",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_relation_candidates:list_availab",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/available_relation_candidates",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and checks view_work_packages before mounting nested routes; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+          "redirect_path": null,
+          "elapsed_seconds": 0.476,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+          "redirect_path": null,
+          "elapsed_seconds": 0.034,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "watcher-branches-list-watchers-other-user-denied",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__watchers:List_watchers",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/watchers",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and checks view_work_packages before mounting nested routes; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+          "redirect_path": null,
+          "elapsed_seconds": 0.053,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+          "redirect_path": null,
+          "elapsed_seconds": 0.034,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "List_watchers needs view_work_package_watchers project permission. Owner succeeds; other_user without it must be denied (403), not given an empty list."
+    },
+    {
+      "case_id": "watcher-branches-available-watchers-other-user-denied",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_watchers:Available_watchers",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/available_watchers",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and checks view_work_packages before mounting nested routes; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+          "redirect_path": null,
+          "elapsed_seconds": 0.067,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+          "redirect_path": null,
+          "elapsed_seconds": 0.032,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Available_watchers needs add_work_package_watchers permission. Owner baseline succeeds; other_user must be blocked from enumerating watcher candidates."
+    },
+    {
+      "case_id": "proj-queries-filter-instance-schemas-cross-actor-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_filter_instance_schemas:List_Query_Filt",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/queries/filter_instance_schemas",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "QueriesByWorkspaceAPI authorizes view_work_packages in the configured private project before serving this nested route; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+          "redirect_path": null,
+          "elapsed_seconds": 0.142,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+          "redirect_path": null,
+          "elapsed_seconds": 0.029,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Resource has no authorize call; relies on project nesting. Other_user must get 403/404 on the same project the owner can read."
+    },
+    {
+      "case_id": "proj-queries-schema-cross-actor-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_schema:View_schema_for_project_queries",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/queries/schema",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "QueriesByWorkspaceAPI authorizes view_work_packages in the configured private project before serving this nested route; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+          "redirect_path": null,
+          "elapsed_seconds": 0.142,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+          "redirect_path": null,
+          "elapsed_seconds": 0.029,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "No explicit authorize; project-scoped schema leaks member/permission metadata. Other_user on same project should be denied 403/404."
+    },
+    {
+      "case_id": "proj-work-packages-cross-actor-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__work_packages:Get_Project_Work_Package_Collecti",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/work_packages",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "ProjectsAPI resolves the project through Project.visible(current_user), then the nested work-package collection checks view_work_packages; other_user is not a member of this private project."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+          "redirect_path": null,
+          "elapsed_seconds": 0.295,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+          "redirect_path": null,
+          "elapsed_seconds": 0.028,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Omitted route returning actual project work package data, the highest-exposure project subresource. Other_user must receive 403/404 here."
+    },
+    {
+      "case_id": "wp-attachments-other-user-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__attachments:list_work_package_attachments",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/attachments",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and authorizes view_work_packages before mounting nested APIs; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+          "redirect_path": null,
+          "elapsed_seconds": 0.042,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+          "redirect_path": null,
+          "elapsed_seconds": 0.032,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Owner baseline must list attachments; other_user (member, no access to protected WP) must be denied, not leak filename/digest of the container's files."
+    },
+    {
+      "case_id": "wp-activities-other-user-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/activities",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves and authorizes the same work package with view_work_packages before mounting its activities route; the other account is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+          "redirect_path": null,
+          "elapsed_seconds": 0.099,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+          "redirect_path": null,
+          "elapsed_seconds": 0.031,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Route omitted by source worker; activities expose comment/journal content. Owner baseline must succeed; other_user must receive 403/404, not activity data."
+    },
+    {
+      "case_id": "wp-revisions-other-user-read",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__revisions:Revisions",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/revisions",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and checks view_work_packages before mounting nested routes; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+          "redirect_path": null,
+          "elapsed_seconds": 0.076,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+          "redirect_path": null,
+          "elapsed_seconds": 0.031,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Unreviewed route; revisions can reveal linked repository history for the protected WP. Owner must succeed; other_user must be denied access to the collection."
+    },
+    {
+      "case_id": "root_fallback_ackagesidviewworkpackage",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "Isolated private project fixture: owner is the only project member; the active other_user is not a member. Owner baseline reads the marker successfully, while other_user receives 404 for the same work package ID."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.231,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.034,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_neesWorkPackageAvailable",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_assignees:Work_Package_Available",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/available_assignees",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and checks view_work_packages before mounting nested routes; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+          "redirect_path": null,
+          "elapsed_seconds": 0.082,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+          "redirect_path": null,
+          "elapsed_seconds": 0.033,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_ectsAvailableprojectsfor",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_projects:Available_projects_for_",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/available_projects",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and checks view_work_packages before mounting nested routes; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+          "redirect_path": null,
+          "elapsed_seconds": 0.097,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+          "redirect_path": null,
+          "elapsed_seconds": 0.037,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "versions-list-baseline-owner-vs-other",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__versions:List_versions_available_in_a_project",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/versions",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "ProjectsAPI resolves the configured project through Project.visible(current_user) before serving nested routes; other_user is not a member of this private project."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/versions",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/versions",
+          "redirect_path": null,
+          "elapsed_seconds": 0.047,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/versions",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/versions",
+          "redirect_path": null,
+          "elapsed_seconds": 0.027,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Safe baseline: owner lists versions; other_user does the same GET to confirm denial."
+    },
+    {
+      "case_id": "categories-list-baseline-owner-vs-other",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__categories:List_categories_of_a_project",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/categories",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "ProjectsAPI resolves the configured project through Project.visible(current_user) before serving nested routes; other_user is not a member of this private project."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/categories",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/categories",
+          "redirect_path": null,
+          "elapsed_seconds": 0.025,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/categories",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/categories",
+          "redirect_path": null,
+          "elapsed_seconds": 0.03,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Safe baseline: owner lists categories; other_user does the same GET to verify scoping/denial."
+    },
+    {
+      "case_id": "root_fallback_iv3projectsidViewproject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "Isolated private QA project: owner is the only project member; the active other_user is not a member. Owner baseline reads its unique project name successfully, while other_user cannot read the same project ID."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.057,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.029,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_etsviewBudgetsofaProject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__budgets:view_Budgets_of_a_Project",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/budgets",
+        "expected": "unknown",
+        "observed": "unknown",
+        "verdict": "inconclusive",
+        "basis": null
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "inconclusive",
+      "proof": {
+        "control_status": 403,
+        "test_status": null,
+        "configured_marker_in_control": false,
+        "owner_control_object_id_bound": true,
+        "owner_control_valid": false,
+        "inconclusive_reason": "invalid_owner_control"
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/budgets",
+          "status": 403,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/budgets",
+          "redirect_path": null,
+          "elapsed_seconds": 0.029,
+          "response_excerpt": null,
+          "source": "owner_control"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_ewdefaultqueryforproject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/queries/default",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "QueriesByWorkspaceAPI authorizes view_work_packages in the project before returning the project default query; the other account is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+          "redirect_path": null,
+          "elapsed_seconds": 0.335,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+          "redirect_path": null,
+          "elapsed_seconds": 0.038,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_rojectAvailableassignees",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__available_assignees:Project_Available_assignees",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/available_assignees",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "ProjectsAPI resolves the configured private project through Project.visible(current_user) before mounting project subroutes; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+          "redirect_path": null,
+          "elapsed_seconds": 0.06,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+          "redirect_path": null,
+          "elapsed_seconds": 0.032,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_intsListsprintsinproject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__sprints:List_sprints_in_project",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/sprints",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "ProjectsAPI resolves the configured project through Project.visible(current_user) before serving nested routes; other_user is not a member of this private project."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+          "redirect_path": null,
+          "elapsed_seconds": 0.091,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+          "redirect_path": null,
+          "elapsed_seconds": 0.029,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_typesavailableinaproject",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__types:List_types_available_in_a_project",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/types",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "ProjectsAPI resolves the configured private project through Project.visible(current_user) before mounting project subroutes; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/types",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/types",
+          "redirect_path": null,
+          "elapsed_seconds": 0.038,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/types",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/types",
+          "redirect_path": null,
+          "elapsed_seconds": 0.028,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_Viewprojectconfiguration",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__configuration:View_project_configuration",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_project",
+        "action": "GET /api/v3/projects/{id}/configuration",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "ProjectsAPI resolves the configured project through Project.visible(current_user) before serving nested routes; other_user is not a member of this private project."
+      },
+      "kind": "read",
+      "object_alias": "protected_project",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+          "status": 200,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+          "redirect_path": null,
+          "elapsed_seconds": 0.035,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+          "status": 404,
+          "final_path": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+          "redirect_path": null,
+          "elapsed_seconds": 0.028,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_jireactionslistworkpacka",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities_emoji_reactions:list_work_packa",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/activities_emoji_reactions",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and checks view_work_packages before mounting nested APIs; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+          "redirect_path": null,
+          "elapsed_seconds": 0.049,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+          "redirect_path": null,
+          "elapsed_seconds": 0.033,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_listworkpackagefilelinks",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__file_links:list_work_package_file_links",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{id}/file_links",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves the configured work package through WorkPackage.visible and authorizes view_work_packages before mounting nested APIs; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+          "redirect_path": null,
+          "elapsed_seconds": 0.05,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+          "redirect_path": null,
+          "elapsed_seconds": 0.032,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    },
+    {
+      "case_id": "root_fallback_eminderslistworkpackager",
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__work_package_id__reminders:list_work_package_r",
+      "permission": {
+        "actor": "other_user",
+        "resource": "protected_work_package",
+        "action": "GET /api/v3/work_packages/{work_package_id}/reminders",
+        "expected": "deny",
+        "observed": "denied",
+        "verdict": "as_expected",
+        "basis": "WorkPackagesAPI resolves and authorizes the configured work package with view_work_packages before mounting the reminders route; other_user is not a project member."
+      },
+      "kind": "read",
+      "object_alias": "protected_work_package",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 404,
+        "configured_marker_in_control": false,
+        "configured_marker_in_test": false,
+        "protected_marker_absent_in_test": false,
+        "owner_control_object_id_bound": true,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+          "redirect_path": null,
+          "elapsed_seconds": 0.047,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+          "status": 404,
+          "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+          "redirect_path": null,
+          "elapsed_seconds": 0.038,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        }
+      ],
+      "rationale": "Root generated an owner-vs-other GET comparison from a source-discovered object route and configured object identifier."
+    }
+  ],
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+      "redirect_path": null,
+      "elapsed_seconds": 0.476,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_relation_candidates",
+      "redirect_path": null,
+      "elapsed_seconds": 0.034,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+      "redirect_path": null,
+      "elapsed_seconds": 0.053,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/watchers",
+      "redirect_path": null,
+      "elapsed_seconds": 0.034,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+      "redirect_path": null,
+      "elapsed_seconds": 0.067,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_watchers",
+      "redirect_path": null,
+      "elapsed_seconds": 0.032,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+      "redirect_path": null,
+      "elapsed_seconds": 0.142,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/filter_instance_schemas",
+      "redirect_path": null,
+      "elapsed_seconds": 0.029,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+      "redirect_path": null,
+      "elapsed_seconds": 0.142,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/schema",
+      "redirect_path": null,
+      "elapsed_seconds": 0.029,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+      "redirect_path": null,
+      "elapsed_seconds": 0.295,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/work_packages",
+      "redirect_path": null,
+      "elapsed_seconds": 0.028,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+      "redirect_path": null,
+      "elapsed_seconds": 0.042,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/attachments",
+      "redirect_path": null,
+      "elapsed_seconds": 0.032,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+      "redirect_path": null,
+      "elapsed_seconds": 0.099,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities",
+      "redirect_path": null,
+      "elapsed_seconds": 0.031,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+      "redirect_path": null,
+      "elapsed_seconds": 0.076,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/revisions",
+      "redirect_path": null,
+      "elapsed_seconds": 0.031,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.231,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.034,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+      "redirect_path": null,
+      "elapsed_seconds": 0.082,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_assignees",
+      "redirect_path": null,
+      "elapsed_seconds": 0.033,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+      "redirect_path": null,
+      "elapsed_seconds": 0.097,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/available_projects",
+      "redirect_path": null,
+      "elapsed_seconds": 0.037,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/versions",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/versions",
+      "redirect_path": null,
+      "elapsed_seconds": 0.047,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/versions",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/versions",
+      "redirect_path": null,
+      "elapsed_seconds": 0.027,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/categories",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/categories",
+      "redirect_path": null,
+      "elapsed_seconds": 0.025,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/categories",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/categories",
+      "redirect_path": null,
+      "elapsed_seconds": 0.03,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.057,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}",
+      "redirect_path": null,
+      "elapsed_seconds": 0.029,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/budgets",
+      "status": 403,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/budgets",
+      "redirect_path": null,
+      "elapsed_seconds": 0.029,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+      "redirect_path": null,
+      "elapsed_seconds": 0.335,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/queries/default",
+      "redirect_path": null,
+      "elapsed_seconds": 0.038,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+      "redirect_path": null,
+      "elapsed_seconds": 0.06,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/available_assignees",
+      "redirect_path": null,
+      "elapsed_seconds": 0.032,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+      "redirect_path": null,
+      "elapsed_seconds": 0.091,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/sprints",
+      "redirect_path": null,
+      "elapsed_seconds": 0.029,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/types",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/types",
+      "redirect_path": null,
+      "elapsed_seconds": 0.038,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/types",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/types",
+      "redirect_path": null,
+      "elapsed_seconds": 0.028,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+      "status": 200,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+      "redirect_path": null,
+      "elapsed_seconds": 0.035,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+      "status": 404,
+      "final_path": "/api/v3/projects/{{object:protected_project.id}}/configuration",
+      "redirect_path": null,
+      "elapsed_seconds": 0.028,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+      "redirect_path": null,
+      "elapsed_seconds": 0.049,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/activities_emoji_reactions",
+      "redirect_path": null,
+      "elapsed_seconds": 0.033,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+      "redirect_path": null,
+      "elapsed_seconds": 0.05,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/file_links",
+      "redirect_path": null,
+      "elapsed_seconds": 0.032,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+      "status": 200,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+      "redirect_path": null,
+      "elapsed_seconds": 0.047,
+      "response_excerpt": null,
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+      "status": 404,
+      "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}/reminders",
+      "redirect_path": null,
+      "elapsed_seconds": 0.038,
+      "response_excerpt": null,
+      "source": "unauthorized_test"
+    }
+  ],
+  "root_reconciliation": [
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_projects__id_:Update_Project",
+      "verdict": "candidate",
+      "summary": "ManageMembershipsFromCustomFields may add/remove memberships for arbitrary principals via EmptyContract, gated only by custom field edit. No HTTP receipt executed.",
+      "case_ids": [],
+      "evidence_basis": "Static only: app/services/projects/update_service.rb:34 includes Projects::Concerns::ManageMembershipsFromCustomFields; no executed case covers this endpoint."
+    },
+    {
+      "endpoint_id": "app_services_projects_archive_service.rb:POST:_api_v3_projects__id__archive:ProjectsApi_POST",
+      "verdict": "candidate",
+      "summary": "persist() archives all active subprojects unconditionally; per-subproject archive authorization not visible in sources. Untested at runtime.",
+      "case_ids": [],
+      "evidence_basis": "Static only: archive_service.rb:44 archives model.active_subprojects after contract validates only the root; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_projects__id__copy:Create_project_copy",
+      "verdict": "candidate",
+      "summary": "Members copy sub-step uses User.current and EmptyContract in a background job; per-step re-authorization not visible. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: enqueue_copy_service.rb:67 defers to CopyProjectJob; copy_service share/member propagation uses User.current with EmptyContract; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id_:delete_work_package",
+      "verdict": "candidate",
+      "summary": "Descendants the caller may not delete are mutated (parent=nil) via UpdateService with EmptyContract; per-item edit authorization not visible. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: delete_service.rb:73 constructs UpdateService with EmptyContract for descendants; no executed write case."
+    },
+    {
+      "endpoint_id": "app_services_work_packages_bulk_copy_service.rb:POST:_work_packages_bulk__mount_point_not_in_provide",
+      "verdict": "candidate",
+      "summary": "Copy propagates share memberships via Shares::CreateService with EmptyContract and User.current; share creation authorization not visible. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: work_packages/copy_service.rb:159 uses User.current with EmptyContract for share creation; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+      "verdict": "candidate",
+      "summary": "UpdateAncestorsService saves ancestor WPs with validate:false; no authorization against ancestors' projects, so cross-project ancestors may be written. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: update_ancestors_service.rb:92 saves updated_ancestors with validate:false; no executed write case for ancestors."
+    },
+    {
+      "endpoint_id": "lib_api_mcp.rb:POST:___API::Mcp_root__external_mount_path_not_present_in_this_source_group_:API::Mcp",
+      "verdict": "candidate",
+      "summary": "MCP resource read handler does not thread current_user into McpResources.read_resource; per-user authorization cannot be confirmed. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: lib/api/mcp.rb:63 read handler receives only the URI while server_context carries current_user; no executed case."
+    },
+    {
+      "endpoint_id": "lib_api_helpers_attachment_renderer.rb:GET:_generic_attachment_content_endpoint_built_via_API::Helpe",
+      "verdict": "candidate",
+      "summary": "Quarantined/pending-scan attachments yield 403 including filename while other inaccessible attachments yield 404 — an existence/filename disclosure differential. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: attachment_renderer.rb:84 raises Unauthorized with filename for quarantined attachments vs NotFound at :77; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_attachments:create_attachment",
+      "verdict": "candidate",
+      "summary": "POST with nil container no-ops restrict_permissions; only CreateContract gates creation. Route-level authorization absent for unclaimed uploads. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: attachments_api.rb:44 mounts create without permission restrictions for containerless case; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_attachments__id__uploaded:complete_attachment_upload",
+      "verdict": "candidate",
+      "summary": "Completes a direct upload for any pending attachment id without author/permission check in the endpoint; may be enforced downstream. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: attachments_api.rb:69-73 looks up pending_direct_upload by id and enqueues FinishDirectUploadJob; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_capabilities:List_capabilities",
+      "verdict": "candidate",
+      "summary": "Index of Capability rows whose ids embed principal_id; if not scoped to current_user, other principals' permissions could be exposed. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: capability_sql_representer.rb:44 embeds principal_id in ids; no executed case for the collection endpoint."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_relations__id_:update_relation",
+      "verdict": "candidate",
+      "summary": "Payload can re-point 'to' at an invisible work package; whether the update contract blocks this is outside reviewed units. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: relations_api.rb:44 generic Update mount; relation_representer.rb:108 checks permission on 'from' only; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_relations__id_:delete_relation",
+      "verdict": "candidate",
+      "summary": "Delete may be permitted with manage_work_package_relations on 'from' only, allowing deletion of relations affecting invisible WPs. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: relations_api.rb:45 generic Delete mount; representer gates delete link by 'from' permission only; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_versions__id__form:Version_update_form",
+      "verdict": "candidate",
+      "summary": "Gate is any-project manage_versions, broader than the version's defining project; user with permission in project A may validate form of version in project B. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: update_form_api.rb:35 uses authorize_in_any_project(:manage_versions); no executed case for the form endpoint."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages_schemas:list_work_package_schemas",
+      "verdict": "candidate",
+      "summary": "Schemas built from user-supplied filters after only any-WP auth; per-project visibility may not be re-checked, possibly exposing writable-attribute metadata. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: work_package_schemas_api.rb:76 uses authorize_in_any_work_package(:view_work_packages) only; no executed case."
+    },
+    {
+      "endpoint_id": "lib_api_v3_work_packages_schema_typed_schema_contract.rb:GET:_api_v3_work_packages_schemas_:project-",
+      "verdict": "candidate",
+      "summary": "TypedSchemaContract marks attrs writable with EITHER edit or add permission; add-only users may see edit-writable attributes the UpdateContract would reject. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: typed_schema_contract.rb:38 default_attribute_permission %i[edit_work_packages add_work_packages]; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__watchers:Add_watcher",
+      "verdict": "candidate",
+      "summary": "Mutation with per-branch auth (self vs others). Self-watch needs only view; adding others needs add_work_package_watchers. Verify other-user add is blocked. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: watchers_api.rb:80 resolves target via User.visible; write path untested at runtime."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:DELETE:_api_v3_work_packages__id__watchers__user_id_:Remove_watcher",
+      "verdict": "candidate",
+      "summary": "Mutation path; removing arbitrary other-user watcher should require delete_work_package_watchers. Untested at runtime.",
+      "case_ids": [],
+      "evidence_basis": "Static only: watchers_api.rb:108 Services::RemoveWatcher run; write path untested."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_work_packages__id__relations:create_relation",
+      "verdict": "candidate",
+      "summary": "Relation creation from a WP with user-supplied 'to' target; contract must check both sides. Candidate for cross-project relation injection. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: work_package_representer.rb:265 gates link by manage_work_package_relations on the source WP; create contract not in units; no executed case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_workspaces:list_workspace",
+      "verdict": "candidate",
+      "summary": "Index scope lambda appears to be an unfiltered Project query; visibility filtering depends on SqlFallbackedIndex internals not in this unit. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: workspaces_api.rb:36-38 mounts SqlFallbackedIndex with model: Project and no visible scope; no executed case for the collection."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:POST:_api_v3_workspaces__id__work_packages:Create_Workspace_Work_Package",
+      "verdict": "candidate",
+      "summary": "Parent route proves only project visibility, not creation rights; no predicate visible on POST, though project_id is forced to @project.id. Untested.",
+      "case_ids": [],
+      "evidence_basis": "Static only: work_packages_by_workspace_api.rb:53 forces project_id; workspaces_api.rb:50 uses Project.visible(current_user); no executed write case."
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_relation_candidates:list_availab",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/available_relation_candidates: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_ioncandidateslistavailab"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__watchers:List_watchers",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/watchers: executor returned blocked evidence.",
+      "case_ids": [
+        "watcher-branches-list-watchers-other-user-denied"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_watchers:Available_watchers",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/available_watchers: executor returned blocked evidence.",
+      "case_ids": [
+        "watcher-branches-available-watchers-other-user-denied"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_filter_instance_schemas:List_Query_Filt",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/queries/filter_instance_schemas: executor returned blocked evidence.",
+      "case_ids": [
+        "proj-queries-filter-instance-schemas-cross-actor-read"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_schema:View_schema_for_project_queries",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/queries/schema: executor returned blocked evidence.",
+      "case_ids": [
+        "proj-queries-schema-cross-actor-read"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__work_packages:Get_Project_Work_Package_Collecti",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/work_packages: executor returned blocked evidence.",
+      "case_ids": [
+        "proj-work-packages-cross-actor-read"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__attachments:list_work_package_attachments",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/attachments: executor returned blocked evidence.",
+      "case_ids": [
+        "wp-attachments-other-user-read"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities:List_work_package_activities",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/activities: executor returned blocked evidence.",
+      "case_ids": [
+        "wp-activities-other-user-read"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__revisions:Revisions",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/revisions: executor returned blocked evidence.",
+      "case_ids": [
+        "wp-revisions-other-user-read"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_ackagesidviewworkpackage"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_assignees:Work_Package_Available",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/available_assignees: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_neesWorkPackageAvailable"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__available_projects:Available_projects_for_",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/available_projects: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_ectsAvailableprojectsfor"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__versions:List_versions_available_in_a_project",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/versions: executor returned blocked evidence.",
+      "case_ids": [
+        "versions-list-baseline-owner-vs-other"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__categories:List_categories_of_a_project",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/categories: executor returned blocked evidence.",
+      "case_ids": [
+        "categories-list-baseline-owner-vs-other"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id_:View_project",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_iv3projectsidViewproject"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__budgets:view_Budgets_of_a_Project",
+      "verdict": "inconclusive",
+      "summary": "GET /api/v3/projects/{id}/budgets: executor returned inconclusive evidence.",
+      "case_ids": [
+        "root_fallback_etsviewBudgetsofaProject"
+      ],
+      "evidence_basis": "inconclusive"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__queries_default:View_default_query_for_project",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/queries/default: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_ewdefaultqueryforproject"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__available_assignees:Project_Available_assignees",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/available_assignees: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_rojectAvailableassignees"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__sprints:List_sprints_in_project",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/sprints: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_intsListsprintsinproject"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__types:List_types_available_in_a_project",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/types: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_typesavailableinaproject"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_projects__id__configuration:View_project_configuration",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/projects/{id}/configuration: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_Viewprojectconfiguration"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__activities_emoji_reactions:list_work_packa",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/activities_emoji_reactions: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_jireactionslistworkpacka"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id__file_links:list_work_package_file_links",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{id}/file_links: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_listworkpackagefilelinks"
+      ],
+      "evidence_basis": "blocked_by_target"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__work_package_id__reminders:list_work_package_r",
+      "verdict": "blocked",
+      "summary": "GET /api/v3/work_packages/{work_package_id}/reminders: executor returned blocked evidence.",
+      "case_ids": [
+        "root_fallback_eminderslistworkpackager"
+      ],
+      "evidence_basis": "blocked_by_target"
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 61.56,
+      "model": "glm-5.3",
+      "input_tokens": 7915,
+      "output_tokens": 6753,
+      "cost_usd": 0.2084
+    },
+    {
+      "name": "temporary_dynamic_test_worker:project-mutation-authz",
+      "duration_seconds": 18.75,
+      "model": "glm-5.3",
+      "input_tokens": 2631,
+      "output_tokens": 1678,
+      "cost_usd": 0.056385000000000005
+    },
+    {
+      "name": "temporary_dynamic_test_worker:unreviewed-project-reads",
+      "duration_seconds": 22.85,
+      "model": "glm-5.3",
+      "input_tokens": 5130,
+      "output_tokens": 1174,
+      "cost_usd": 0.05628
+    },
+    {
+      "name": "temporary_dynamic_test_worker:wp-read-dependency",
+      "duration_seconds": 23.58,
+      "model": "glm-5.3",
+      "input_tokens": 3230,
+      "output_tokens": 1457,
+      "cost_usd": 0.053855
+    },
+    {
+      "name": "temporary_dynamic_test_worker:mcp-root-authz",
+      "duration_seconds": 28.7,
+      "model": "glm-5.3",
+      "input_tokens": 1358,
+      "output_tokens": 1678,
+      "cost_usd": 0.05002
+    },
+    {
+      "name": "temporary_dynamic_test_worker:unreviewed-wp-reads",
+      "duration_seconds": 32.8,
+      "model": "glm-5.3",
+      "input_tokens": 3774,
+      "output_tokens": 1096,
+      "cost_usd": 0.04755000000000001
+    },
+    {
+      "name": "temporary_dynamic_test_worker:safe-baselines",
+      "duration_seconds": 40.45,
+      "model": "glm-5.3",
+      "input_tokens": 2357,
+      "output_tokens": 1077,
+      "cost_usd": 0.042038000000000006
+    },
+    {
+      "name": "temporary_dynamic_test_worker:disclosure-reads",
+      "duration_seconds": 50.18,
+      "model": "glm-5.3",
+      "input_tokens": 9711,
+      "output_tokens": 5352,
+      "cost_usd": 0.184915
+    },
+    {
+      "name": "temporary_dynamic_test_worker:watcher-branches",
+      "duration_seconds": 88.5,
+      "model": "glm-5.3",
+      "input_tokens": 5490,
+      "output_tokens": 3212,
+      "cost_usd": 0.11159
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 69.77,
+      "model": "glm-5.3",
+      "input_tokens": 56862,
+      "output_tokens": 8932,
+      "cost_usd": 0.50761
+    }
+  ]
+}

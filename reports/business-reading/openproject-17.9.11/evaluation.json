@@ -1,0 +1,1009 @@
+{
+  "openproject_local": "17.9.11",
+  "reference_sha256": "93eb6f016a95d1cbd60e709d00be01bfb5956155fbc30115e5ea486ba3d70a27",
+  "glm1": {
+    "完整": 9,
+    "部分": 4,
+    "相反": 0,
+    "遗漏": 5,
+    "未评": 0,
+    "已评价": 18,
+    "完整覆盖率": 0.5
+  },
+  "glm2": {
+    "完整": 8,
+    "部分": 3,
+    "相反": 0,
+    "遗漏": 7,
+    "未评": 0,
+    "已评价": 18,
+    "完整覆盖率": 0.4444
+  },
+  "glm1_graph": {
+    "concepts": 43,
+    "concepts_cited": 37,
+    "rules": 38,
+    "rules_cited": 35,
+    "root_accepted": 0,
+    "root_total": 1,
+    "worker_success": 2,
+    "worker_total": 2
+  },
+  "glm2_graph": {
+    "concepts": 38,
+    "concepts_cited": 34,
+    "rules": 30,
+    "rules_cited": 28,
+    "root_accepted": 1,
+    "root_total": 1,
+    "worker_success": 2,
+    "worker_total": 2
+  },
+  "rule_review_1": {
+    "待定": 3,
+    "有依据": 33,
+    "表述歧义": 1,
+    "部分依据": 1
+  },
+  "rule_review_2": {
+    "无依据": 2,
+    "有依据": 22,
+    "部分依据": 2,
+    "方向相反": 2,
+    "表述含糊": 2
+  },
+  "local_auxiliary": {
+    "graph": {
+      "完整": 0,
+      "部分": 0,
+      "相反": 0,
+      "遗漏": 15,
+      "未评": 3,
+      "已评价": 15,
+      "完整覆盖率": 0.0
+    },
+    "reading": {
+      "完整": 4,
+      "部分": 4,
+      "相反": 0,
+      "遗漏": 10,
+      "未评": 0,
+      "已评价": 18,
+      "完整覆盖率": 0.2222
+    }
+  },
+  "grade_table": [
+    {
+      "id": "P01",
+      "scenario": "只有一层父子关系且都纳入计算，父项和子项各有预估工时。",
+      "expected": "系统自动给出包含父项自身及子项 Work 的层级合计。",
+      "refs": [
+        "P146"
+      ],
+      "history": "历史复核 OP-20261212-01 仅用于选题。未把不同项目间的适用范围设为标准答案。",
+      "grade": "遗漏",
+      "reason": "提及层级排除设置，但没写明父、子项 Work 自动相加。",
+      "control_grade": "遗漏",
+      "control_reason": "没有写出父项与子项工时会自动汇总。",
+      "local_grade": "遗漏",
+      "local_reason": "输出只罗列工时字段，未说明父项也参加自动合计。",
+      "aux_grade": "遗漏",
+      "aux_reason": "没有给出父项和子项的自动合计关系。"
+    },
+    {
+      "id": "P02",
+      "scenario": "某个状态已勾选从层级总计中排除。",
+      "expected": "此状态的工单不参加父项 Work、Remaining work 和 % Complete 三项汇总。",
+      "refs": [
+        "P168"
+      ],
+      "grade": "部分",
+      "reason": "concept_012 与 rule_001 提及可按状态排除，未写出受影响的三个指标，且未保留有效引用。",
+      "control_grade": "部分",
+      "control_reason": "提到可按状态排除，但没列出受影响的三个层级指标。",
+      "local_grade": "遗漏",
+      "local_reason": "未提到按状态排除，也没有写出排除涉及的三项指标。",
+      "aux_grade": "部分",
+      "aux_reason": "对照 P11 提及父项合计可以排除部分工单，未交代按状态排除及三个字段。"
+    },
+    {
+      "id": "P03",
+      "scenario": "层级完成度按 Work 加权，某个工单没有填写 Work。",
+      "expected": "该工单被加权计算忽略。",
+      "refs": [
+        "P152",
+        "P155"
+      ],
+      "grade": "遗漏",
+      "reason": "没有说明 Work 为空在加权模式下的处理。",
+      "control_grade": "遗漏",
+      "control_reason": "没有说明加权计算遇到空 Work 时的处理规则。",
+      "local_grade": "遗漏",
+      "local_reason": "未说明加权平均中如何处理缺失的 Work。",
+      "aux_grade": "遗漏",
+      "aux_reason": "未说明缺失 Work 时加权平均的处理。"
+    },
+    {
+      "id": "P04",
+      "scenario": "实例使用按状态报告进度的模式，已填写 Work。",
+      "expected": "Remaining work 根据 Work 和状态完成度自动计算，不能手工填写。",
+      "refs": [
+        "P127",
+        "P131",
+        "P133",
+        "P137"
+      ],
+      "grade": "部分",
+      "reason": "rule_030 说状态模式不可手填剩余工时。未给出 Work 与状态完成度共同决定剩余工时的关系。",
+      "control_grade": "部分",
+      "control_reason": "识别了状态模式与自动计算，但没有说清 Work 和状态完成度如何共同决定剩余工时。",
+      "local_grade": "遗漏",
+      "local_reason": "列出两种报告模式，未说明状态模式如何计算剩余工时或能否手填。",
+      "aux_grade": "部分",
+      "aux_reason": "对照 P09 说明状态模式自动计算且不能手填，未给出由 Work 和状态完成度共同决定的关系。"
+    },
+    {
+      "id": "P05",
+      "scenario": "按工时报告进度，三个字段原本都空，仅填写完成百分比。",
+      "expected": "Work 和 Remaining work 继续为空。",
+      "refs": [
+        "P58",
+        "P93"
+      ],
+      "grade": "遗漏",
+      "reason": "未说明只录入完成度后，另外两个字段仍为空。",
+      "control_grade": "遗漏",
+      "control_reason": "没有说明只填完成百分比后，Work 与 Remaining work 仍为空。",
+      "local_grade": "遗漏",
+      "local_reason": "只列出三个字段，未说明单独录入完成度后的空值处理。",
+      "aux_grade": "遗漏",
+      "aux_reason": "说明了补充第二个字段后的计算，未描述仅填完成度的结果。"
+    },
+    {
+      "id": "P06",
+      "scenario": "层级完成度使用简单平均，某直接子项为叶子且完成百分比为空。",
+      "expected": "该子项以 0% 计入平均。",
+      "refs": [
+        "P157"
+      ],
+      "grade": "遗漏",
+      "reason": "未说明简单平均中完成百分比为空的叶子如何取值。",
+      "control_grade": "遗漏",
+      "control_reason": "没有说明简单平均时，完成百分比为空的叶子子项如何处理。",
+      "local_grade": "遗漏",
+      "local_reason": "没有说明简单平均中子项的空值处理。",
+      "aux_grade": "遗漏",
+      "aux_reason": "未说明直接子项完成度为空如何取值。"
+    },
+    {
+      "id": "D01",
+      "scenario": "工单既无前置工单也无子工单。",
+      "expected": "无法启用自动排期，前置工单或子工单至少要有一种。",
+      "refs": [
+        "G50",
+        "G63",
+        "D114"
+      ],
+      "grade": "完整",
+      "reason": "rule_034 将前置工单或子项作为自动排期条件，G63 有明确限定。",
+      "control_grade": "完整",
+      "control_reason": "明确自动排期要求至少有前置项或子项。",
+      "local_grade": "遗漏",
+      "local_reason": "列出了依赖关系，没有说明自动排期的必要条件。",
+      "aux_grade": "完整",
+      "aux_reason": "对照 GD01 明确有前置项或子项才可开启自动排期，引用 D114。"
+    },
+    {
+      "id": "D02",
+      "scenario": "工单手动排期并已有日期，前置工单向后移动。",
+      "expected": "当前工单的手动日期不随前置工单移动。",
+      "refs": [
+        "G31",
+        "G33"
+      ],
+      "grade": "遗漏",
+      "reason": "concept_028 的引文提到手动日期不联动，但该概念只写依赖驱动自动排期。手动日期可选不等于不联动。",
+      "control_grade": "完整",
+      "control_reason": "明确手动排期下，关系变化不会联动调整日期。",
+      "local_grade": "遗漏",
+      "local_reason": "未描述手动排期下前置工单变化的影响。",
+      "aux_grade": "完整",
+      "aux_reason": "对照 GD17 明确手动输入日期不随关系改变，引用 G31。"
+    },
+    {
+      "id": "D03",
+      "scenario": "父工单为自动排期，有多个已排期的子工单。",
+      "expected": "父工单开始日取最早的子项开始日，结束日取最晚的子项结束日。",
+      "refs": [
+        "G57"
+      ],
+      "grade": "部分",
+      "reason": "concept_042 提到自动排期会从子项推导日期，未说明最早开始和最晚结束。",
+      "control_grade": "部分",
+      "control_reason": "提到父项日期由子项推导，但没有说明取最早开始和最晚结束。",
+      "local_grade": "遗漏",
+      "local_reason": "未写明自动排期下父项起止日的取值方法。",
+      "aux_grade": "部分",
+      "aux_reason": "对照 GD12 提及子项参与自动推算日期，没有给出最早和最晚的取值规则，且引用未匹配。"
+    },
+    {
+      "id": "D04",
+      "scenario": "日期范围模式只给定其中一个日期和工期。",
+      "expected": "系统自动推导另一端日期，给定结束日也能倒推出开始日。",
+      "refs": [
+        "D236",
+        "D238"
+      ],
+      "grade": "完整",
+      "reason": "rule_036 在条件中明确一端日期和工期会推导另一端，D245 支持。其禁止项指只保留一个日期的最终状态。",
+      "control_grade": "完整",
+      "control_reason": "明确只输入一端日期和工期时，另一端会自动推导。",
+      "local_grade": "遗漏",
+      "local_reason": "未写明工期与单端日期如何推导另一端。",
+      "aux_grade": "完整",
+      "aux_reason": "对照 GD09 说明任一日期与工期确定时推导另一日期，引用 D245，覆盖两个方向。"
+    },
+    {
+      "id": "D05",
+      "scenario": "开启仅工作日选项，工期跨过非工作日。",
+      "expected": "非工作日不计入工期。",
+      "refs": [
+        "D211",
+        "D231"
+      ],
+      "grade": "完整",
+      "reason": "rule_038 明确打开仅工作日时非工作日不计入工期，D211 支持。",
+      "control_grade": "完整",
+      "control_reason": "明确非工作日不计入工期。",
+      "local_grade": "遗漏",
+      "local_reason": "没有说明非工作日是否计入工期。",
+      "aux_grade": "遗漏",
+      "aux_reason": "未给出仅工作日开关与工期的关系。"
+    },
+    {
+      "id": "D06",
+      "scenario": "工单未设置起止日期。",
+      "expected": "可以只保留工期，不必提供任一日期。",
+      "refs": [
+        "D242",
+        "D245"
+      ],
+      "grade": "完整",
+      "reason": "concept_004 写明工期可以单独存在，D217 同一行明确不要求日期。",
+      "control_grade": "遗漏",
+      "control_reason": "没有说明没有起止日期时仍可单独设置工期。",
+      "local_grade": "遗漏",
+      "local_reason": "没有说明两个日期均未设定时可否单独保留工期。",
+      "aux_grade": "完整",
+      "aux_reason": "对照 GD08 明确没有起止日期也能设置工期，引用 D242。"
+    },
+    {
+      "id": "M01",
+      "scenario": "单次会议尚处于草稿。",
+      "expected": "不发送邮件通知或邀请。",
+      "refs": [
+        "O109",
+        "O111"
+      ],
+      "grade": "部分",
+      "reason": "concept_031 提到草稿调整参与者不通知，rule_012 说明打开时的选择，未覆盖草稿期间所有通知与邀请。",
+      "control_grade": "完整",
+      "control_reason": "指出草稿期间调整参与者不会发送通知，覆盖本题核心。",
+      "local_grade": "遗漏",
+      "local_reason": "写到了草稿准备和状态指示器，没有提到不发送邀请和通知。",
+      "aux_grade": "遗漏",
+      "aux_reason": "未记录草稿期间的通知和邀请规则。"
+    },
+    {
+      "id": "M02",
+      "scenario": "单次会议已从草稿打开。",
+      "expected": "不能再返回草稿状态。",
+      "refs": [
+        "O126",
+        "O128"
+      ],
+      "grade": "完整",
+      "reason": "rule_009 明确会议退出草稿后不能返回，O126 支持。",
+      "control_grade": "完整",
+      "control_reason": "说明会议打开后不能退回草稿。",
+      "local_grade": "遗漏",
+      "local_reason": "列出了草稿和状态，没有写出打开后不能退回草稿。",
+      "aux_grade": "部分",
+      "aux_reason": "OR01 抽取的事实正确，但引用 O125 而非 O126。"
+    },
+    {
+      "id": "M03",
+      "scenario": "复制一场已经关闭的单次会议。",
+      "expected": "新会议自动处于打开状态。",
+      "refs": [
+        "O573"
+      ],
+      "grade": "完整",
+      "reason": "rule_008 写出已关闭会议的副本自动打开，O573 支持。",
+      "control_grade": "完整",
+      "control_reason": "说明复制已关闭会议后，新会议自动设为打开状态。",
+      "local_grade": "遗漏",
+      "local_reason": "只提到复制功能及开放状态下执行复制，缺少从已关闭原件到新会议自动打开的规则。",
+      "aux_grade": "遗漏",
+      "aux_reason": "未提及复制已关闭会议时副本的状态。"
+    },
+    {
+      "id": "M04",
+      "scenario": "系列中某次会议已打开，之后修改系列模板。",
+      "expected": "修改不会追溯影响已经打开的这次会议。",
+      "refs": [
+        "R105",
+        "R119"
+      ],
+      "grade": "完整",
+      "reason": "rule_020 明确模板调整不影响已打开场次，R105 支持。",
+      "control_grade": "完整",
+      "control_reason": "说明修改模板不会影响已经打开的场次。",
+      "local_grade": "未评",
+      "local_reason": "合并及单独读取时均因 JSON 解析失败而未得到结果。",
+      "aux_grade": "遗漏",
+      "aux_reason": "未提及模板更新是否追溯。"
+    },
+    {
+      "id": "M05",
+      "scenario": "把带有会议结论的议题复制到下一次系列会议。",
+      "expected": "会议结论不会随议题复制。",
+      "refs": [
+        "R181",
+        "R184"
+      ],
+      "grade": "完整",
+      "reason": "rule_004 记录复制后当前议题保留、结论不随复制，R184 支持关键结论。",
+      "control_grade": "遗漏",
+      "control_reason": "只提到复制议题，没有说结论是否会复制。",
+      "local_grade": "未评",
+      "local_reason": "合并及单独读取时均因 JSON 解析失败而未得到结果。",
+      "aux_grade": "遗漏",
+      "aux_reason": "未提及复制议题时是否复制结论。"
+    },
+    {
+      "id": "M06",
+      "scenario": "把带有会议结论的议题移动到下一次系列会议。",
+      "expected": "会议结论随议题一同移到紧接着的一次会议。",
+      "refs": [
+        "R165",
+        "R184"
+      ],
+      "grade": "完整",
+      "reason": "rule_005 明确移动时已有结论随议题转到紧接的下一次会议，R165 支持。",
+      "control_grade": "遗漏",
+      "control_reason": "只提到移动议题，没有说结论是否会随议题移动。",
+      "local_grade": "未评",
+      "local_reason": "合并及单独读取时均因 JSON 解析失败而未得到结果。",
+      "aux_grade": "遗漏",
+      "aux_reason": "未提及移动议题时是否移动结论。"
+    }
+  ],
+  "rule_details": [
+    [
+      "GLM ① / rule_001",
+      "configure instance settings",
+      "未通过",
+      "待定",
+      "P56、P168、D205 等能支持管理员设置，输出未保留有效行。"
+    ],
+    [
+      "GLM ① / rule_002",
+      "clear backlog",
+      "O247",
+      "有依据",
+      "O247 说明清空积压区不可撤销。"
+    ],
+    [
+      "GLM ① / rule_003",
+      "create work package",
+      "O194",
+      "有依据",
+      "O194 支持同项目创建，标题和备注映射另见 O190。"
+    ],
+    [
+      "GLM ① / rule_004",
+      "duplicate agenda item to next occurrence",
+      "R184",
+      "有依据",
+      "R184 说明不复制结论，原议题保留另见 R181。"
+    ],
+    [
+      "GLM ① / rule_005",
+      "move agenda item to next occurrence",
+      "R165",
+      "有依据",
+      "R165 支持结论随议题一起移动。"
+    ],
+    [
+      "GLM ① / rule_006",
+      "delete agenda section",
+      "O163",
+      "有依据",
+      "O163 同时说明确认及删除组内议题的结果。"
+    ],
+    [
+      "GLM ① / rule_007",
+      "leave draft mode",
+      "R94",
+      "表述歧义",
+      "R94 支持不可回到草稿，但动作字段写的是离开草稿，和禁止的方向不一致。"
+    ],
+    [
+      "GLM ① / rule_008",
+      "duplicate meeting",
+      "O573",
+      "有依据",
+      "O573 明确已关闭会议的副本为打开状态。"
+    ],
+    [
+      "GLM ① / rule_009",
+      "return to draft mode",
+      "O126",
+      "有依据",
+      "O126 明确已退出草稿后不能复原。"
+    ],
+    [
+      "GLM ① / rule_010",
+      "change status to In progress",
+      "O513",
+      "有依据",
+      "O513 明确打开状态下开始演示会进入进行中。"
+    ],
+    [
+      "GLM ① / rule_011",
+      "edit occurrence",
+      "R137",
+      "有依据",
+      "R137 支持先打开再编辑。"
+    ],
+    [
+      "GLM ① / rule_012",
+      "notify participants",
+      "O121",
+      "有依据",
+      "O121 支持打开会议时可选是否发送，不能扩大到草稿时已经发送。"
+    ],
+    [
+      "GLM ① / rule_013",
+      "add backlog items to a particular occurrence",
+      "R190",
+      "有依据",
+      "R190 说明组织者能在会前或会中取用积压项。"
+    ],
+    [
+      "GLM ① / rule_014",
+      "assign user to agenda item",
+      "O171",
+      "有依据",
+      "O171 支持默认指派创建者且可替换或移除。"
+    ],
+    [
+      "GLM ① / rule_015",
+      "view series backlog",
+      "R195",
+      "有依据",
+      "R195 支持按会议状态展开、折叠或隐藏列表。"
+    ],
+    [
+      "GLM ① / rule_016",
+      "receive calendar invites and notification emails",
+      "R96",
+      "有依据",
+      "R96 说明可选是否发送，合并更新和立即发送删除通知另见 R101、R103。"
+    ],
+    [
+      "GLM ① / rule_017",
+      "view backlog",
+      "O231",
+      "有依据",
+      "O231 说明各状态下的默认显示。"
+    ],
+    [
+      "GLM ① / rule_018",
+      "copy template into each new occurrence",
+      "R91",
+      "有依据",
+      "R91 说明新场次沿用模板。"
+    ],
+    [
+      "GLM ① / rule_019",
+      "open next planned meeting automatically or manually",
+      "未通过",
+      "待定",
+      "R116 支持计划场次可以手动或自动打开，输出未保留有效行。"
+    ],
+    [
+      "GLM ① / rule_020",
+      "edit template",
+      "R105",
+      "有依据",
+      "R105 明确已打开或已过去的场次不受影响。"
+    ],
+    [
+      "GLM ① / rule_021",
+      "create and edit recurring meetings",
+      "R34",
+      "部分依据",
+      "R34 说明项目归属，不能把关联关系本身当作创建或编辑的充分条件。"
+    ],
+    [
+      "GLM ① / rule_022",
+      "export PDF",
+      "O541",
+      "有依据",
+      "O541 支持不同状态下导出，结论可选另见 O552、O558。"
+    ],
+    [
+      "GLM ① / rule_023",
+      "edit open meetings",
+      "R115",
+      "有依据",
+      "R115 支持打开状态的场次可编辑。"
+    ],
+    [
+      "GLM ① / rule_024",
+      "create recurring meeting",
+      "R34",
+      "有依据",
+      "R34 支持全局入口选择项目，两种入口另见 R28。"
+    ],
+    [
+      "GLM ① / rule_025",
+      "create/edit meetings",
+      "R16",
+      "有依据",
+      "R16 说明创建和编辑前需要启用会议模块。"
+    ],
+    [
+      "GLM ① / rule_026",
+      "use presentation mode",
+      "O510",
+      "有依据",
+      "O510 支持演示适用状态和例外。"
+    ],
+    [
+      "GLM ① / rule_027",
+      "duplicate occurrence as one-time meeting",
+      "R143",
+      "有依据",
+      "R143 支持将指定场次复制为单次会议。"
+    ],
+    [
+      "GLM ① / rule_028",
+      "set recurrence fields",
+      "R66",
+      "有依据",
+      "R66 支持工作日重复时间隔固定为 1，其他字段另见 R58–72。"
+    ],
+    [
+      "GLM ① / rule_029",
+      "enter remaining work",
+      "P106",
+      "有依据",
+      "P106 说明剩余工时不能大于 Work，100% 时剩余工时为零另见 P110。"
+    ],
+    [
+      "GLM ① / rule_030",
+      "manually edit Remaining work",
+      "P131",
+      "有依据",
+      "P131 支持不可手填，计算依据还需要 P133。"
+    ],
+    [
+      "GLM ① / rule_031",
+      "unset remaining work",
+      "P107",
+      "有依据",
+      "P107 支持 Work 有值时不能单独清除剩余工时。"
+    ],
+    [
+      "GLM ① / rule_032",
+      "clear backlog",
+      "R211",
+      "有依据",
+      "R211 明确清空操作不可撤销。"
+    ],
+    [
+      "GLM ① / rule_033",
+      "set dates",
+      "未通过",
+      "待定",
+      "G29、G31 支持默认手动和自由设定日期，输出未保留有效行。"
+    ],
+    [
+      "GLM ① / rule_034",
+      "set scheduling mode to automatic",
+      "G63",
+      "有依据",
+      "G63 明确开启自动排期的必要条件。"
+    ],
+    [
+      "GLM ① / rule_035",
+      "edit, end, delete, or export a meeting series",
+      "R125",
+      "有依据",
+      "R125 只引出菜单，结束系列的显示条件需读 R131，其他选项见 R121–133。"
+    ],
+    [
+      "GLM ① / rule_036",
+      "set just one date plus duration",
+      "D245",
+      "有依据",
+      "D245 说明不能只保留一端日期和工期，此时自动推导另一端。"
+    ],
+    [
+      "GLM ① / rule_037",
+      "derive dates",
+      "D75",
+      "有依据",
+      "D75 支持有子项时默认自动排期，父项具体推导规则见 G57。"
+    ],
+    [
+      "GLM ① / rule_038",
+      "schedule on non-working days",
+      "D211",
+      "有依据",
+      "D211 支持排除非工作日，周末仅代表默认日历，另见 D205。"
+    ],
+    [
+      "GLM ② / rule_001",
+      "change instance progress reporting mode",
+      "未通过",
+      "无依据",
+      "未能提供有效引文。"
+    ],
+    [
+      "GLM ② / rule_002",
+      "exclude statuses from hierarchy total calculations",
+      "未通过",
+      "无依据",
+      "未能提供有效引文。"
+    ],
+    [
+      "GLM ② / rule_003",
+      "set working days, hours per day, and duration format",
+      "P46",
+      "有依据",
+      "原文支持管理员调整每天工时和工期显示格式。"
+    ],
+    [
+      "GLM ② / rule_004",
+      "return meeting to draft mode",
+      "O126",
+      "有依据",
+      "原文明确打开会议后不能退回草稿。"
+    ],
+    [
+      "GLM ② / rule_005",
+      "create occurrence",
+      "R91",
+      "有依据",
+      "引文支持新场次采用模板。"
+    ],
+    [
+      "GLM ② / rule_006",
+      "add backlog items to occurrence",
+      "R190",
+      "有依据",
+      "引文支持由组织者向某场次添加待办项。"
+    ],
+    [
+      "GLM ② / rule_007",
+      "receive calendar invites and notification emails",
+      "R101",
+      "部分依据",
+      "引文支持短时间内的多次更新合并为通知邮件，未证明邀请规则。"
+    ],
+    [
+      "GLM ② / rule_008",
+      "edit occurrence",
+      "R137",
+      "有依据",
+      "引文支持打开某场次后可编辑该场次。"
+    ],
+    [
+      "GLM ② / rule_009",
+      "set dates ignoring relations",
+      "D104",
+      "有依据",
+      "引文支持手动模式下父子项不再按排期关系联动。"
+    ],
+    [
+      "GLM ② / rule_010",
+      "create recurring meeting",
+      "R34",
+      "有依据",
+      "引文支持从全局模块创建时需先选项目。"
+    ],
+    [
+      "GLM ② / rule_011",
+      "view backlog",
+      "R195",
+      "有依据",
+      "引文支持积压事项随会议状态展开、折叠或隐藏。"
+    ],
+    [
+      "GLM ② / rule_012",
+      "include or exclude agenda outcomes from PDF export",
+      "O552",
+      "有依据",
+      "引文支持导出 PDF 时可排除会议结论。"
+    ],
+    [
+      "GLM ② / rule_013",
+      "create meetings",
+      "R16",
+      "有依据",
+      "引文支持创建和编辑会议前需启用会议模块。"
+    ],
+    [
+      "GLM ② / rule_014",
+      "save 100% % Complete with non-zero Remaining work",
+      "P110",
+      "有依据",
+      "引文支持完成度 100% 时剩余工时不能非零。"
+    ],
+    [
+      "GLM ② / rule_015",
+      "edit template",
+      "R94",
+      "方向相反",
+      "引文写明离开草稿后仍可编辑模板，与该规则的禁止结论相反。"
+    ],
+    [
+      "GLM ② / rule_016",
+      "change status of copied meeting",
+      "O573",
+      "部分依据",
+      "引文支持复制已关闭会议后副本自动打开，但没有说明用户是否能自行更改状态。"
+    ],
+    [
+      "GLM ② / rule_017",
+      "clear agenda backlog",
+      "O247",
+      "有依据",
+      "引文支持清空会议议题积压列表不可撤销。"
+    ],
+    [
+      "GLM ② / rule_018",
+      "delete a section",
+      "O163",
+      "有依据",
+      "引文支持删除含议题的章节时会请求确认。"
+    ],
+    [
+      "GLM ② / rule_019",
+      "edit agenda and adjust meeting participants",
+      "O109",
+      "有依据",
+      "引文支持草稿期间可调整参与者而不通知他们。"
+    ],
+    [
+      "GLM ② / rule_020",
+      "use presentation mode",
+      "O510",
+      "方向相反",
+      "引文只排除草稿和周期会议模板，正文还明确允许打开、进行中、已关闭的会议使用演示模式。"
+    ],
+    [
+      "GLM ② / rule_021",
+      "end meeting series",
+      "R131",
+      "有依据",
+      "引文支持结束过的系列不再显示结束选项。"
+    ],
+    [
+      "GLM ② / rule_022",
+      "edit template",
+      "R105",
+      "有依据",
+      "引文支持模板修改不影响已打开的会议。"
+    ],
+    [
+      "GLM ② / rule_023",
+      "save Remaining work value",
+      "P106",
+      "有依据",
+      "引文支持 Remaining work 不能高于 Work。"
+    ],
+    [
+      "GLM ② / rule_024",
+      "unset Remaining work",
+      "P107",
+      "有依据",
+      "引文支持 Work 有值时不能单独清空 Remaining work。"
+    ],
+    [
+      "GLM ② / rule_025",
+      "clear backlog",
+      "R211",
+      "有依据",
+      "引文支持清空系列会议积压列表不可撤销。"
+    ],
+    [
+      "GLM ② / rule_026",
+      "enter start date",
+      "G47",
+      "有依据",
+      "引文支持自动排期时不能手动输入开始日期。"
+    ],
+    [
+      "GLM ② / rule_027",
+      "link work package to meeting via # mention",
+      "O208",
+      "有依据",
+      "引文支持通过 # 提及不会将会议关联到工单。"
+    ],
+    [
+      "GLM ② / rule_028",
+      "schedule work package on non-working days",
+      "D211",
+      "有依据",
+      "引文支持非工作日不计入工期。"
+    ],
+    [
+      "GLM ② / rule_029",
+      "set start or finish date while duration set",
+      "D245",
+      "表述含糊",
+      "条件和行动混淆了“不允许仅保留一个日期加工期”与“不能输入一个日期”。"
+    ],
+    [
+      "GLM ② / rule_030",
+      "switch work package to automatic scheduling mode",
+      "G63",
+      "表述含糊",
+      "引文写明自动排期必须有前置项或子项，但规则将其写成禁止条件，方向不清。"
+    ],
+    [
+      "P / rule_001",
+      "实例管理员可切换到按状态报告进度的模式。",
+      "未通过",
+      "有依据",
+      "文档 P125 支持核心说法，但原始引用写成 P55，最终图中为低置信推断，未回答 P01–P06。"
+    ],
+    [
+      "GD / rule_001",
+      "把安排时间表的描述概括成可编辑泛指的资源。",
+      "G31",
+      "无依据",
+      "引文只给出日程安排这一具体职责，不能据此泛化为对资源的编辑能力。"
+    ],
+    [
+      "GD / rule_002",
+      "把安排时间表的描述概括成可查看泛指的资源。",
+      "G31",
+      "无依据",
+      "排期的说明没有给出资源整体可见性的规则。"
+    ],
+    [
+      "O / rule_001",
+      "将草稿模式列为查看会议状态指示器的主体。",
+      "O109",
+      "无依据",
+      "O109 讲准备会议。O111 讲指示器无下拉选项，均未把一种模式定义为操作主体。"
+    ],
+    [
+      "O / rule_002",
+      "会议组织者可复制处于打开状态的会议。",
+      "O567",
+      "部分依据",
+      "原文支持会议复制功能，但该行没指定组织者或特定状态，也没有陈述新会议的状态。"
+    ],
+    [
+      "O / rule_003",
+      "组织者可以在打开状态导出会议。",
+      "O541",
+      "部分依据",
+      "原文明确打开状态可导出，也覆盖其他状态。引用没有专门给出组织者这一角色。"
+    ],
+    [
+      "O / rule_004",
+      "草稿中的议程编辑。",
+      "未通过",
+      "待定",
+      "最终 effect 为 unknown。O113 提及可以准备议程，原始片段不是该行的逐字引文。"
+    ],
+    [
+      "O / rule_005",
+      "打开状态下的附件查看。",
+      "未通过",
+      "待定",
+      "最终 effect 为 unknown。未把未决问题当作确认事实。"
+    ],
+    [
+      "O / rule_006",
+      "打开状态下查看议题积压列表。",
+      "未通过",
+      "待定",
+      "最终 effect 为 unknown。O231 涉及列表的默认展开状态。"
+    ],
+    [
+      "O / rule_007",
+      "草稿时编辑会议状态。",
+      "未通过",
+      "待定",
+      "最终 effect 为 unknown。O128 涉及退出草稿时自动变化的状态。"
+    ],
+    [
+      "O / rule_008",
+      "草稿中查看会议模板。",
+      "未通过",
+      "待定",
+      "最终 effect 为 unknown。原引用没有通过。"
+    ],
+    [
+      "O / rule_009",
+      "打开状态启用演示模式。",
+      "未通过",
+      "待定",
+      "最终 effect 为 unknown。O510 支持打开状态可演示，未据此修改图的输出。"
+    ],
+    [
+      "O / rule_010",
+      "打开状态查看会议结论。",
+      "未通过",
+      "待定",
+      "最终 effect 为 unknown。未归入无依据断言。"
+    ]
+  ],
+  "history": [
+    {
+      "report": "openproject_cross_project_ancestor_probe_20261212.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_cross_project_multiagent_glm53_20261212.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_dynamic_coverage_closure_glm53_20261212.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_dynamic_evidence_retest_glm53_20261212.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_dynamic_planner_retest_glm53_20261212.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_focused_retest_glm53_20261211.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_full_api_glm53_20261211.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_full_api_glm53_retest_20261211.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_full_dynamic_policy_retest_glm53_20261212.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_pilot2_glm53_20261211.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_pilot_glm53_20261211.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_role_matrix_multiagent_glm53_20261212.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_workspaces_marker_retest_glm53_20261212.json",
+      "has_business_model": false
+    },
+    {
+      "report": "openproject_write_patch_probe_glm53_20261212.json",
+      "has_business_model": false
+    }
+  ]
+}

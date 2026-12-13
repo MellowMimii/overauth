@@ -1,0 +1,551 @@
+{
+  "title": "OpenProject revised multi-agent business-model evaluation",
+  "model": "glm-5.3",
+  "effort": "low",
+  "reference_sha256": "3aa95a2bf6e30bf9d237b47d18e4c189b91a559986aa177b489f7309c5c6be43",
+  "validation": {
+    "raw_material_matches_historical_baseline": true,
+    "raw_prompt_matches_historical_baseline": true,
+    "system_prompt_matches_historical_baseline": true,
+    "schema_matches_historical_baseline": true,
+    "scored_answers_content_bound_to_input_and_prompt": true,
+    "score_count": 36
+  },
+  "pipeline": {
+    "extraction_successes": 1,
+    "extraction_attempts": 3,
+    "extraction_runs": {
+      "run_1": {
+        "status": "partial",
+        "duration_seconds": 864.9,
+        "grounded_rule_count": 25,
+        "claim_count": 71,
+        "reviewed_claim_count": 62,
+        "needs_review_claim_count": 1,
+        "unreviewed_claim_count": 9,
+        "worker_errors": []
+      },
+      "run_2": {
+        "status": "partial_no_grounded_model",
+        "duration_seconds": 666.78,
+        "grounded_rule_count": 0,
+        "claim_count": 0,
+        "reviewed_claim_count": 0,
+        "needs_review_claim_count": 0,
+        "unreviewed_claim_count": 0,
+        "worker_errors": [
+          "RuntimeError"
+        ]
+      },
+      "run_3": {
+        "status": "partial_no_grounded_model",
+        "duration_seconds": 859.73,
+        "grounded_rule_count": 0,
+        "claim_count": 0,
+        "reviewed_claim_count": 0,
+        "needs_review_claim_count": 0,
+        "unreviewed_claim_count": 0,
+        "worker_errors": [
+          "RuntimeError"
+        ]
+      }
+    },
+    "successful_graph": {
+      "status": "partial",
+      "concept_count": 33,
+      "rule_count": 38,
+      "grounded_rule_count": 25,
+      "ungrounded_rule_count": 13,
+      "root_review_summary": {
+        "task_count": 1,
+        "completed_task_count": 0,
+        "partial_task_count": 1,
+        "claim_count": 71,
+        "reviewed_claim_count": 62,
+        "needs_review_claim_count": 1,
+        "unreviewed_claim_count": 9,
+        "added_claim_count": 8
+      }
+    },
+    "recorded_successful_call_cost_usd": 2.721,
+    "cost_excludes_failed_attempts": true
+  },
+  "answer_metrics": {
+    "D_new_multiagent_graph": {
+      "完整": 15,
+      "部分": 1,
+      "遗漏": 0,
+      "相反": 2
+    },
+    "E_new_multiagent_graph_plus_sources": {
+      "完整": 15,
+      "部分": 0,
+      "遗漏": 0,
+      "相反": 3
+    }
+  },
+  "historical_comparison": {
+    "old_root_planned_graph_per_run": {
+      "完整": 8,
+      "部分": 3,
+      "遗漏": 7,
+      "相反": 0,
+      "完整率": 0.4444,
+      "有实质命中": 11
+    },
+    "old_root_planned_graph_aggregate": {
+      "完整": 24,
+      "部分": 9,
+      "遗漏": 21,
+      "相反": 0,
+      "完整率": 0.4444,
+      "有实质命中": 33
+    },
+    "raw_documents_per_run": {
+      "完整": 18,
+      "部分": 0,
+      "遗漏": 0,
+      "相反": 0,
+      "完整率": 1.0,
+      "有实质命中": 18
+    },
+    "valid_new_run_complete_delta_vs_old_root_graph": 7
+  },
+  "conditions": {
+    "D_new_multiagent_graph": {
+      "duration_seconds": 53.14,
+      "recorded_cost_usd": 0.251778,
+      "input_sha256": "445be62c4ab4e21cf36c59cbc19c3e5c90e4b818d31db0c0a022ad1fb4e7829a",
+      "prompt_sha256": "c591d009e410d0e6b0ea7855cb46aaf586f88b6d99268d73a19933ac0e8db54d",
+      "grade_counts": {
+        "完整": 15,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 2
+      }
+    },
+    "E_new_multiagent_graph_plus_sources": {
+      "duration_seconds": 27.4,
+      "recorded_cost_usd": 0.136329,
+      "input_sha256": "15186aab9d79932f6284aaf9c4c1d336a58fd8f3020eede46f96c702758516e3",
+      "prompt_sha256": "1da0b5b0e9545cd00231ab78448ef16cd1f85ffe8b07ebbec18ef60a43f804b4",
+      "grade_counts": {
+        "完整": 15,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 3
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "scenario": "只有一层父子关系且都纳入计算，父项和子项各有预估工时。",
+      "expected": "系统自动给出包含父项自身及子项 Work 的层级合计。",
+      "D_new_multiagent_graph": {
+        "answer": "OpenProject 会在任何含子项的父项层级自动显示 Work、Remaining work 和 % Complete 的层级总计，父子均纳入聚合。",
+        "evidence_refs": [
+          "docs/user-guide/time-and-costs/progress-tracking/README.md:146",
+          "concept_006"
+        ],
+        "grade": "完整",
+        "reason": "回答了父项与子项的 Work 层级合计，并覆盖父子均参与。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "对含子项的层级，系统会自动显示 Work、Remaining work 和 % Complete 的层级总计（以Σ标识，合计父项和子项的值）。因此父项上会自动出现 Work 总计=父项与子项预估工时之和。",
+        "evidence_refs": [
+          "concept_006: docs/user-guide/time-and-costs/progress-tracking/README.md:146"
+        ],
+        "grade": "完整",
+        "reason": "回答了父项与子项的 Work 层级合计，并覆盖父子均参与。"
+      }
+    },
+    {
+      "id": "P02",
+      "scenario": "某个状态已勾选从层级总计中排除。",
+      "expected": "此状态的工单不参加父项 Work、Remaining work 和 % Complete 三项汇总。",
+      "D_new_multiagent_graph": {
+        "answer": "材料仅提及实例管理员可配置从层级总计中排除状态（total exclusions），但勾选排除后对聚合计算的具体影响材料未说明。",
+        "evidence_refs": [
+          "concept_023 (Administrator; progress-tracking/README.md:56)"
+        ],
+        "grade": "相反",
+        "reason": "进度跟踪手册第 168 行明确说，被排除状态的工单在父级 Work、Remaining work 和 % Complete 三项总计中均被排除；回答称材料未说明该效果，与原文明确规则冲突。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "材料仅在管理员概念中提及管理员可配置“总计排除”，但未说明勾选某状态排除后层级总计具体如何计算/变化。材料未说明。",
+        "evidence_refs": [
+          "concept_023: docs/user-guide/time-and-costs/progress-tracking/README.md:56"
+        ],
+        "grade": "相反",
+        "reason": "进度跟踪手册第 168 行明确说，被排除状态的工单在父级 Work、Remaining work 和 % Complete 三项总计中均被排除；回答称材料未说明该效果，与原文明确规则冲突。"
+      }
+    },
+    {
+      "id": "P03",
+      "scenario": "层级完成度按 Work 加权，某个工单没有填写 Work。",
+      "expected": "该工单被加权计算忽略。",
+      "D_new_multiagent_graph": {
+        "answer": "材料未说明。文档只规定简单平均下空 % Complete 按 0% 计；按 Work 加权且子项 Work 为空时的处理未说明。",
+        "evidence_refs": [
+          "docs/user-guide/time-and-costs/progress-tracking/README.md:157",
+          "review_gap_003"
+        ],
+        "grade": "相反",
+        "reason": "手册第 152–155 行明确规定按 Work 加权，并说明没有 Work 的工单会被忽略；回答称该处理未说明，与原文明确规则冲突。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "材料未说明：按 Work 加权的层级完成度聚合中，子项 Work 为空时如何处理没有规定（材料仅指出该边缘情形未被文档覆盖）。",
+        "evidence_refs": [
+          "review_gap_003: docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+        ],
+        "grade": "相反",
+        "reason": "手册第 152–155 行明确规定按 Work 加权，并说明没有 Work 的工单会被忽略；回答称该处理未说明，与原文明确规则冲突。"
+      }
+    },
+    {
+      "id": "P04",
+      "scenario": "实例使用按状态报告进度的模式，已填写 Work。",
+      "expected": "Remaining work 根据 Work 和状态完成度自动计算，不能手工填写。",
+      "D_new_multiagent_graph": {
+        "answer": "按状态报告进度模式下，Remaining work 为自动计算的值，不能手动编辑（与按工时模式不同）。",
+        "evidence_refs": [
+          "docs/user-guide/time-and-costs/progress-tracking/README.md:131",
+          "concept_007"
+        ],
+        "grade": "部分",
+        "reason": "回答识别了按状态模式下 Remaining work 自动计算且不可手改，但遗漏 Work 与状态完成度共同决定 Remaining work 的公式。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "按状态报告进度的模式下，Remaining work 是自动计算值，不能手动编辑。已填写的 Work 字段在该模式下的处理方式材料未说明。",
+        "evidence_refs": [
+          "concept_007: docs/user-guide/time-and-costs/progress-tracking/README.md:131"
+        ],
+        "grade": "相反",
+        "reason": "手册第 133 行明确规定 Remaining work = Work × (100% − % Complete)。回答说 Work 的处理方式未说明，与原文明确公式冲突。"
+      }
+    },
+    {
+      "id": "P05",
+      "scenario": "按工时报告进度，三个字段原本都空，仅填写完成百分比。",
+      "expected": "Work 和 Remaining work 继续为空。",
+      "D_new_multiagent_graph": {
+        "answer": "按工时模式且三字段均空时，仅填 % Complete 不会推导其他字段，Work 与 Remaining work 保持为空。",
+        "evidence_refs": [
+          "docs/user-guide/time-and-costs/progress-tracking/README.md:91",
+          "rule_011"
+        ],
+        "grade": "完整",
+        "reason": "回答明确说明仅填写 % Complete 不会推导其他字段，Work 与 Remaining work 仍为空。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "按工时报告且三个字段均空时，首个填写的字段决定其他字段的计算；若只填写 % Complete，则不会推导出任何其他字段，Work 与 Remaining work 保持为空。",
+        "evidence_refs": [
+          "rule_011: docs/user-guide/time-and-costs/progress-tracking/README.md:91",
+          "rule_011: docs/user-guide/time-and-costs/progress-tracking/README.md:94"
+        ],
+        "grade": "完整",
+        "reason": "回答明确说明仅填写 % Complete 不会推导其他字段，Work 与 Remaining work 仍为空。"
+      }
+    },
+    {
+      "id": "P06",
+      "scenario": "层级完成度使用简单平均，某直接子项为叶子且完成百分比为空。",
+      "expected": "该子项以 0% 计入平均。",
+      "D_new_multiagent_graph": {
+        "answer": "简单平均模式下，% Complete 为空的直接子项按 0% 计入层级完成度平均。",
+        "evidence_refs": [
+          "docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+        ],
+        "grade": "完整",
+        "reason": "回答明确说明简单平均时，% Complete 为空的直接子项按 0% 计入。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "简单平均模式下，Work 被忽略，总 % Complete 为各直接子项 % Complete 的简单平均；对无子项的直接子项使用其 % Complete 值，若该值为空则按 0% 计入平均。",
+        "evidence_refs": [
+          "review_gap_003: docs/user-guide/time-and-costs/progress-tracking/README.md:157"
+        ],
+        "grade": "完整",
+        "reason": "回答明确说明简单平均时，% Complete 为空的直接子项按 0% 计入。"
+      }
+    },
+    {
+      "id": "D01",
+      "scenario": "工单既无前置工单也无子工单。",
+      "expected": "无法启用自动排期，前置工单或子工单至少要有一种。",
+      "D_new_multiagent_graph": {
+        "answer": "无前置也无子工单的工单不能切换到自动排期（切回手动总是允许）；新建工单默认手动排期，可自由设置日期。",
+        "evidence_refs": [
+          "docs/user-guide/gantt-chart/scheduling/README.md:63",
+          "docs/user-guide/gantt-chart/scheduling/README.md:29"
+        ],
+        "grade": "完整",
+        "reason": "明确说明没有前置工单和子工单时不能切换到自动排期。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "该工单默认为手动排期（所有新建工单默认手动）；由于无前置也无子工单，不能被切换到自动排期模式（自动模式要求有前置或子项），切换到手动模式则始终可行。",
+        "evidence_refs": [
+          "rule_013: docs/user-guide/gantt-chart/scheduling/README.md:29",
+          "rule_036: docs/user-guide/gantt-chart/scheduling/README.md:63"
+        ],
+        "grade": "完整",
+        "reason": "明确说明没有前置工单和子工单时不能切换到自动排期。"
+      }
+    },
+    {
+      "id": "D02",
+      "scenario": "工单手动排期并已有日期，前置工单向后移动。",
+      "expected": "当前工单的手动日期不随前置工单移动。",
+      "D_new_multiagent_graph": {
+        "answer": "手动排期模式下，前置/后继/父子关系的变化都不影响已手动输入的日期；前置后移不会改变该工单的日期。",
+        "evidence_refs": [
+          "docs/user-guide/gantt-chart/scheduling/README.md:31",
+          "rule_013"
+        ],
+        "grade": "完整",
+        "reason": "明确说明手动排期日期不受前置工单移动影响。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "手动排期工单可保留前置/后继等关系，但这些关系不会影响手动输入的日期；前置工单向后移动不会改变该工单已输入的日期。",
+        "evidence_refs": [
+          "rule_013: docs/user-guide/gantt-chart/scheduling/README.md:31"
+        ],
+        "grade": "完整",
+        "reason": "明确说明手动排期日期不受前置工单移动影响。"
+      }
+    },
+    {
+      "id": "D03",
+      "scenario": "父工单为自动排期，有多个已排期的子工单。",
+      "expected": "父工单开始日取最早的子项开始日，结束日取最晚的子项结束日。",
+      "D_new_multiagent_graph": {
+        "answer": "自动排期且有子工单的父工单：开始日期取最早开始的子工单，结束日期取最晚结束的子工单；父日期覆盖所有子工单。",
+        "evidence_refs": [
+          "docs/user-guide/gantt-chart/scheduling/README.md:57",
+          "docs/user-guide/work-packages/set-change-dates/README.md:76"
+        ],
+        "grade": "完整",
+        "reason": "明确给出父项开始日取最早子项、结束日取最晚子项。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "有子项的工单默认为自动排期模式；自动排期的父工单其开始日期由最早开始的子工单决定，结束日期由最晚结束的子工单决定，父项日期覆盖所有子项日期。",
+        "evidence_refs": [
+          "rule_035: docs/user-guide/work-packages/set-change-dates/README.md:75",
+          "rule_008: docs/user-guide/gantt-chart/scheduling/README.md:57"
+        ],
+        "grade": "完整",
+        "reason": "明确给出父项开始日取最早子项、结束日取最晚子项。"
+      }
+    },
+    {
+      "id": "D04",
+      "scenario": "日期范围模式只给定其中一个日期和工期。",
+      "expected": "系统自动推导另一端日期，给定结束日也能倒推出开始日。",
+      "D_new_multiagent_graph": {
+        "answer": "日期范围模式下工单不能只有一个日期加工期：输入/修改工期会更新另一日期，另一日期自动推导。",
+        "evidence_refs": [
+          "docs/user-guide/work-packages/set-change-dates/README.md:236",
+          "docs/user-guide/work-packages/set-change-dates/README.md:229"
+        ],
+        "grade": "完整",
+        "reason": "明确说明范围模式下给定日期和工期会自动推导另一端日期；结合场景覆盖反向推导。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "工单不能只拥有一个日期加工期；在日期范围模式下，另一个日期会由已给定的日期和工期自动推导（填入其中一个日期即推导出另一个）。",
+        "evidence_refs": [
+          "rule_033: docs/user-guide/work-packages/set-change-dates/README.md:236"
+        ],
+        "grade": "完整",
+        "reason": "明确说明范围模式下给定日期和工期会自动推导另一端日期；结合场景覆盖反向推导。"
+      }
+    },
+    {
+      "id": "D05",
+      "scenario": "开启仅工作日选项，工期跨过非工作日。",
+      "expected": "非工作日不计入工期。",
+      "D_new_multiagent_graph": {
+        "answer": "开启仅工作日时，工期只按工作日计算，跳过周末/非工作日，结束日期相应后移。",
+        "evidence_refs": [
+          "rule_033",
+          "docs/user-guide/work-packages/set-change-dates/README.md:231"
+        ],
+        "grade": "完整",
+        "reason": "明确说明仅工作日模式会跳过周末和非工作日计算工期。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "在起止日期均已设定的范围模式下修改工期会更新结束日期；开启“仅工作日”时，结束日期只按工作日计算，跳过周末/非工作日（即使工期跨过非工作日）。",
+        "evidence_refs": [
+          "rule_033: docs/user-guide/work-packages/set-change-dates/README.md:229"
+        ],
+        "grade": "完整",
+        "reason": "明确说明仅工作日模式会跳过周末和非工作日计算工期。"
+      }
+    },
+    {
+      "id": "D06",
+      "scenario": "工单未设置起止日期。",
+      "expected": "可以只保留工期，不必提供任一日期。",
+      "D_new_multiagent_graph": {
+        "answer": "工单可不带起止日期而仅有工期；一旦设置其中一个日期，另一个日期将自动推导。",
+        "evidence_refs": [
+          "docs/user-guide/work-packages/set-change-dates/README.md:245",
+          "rule_033"
+        ],
+        "grade": "完整",
+        "reason": "明确说明可不设起止日期而只保留工期。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "未设置起止日期时工单仍可拥有工期：Duration 字段与起止日期直接相关但不要求必须有日期，可以仅有工期而无日期；此后填入一个日期会推导出另一个。",
+        "evidence_refs": [
+          "concept_005: docs/user-guide/work-packages/set-change-dates/README.md:217",
+          "rule_033: docs/user-guide/work-packages/set-change-dates/README.md:245"
+        ],
+        "grade": "完整",
+        "reason": "明确说明可不设起止日期而只保留工期。"
+      }
+    },
+    {
+      "id": "M01",
+      "scenario": "单次会议尚处于草稿。",
+      "expected": "不发送邮件通知或邀请。",
+      "D_new_multiagent_graph": {
+        "answer": "草稿模式下不发送任何邮件通知或邀请，参会人可自由调整而不触发通知。",
+        "evidence_refs": [
+          "docs/user-guide/meetings/one-time-meetings/README.md:111",
+          "rule_016"
+        ],
+        "grade": "完整",
+        "reason": "明确说明草稿模式下不发送邮件通知或邀请。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "草稿模式下不发送任何邮件通知或邀请；参会人可自由调整而不产生通知，且会议状态指示器没有下拉选项（无状态可选）。",
+        "evidence_refs": [
+          "rule_016: docs/user-guide/meetings/one-time-meetings/README.md:111"
+        ],
+        "grade": "完整",
+        "reason": "明确说明草稿模式下不发送邮件通知或邀请。"
+      }
+    },
+    {
+      "id": "M02",
+      "scenario": "单次会议已从草稿打开。",
+      "expected": "不能再返回草稿状态。",
+      "D_new_multiagent_graph": {
+        "answer": "退出草稿后会议状态变为 Open，且为单向转换，无法再回到草稿模式；打开时可选择是否发送邀请/更新。",
+        "evidence_refs": [
+          "docs/user-guide/meetings/one-time-meetings/README.md:126",
+          "docs/user-guide/meetings/one-time-meetings/README.md:128"
+        ],
+        "grade": "完整",
+        "reason": "明确说明退出草稿后不能返回草稿状态。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "打开会议退出草稿模式后，状态变为 Open；该转换是单向的，退出草稿后无法再回到草稿模式。",
+        "evidence_refs": [
+          "rule_015: docs/user-guide/meetings/one-time-meetings/README.md:126",
+          "rule_015: docs/user-guide/meetings/one-time-meetings/README.md:128"
+        ],
+        "grade": "完整",
+        "reason": "明确说明退出草稿后不能返回草稿状态。"
+      }
+    },
+    {
+      "id": "M03",
+      "scenario": "复制一场已经关闭的单次会议。",
+      "expected": "新会议自动处于打开状态。",
+      "D_new_multiagent_graph": {
+        "answer": "复制已关闭会议：新会议日期默认设为次日，状态自动设为 Open；可选择是否复制议程、附件和参会人列表。",
+        "evidence_refs": [
+          "docs/user-guide/meetings/one-time-meetings/README.md:571",
+          "docs/user-guide/meetings/one-time-meetings/README.md:573"
+        ],
+        "grade": "完整",
+        "reason": "明确说明复制已关闭会议后新会议自动为 Open。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "复制已关闭的会议时，新会议状态自动设为 open；默认日期设为次日；议程、附件和参会人列表为可选复制项。",
+        "evidence_refs": [
+          "rule_010: docs/user-guide/meetings/one-time-meetings/README.md:573",
+          "rule_010: docs/user-guide/meetings/one-time-meetings/README.md:571"
+        ],
+        "grade": "完整",
+        "reason": "明确说明复制已关闭会议后新会议自动为 Open。"
+      }
+    },
+    {
+      "id": "M04",
+      "scenario": "系列中某次会议已打开，之后修改系列模板。",
+      "expected": "修改不会追溯影响已经打开的这次会议。",
+      "D_new_multiagent_graph": {
+        "answer": "模板修改只影响尚未打开的未来场次，不会影响已打开（已创建）或过去的会议。",
+        "evidence_refs": [
+          "docs/user-guide/meetings/recurring-meetings/README.md:105",
+          "docs/user-guide/meetings/recurring-meetings/README.md:119"
+        ],
+        "grade": "完整",
+        "reason": "明确说明模板修改不会影响已经打开的场次。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "对模板的修改只影响尚未打开的未来场次；不会影响过去或已创建（已打开）的会议——该已打开场次保持不变。",
+        "evidence_refs": [
+          "rule_019: docs/user-guide/meetings/recurring-meetings/README.md:105",
+          "rule_019: docs/user-guide/meetings/recurring-meetings/README.md:119"
+        ],
+        "grade": "完整",
+        "reason": "明确说明模板修改不会影响已经打开的场次。"
+      }
+    },
+    {
+      "id": "M05",
+      "scenario": "把带有会议结论的议题复制到下一次系列会议。",
+      "expected": "会议结论不会随议题复制。",
+      "D_new_multiagent_graph": {
+        "answer": "复制（duplicate）议程项到下次系列会议时，会议结论（outcomes）不会被复制，原议题保留在当前会议。",
+        "evidence_refs": [
+          "docs/user-guide/meetings/recurring-meetings/README.md:184",
+          "rule_004"
+        ],
+        "grade": "完整",
+        "reason": "明确说明复制议题时会议结论不会被复制。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "复制（duplicate）议程项到下一场会议时，会议结论不会被复制；副本不含 outcomes，原议题仍留在当前会议。",
+        "evidence_refs": [
+          "rule_004: docs/user-guide/meetings/recurring-meetings/README.md:184"
+        ],
+        "grade": "完整",
+        "reason": "明确说明复制议题时会议结论不会被复制。"
+      }
+    },
+    {
+      "id": "M06",
+      "scenario": "把带有会议结论的议题移动到下一次系列会议。",
+      "expected": "会议结论随议题一同移到紧接着的一次会议。",
+      "D_new_multiagent_graph": {
+        "answer": "移动（move）议程项到下次系列会议时，会议结论（outcomes）会随议题一起复制到目标场次；需确认对话框并选择分区或 backlog。",
+        "evidence_refs": [
+          "docs/user-guide/meetings/recurring-meetings/README.md:184",
+          "rule_004"
+        ],
+        "grade": "完整",
+        "reason": "明确说明移动议题时会议结论会随之进入下一场会议。"
+      },
+      "E_new_multiagent_graph_plus_sources": {
+        "answer": "移动（move）议程项到下一场会议时，会议结论会被一并复制/转移到目标场次（移动时 outcomes 才被复制）。",
+        "evidence_refs": [
+          "rule_004: docs/user-guide/meetings/recurring-meetings/README.md:184"
+        ],
+        "grade": "完整",
+        "reason": "明确说明移动议题时会议结论会随之进入下一场会议。"
+      }
+    }
+  ],
+  "limitations": [
+    "这是离线手册业务规则理解评测，不是连接 OpenProject 实例的动态越权测试。",
+    "问题只在下游答题阶段提供；白盒业务模型提取阶段没有看到这 18 道题及参考答案。",
+    "三次图谱提取只有一次得到可用图谱。两种答题输入共用同一张成功图谱，不能当作两次独立重复。",
+    "Worker 失败只保存为 RuntimeError，缺少底层错误详情；失败尝试的费用未计入记录成本。",
+    "固定 18 题是抽样评测，不能代表所有手册规则或通用越权测试能力。",
+    "评分由本轮助手按冻结 rubric 完成，未由独立业务专家双标。"
+  ]
+}

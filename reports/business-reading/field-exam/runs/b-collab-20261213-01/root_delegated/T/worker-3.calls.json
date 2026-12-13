@@ -1,0 +1,24 @@
+{
+  "request_sha256": "d0fa20926e194e62656cfa734437dab2cf0571879bf5cde6b41e4e040cdd627a",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "b_collab_temp_T_worker-支付结算C",
+      "attempt": 1,
+      "request_chars": 4744,
+      "returncode": 0,
+      "stdout_chars": 3630,
+      "stderr_chars": 74,
+      "input_tokens": 3727,
+      "output_tokens": 1107,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.04631,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 13.71
+    }
+  ]
+}

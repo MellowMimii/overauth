@@ -1,0 +1,922 @@
+{
+  "records": {
+    "production_graph_plus_sources/run_2/P01": {
+      "digest": "00acc4c75beb8d57b4c45cb382adba9de28a43ec4480c50fb379d25711d40291",
+      "grade": "完整",
+      "reason": "回答明确指出父项与子项数值合计（含父项自身），并给出Σ符号及%Complete计算模式说明，引用段落支撑核心结论。"
+    },
+    "production_graph/run_2/D01": {
+      "digest": "01c26f25c08b8ae35168706b9fe25e89d4966f2d22c710dae3c2ae06263072b8",
+      "grade": "完整",
+      "reason": "回答明确说明无前置和子工单时无法启用自动排期，条件与预期一致，引用直接支撑。"
+    },
+    "production_graph/run_2/M04": {
+      "digest": "043b669712be186e5e7357ceb1dc35d62ebe099f59561ec1f4112085e9e172aa",
+      "grade": "完整",
+      "reason": "回答明确说明修改模板不影响已打开会议，与预期一致，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_2/P03": {
+      "digest": "08052ae198cdb463a5a2e9a258315a08b415bace6689f5da7c632d43346edf1a",
+      "grade": "完整",
+      "reason": "回答明确指出未填Work的工单在加权计算中被忽略，引用直接支撑。"
+    },
+    "production_graph/run_1/M03": {
+      "digest": "0c53059fd3baec98e6561fb6c0e929499c6329a290e55e947caf8f021d7f6bb4",
+      "grade": "完整",
+      "reason": "回答明确说明复制已关闭会议时新会议自动设为打开状态，引用直接支撑。"
+    },
+    "production_graph/run_1/D05": {
+      "digest": "113736adeb96a46269dab8230ccab0e93929d4bbbe350fbd35ed8e8e2e613b19",
+      "grade": "完整",
+      "reason": "回答明确说明非工作日不计入工期计算，日期跳过非工作日，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_1/P03": {
+      "digest": "11a14bf494e1ae0439cfa604a9dbdda6a83428735cacadfc28cac0cc33c9e606",
+      "grade": "完整",
+      "reason": "回答明确说明按Work加权平均且无Work的工单被忽略，引用直接支撑。"
+    },
+    "production_graph/run_1/D03": {
+      "digest": "13564d8e356c9a8a8f77b7a38f050b0c7f0adb82d60b213658c535a62aabc514",
+      "grade": "完整",
+      "reason": "回答明确说明父项开始日取最早子项、结束日取最晚子项，引用直接支撑。"
+    },
+    "production_graph/run_3/M04": {
+      "digest": "1510e62d52fb24928029bd224f258b9614f9be1bd56e5beaccdc3f2974a9636f",
+      "grade": "完整",
+      "reason": "回答明确说明模板修改不影响已打开会议，与预期一致，引用直接支撑。"
+    },
+    "production_graph/run_3/M05": {
+      "digest": "15a5f34dc6e9e3ebebe5b96df666543ee5c1741f15a67f7be76fd92ece217006",
+      "grade": "完整",
+      "reason": "回答明确说明复制议程项时会议结论不会被复制，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_3/P02": {
+      "digest": "1772f81c4ce0389946dd8ac8a653e7b792bed25cd6164705dd334e97e83eb687",
+      "grade": "完整",
+      "reason": "回答明确说明该状态工单从Work、Remaining work、%Complete三项总计中排除，并提及信息图标，引用支撑。"
+    },
+    "production_graph/run_1/M05": {
+      "digest": "182b11095a3a06c404f0ad1efbaba4b2bc29ddcc8b161bb506f8329b2ae70189",
+      "grade": "完整",
+      "reason": "回答明确说明复制到下次会议时结论不随议题复制，与预期一致，引用直接支撑。"
+    },
+    "production_graph/run_1/P03": {
+      "digest": "1e1ca3a8928b4b62d88fa6a93aaa4a6342c0ee38d2e40668f4ff5ebe4ea133b1",
+      "grade": "完整",
+      "reason": "回答明确指出未填 Work 的工单被忽略、不参与加权计算，与预期一致且有引用支撑。"
+    },
+    "production_graph/run_3/D02": {
+      "digest": "1e7adbc9c96bb589dfbb45e0bbb896db9efc5a07b3d583c380d20651bb6fc090",
+      "grade": "完整",
+      "reason": "回答说明手动排期工单即使前置向后移动日期保持不变，与预期一致，引用直接支撑。"
+    },
+    "production_graph/run_1/M04": {
+      "digest": "202f71bfb07e89f3f8dc787c6c03d8de47a7e8ea77d83fcedd6c1b2dfc5a6791",
+      "grade": "完整",
+      "reason": "回答指出已打开的会议不受之后模板修改影响，与预期一致，引用明确支持。"
+    },
+    "production_graph_plus_sources/run_1/M05": {
+      "digest": "208660e7d2beaa18dbd70d14009e65d51fde62deb020475d60d4e8056e73bdd1",
+      "grade": "完整",
+      "reason": "回答明确说复制议程项时会议结论不会被复制，仅在移动时复制，与预期一致且引用支撑。"
+    },
+    "production_graph/run_3/P01": {
+      "digest": "2304cca5d439e8fbfaddc93b5bf0992cde322a5628e228c28f8c64138e67725f",
+      "grade": "完整",
+      "reason": "回答说明系统自动显示含父项与子项的 Work 层级合计（Σ），与预期一致，引用支撑。"
+    },
+    "production_graph_plus_sources/run_2/D02": {
+      "digest": "23d36c3a159d39a8b9183c8beb68c333aea9084061db7b12bece45346e3de25e",
+      "grade": "完整",
+      "reason": "回答说明手动排期工单日期不随前置移动，与预期一致，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_1/M04": {
+      "digest": "2717189b67805f8c657a747a8f4abfdf7555679ee6b22b4fccda225dd6695e65",
+      "grade": "完整",
+      "reason": "回答指出模板修改不影响已打开的会议，与预期一致，引用支撑。"
+    },
+    "production_graph_plus_sources/run_3/D04": {
+      "digest": "2719699d67299fc2916b4abd3e668c46ef8b9fba88cc26fb7e6ecb16b65893d4",
+      "grade": "完整",
+      "reason": "回答说明给定一端日期和工期时另一端自动推导，含结束日倒推开始日，与预期一致且引用支撑。"
+    },
+    "production_graph_plus_sources/run_2/M03": {
+      "digest": "27a45ab8fec69854605f49c14dfed82691c77a0ba966c612a2d5059682a925a8",
+      "grade": "完整",
+      "reason": "回答明确复制已关闭会议时新会议状态自动设为 open，与预期一致，引用支撑。"
+    },
+    "production_graph/run_3/D06": {
+      "digest": "2aeb092548bb082f5d9804aedb9072c14cb058dc17cdce0433bc3cd0fc277388",
+      "grade": "完整",
+      "reason": "回答说明可只设工期不设任何日期，与预期一致，引用直接支撑。"
+    },
+    "production_graph/run_1/P01": {
+      "digest": "33a59832b54e6a38dc9cc8201c6497ead104c52a6cb72de4fce7c0db32cb2a51",
+      "grade": "完整",
+      "reason": "回答说明系统自动给出包含父项自身及子项的层级 Work 合计，与预期一致，引用支撑。"
+    },
+    "production_graph/run_2/M06": {
+      "digest": "36518d44fc91f57dbd0a2d05c6b13b5ad80d517a91b47f1ea3b6d68c51bce96e",
+      "grade": "完整",
+      "reason": "回答指出移动议程项时结论随议题移动到下一个会议，与预期一致，引用明确支撑。"
+    },
+    "production_graph/run_2/P03": {
+      "digest": "39ee58e839ce77e70157da5f87747ffcbf57e46f06a800b4fab94d3e16a1067f",
+      "grade": "完整",
+      "reason": "回答明确指出未填 Work 的工单被加权计算忽略，不参与层级总计，与预期一致且引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_1/M01": {
+      "digest": "3aa662bf728cfe8d0d14d4b86b3ece5485ce635a8d6dbd9cf828832408c6cea6",
+      "grade": "完整",
+      "reason": "回答明确说明草稿模式不发送邮件通知或邀请，命中预期核心结论，引用段落支撑。"
+    },
+    "production_graph_plus_sources/run_3/M02": {
+      "digest": "40be9a6ffcd2282ce58a356079c9352e767c21b1c89f4c769f0f21ff784dff64",
+      "grade": "完整",
+      "reason": "回答明确说明退出草稿后无法返回草稿模式，命中预期，引用直接支撑。"
+    },
+    "production_graph/run_1/M06": {
+      "digest": "4b396a274fc21d0bc961f7bf8fc4efafd21ced3bdbee08445b182110effeaffa",
+      "grade": "完整",
+      "reason": "回答说明移动议题时会议结论随之移到紧接着的一次会议，与预期一致，引用支撑。"
+    },
+    "production_graph/run_1/P05": {
+      "digest": "4d4c76cd41c6cedac516499a9a658a9d1abb07dcecb60a05b2362ff48afb869e",
+      "grade": "完整",
+      "reason": "回答明确说明仅填完成百分比时 Work 与 Remaining Work 保持为空，命中预期，引用支撑。"
+    },
+    "production_graph/run_3/D05": {
+      "digest": "513073a593c6e0d2b26355c63cdc08f708d005b87d1af2e752e16cc80a558b87",
+      "grade": "完整",
+      "reason": "回答明确说明非工作日不计入工期且不可排期，命中预期，引用段落支撑。"
+    },
+    "production_graph/run_2/D06": {
+      "digest": "55cdb2cd99e03c499064d77c331776704c7529116734a58be26efe1a14b552d6",
+      "grade": "完整",
+      "reason": "回答明确说明工单可只保留工期无需任何日期，命中预期，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_2/M05": {
+      "digest": "561126c3bf06a6919ab62e2c787047670aaec3756e119174a7d4064f14db8ee3",
+      "grade": "完整",
+      "reason": "回答明确指出复制议程项时会议结论不会被复制，命中预期，引用段落支撑。"
+    },
+    "production_graph_plus_sources/run_3/P04": {
+      "digest": "5eed58aa65b9f0a3288a3bfc62bb8a50df116dc4049fbdc099bd59bff350214f",
+      "grade": "完整",
+      "reason": "回答说明状态模式下 Remaining work 由 Work 与完成度自动计算且不可手动编辑，命中预期，引用支撑。"
+    },
+    "production_graph_plus_sources/run_2/D06": {
+      "digest": "658f550e44cee4935e162ead5d3c9c7710776fc899964c5f57c9c6549e15ceae",
+      "grade": "完整",
+      "reason": "回答明确说明可只设置工期不设日期，命中预期，引用段落支撑。"
+    },
+    "production_graph_plus_sources/run_3/D01": {
+      "digest": "674a438b6b2688754df8dea664fc65bbabc7a4dfdee1bd4cb9409d6685e0efc2",
+      "grade": "完整",
+      "reason": "回答说明无前置和子工单时无法启用自动排期，命中预期，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_2/P06": {
+      "digest": "6869e7dd5b16af2e61c622be4689f6debddb12889d8b1bdf1f95c51ff978716f",
+      "grade": "完整",
+      "reason": "回答说明空完成百分比的叶子子项按 0% 计入简单平均，命中预期，引用支撑。"
+    },
+    "production_graph_plus_sources/run_3/P05": {
+      "digest": "6953bfbbf232736b4bef67cb7f051e9da32e361f53574b6a444f97a076cadd41",
+      "grade": "完整",
+      "reason": "回答明确指出 Work 和 Remaining work 保持为空，与预期一致，引用段落直接支撑该结论。"
+    },
+    "production_graph/run_3/M06": {
+      "digest": "6cbf1d4dc531ee9679bd1b1a7c329ddaaad3c2d2dcaeb775addc21b42e92ac47",
+      "grade": "完整",
+      "reason": "回答明确说明会议结论随议题一同移到紧接着的一次会议，与预期一致，引用段落直接支撑。"
+    },
+    "production_graph/run_3/P03": {
+      "digest": "6cc09055f801163eea3901414bdca49068ab17be440a0f94ebc9e1c4cea5f262",
+      "grade": "完整",
+      "reason": "回答明确指出未填写 Work 的工单被加权计算忽略，与预期一致，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_3/M06": {
+      "digest": "6ef6e2b51b1232772b32db24b5b4b0a3029ee31c9571969190e38fc663ecc3d1",
+      "grade": "完整",
+      "reason": "回答说明结论（outcomes）随议题移入下一次最近的会议，与预期一致，引用支撑。"
+    },
+    "production_graph/run_1/D04": {
+      "digest": "72a715ddc9fd59ac65f94b65e80ef21e37aa1abfcae014d715dd84b69009c776",
+      "grade": "完整",
+      "reason": "回答说明另一日期自动推导，且给定结束日加工期可倒推开始日，与预期一致，引用支撑。"
+    },
+    "production_graph_plus_sources/run_2/M01": {
+      "digest": "747202aaa2a84a0bc878574b2d484fc8469f729dfa6b91d831523f9b69c98703",
+      "grade": "完整",
+      "reason": "回答明确指出草稿模式不发送邮件通知或邀请，与预期一致，引用直接支撑。"
+    },
+    "production_graph/run_2/D04": {
+      "digest": "7506382c8ccbb6dafc0133b3fd2f97e799280927210cb7b91deae34ac7aa4e2e",
+      "grade": "完整",
+      "reason": "回答说明自动推导另一端日期且给定结束日可倒推开始日，与预期一致，引用支撑。"
+    },
+    "production_graph_plus_sources/run_2/P05": {
+      "digest": "75ffd32231a743bc55c7a3cdf1d4ba025c6db0ed60d7e74d29bf7b54f828e117",
+      "grade": "完整",
+      "reason": "回答明确指出 Work 和 Remaining work 保持为空，与预期一致，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_1/M03": {
+      "digest": "76fc2fef6f1e4ba55a099c54297125c8f3cb4a56cc2a73947a83e011e5bca74e",
+      "grade": "完整",
+      "reason": "回答明确指出复制已关闭会议后新会议状态自动设为 open，与预期一致，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_2/P02": {
+      "digest": "78a93809bc0d34932dc336ede74d71014aba87fbd0495cb1b9a5a3a75e41be21",
+      "grade": "完整",
+      "reason": "回答说明该状态工单不参加父项 Work、Remaining work 和 % Complete 三项汇总，与预期一致，引用支撑。"
+    },
+    "production_graph/run_3/M03": {
+      "digest": "78b7c5be0d82d811727a7bb29288a09e77e2e38953b1fa34ef3ae61513e310e0",
+      "grade": "完整",
+      "reason": "回答明确指出复制已关闭会议后新会议自动处于打开状态，与预期一致，引用直接支撑。"
+    },
+    "production_graph/run_2/P02": {
+      "digest": "7a53abffbad71c40487542cd1da072c8808b8550215beeed1926d6f69c82e317",
+      "grade": "完整",
+      "reason": "回答说明该状态工单在三个字段的父项汇总中均被排除，与预期一致，引用支撑。"
+    },
+    "production_graph_plus_sources/run_3/D03": {
+      "digest": "7b6b32c071c32526a6d80ea7a7fb94a0a924ddd180d4b8cc04d78a405d033807",
+      "grade": "完整",
+      "reason": "回答明确说明父项开始日取最早子项、结束日取最晚子项，并引用相应段落支撑，符合预期。"
+    },
+    "production_graph/run_2/P01": {
+      "digest": "82c783803939e4e599e0f6835f886adc80f4e35995bd65d3c5bca848f04ae6e0",
+      "grade": "完整",
+      "reason": "回答说明系统自动显示包含父项与子项的 Work 合计（带 Σ 符号），引用段落直接支撑层级总计包含父项自身及子项。"
+    },
+    "production_graph/run_1/M01": {
+      "digest": "854c882092f8eb28e68780e5b63a44a865651731d6ae0a2051150bc676a65776",
+      "grade": "完整",
+      "reason": "回答明确草稿模式不发送任何邮件通知或邀请，引用原文直接支撑预期结论。"
+    },
+    "production_graph_plus_sources/run_1/D04": {
+      "digest": "862600c848c1816351db30fab353c267c70ad2fa53dd6bcd97bd3358ba74daec",
+      "grade": "完整",
+      "reason": "回答说明只给一个日期加工期时另一端自动推导，且给定结束日会倒推开始日，引用实例段落支撑。"
+    },
+    "production_graph_plus_sources/run_3/M01": {
+      "digest": "8706d156d5bc157385610a368f79ca283c9f578619368b99f144ebbf26961eab",
+      "grade": "完整",
+      "reason": "回答明确草稿模式不发邮件通知或邀请，引用原文支撑，并补充演示模式不可用等相符细节。"
+    },
+    "production_graph/run_1/D06": {
+      "digest": "8a41e01a0e0a71c90c3f37adf7a1415609917c7b168d6f465c9067b72f4bf64f",
+      "grade": "完整",
+      "reason": "回答说明工单可只设工期而不设起止日期，引用 'A work package can have only a duration...' 直接支撑。"
+    },
+    "production_graph_plus_sources/run_1/D02": {
+      "digest": "8a4bb0dafd18d63ac4e368a8d4ff88d6018f3a75263975e301c6337d4d565e5b",
+      "grade": "完整",
+      "reason": "回答说明手动排期工单的日期不随前置工单向后移动而改变，引用原文的前置移动示例支撑。"
+    },
+    "production_graph/run_1/P02": {
+      "digest": "8d51f47c566cf7b377fe6c67765af7ad12de132a8119c542d6f341127996ebdc",
+      "grade": "完整",
+      "reason": "回答明确该状态工单从 Work、Remaining work 和 % Complete 三项父项汇总中排除，并附信息图标说明，引用支撑。"
+    },
+    "production_graph/run_3/D03": {
+      "digest": "8f77d456c02998a6b273163053d9b5bc6fedbe53d29e292b0141a2ee47532bdd",
+      "grade": "完整",
+      "reason": "回答说明父项开始日取最早子项、结束日取最晚子项且覆盖子项日期，引用相应段落支撑。"
+    },
+    "production_graph_plus_sources/run_1/P05": {
+      "digest": "90ed5a7ebbb8609a09e038118ac896984537a51584bb18ef66d5a9445fbc7686",
+      "grade": "完整",
+      "reason": "回答明确仅输入 % Complete 时 Work 与 Remaining work 保持为空，引用 work-based 模式说明直接支撑。"
+    },
+    "production_graph/run_2/P04": {
+      "digest": "91f45a8693986831907799839d3abc862e0b18c831654667888d68871fb02813",
+      "grade": "完整",
+      "reason": "回答说明 Remaining work 按 Work×(100%-%Complete) 自动计算且不能手工编辑，引用公式及不可编辑说明支撑。"
+    },
+    "production_graph_plus_sources/run_1/M06": {
+      "digest": "95206bdaa3f4f50cc6bd0efe1bdc66df86fc34a5a1c01fa23be52f903d471517",
+      "grade": "完整",
+      "reason": "回答明确会议结论随议题一同移到紧接着的下一次会议（移动而非复制），引用原文支撑。"
+    },
+    "production_graph_plus_sources/run_2/M02": {
+      "digest": "98fe8e4a4347cf7a8cb9f942c5c165f53d2bbd7e5a140cd9ffde9b1defb2ab5b",
+      "grade": "完整",
+      "reason": "回答明确指出退出草稿后不能再返回草稿模式，引用段落直接支撑，关键点齐全。"
+    },
+    "production_graph/run_3/D01": {
+      "digest": "9e7c8cfb92434e0bff68b4c98619d6436764c3e3c3283f22d616006ab4cdbd58",
+      "grade": "完整",
+      "reason": "回答明确说明无前置和子工单无法启用自动排期，需至少一种，引用支撑，并补充默认手动排期。"
+    },
+    "production_graph/run_2/P05": {
+      "digest": "9ea30b0545f622d777effeae939b14613627de916607eda6d89b83ac7d990080",
+      "grade": "完整",
+      "reason": "回答明确说明仅填 % Complete 时 Work 和 Remaining Work 保持为空，引用支撑，关键点齐全。"
+    },
+    "production_graph_plus_sources/run_1/D06": {
+      "digest": "9fd964bc1e9cb6c80f5d1fc7fd6de5cd9386cdd7085271bf5fdd7b92fce8c29b",
+      "grade": "完整",
+      "reason": "回答明确说明可只保留工期而无需起止日期，引用段落支撑预期结论。"
+    },
+    "production_graph/run_3/M02": {
+      "digest": "a1b75700bd2e810a06ddc2fcebeac650d2c85c7680ff18b4df0761c3a95acf14",
+      "grade": "完整",
+      "reason": "回答明确说明退出草稿后无法返回草稿状态，引用段落直接支撑，与预期一致。"
+    },
+    "production_graph_plus_sources/run_1/D01": {
+      "digest": "a48c1f1a37fc5ab53cb8b5d5845fd48e6eb63303cba1c2c26e58d654ef6105d2",
+      "grade": "完整",
+      "reason": "回答明确指出无前置或子工单无法进入自动排期，需至少一种，引用支撑，并补充默认手动模式。"
+    },
+    "production_graph/run_3/P05": {
+      "digest": "a587c079eaed16cfc648a18612970ed26137f49a451ce3e95808b95dd2fcb5d5",
+      "grade": "完整",
+      "reason": "回答明确说明仅填 % Complete 时无字段被自动更新，Work 和 Remaining work 保持为空，引用支撑。"
+    },
+    "production_graph_plus_sources/run_1/P02": {
+      "digest": "a64176ded0ba0dc5ba6611adc5c906aafbcc7ecaa861550f2024e6b66bd791f0",
+      "grade": "完整",
+      "reason": "回答明确说明该状态工单在父项 Work、Remaining work 和 % Complete 三项汇总中被排除，引用完整支撑。"
+    },
+    "production_graph_plus_sources/run_2/D03": {
+      "digest": "a70d2101ba14aa2bb79789109a1296b82febb7f67e986584e43fb90286cbc8a5",
+      "grade": "完整",
+      "reason": "回答明确说明父工单开始日取最早子项开始日、结束日取最晚子项结束日，引用完全支撑。"
+    },
+    "production_graph_plus_sources/run_3/M04": {
+      "digest": "ac43a34643545cb36e2766a8e8b8495954140aad788b7288e998971daa5063e7",
+      "grade": "完整",
+      "reason": "回答明确说明模板修改不影响已打开的会议，不会追溯影响，引用支撑核心结论。"
+    },
+    "production_graph/run_3/P06": {
+      "digest": "ad54d294f9e41738379a723e200a824f25635b7f1df172ef605f34c7d36b31ad",
+      "grade": "完整",
+      "reason": "回答明确说明简单平均下叶子子项 % Complete 为空时按 0% 计入平均，引用段落支撑。"
+    },
+    "production_graph_plus_sources/run_3/P06": {
+      "digest": "b20444999df56b8fe0f76eec765ac5dfcc10180fbc395dac860a7f126ff1059b",
+      "grade": "完整",
+      "reason": "回答明确说明无子项且 % Complete 为空的直接子项按 0% 参与平均计算，引用支撑预期。"
+    },
+    "production_graph_plus_sources/run_2/D05": {
+      "digest": "b41f302f91457076157c007b1a9a1bae846eccf0fa320744970c60c9d389dc5b",
+      "grade": "完整",
+      "reason": "明确说明非工作日不计入工期计算，工单不能在非工作日开始或结束，引用与例证支撑核心结论。"
+    },
+    "production_graph/run_3/D04": {
+      "digest": "b588400887af5a224ea265b9db2b3786bf3fb025951e9403c727493eba0067ee",
+      "grade": "完整",
+      "reason": "覆盖自动推导另一端日期，并明确给定结束日和工期时倒推出开始日，引用含正反向例子。"
+    },
+    "production_graph/run_3/M01": {
+      "digest": "b63504f0dab5040c444391f4d6f8d48540ae355b2ec03190288ddf5dd6b2b92a",
+      "grade": "完整",
+      "reason": "明确草稿模式下不发送邮件通知或邀请，并补充状态指示器与参与者调整细节，引用支撑。"
+    },
+    "production_graph_plus_sources/run_1/P06": {
+      "digest": "b84885cc1b52f78c54691a2c8c58258673289e3863546316ce1898cf7524071e",
+      "grade": "完整",
+      "reason": "按引用规则叶子子项%Complete为空取0%计入简单平均，回答明确给出该结论并有依据。"
+    },
+    "production_graph_plus_sources/run_1/P04": {
+      "digest": "b9326a2794b6fa86d6ffedf912f183d275139a31a77e9d16b18454d5f1f51094",
+      "grade": "完整",
+      "reason": "说明Remaining work按Work与状态%Complete自动计算且不可手工编辑，引用含公式和示例。"
+    },
+    "production_graph_plus_sources/run_2/M06": {
+      "digest": "ba919d3aecad49c3144d875300a7a614c3fe943af5b3aa3e498df9f7a3a4b416",
+      "grade": "完整",
+      "reason": "明确结论随移动的议题进入紧接着的下一次会议，引用指出仅移动时复制结论。"
+    },
+    "production_graph_plus_sources/run_2/D01": {
+      "digest": "bad066937ad209bed7b8f3b8a8ec1ba9a650ae89db186011ba124a34a0f59e64",
+      "grade": "完整",
+      "reason": "说明无前置或子工单无法切换到自动排期，需至少其一，工单默认手动排期，引用支撑。"
+    },
+    "production_graph/run_1/M02": {
+      "digest": "be13bffce292b511202e6b41def721fa6b10cc254e1457152192e504e96b4692",
+      "grade": "完整",
+      "reason": "明确退出草稿后不能再返回草稿模式，并补充状态变Open与邀请对话框，引用支撑。"
+    },
+    "production_graph_plus_sources/run_2/M04": {
+      "digest": "bf1d0e8341de699283211ace42bec47612d12321b21b27a4fc58e463d76cbce6",
+      "grade": "完整",
+      "reason": "明确模板修改不追溯影响已打开的会议，仅影响后续会议，引用直接支撑。"
+    },
+    "production_graph_plus_sources/run_3/M05": {
+      "digest": "c09e094e4e48411b9756e45783673469ed5336496103f2bc271b9fbb7ca215a9",
+      "grade": "完整",
+      "reason": "明确复制议程项时会议结论不会被复制，仅移动时才复制，引用直接支撑。"
+    },
+    "production_graph/run_2/M02": {
+      "digest": "c4117c6f2d29020fcf0c450d5a6bcdbf1a243ab46a47cd074336842a9a8719ea",
+      "grade": "完整",
+      "reason": "明确退出草稿后无法再返回草稿状态，引用直接支撑，简洁命中。"
+    },
+    "production_graph/run_1/D01": {
+      "digest": "c545bd8a6b32dec31dcf08d95ca8c482a6adac0e08947a01cf1fdf83ee68e5c7",
+      "grade": "完整",
+      "reason": "说明无前置或子工单无法切换到自动排期，工单默认手动排期，引用支撑。"
+    },
+    "production_graph/run_1/P06": {
+      "digest": "c6982156a3a7249c979a005edd1ee1d4f00f93f8ce29ba8b80c324d7555f97a7",
+      "grade": "完整",
+      "reason": "回答明确指出简单平均下空 % Complete 的叶子子项按 0% 计入平均，引用原文直接支撑该结论。"
+    },
+    "production_graph_plus_sources/run_2/D04": {
+      "digest": "c6b441a5e575d655564e24ec251b92ce676a82b2268af3f687f02b1345e0689f",
+      "grade": "完整",
+      "reason": "回答说明系统自动推导另一端日期，含给定结束日倒推开始日的例子，与预期一致且引用支撑。"
+    },
+    "production_graph/run_2/P06": {
+      "digest": "c7daba5a23e126894f4ab18aeb9bd305d7fc9f4664c7eda830fb0a5ea309de87",
+      "grade": "完整",
+      "reason": "回答明确指出叶子子项 % Complete 为空时按 0% 参与平均，引用原文直接支撑。"
+    },
+    "production_graph_plus_sources/run_1/D05": {
+      "digest": "c8c344b20360d0c9a0cbe0f2ba48519999d2685921a7edf7c800137f6c83d038",
+      "grade": "完整",
+      "reason": "回答明确说明非工作日不计入工期计算，并补充默认工作日定义，引用支撑。"
+    },
+    "production_graph_plus_sources/run_3/D06": {
+      "digest": "cadf056e09d0c8f2c95cc745069f71680c53382f6bb5981b32d41e0be20164ab",
+      "grade": "完整",
+      "reason": "回答确认工单可仅有工期而不设起止日期，引用明确支撑。"
+    },
+    "production_graph/run_2/M05": {
+      "digest": "cd39ca448f4909881874ab33d57bc00cbac65ca2b8bc1d1ecd36c3e9a1040dbe",
+      "grade": "完整",
+      "reason": "回答明确指出复制议题到下次会议不会复制会议结论，仅移动才复制，引用支撑。"
+    },
+    "production_graph_plus_sources/run_3/M03": {
+      "digest": "ce215b752ccff15e9fb63766f2944bbfb67bfa18c8cce2b2f24adb57596917d3",
+      "grade": "完整",
+      "reason": "回答指出复制已关闭会议时新会议状态自动设为 open，与预期一致且引用支撑。"
+    },
+    "production_graph_plus_sources/run_3/D05": {
+      "digest": "cf91c611562c3cf57fc31ef7520f61e86af77f16e9192546713f2b4fed810edb",
+      "grade": "完整",
+      "reason": "回答说明非工作日不计入工期，并给出周三起4天推算到周一的例子，引用支撑。"
+    },
+    "production_graph_plus_sources/run_3/D02": {
+      "digest": "cfd095e3dfea3b42da6282aa84d55f5a37482cb8bc18d4a22316b90ab703c59c",
+      "grade": "完整",
+      "reason": "回答明确指出手动排期工单日期不随前置工单向后移动，引用原文直接支撑。"
+    },
+    "production_graph/run_2/M01": {
+      "digest": "d12c4dc32cffa458abc62aa99b6804fd05beaa7b19adfcea78f2ac82e662e351",
+      "grade": "完整",
+      "reason": "回答明确说明草稿模式不发送邮件通知或邀请，并补充其他草稿特性，引用支撑。"
+    },
+    "production_graph_plus_sources/run_1/D03": {
+      "digest": "d2727a068fb9503b688ade11b203fb535297036f5b30c76db6284819be5e0e06",
+      "grade": "完整",
+      "reason": "回答指出父工单开始日取最早子项开始日、结束日取最晚子项结束日，引用支撑。"
+    },
+    "production_graph_plus_sources/run_1/M02": {
+      "digest": "d476938d1341978e89b3c7487befdf32799684c92edecd06e99103ee2b55a80c",
+      "grade": "完整",
+      "reason": "回答明确说明退出草稿后不能再返回草稿状态，并补充状态变 Open，引用支撑。"
+    },
+    "production_graph_plus_sources/run_3/P03": {
+      "digest": "d8a54738585dbb3feef0883cefada7473f2b593c17c763c58551477e1167f3ec",
+      "grade": "完整",
+      "reason": "回答明确指出未填 Work 的工单在加权模式下被忽略、不参与层级 % Complete 总计，引用段落直接支撑，与预期一致。"
+    },
+    "production_graph_plus_sources/run_1/P01": {
+      "digest": "d994519b6c79e5cc9b34d8e48c496acc29d521feecf4d3cdc46bd23d2fc753c7",
+      "grade": "完整",
+      "reason": "回答说明系统自动在层级中显示 Work、Remaining work 和 % Complete 的总计（Σ），为父项及子项数值合计，引用直接支撑预期结论。"
+    },
+    "production_graph/run_2/D02": {
+      "digest": "dba273f17a87237cbd6879dd41c909afc29c465766a9cb8f16558a8efd259467",
+      "grade": "完整",
+      "reason": "回答明确手动排期工单日期不受前置工单移动影响，即使前置向后移动仍保持不变，两条引用均支撑。"
+    },
+    "production_graph_plus_sources/run_2/P04": {
+      "digest": "e8f4823854f1845182df36379b963b2c38974c44c61747b76322f062b6312c9e",
+      "grade": "完整",
+      "reason": "回答指出 Remaining work 由 Work × (100% - % Complete) 自动计算、不可手动编辑（通过 Work 弹窗），公式和引用均支撑预期。"
+    },
+    "production_graph/run_2/M03": {
+      "digest": "f027d9d1be4dc06a19306642dc4e4f90982e25589a99c1a9244c482b156a838f",
+      "grade": "完整",
+      "reason": "回答明确复制已关闭会议后新会议状态自动设为 open，引用直接支撑，并补充保存方式等无关细节。"
+    },
+    "production_graph/run_2/D05": {
+      "digest": "f256867a5178b057d730671ab0b7d0ca2c39536fe293dbe9e625b0a8bc96505b",
+      "grade": "完整",
+      "reason": "回答明确非工作日不计入工期、不能在非工作日开始或结束，并给出推导示例，引用充分支撑。"
+    },
+    "production_graph/run_3/P04": {
+      "digest": "f72b49ca74942b0f766a9dc3698822627475199ac2a23bb2a4aebd1c017092a5",
+      "grade": "完整",
+      "reason": "回答指出按状态模式下 Remaining work 自动计算且不可手工填写，公式为 Work × (100% − % Complete)，引用支撑。"
+    },
+    "production_graph/run_2/D03": {
+      "digest": "f993d4bd1bfa6b02f39a0036e24d48ac3ea24a1104651f73c3c9e8f73e132a85",
+      "grade": "完整",
+      "reason": "回答明确父工单开始日期取最早开始的子工单、结束日期取最晚结束的子工单，引用直接支撑预期。"
+    },
+    "production_graph/run_3/P02": {
+      "digest": "fc3e1e624f1c69a3e84d53b4ed8a962616fc741e555caa8b14d7471a69bfd1ce",
+      "grade": "完整",
+      "reason": "回答说明勾选排除选项后该状态工单在父项 Work、Remaining work 和 % Complete 三项总计计算中被排除，引用覆盖全部字段。"
+    },
+    "production_graph_plus_sources/run_3/P01": {
+      "digest": "fcd5624548bbb83c48efc27fd7bc18a9e6d44f8ad2f0ae3a59bd0c141e8b3e55",
+      "grade": "完整",
+      "reason": "回答说明系统自动计算父项含子项的 Work 层级合计，并给出 Σ 标志依据，覆盖父项和子项工时都计入的关键点。"
+    },
+    "production_graph/run_1/P04": {
+      "digest": "ff7daa295594a098119997ea6fc22d4f6e7090c4fff0a7abf0f44da3bed402e8",
+      "grade": "完整",
+      "reason": "回答说明 Remaining work = Work × (100% − % Complete) 自动计算、不可手工编辑，且 % Complete 来自状态关联值，引用支撑完整。"
+    },
+    "production_graph/run_1/D02": {
+      "digest": "ff85e7ed8f6df43d20f3a727cff2e192c51dda09f4dd4f4b294ea6d8fc7e8c36",
+      "grade": "完整",
+      "reason": "回答明确手动排期工单日期不随前置工单后移而变化，引用段落直接支撑该结论。"
+    }
+  },
+  "batches": [
+    {
+      "keys": {
+        "q00acc4c75b": "production_graph_plus_sources/run_2/P01",
+        "q01c26f25c0": "production_graph/run_2/D01",
+        "q043b669712": "production_graph/run_2/M04",
+        "q08052ae198": "production_graph_plus_sources/run_2/P03",
+        "q0c53059fd3": "production_graph/run_1/M03",
+        "q113736adeb": "production_graph/run_1/D05",
+        "q11a14bf494": "production_graph_plus_sources/run_1/P03",
+        "q13564d8e35": "production_graph/run_1/D03",
+        "q1510e62d52": "production_graph/run_3/M04",
+        "q15a5f34dc6": "production_graph/run_3/M05",
+        "q1772f81c4c": "production_graph_plus_sources/run_3/P02",
+        "q182b11095a": "production_graph/run_1/M05"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_1",
+          "attempt": 1,
+          "request_chars": 6968,
+          "returncode": 0,
+          "stdout_chars": 3675,
+          "stderr_chars": 74,
+          "input_tokens": 3780,
+          "output_tokens": 550,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.03265,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 5.66
+        }
+      ]
+    },
+    {
+      "keys": {
+        "q1e1ca3a892": "production_graph/run_1/P03",
+        "q1e7adbc9c9": "production_graph/run_3/D02",
+        "q202f71bfb0": "production_graph/run_1/M04",
+        "q208660e7d2": "production_graph_plus_sources/run_1/M05",
+        "q2304cca5d4": "production_graph/run_3/P01",
+        "q23d36c3a15": "production_graph_plus_sources/run_2/D02",
+        "q2717189b67": "production_graph_plus_sources/run_1/M04",
+        "q2719699d67": "production_graph_plus_sources/run_3/D04",
+        "q27a45ab8fe": "production_graph_plus_sources/run_2/M03",
+        "q2aeb092548": "production_graph/run_3/D06",
+        "q33a59832b5": "production_graph/run_1/P01",
+        "q36518d44fc": "production_graph/run_2/M06"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_2",
+          "attempt": 1,
+          "request_chars": 7489,
+          "returncode": 0,
+          "stdout_chars": 3661,
+          "stderr_chars": 74,
+          "input_tokens": 3945,
+          "output_tokens": 558,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.033675,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 5.54
+        }
+      ]
+    },
+    {
+      "keys": {
+        "q39ee58e839": "production_graph/run_2/P03",
+        "q3aa662bf72": "production_graph_plus_sources/run_1/M01",
+        "q40be9a6ffc": "production_graph_plus_sources/run_3/M02",
+        "q4b396a274f": "production_graph/run_1/M06",
+        "q4d4c76cd41": "production_graph/run_1/P05",
+        "q513073a593": "production_graph/run_3/D05",
+        "q55cdb2cd99": "production_graph/run_2/D06",
+        "q561126c3bf": "production_graph_plus_sources/run_2/M05",
+        "q5eed58aa65": "production_graph_plus_sources/run_3/P04",
+        "q658f550e44": "production_graph_plus_sources/run_2/D06",
+        "q674a438b6b": "production_graph_plus_sources/run_3/D01",
+        "q6869e7dd5b": "production_graph_plus_sources/run_2/P06"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_3",
+          "attempt": 1,
+          "request_chars": 6592,
+          "returncode": 0,
+          "stdout_chars": 3704,
+          "stderr_chars": 74,
+          "input_tokens": 4820,
+          "output_tokens": 1349,
+          "cache_read_input_tokens": 3584,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.059617,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 11.24
+        }
+      ]
+    },
+    {
+      "keys": {
+        "q6953bfbbf2": "production_graph_plus_sources/run_3/P05",
+        "q6cbf1d4dc5": "production_graph/run_3/M06",
+        "q6cc09055f8": "production_graph/run_3/P03",
+        "q6ef6e2b51b": "production_graph_plus_sources/run_3/M06",
+        "q72a715ddc9": "production_graph/run_1/D04",
+        "q747202aaa2": "production_graph_plus_sources/run_2/M01",
+        "q7506382c8c": "production_graph/run_2/D04",
+        "q75ffd32231": "production_graph_plus_sources/run_2/P05",
+        "q76fc2fef6f": "production_graph_plus_sources/run_1/M03",
+        "q78a93809bc": "production_graph_plus_sources/run_2/P02",
+        "q78b7c5be0d": "production_graph/run_3/M03",
+        "q7a53abffba": "production_graph/run_2/P02"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_4",
+          "attempt": 1,
+          "request_chars": 7856,
+          "returncode": 0,
+          "stdout_chars": 3802,
+          "stderr_chars": 74,
+          "input_tokens": 4698,
+          "output_tokens": 1120,
+          "cache_read_input_tokens": 3840,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.05341,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 9.82
+        }
+      ]
+    },
+    {
+      "keys": {
+        "q7b6b32c071": "production_graph_plus_sources/run_3/D03",
+        "q82c7838039": "production_graph/run_2/P01",
+        "q854c882092": "production_graph/run_1/M01",
+        "q862600c848": "production_graph_plus_sources/run_1/D04",
+        "q8706d156d5": "production_graph_plus_sources/run_3/M01",
+        "q8a41e01a0e": "production_graph/run_1/D06",
+        "q8a4bb0dafd": "production_graph_plus_sources/run_1/D02",
+        "q8d51f47c56": "production_graph/run_1/P02",
+        "q8f77d456c0": "production_graph/run_3/D03",
+        "q90ed5a7ebb": "production_graph_plus_sources/run_1/P05",
+        "q91f45a8693": "production_graph/run_2/P04",
+        "q95206bdaa3": "production_graph_plus_sources/run_1/M06"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_5",
+          "attempt": 1,
+          "request_chars": 8593,
+          "returncode": 0,
+          "stdout_chars": 4008,
+          "stderr_chars": 74,
+          "input_tokens": 4164,
+          "output_tokens": 704,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.03842,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 6.9
+        }
+      ]
+    },
+    {
+      "keys": {
+        "q98fe8e4a43": "production_graph_plus_sources/run_2/M02",
+        "q9e7c8cfb92": "production_graph/run_3/D01",
+        "q9ea30b0545": "production_graph/run_2/P05",
+        "q9fd964bc1e": "production_graph_plus_sources/run_1/D06",
+        "qa1b75700bd": "production_graph/run_3/M02",
+        "qa48c1f1a37": "production_graph_plus_sources/run_1/D01",
+        "qa587c079ea": "production_graph/run_3/P05",
+        "qa64176ded0": "production_graph_plus_sources/run_1/P02",
+        "qa70d2101ba": "production_graph_plus_sources/run_2/D03",
+        "qac43a34643": "production_graph_plus_sources/run_3/M04",
+        "qad54d294f9": "production_graph/run_3/P06",
+        "qb20444999d": "production_graph_plus_sources/run_3/P06"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_6",
+          "attempt": 1,
+          "request_chars": 6890,
+          "returncode": 1,
+          "stdout_chars": 2286,
+          "stderr_chars": 74,
+          "input_tokens": 5129,
+          "output_tokens": 1537,
+          "cache_read_input_tokens": 12800,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.07832,
+          "cli_error": true,
+          "cli_subtype": "error_max_structured_output_retries",
+          "error_class": "structured_output",
+          "http_status": null,
+          "status": "failed",
+          "seconds": 18.62
+        },
+        {
+          "stage": "review_v5_6",
+          "attempt": 2,
+          "request_chars": 6971,
+          "returncode": 0,
+          "stdout_chars": 3894,
+          "stderr_chars": 74,
+          "input_tokens": 3527,
+          "output_tokens": 1274,
+          "cache_read_input_tokens": 5120,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.05204500000000001,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 11.56
+        }
+      ]
+    },
+    {
+      "keys": {
+        "qb41f302f91": "production_graph_plus_sources/run_2/D05",
+        "qb588400887": "production_graph/run_3/D04",
+        "qb63504f0da": "production_graph/run_3/M01",
+        "qb84885cc1b": "production_graph_plus_sources/run_1/P06",
+        "qb9326a2794": "production_graph_plus_sources/run_1/P04",
+        "qba919d3aec": "production_graph_plus_sources/run_2/M06",
+        "qbad066937a": "production_graph_plus_sources/run_2/D01",
+        "qbe13bffce2": "production_graph/run_1/M02",
+        "qbf1d0e8341": "production_graph_plus_sources/run_2/M04",
+        "qc09e094e4e": "production_graph_plus_sources/run_3/M05",
+        "qc4117c6f2d": "production_graph/run_2/M02",
+        "qc545bd8a6b": "production_graph/run_1/D01"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_7",
+          "attempt": 1,
+          "request_chars": 7342,
+          "returncode": 1,
+          "stdout_chars": 2305,
+          "stderr_chars": 74,
+          "input_tokens": 5620,
+          "output_tokens": 1421,
+          "cache_read_input_tokens": 8704,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.08025199999999999,
+          "cli_error": true,
+          "cli_subtype": "error_max_structured_output_retries",
+          "error_class": "structured_output",
+          "http_status": null,
+          "status": "failed",
+          "seconds": 20.46
+        },
+        {
+          "stage": "review_v5_7",
+          "attempt": 2,
+          "request_chars": 7423,
+          "returncode": 0,
+          "stdout_chars": 3706,
+          "stderr_chars": 74,
+          "input_tokens": 4416,
+          "output_tokens": 1712,
+          "cache_read_input_tokens": 9728,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.069744,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 15.59
+        }
+      ]
+    },
+    {
+      "keys": {
+        "qc6982156a3": "production_graph/run_1/P06",
+        "qc6b441a5e5": "production_graph_plus_sources/run_2/D04",
+        "qc7daba5a23": "production_graph/run_2/P06",
+        "qc8c344b203": "production_graph_plus_sources/run_1/D05",
+        "qcadf056e09": "production_graph_plus_sources/run_3/D06",
+        "qcd39ca448f": "production_graph/run_2/M05",
+        "qce215b752c": "production_graph_plus_sources/run_3/M03",
+        "qcf91c61156": "production_graph_plus_sources/run_3/D05",
+        "qcfd095e3df": "production_graph_plus_sources/run_3/D02",
+        "qd12c4dc32c": "production_graph/run_2/M01",
+        "qd2727a068f": "production_graph_plus_sources/run_1/D03",
+        "qd476938d13": "production_graph_plus_sources/run_1/M02"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_8",
+          "attempt": 1,
+          "request_chars": 8457,
+          "returncode": 0,
+          "stdout_chars": 3684,
+          "stderr_chars": 74,
+          "input_tokens": 5122,
+          "output_tokens": 1310,
+          "cache_read_input_tokens": 4096,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.060408,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 11.65
+        }
+      ]
+    },
+    {
+      "keys": {
+        "q1": "production_graph_plus_sources/run_3/P03",
+        "q2": "production_graph_plus_sources/run_1/P01",
+        "q3": "production_graph/run_2/D02",
+        "q4": "production_graph_plus_sources/run_2/P04",
+        "q5": "production_graph/run_2/M03",
+        "q6": "production_graph/run_2/D05",
+        "q7": "production_graph/run_3/P04",
+        "q8": "production_graph/run_2/D03",
+        "q9": "production_graph/run_3/P02"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_9",
+          "attempt": 1,
+          "request_chars": 6282,
+          "returncode": 0,
+          "stdout_chars": 3434,
+          "stderr_chars": 74,
+          "input_tokens": 3158,
+          "output_tokens": 493,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.028115,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 10.76
+        }
+      ]
+    },
+    {
+      "keys": {
+        "q1": "production_graph_plus_sources/run_3/P01",
+        "q2": "production_graph/run_1/P04",
+        "q3": "production_graph/run_1/D02"
+      },
+      "model_calls": [
+        {
+          "stage": "review_v5_10",
+          "attempt": 1,
+          "request_chars": 2269,
+          "returncode": 0,
+          "stdout_chars": 2254,
+          "stderr_chars": 74,
+          "input_tokens": 1192,
+          "output_tokens": 161,
+          "cache_read_input_tokens": 256,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.010113,
+          "cli_error": false,
+          "cli_subtype": "success",
+          "status": "completed",
+          "seconds": 3.38
+        }
+      ]
+    }
+  ]
+}

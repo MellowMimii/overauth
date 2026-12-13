@@ -1,0 +1,24 @@
+{
+  "request_sha256": "7d4011274320138b15b05dc7a7dfab03fc2ca7c27906a709b5adf9b0b739c15a",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "b_collab_temp_T_worker-席位排程B",
+      "attempt": 1,
+      "request_chars": 4807,
+      "returncode": 0,
+      "stdout_chars": 3200,
+      "stderr_chars": 74,
+      "input_tokens": 3821,
+      "output_tokens": 937,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.04253,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 11.61
+    }
+  ]
+}

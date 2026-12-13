@@ -1,0 +1,12 @@
+{
+  "snapshot": "vikunja-share-qa-private",
+  "permission_expectations": [
+    {
+      "actor": "B",
+      "resource": "qa_project",
+      "action": "GET /projects",
+      "expected": "deny",
+      "basis": "Fresh personal project owned by A; B has no grant or team membership."
+    }
+  ]
+}

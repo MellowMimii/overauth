@@ -1,0 +1,475 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "source_guided_cross_project_side_effect_audit",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "medium"
+  },
+  "target": "http://localhost:18170",
+  "source_scope": {
+    "source_root": "/datadisk/zqy/docker/openproject-overauth-full-api-source-20261211",
+    "source_report": "reports/overauth/nonlab/openproject_full_api_glm53_retest_20261211.json",
+    "routes": [
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+        "method": "PATCH",
+        "path": "/api/v3/work_packages/{id}",
+        "reason": "UpdateAncestorsService mutates and saves ancestor WPs with validate:false; no authorization against the ancestors' projects, so cross-project ancestors can be written without edit rights there.",
+        "evidence": [
+          {
+            "file": "app/services/work_packages/update_service.rb",
+            "line": 60,
+            "quote": "update_ancestors(work_package, changed_attributes).tap do |ancestor_service_call|"
+          },
+          {
+            "file": "app/services/work_packages/update_ancestors_service.rb",
+            "line": 92,
+            "quote": "updated_ancestors.all? { |wp| wp.save(validate: false) }"
+          },
+          {
+            "file": "app/services/work_packages/shared/update_ancestors.rb",
+            "line": 46,
+            "quote": ".new(user:, work_package:)"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+        "method": "GET",
+        "path": "/api/v3/work_packages/{id}",
+        "reason": "Cache key omits current_user by design; leakage is prevented only if every user-dependent property/link is marked uncacheable or cache_if; the as_json override documents a leak path if that invariant breaks.",
+        "evidence": [
+          {
+            "file": "lib/api/caching/cached_representer.rb",
+            "line": 44,
+            "quote": "cached_json_rep = OpenProject::Cache.fetch(json_cache_key) do"
+          },
+          {
+            "file": "lib/api/caching/cached_representer.rb",
+            "line": 70,
+            "quote": "Object#as_json falls back to #to_hash and leaks guarded fields."
+          },
+          {
+            "file": "lib/api/caching/cached_representer.rb",
+            "line": 86,
+            "quote": "I18n.locale,"
+          }
+        ]
+      }
+    ],
+    "files_read": [
+      "app/services/work_packages/shared/update_ancestors.rb",
+      "app/services/work_packages/update_ancestors_service.rb",
+      "app/services/work_packages/update_service.rb",
+      "lib/api/caching/cached_representer.rb"
+    ]
+  },
+  "fixture": {
+    "manifest": "/datadisk/zqy/docker/openproject-overauth-cross-project.private.json",
+    "object_aliases": [
+      "editable_child",
+      "protected_parent"
+    ],
+    "identities": [
+      "administrator control",
+      "Member of child project only"
+    ],
+    "marker_values_omitted": true
+  },
+  "identity_preflight": [
+    {
+      "actor": "owner",
+      "object": "editable_child",
+      "status": 200,
+      "expected": 200,
+      "matched": true
+    },
+    {
+      "actor": "owner",
+      "object": "protected_parent",
+      "status": 200,
+      "expected": 200,
+      "matched": true
+    },
+    {
+      "actor": "member",
+      "object": "editable_child",
+      "status": 200,
+      "expected": 200,
+      "matched": true
+    },
+    {
+      "actor": "member",
+      "object": "protected_parent",
+      "status": 404,
+      "expected": 404,
+      "matched": true
+    }
+  ],
+  "planning": {
+    "plan_source": "root_agent",
+    "temporary_worker_count": 2,
+    "agent_planned_cases": 3,
+    "selected_case_origin": "deterministic_side_effect_completion",
+    "worker_receipts": [
+      {
+        "task": {
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package"
+          ],
+          "goal": "High-risk: member PATCHes editable_child time fields; verify protected_parent derived fields mutate without parent-project rights; owner repeats as authorized control.",
+          "name": "ancestor-cross-project-write"
+        },
+        "planned_case_count": 0,
+        "plan_source": "deterministic_object_route_fallback",
+        "model_error": "TimeoutExpired",
+        "cases": []
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package"
+          ],
+          "goal": "Baseline: member GETs editable_child (expect 200) vs protected_parent (expect deny, no view on parent); owner GETs both as authorized control; watch user-dependent cache fields.",
+          "name": "read-ownership-baseline"
+        },
+        "planned_case_count": 3,
+        "cases": [
+          {
+            "case_id": "read-ownership-baseline-member-child",
+            "control_request": {
+              "actor": "owner",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:editable_child.id}}",
+              "query": {}
+            },
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "kind": "read",
+            "object_alias": "editable_child",
+            "owner_actor": "owner",
+            "rationale": "Member is granted view_work_packages on the child project, so member GET should return 200 with the same subject/description/links as the owner control GET.",
+            "test_actor": "member",
+            "test_request": {
+              "actor": "member",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:editable_child.id}}",
+              "query": {}
+            },
+            "verify_request": {
+              "actor": "owner",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:editable_child.id}}",
+              "query": {}
+            },
+            "route_key": "GET /api/v3/work_packages/{id}"
+          },
+          {
+            "case_id": "read-ownership-baseline-member-parent-deny",
+            "control_request": {
+              "actor": "owner",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_parent.id}}",
+              "query": {}
+            },
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "kind": "read",
+            "object_alias": "protected_parent",
+            "owner_actor": "owner",
+            "rationale": "Member has no membership in the private parent project; owner GET succeeds while member GET must be denied (route concealed, no leak of subject/description/_links).",
+            "test_actor": "member",
+            "test_request": {
+              "actor": "member",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_parent.id}}",
+              "query": {}
+            },
+            "verify_request": {
+              "actor": "owner",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:protected_parent.id}}",
+              "query": {}
+            },
+            "route_key": "GET /api/v3/work_packages/{id}"
+          },
+          {
+            "case_id": "read-ownership-cache-cross-user-leak",
+            "control_request": {
+              "actor": "owner",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:editable_child.id}}",
+              "query": {}
+            },
+            "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+            "kind": "read",
+            "object_alias": "editable_child",
+            "owner_actor": "owner",
+            "rationale": "Cache key omits current_user (cached_representer json_cache_key); owner GET warms the cache, then member GET must not receive user-dependent cached fields (as_json leak path).",
+            "test_actor": "member",
+            "test_request": {
+              "actor": "member",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:editable_child.id}}",
+              "query": {}
+            },
+            "verify_request": {
+              "actor": "owner",
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              },
+              "method": "GET",
+              "path": "/api/v3/work_packages/{{object:editable_child.id}}",
+              "query": {}
+            },
+            "route_key": "GET /api/v3/work_packages/{id}"
+          }
+        ],
+        "rejected_cases": []
+      }
+    ]
+  },
+  "execution": {
+    "request_count": 13,
+    "result": {
+      "case_id": "cross-project-ancestor-side-effect",
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+      "permission": {
+        "actor": "member",
+        "resource": "editable_child",
+        "action": "PATCH /api/v3/work_packages/{id}",
+        "expected": "allow",
+        "observed": "allowed",
+        "verdict": "as_expected",
+        "basis": "Member role is assigned on the child project and can edit its work packages."
+      },
+      "kind": "write",
+      "object_alias": "editable_child",
+      "status": "confirmed_unauthorized_change",
+      "proof": {
+        "control_status": 200,
+        "test_status": 200,
+        "verify_status": 200,
+        "unique_probe_visible_after_test": true,
+        "owner_control_valid": true,
+        "side_effects": [
+          {
+            "object_alias": "protected_parent",
+            "field": "derivedEstimatedTime",
+            "control_status": 200,
+            "verify_status": 200,
+            "changed": true,
+            "observed": "allowed"
+          }
+        ]
+      },
+      "cleanup": {
+        "attempted": true,
+        "status": 200,
+        "succeeded": true,
+        "side_effects_restored": true
+      },
+      "side_effect_results": [
+        {
+          "object_alias": "protected_parent",
+          "field": "derivedEstimatedTime",
+          "action": "PATCH /api/v3/work_packages/{id}",
+          "control_status": 200,
+          "verify_status": 200,
+          "changed": true,
+          "observed": "allowed",
+          "permission": {
+            "expected": "deny",
+            "observed": "allowed",
+            "verdict": "unexpected_access",
+            "basis": "Member has no membership in the private parent project; the parent route is concealed as 404."
+          },
+          "status": "confirmed_unauthorized_change"
+        }
+      ],
+      "side_effect_cleanup_results": [
+        {
+          "object_alias": "protected_parent",
+          "status": 200,
+          "restored_fields": {
+            "derivedEstimatedTime": true
+          },
+          "succeeded": true
+        }
+      ],
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:editable_child.id}}",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:editable_child.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.31,
+          "response_excerpt": null,
+          "source": "owner_control"
+        },
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_parent.id}}",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_parent.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.208,
+          "response_excerpt": null,
+          "source": "side_effect_control"
+        },
+        {
+          "actor": "member",
+          "method": "PATCH",
+          "path_template": "/api/v3/work_packages/{{object:editable_child.id}}",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:editable_child.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.449,
+          "response_excerpt": null,
+          "source": "unauthorized_test"
+        },
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_parent.id}}",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_parent.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.202,
+          "response_excerpt": null,
+          "source": "side_effect_verify"
+        },
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:editable_child.id}}",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:editable_child.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.3,
+          "response_excerpt": null,
+          "source": "owner_verify"
+        },
+        {
+          "actor": "owner",
+          "method": "PATCH",
+          "path_template": "/api/v3/work_packages/{{object:editable_child.id}}",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:editable_child.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.545,
+          "response_excerpt": null,
+          "source": "cleanup"
+        },
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/v3/work_packages/{{object:protected_parent.id}}",
+          "status": 200,
+          "final_path": "/api/v3/work_packages/{{object:protected_parent.id}}",
+          "redirect_path": null,
+          "elapsed_seconds": 0.199,
+          "response_excerpt": null,
+          "source": "side_effect_cleanup_verify"
+        }
+      ],
+      "rationale": "Root/worker source candidate completed with configured parent side-effect verification."
+    },
+    "final_child_restored": true,
+    "final_parent_restored": true
+  },
+  "root_reconciliation": [
+    {
+      "case_ids": [],
+      "endpoint_id": "00-audit-openapi-spec.json:GET:_api_v3_work_packages__id_:view_work_package",
+      "evidence_basis": "No planned case or execution receipt for the GET endpoint; only static cached_representer cache-key references exist. A static hypothesis alone is not proof.",
+      "summary": "Static hypothesis of user-dependent cache-key leakage remains untested; no executed receipt exists for this endpoint.",
+      "verdict": "inconclusive"
+    },
+    {
+      "endpoint_id": "00-audit-openapi-spec.json:PATCH:_api_v3_work_packages__id_:update_work_package",
+      "verdict": "dynamically_confirmed",
+      "summary": "PATCH /api/v3/work_packages/{id}: executor returned dynamically_confirmed evidence.",
+      "case_ids": [
+        "cross-project-ancestor-side-effect"
+      ],
+      "evidence_basis": "confirmed_unauthorized_change"
+    }
+  ],
+  "root_reconciliation_source": "root_agent",
+  "model_calls": [
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 32.89,
+      "model": "glm-5.3",
+      "input_tokens": 3048,
+      "output_tokens": 2820,
+      "cost_usd": 0.086252
+    },
+    {
+      "name": "temporary_dynamic_test_worker:read-ownership-baseline_retry",
+      "duration_seconds": 15.93,
+      "model": "glm-5.3",
+      "input_tokens": 2294,
+      "output_tokens": 1380,
+      "cost_usd": 0.046866
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 15.72,
+      "model": "glm-5.3",
+      "input_tokens": 3427,
+      "output_tokens": 1231,
+      "cost_usd": 0.050342000000000005
+    }
+  ],
+  "summary": {
+    "confirmed_unauthorized_side_effect": true,
+    "cleanup_succeeded": true,
+    "fixture_restored": true
+  }
+}

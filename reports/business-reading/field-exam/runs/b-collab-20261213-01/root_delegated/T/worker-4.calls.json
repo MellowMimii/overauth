@@ -1,0 +1,24 @@
+{
+  "request_sha256": "c95262edc1ba689a8266eb8c1a0a1796cbc651d2655f438253a952f41810988d",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "b_collab_temp_T_worker-排班统计D",
+      "attempt": 1,
+      "request_chars": 4762,
+      "returncode": 0,
+      "stdout_chars": 3382,
+      "stderr_chars": 74,
+      "input_tokens": 5350,
+      "output_tokens": 1650,
+      "cache_read_input_tokens": 3584,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.069792,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 16.49
+    }
+  ]
+}

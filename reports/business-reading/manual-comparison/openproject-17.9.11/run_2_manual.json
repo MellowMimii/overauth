@@ -1,0 +1,175 @@
+{
+  "manifest": "03ccee32be78866df16c51584a59263835815f352c412a6c0d1a7b35b6817738",
+  "model": "glm-5.3",
+  "effort": "low",
+  "input_sha256": "423a7f118cbf345dce172a3561f280f0712000c7835b5cfdca70474cba87849c",
+  "prompt_sha256": "00cea4a8cada97b9f78718bbd507b8aca89e5269165ea2b2dd4d20dda9487dbc",
+  "status": "completed",
+  "answers": [
+    {
+      "answer": "有子工单的父项会自动显示层级总计：Work、Remaining work 和 % Complete 均以带 Σ 符号的数值显示，表示父项与子项值的总和。",
+      "evidence_refs": [
+        "P144",
+        "P146"
+      ],
+      "id": "P01"
+    },
+    {
+      "answer": "该状态的所有工单将从父项总计计算中排除（涵盖 Work、Remaining work 和 % Complete 三个字段），被排除的数值旁会显示一个小信息图标提示。",
+      "evidence_refs": [
+        "P168",
+        "P170"
+      ],
+      "id": "P02"
+    },
+    {
+      "answer": "按 Work 加权时，层级的总 % Complete 是与 Work 挂钩的加权平均；未填写 Work 的工单会被忽略，不参与计算。",
+      "evidence_refs": [
+        "P152",
+        "P155"
+      ],
+      "id": "P03"
+    },
+    {
+      "answer": "在按状态报告进度模式下，若设置了 Work，Remaining work 会自动计算且不可手动编辑：Remaining work = Work × (100% − % Complete)。例如 % Complete 为 50%、Work 为 10h，则 Remaining work 自动设为 5h。",
+      "evidence_refs": [
+        "P131",
+        "P133",
+        "P137"
+      ],
+      "id": "P04"
+    },
+    {
+      "answer": "仅填写 % Complete 时，其他字段不会被自动更新，Work 和 Remaining Work 保持为空。",
+      "evidence_refs": [
+        "P93"
+      ],
+      "id": "P05"
+    },
+    {
+      "answer": "简单平均模式下，Work 被忽略，总 % Complete 是各直接子项 % Complete 值的简单平均；若某直接子项是叶子且其 % Complete 为空，则按 0% 参与计算。",
+      "evidence_refs": [
+        "P157"
+      ],
+      "id": "P06"
+    },
+    {
+      "answer": "工单只有在拥有前置工单或子工单时才能设为自动排期模式；既无前置也无子工单的工单无法切换到自动模式（新建工单默认为手动排期）。",
+      "evidence_refs": [
+        "G63",
+        "G50",
+        "D114"
+      ],
+      "id": "D01"
+    },
+    {
+      "answer": "手动排期模式下，其他工单不会影响已设定的日期：即使前置工单在时间上向后移动，该手动排期工单也保持不变，输入的日期不受关系影响。",
+      "evidence_refs": [
+        "G31",
+        "G33"
+      ],
+      "id": "D02"
+    },
+    {
+      "answer": "带子工单的自动排期工单，其开始和结束日期分别由最早开始的子工单和最晚结束的子工单决定；父工单的起止日期将覆盖所有子工单的日期。",
+      "evidence_refs": [
+        "G57",
+        "D76"
+      ],
+      "id": "D03"
+    },
+    {
+      "answer": "范围模式下，只给定一个日期和工期时，另一个日期会自动推导：设开始日期为 10 月 12 日（周三）、工期 3 天，自动推导出结束日期 10 月 14 日（周五）；给定结束日期和工期则倒推开始日期。不可能只保留单个日期加工期。",
+      "evidence_refs": [
+        "D236",
+        "D238"
+      ],
+      "id": "D04"
+    },
+    {
+      "answer": "仅工作日开关开启时，日期选择器跳过周末（或定义为非工作日的日期）：非工作日以更深颜色标记且不可点击，工单不能在非工作日开始或结束，这些天数不计入工期。例如工期改为 4 天时，结束日期自动设为周一（10 月 17 日）而非周六。",
+      "evidence_refs": [
+        "D211",
+        "D231"
+      ],
+      "id": "D05"
+    },
+    {
+      "answer": "工单可以只设工期而不设任何起止日期。但只要添加任一日期，另一个日期会被自动推导；不可能只有单个日期（开始或结束）加工期（单一日期模式下工期字段不可用）。若仅有工期的工单通过关系推导出开始日期，则结束日期也会随之推导。",
+      "evidence_refs": [
+        "D242",
+        "D244",
+        "D236"
+      ],
+      "id": "D06"
+    },
+    {
+      "answer": "草稿模式允许提前准备会议、自由调整参会者而不被通知；草稿模式下不发送任何邮件通知或邀请，会议状态指示器没有下拉选项。完成后点击右上角 Open meeting 按钮退出草稿。",
+      "evidence_refs": [
+        "O109",
+        "O111",
+        "O117"
+      ],
+      "id": "M01"
+    },
+    {
+      "answer": "一旦退出草稿模式（打开会议），就无法再返回草稿；退出后会议状态变为 Open。",
+      "evidence_refs": [
+        "O126",
+        "O128"
+      ],
+      "id": "M02"
+    },
+    {
+      "answer": "复制已关闭的单次会议时，新会议状态自动设为 open；复制会议的日期默认设为次日，可选择复制议程、附件和参会者名单，需点击 Create meeting 按钮保存。",
+      "evidence_refs": [
+        "O571",
+        "O573"
+      ],
+      "id": "M03"
+    },
+    {
+      "answer": "一旦某次会议已打开，之后对系列模板的修改不会影响该已打开的会议（也不影响过去的或已创建/打开的会议）。",
+      "evidence_refs": [
+        "R119",
+        "R105"
+      ],
+      "id": "M04"
+    },
+    {
+      "answer": "把议程项复制到下一次会议时，会议结论不会被复制，只会创建议程项的副本，原议程项保留在当前会议中且会议记录保持完整。",
+      "evidence_refs": [
+        "R184",
+        "R181"
+      ],
+      "id": "M05"
+    },
+    {
+      "answer": "把议程项移动到下一次会议时，议程项及其会议结论（若有）会一并移入下一个最近的会议实例。",
+      "evidence_refs": [
+        "R165",
+        "R184"
+      ],
+      "id": "M06"
+    }
+  ],
+  "model_calls": [
+    {
+      "stage": "run_2_manual",
+      "attempt": 1,
+      "request_chars": 72324,
+      "returncode": 0,
+      "stdout_chars": 6837,
+      "stderr_chars": 74,
+      "input_tokens": 1832,
+      "output_tokens": 3013,
+      "cache_read_input_tokens": 34304,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.101637,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 33.81
+    }
+  ]
+}

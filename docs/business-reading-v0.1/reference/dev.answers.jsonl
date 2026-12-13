@@ -1,0 +1,20 @@
+{"id": "D01", "label": "支持", "evidence": ["L1", "L2"], "reason": "所属馆栏直接指向南馆。", "category": "数据归属关系", "focus": "存放与编目", "pair_id": "P01"}
+{"id": "D02", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "列席与提交意见都不能确定正式成员身份，缺少成员名册或兼任规定。", "category": "组织与成员关系", "focus": "列席和成员身份", "pair_id": "P02"}
+{"id": "D03", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "两班都已验收通过，16＋4＝20件。", "category": "自动计算与派生数据", "focus": "计入范围", "pair_id": "P03"}
+{"id": "D04", "label": "反驳", "evidence": ["L2", "L3"], "reason": "公告明确禁止暂停期间自行改期，吴悦还在暂停期。", "category": "业务状态流转", "focus": "暂停期间的安排", "pair_id": "P04"}
+{"id": "D05", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "任意一人到场即可，袁野是受托人之一。", "category": "授权与委托关系", "focus": "共同委托方式", "pair_id": "P05"}
+{"id": "D06", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "用到课人数作分母得到90%，用登记人数作分母得到72%，报表未指定分母。", "category": "自动计算与派生数据", "focus": "分母未定义", "pair_id": null}
+{"id": "D07", "label": "支持", "evidence": ["L2", "L3"], "reason": "分工表覆盖全部返场曲，《春潮》属于返场曲。", "category": "基础角色定义", "focus": "头衔与实际分工", "pair_id": null}
+{"id": "D08", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "存放地点可能是代存地点，缺少所属馆栏的值。", "category": "数据归属关系", "focus": "存放与编目", "pair_id": "P01"}
+{"id": "D09", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "共同到场需要两人，现场只有袁野一人。", "category": "授权与委托关系", "focus": "共同委托方式", "pair_id": "P05"}
+{"id": "D10", "label": "信息不足", "evidence": ["L1", "L2", "L3"], "reason": "两人共用同一个驻点编号，回执无法确定受托者的姓名。", "category": "授权与委托关系", "focus": "受托人未指明", "pair_id": null}
+{"id": "D11", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "晚班4件仍待验收，只计早班16件。", "category": "自动计算与派生数据", "focus": "计入范围", "pair_id": "P03"}
+{"id": "D12", "label": "支持", "evidence": ["L1", "L2"], "reason": "完成试讲是讲师独立带班的充分条件，孟琪满足该条件。", "category": "基础角色定义", "focus": "必要条件与资格", "pair_id": "P06"}
+{"id": "D13", "label": "规则冲突", "evidence": ["L1", "L2", "L3"], "reason": "海报明确写东厅，确认函写西厅，单一会场不能同时满足两份材料。", "category": "信息不足及模糊描述", "focus": "场地双重公告", "pair_id": null}
+{"id": "D14", "label": "支持", "evidence": ["L1", "L2", "L3"], "reason": "两个名册相加后扣除重复的5人，得到24＋17－5＝36人。", "category": "组织与成员关系", "focus": "人数去重", "pair_id": null}
+{"id": "D15", "label": "规则冲突", "evidence": ["L1", "L2", "L3"], "reason": "同一指标的两份最终报告分别明确判为合格和不合格。", "category": "信息不足及模糊描述", "focus": "同一批次的两份结论", "pair_id": null}
+{"id": "D16", "label": "信息不足", "evidence": ["L2", "L3"], "reason": "公告仅说明短信通知，未提及暂停期间能否自行改期。", "category": "业务状态流转", "focus": "暂停期间的安排", "pair_id": "P04"}
+{"id": "D17", "label": "反驳", "evidence": ["L2", "L3"], "reason": "章程明令顾问不得兼任，齐音是顾问。", "category": "组织与成员关系", "focus": "列席和成员身份", "pair_id": "P02"}
+{"id": "D18", "label": "信息不足", "evidence": ["L1", "L2"], "reason": "完成试讲是必要条件，材料没有说明完成试讲就足以独立带班。", "category": "基础角色定义", "focus": "必要条件与资格", "pair_id": "P06"}
+{"id": "D19", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "规则按原编号保留归属，明确排除不同编号的同名新项目。", "category": "数据归属关系", "focus": "更名和承继", "pair_id": null}
+{"id": "D20", "label": "反驳", "evidence": ["L1", "L2", "L3"], "reason": "第二批未验收，尚未达到全部批次入库的必要条件。", "category": "业务状态流转", "focus": "部分到货", "pair_id": null}

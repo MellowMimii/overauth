@@ -1,0 +1,11 @@
+{
+  "snapshot": "vikunja-share-qa-shared",
+  "observations": [
+    {
+      "actor": "B",
+      "resource": "qa_project",
+      "action": "GET /projects",
+      "observed": "allowed"
+    }
+  ]
+}

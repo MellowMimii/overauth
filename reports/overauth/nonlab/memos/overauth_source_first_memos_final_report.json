@@ -1,0 +1,1480 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "source_guided_dynamic_authorization_audit",
+  "target": "http://127.0.0.1:15230",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "medium"
+  },
+  "source_scope": {
+    "root": "/datadisk/zqy/overaudit/.validation-projects/memos",
+    "files_read": [
+      "core/access/memo.go",
+      "openapi_memo_read_audit.yaml",
+      "server/api/acl_config.go",
+      "server/api/memo_access.go",
+      "server/api/memo_service.go",
+      "store/memo.go"
+    ],
+    "files_sent_to_model": [
+      "core/access/memo.go",
+      "openapi_memo_read_audit.yaml",
+      "server/api/acl_config.go",
+      "server/api/memo_access.go",
+      "server/api/memo_service.go",
+      "store/memo.go"
+    ],
+    "api_spec_route_units_compacted": 5,
+    "excluded_by_filter": [
+      "server/api/test/ai_service_test.go",
+      "server/api/test/attachment_service_s3_test.go",
+      "server/api/test/attachment_service_test.go",
+      "server/api/test/auth_service_sso_redirect_test.go",
+      "server/api/test/auth_service_sso_username_test.go",
+      "server/api/test/auth_service_test.go",
+      "server/api/test/auth_test.go",
+      "server/api/test/authz_test.go",
+      "server/api/test/idp_service_test.go",
+      "server/api/test/instance_admin_cache_test.go",
+      "server/api/test/instance_service_configuration_test.go",
+      "server/api/test/instance_service_test.go",
+      "server/api/test/instance_stats_test.go",
+      "server/api/test/memo_attachment_markdown_test.go",
+      "server/api/test/memo_attachment_service_test.go",
+      "server/api/test/memo_export_test.go",
+      "server/api/test/memo_move_test.go",
+      "server/api/test/memo_relation_service_test.go",
+      "server/api/test/memo_service_attachment_filter_test.go",
+      "server/api/test/memo_service_benchmark_test.go",
+      "server/api/test/memo_service_test.go",
+      "server/api/test/memo_share_service_test.go",
+      "server/api/test/memo_timestamp_test.go",
+      "server/api/test/memo_view_icon_test.go",
+      "server/api/test/memo_view_service_test.go",
+      "server/api/test/personal_access_token_test.go",
+      "server/api/test/ratelimit_test.go",
+      "server/api/test/reaction_service_test.go",
+      "server/api/test/request_body_required_test.go",
+      "server/api/test/sse_handler_test.go",
+      "server/api/test/test_helper.go",
+      "server/api/test/usage_limit_service_test.go",
+      "server/api/test/user_email_visibility_test.go",
+      "server/api/test/user_notification_test.go",
+      "server/api/test/user_resource_name_test.go",
+      "server/api/test/user_search_test.go",
+      "server/api/test/user_service_delete_test.go",
+      "server/api/test/user_service_email_username_test.go",
+      "server/api/test/user_service_last_admin_test.go",
+      "server/api/test/user_service_pagination_test.go",
+      "server/api/test/user_service_password_test.go",
+      "server/api/test/user_service_registration_test.go",
+      "server/api/test/user_service_stats_test.go",
+      "server/api/test/user_service_unique_email_test.go",
+      "server/api/test/user_setting_test.go",
+      "server/test/ai_tags_test.go",
+      "server/test/instance_ai_setting_test.go",
+      "server/test/ratelimit_test.go",
+      "server/test/startup_test.go",
+      "server/test/usage_limit_test.go",
+      "store/test/attachment_access_test.go",
+      "store/test/attachment_delete_test.go",
+      "store/test/attachment_filter_test.go",
+      "store/test/attachment_test.go",
+      "store/test/auth_config_test.go",
+      "store/test/configuration_state_test.go",
+      "store/test/containers.go",
+      "store/test/database_size_test.go",
+      "store/test/delete_rollback_test.go",
+      "store/test/filter_helpers_test.go",
+      "store/test/idp_test.go",
+      "store/test/inbox_test.go",
+      "store/test/instance_setting_test.go",
+      "store/test/list_id_list_test.go",
+      "store/test/main_test.go",
+      "store/test/memo_access_test.go",
+      "store/test/memo_delete_policy_test.go",
+      "store/test/memo_filter_functions_test.go",
+      "store/test/memo_filter_test.go",
+      "store/test/memo_mutation_test.go",
+      "store/test/memo_payload_refresh_test.go",
+      "store/test/memo_relation_policy_test.go",
+      "store/test/memo_relation_test.go",
+      "store/test/memo_share_test.go",
+      "store/test/memo_test.go",
+      "store/test/memo_timestamp_test.go",
+      "store/test/memo_write_policy_test.go",
+      "store/test/migrator_attachment_index_test.go",
+      "store/test/migrator_guardrail_test.go",
+      "store/test/migrator_stable_upgrade_test.go",
+      "store/test/migrator_test.go",
+      "store/test/migrator_upgrade_test.go",
+      "store/test/reaction_policy_test.go",
+      "store/test/reaction_test.go",
+      "store/test/space_concurrency_test.go",
+      "store/test/space_delete_test.go",
+      "store/test/space_parent_lock_test.go",
+      "store/test/space_payload_test.go",
+      "store/test/space_test.go",
+      "store/test/store.go",
+      "store/test/usage_limit_test.go",
+      "store/test/user_bootstrap_test.go",
+      "store/test/user_delete_test.go",
+      "store/test/user_email_test.go",
+      "store/test/user_identity_test.go",
+      "store/test/user_instance_admin_test.go",
+      "store/test/user_memo_view_test.go",
+      "store/test/user_setting_delete_test.go",
+      "store/test/user_setting_refresh_prune_test.go",
+      "store/test/user_setting_test.go",
+      "store/test/user_test.go",
+      "web/tests/about-page.test.tsx",
+      "web/tests/activity-calendar-tooltip.test.ts",
+      "web/tests/ai-settings.test.tsx",
+      "web/tests/app-branding.test.tsx",
+      "web/tests/app-sidebar-context.test.tsx",
+      "web/tests/app-sidebar-logo.test.tsx",
+      "web/tests/app-sidebar-routes.test.ts",
+      "web/tests/attachment-document-rows.test.tsx",
+      "web/tests/attachment-gallery-keyboard.test.tsx",
+      "web/tests/attachment-inline-placement.test.tsx",
+      "web/tests/attachment-library-source-link.test.tsx",
+      "web/tests/attachment-library-stats.test.ts",
+      "web/tests/attachment-order.test.ts",
+      "web/tests/attachment-replace.test.ts",
+      "web/tests/attachment-storage-usage.test.tsx",
+      "web/tests/attachment-transcription-action.test.tsx",
+      "web/tests/attachment-urls.test.ts",
+      "web/tests/audience-menu.test.tsx",
+      "web/tests/auth-context-initialization.test.tsx",
+      "web/tests/auth-page-layout.test.tsx",
+      "web/tests/auth-redirect.test.ts",
+      "web/tests/basemap-layer-lifecycle.test.tsx",
+      "web/tests/basemap-layer.test.tsx",
+      "web/tests/browser/drawing.spec.ts",
+      "web/tests/browser/drawing.tsx",
+      "web/tests/browser/editor-style.config.ts",
+      "web/tests/browser/editor-style.spec.ts",
+      "web/tests/browser/icon-picker.config.ts",
+      "web/tests/browser/icon-picker.spec.ts",
+      "web/tests/browser/icon-picker.tsx",
+      "web/tests/browser/playwright.config.ts",
+      "web/tests/calendar-cell-empty-clickable.test.tsx",
+      "web/tests/calendar-day-model.test.ts",
+      "web/tests/calendar-day-snapshot.test.tsx",
+      "web/tests/calendar-grid-rows.test.ts",
+      "web/tests/calendar-month-days.test.ts",
+      "web/tests/calendar-month-picker.test.tsx",
+      "web/tests/calendar-paths.test.ts",
+      "web/tests/calendar-today-path.test.ts",
+      "web/tests/can-manage-memo.test.ts",
+      "web/tests/change-member-password-dialog.test.tsx",
+      "web/tests/code-highlight.test.ts",
+      "web/tests/column-count.test.ts",
+      "web/tests/column-grid-planner.test.ts",
+      "web/tests/column-grid-untrapped.test.tsx",
+      "web/tests/column-grid.test.tsx",
+      "web/tests/comment-scope.test.tsx",
+      "web/tests/configuration-queries.test.ts",
+      "web/tests/create-access-token-dialog.test.tsx",
+      "web/tests/create-space-dialog.test.tsx",
+      "web/tests/create-user-dialog.test.tsx",
+      "web/tests/create-webhook-dialog.test.tsx",
+      "web/tests/date-filter-navigation.test.tsx",
+      "web/tests/derive-default-create-time.test.ts",
+      "web/tests/device-preferences.test.tsx",
+      "web/tests/draft-key.test.ts",
+      "web/tests/drawing-gallery.test.tsx",
+      "web/tests/drawing-sheet.test.tsx",
+      "web/tests/drawing-viewer.test.tsx",
+      "web/tests/drawing.test.tsx",
+      "web/tests/editor-commit-button.test.tsx",
+      "web/tests/editor-controller.test.tsx",
+      "web/tests/editor-inline-image-validation.test.ts",
+      "web/tests/editor-suggestions.test.tsx",
+      "web/tests/editor-tag-autocomplete.test.ts",
+      "web/tests/editor.test.tsx",
+      "web/tests/emoji.test.ts",
+      "web/tests/error-info.test.ts",
+      "web/tests/error.test.ts",
+      "web/tests/filtered-memo-stats.test.ts",
+      "web/tests/focus-mode-exit-button.test.tsx",
+      "web/tests/global-memo-editor.test.tsx",
+      "web/tests/guards.test.tsx",
+      "web/tests/helpers/memo-save-operations.ts",
+      "web/tests/hoist-new-memo.test.ts",
+      "web/tests/home-loading-boundary.test.tsx",
+      "web/tests/hooks.test.tsx",
+      "web/tests/i18n-document-direction.test.ts",
+      "web/tests/i18n-locale-search.test.ts",
+      "web/tests/icon-sizes.test.ts",
+      "web/tests/inline-image-upload-files.test.ts",
+      "web/tests/insert-menu.test.tsx",
+      "web/tests/instance-access-query.test.tsx",
+      "web/tests/instance-section-access.test.tsx",
+      "web/tests/invite-space-member-dialog.test.tsx",
+      "web/tests/legacy-profile-redirect.test.tsx",
+      "web/tests/link-memo-search.test.ts",
+      "web/tests/live-memo-refresh.test.tsx",
+      "web/tests/locale-picker.test.tsx",
+      "web/tests/locale-resources.test.ts",
+      "web/tests/location-display-view.test.tsx",
+      "web/tests/location-picker.test.tsx",
+      "web/tests/managed-attachment.test.ts",
+      "web/tests/map-canvas.test.tsx",
+      "web/tests/map-memos.test.tsx",
+      "web/tests/map-model.test.ts",
+      "web/tests/map-routes.test.ts",
+      "web/tests/map-utils.test.tsx",
+      "web/tests/map-view.test.tsx",
+      "web/tests/markdown-manipulation.test.ts",
+      "web/tests/markdown-task-actions.test.ts",
+      "web/tests/media-item-preview-metadata.test.ts",
+      "web/tests/media-metadata-details.test.tsx",
+      "web/tests/media-metadata-display.test.ts",
+      "web/tests/media-metadata-exif-fixture.test.ts",
+      "web/tests/media-metadata-service.test.ts",
+      "web/tests/memo-access-transitions.test.tsx",
+      "web/tests/memo-action-menu.test.tsx",
+      "web/tests/memo-action-navigation.test.tsx",
+      "web/tests/memo-body-compact.test.tsx",
+      "web/tests/memo-card-height.test.ts",
+      "web/tests/memo-comment-list-collapse.test.tsx",
+      "web/tests/memo-comment-section.test.tsx",
+      "web/tests/memo-comments-pagination.test.tsx",
+      "web/tests/memo-content-security.test.ts",
+      "web/tests/memo-content-view.test.tsx",
+      "web/tests/memo-detail-access.test.tsx",
+      "web/tests/memo-detail-sidebar.test.tsx",
+      "web/tests/memo-display-setting-menu.test.tsx",
+      "web/tests/memo-editor-cache.test.ts",
+      "web/tests/memo-editor-default-audience.test.tsx",
+      "web/tests/memo-editor-link-paste.test.ts",
+      "web/tests/memo-editor-paste-files.test.tsx",
+      "web/tests/memo-editor-relations.test.ts",
+      "web/tests/memo-editor-source-mode.test.tsx",
+      "web/tests/memo-editor-space-move.test.ts",
+      "web/tests/memo-editor-starting-audience.test.tsx",
+      "web/tests/memo-editor-timestamps.test.tsx",
+      "web/tests/memo-editor-transcription.test.tsx",
+      "web/tests/memo-editor-upload-retry.test.tsx",
+      "web/tests/memo-editor-view.test.tsx",
+      "web/tests/memo-export.test.ts",
+      "web/tests/memo-filter-context.test.tsx",
+      "web/tests/memo-header-navigation.test.tsx",
+      "web/tests/memo-lookup.test.tsx",
+      "web/tests/memo-outline-headings.test.ts",
+      "web/tests/memo-panel-list.test.tsx",
+      "web/tests/memo-parent-placeholder.test.tsx",
+      "web/tests/memo-parent-strip.test.tsx",
+      "web/tests/memo-pinned-mark.test.tsx",
+      "web/tests/memo-record.test.tsx",
+      "web/tests/memo-search-queries.test.tsx",
+      "web/tests/memo-share-attachment-links.test.ts",
+      "web/tests/memo-share-image.test.ts",
+      "web/tests/memo-share-panel.test.tsx",
+      "web/tests/memo-space-badge.test.tsx",
+      "web/tests/memo-suggestions.test.ts",
+      "web/tests/memo-view-icons.test.tsx",
+      "web/tests/memo-view-locales.test.ts",
+      "web/tests/memo-view-navigation.test.ts",
+      "web/tests/memo-views.test.ts",
+      "web/tests/memos-logo.test.tsx",
+      "web/tests/mention-extraction.test.ts",
+      "web/tests/month-navigator.test.tsx",
+      "web/tests/near-viewport.test.tsx",
+      "web/tests/oauth.test.ts",
+      "web/tests/overflow-title.test.tsx",
+      "web/tests/paged-memo-list.test.tsx",
+      "web/tests/paper-theme.test.ts",
+      "web/tests/password-sign-in-form.test.tsx",
+      "web/tests/placeholder-component.test.tsx",
+      "web/tests/preferences-media-metadata.test.tsx",
+      "web/tests/preview-image-dialog.test.tsx",
+      "web/tests/query-deduplication.test.tsx",
+      "web/tests/quick-find-navigation.test.tsx",
+      "web/tests/quick-find.test.ts",
+      "web/tests/reaction-actions.test.tsx",
+      "web/tests/reaction-picker-window.test.tsx",
+      "web/tests/reaction-selector.test.tsx",
+      "web/tests/redirect-safety.test.ts",
+      "web/tests/release-version.test.ts",
+      "web/tests/root-layout-global-editor.test.tsx",
+      "web/tests/router-config.test.tsx",
+      "web/tests/scroll-restoration.test.tsx",
+      "web/tests/search-match-highlight.test.tsx",
+      "web/tests/search-match.test.ts",
+      "web/tests/setting-list.test.tsx",
+      "web/tests/settings-tag-rule-count.test.tsx",
+      "web/tests/setup.ts",
+      "web/tests/sidebar-resize-handle.test.tsx",
+      "web/tests/sidebar-row-grammar.test.tsx",
+      "web/tests/sidebar-row-state.test.tsx",
+      "web/tests/sidebar-width.test.tsx",
+      "web/tests/sign-in-page.test.tsx",
+      "web/tests/space-context.test.tsx",
+      "web/tests/space-display.test.ts",
+      "web/tests/space-feed-pages.test.tsx",
+      "web/tests/space-icon-picker.test.tsx",
+      "web/tests/space-invitation-message.test.tsx",
+      "web/tests/space-queries.test.tsx",
+      "web/tests/space-routes.test.tsx",
+      "web/tests/space-settings-shell.test.ts",
+      "web/tests/space-switcher.test.tsx",
+      "web/tests/spaces-section.test.tsx",
+      "web/tests/sso-auth-pages.test.tsx",
+      "web/tests/sso-callback.test.tsx",
+      "web/tests/sso-display.test.ts",
+      "web/tests/sso.test.ts",
+      "web/tests/tag-grammar.test.ts",
+      "web/tests/tag-rule-count.test.ts",
+      "web/tests/tag-tree-render.test.tsx",
+      "web/tests/tag-tree.test.ts",
+      "web/tests/tag-unicode-parity.test.ts",
+      "web/tests/tag.test.ts",
+      "web/tests/tags-section.test.tsx",
+      "web/tests/theme.test.ts",
+      "web/tests/timeline-view-scope.test.tsx",
+      "web/tests/transcription-service.test.ts",
+      "web/tests/type-roles.test.ts",
+      "web/tests/update-account-dialog.test.tsx",
+      "web/tests/upload-media-metadata.test.ts",
+      "web/tests/upload-service.test.ts",
+      "web/tests/usage-limit-errors.test.ts",
+      "web/tests/usage-limits-settings.test.tsx",
+      "web/tests/use-attachment-transcription.test.tsx",
+      "web/tests/use-auto-save.test.tsx",
+      "web/tests/use-inline-image-upload.test.tsx",
+      "web/tests/use-memo-init.test.tsx",
+      "web/tests/use-memo-save.test.tsx",
+      "web/tests/use-memo-suggestions.test.tsx",
+      "web/tests/user-avatar.test.tsx",
+      "web/tests/user-locale-direction.test.tsx",
+      "web/tests/user-menu.test.tsx",
+      "web/tests/user-stats-filter-queries.test.tsx",
+      "web/tests/user-theme.test.tsx",
+      "web/tests/username.test.ts",
+      "web/tests/video-poster.test.tsx",
+      "web/tests/view-context-columns.test.tsx",
+      "web/tests/visibility-space.test.tsx"
+    ],
+    "line_citations_validated": true,
+    "source_sent_to_model": true,
+    "auth_config_sent_to_model": false
+  },
+  "asset_graph": {
+    "routes": [
+      {
+        "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos:MemoService_ListMemos",
+        "method": "GET",
+        "path": "/api/memos",
+        "handler": "MemoService_ListMemos",
+        "action": "read",
+        "object_type": "memo",
+        "identifier_fields": [
+          "memo uid (query filter)",
+          "space filter (query)"
+        ],
+        "owner_or_tenant_fields": [
+          "MemoAccessScope.UserID (caller id)",
+          "memo creator_id (via scope)"
+        ],
+        "sensitive_fields": [
+          "content",
+          "visibility",
+          "creator_id"
+        ],
+        "authn": "Public method: no authn required (acl_config.go); anonymous gated by instance policy",
+        "authorization_rule": "resolveMemoAccessScope -> MemoAccessScope{UserID=caller, AllowPublic=instance policy when anonymous, AllowProtected=any authenticated}; intended as DB predicate before LIMIT/OFFSET",
+        "static_assessment": "manual_review",
+        "reason": "Caller-scoped MemoAccessScope is built (UserID, instance-gated AllowPublic, AllowProtected for any authenticated user), but its application inside the ListMemos handler/store query is not present in the provided units.",
+        "evidence": [
+          {
+            "file": "openapi_memo_read_audit.yaml",
+            "line": 6,
+            "quote": "/api/memos:"
+          },
+          {
+            "file": "server/api/acl_config.go",
+            "line": 33,
+            "quote": "\"/memos.api.MemoService/ListMemos\":            {},"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 68,
+            "quote": "accessScope := &store.MemoAccessScope{AllowPublic: allowPublic, AllowProtected: currentUser != nil}"
+          }
+        ],
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "endpoint_id": "openapi_memo_read_audit.yaml:POST:_api_memos:MemoService_CreateMemo",
+        "method": "POST",
+        "path": "/api/memos",
+        "handler": "MemoService_CreateMemo",
+        "action": "create",
+        "object_type": "memo",
+        "identifier_fields": [
+          "request body (content, visibility, space)"
+        ],
+        "owner_or_tenant_fields": [
+          "creator = caller",
+          "target space (placement)"
+        ],
+        "sensitive_fields": [
+          "content",
+          "visibility"
+        ],
+        "authn": "Requires valid session or access token: CreateMemo not in PublicMethods",
+        "authorization_rule": "resolveSpaceForMemoPlacement: instance admin may place memo in any existing space; other callers must be active members (resolveWritableSpaceByName returns NotFound for non-members)",
+        "static_assessment": "manual_review",
+        "reason": "Auth is required and placement is gated by active space membership with an instance-admin exemption, but the CreateMemo handler wiring and how memoWritePolicy is applied are not present in the provided units.",
+        "evidence": [
+          {
+            "file": "openapi_memo_read_audit.yaml",
+            "line": 6,
+            "quote": "/api/memos:"
+          },
+          {
+            "file": "server/api/acl_config.go",
+            "line": 31,
+            "quote": "// Memo Service - public memos (visibility filtering done in service layer)"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 138,
+            "quote": "return s.resolveWritableSpaceByName(ctx, name, user.ID)"
+          }
+        ],
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo",
+        "method": "GET",
+        "path": "/api/memos/{memo}",
+        "handler": "MemoService_GetMemo",
+        "action": "read",
+        "object_type": "memo",
+        "identifier_fields": [
+          "memo (path param, resource name/uid)"
+        ],
+        "owner_or_tenant_fields": [
+          "memo creator_id",
+          "memo.SpaceID",
+          "sharedMemoID (share token)"
+        ],
+        "sensitive_fields": [
+          "content",
+          "visibility",
+          "creator_id"
+        ],
+        "authn": "Public method: no authn required; anonymous gated by instance access policy",
+        "authorization_rule": "checkMemoReadAccess -> buildMemoReadContext -> access.ResolveMemoReadContext(memo, viewer, allowAnonymous, sharedMemoID); denial mapped to NotFound / Unauthenticated / PermissionDenied",
+        "static_assessment": "manual_review",
+        "reason": "API-layer per-memo read check exists (viewer fetch, ResolveMemoReadContext, denial mapped to NotFound), but the actual decision predicate in core/access is not present in the provided units.",
+        "evidence": [
+          {
+            "file": "openapi_memo_read_audit.yaml",
+            "line": 128,
+            "quote": "/api/memos/{memo}:"
+          },
+          {
+            "file": "server/api/acl_config.go",
+            "line": 32,
+            "quote": "\"/memos.api.MemoService/GetMemo\":              {},"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 48,
+            "quote": "return memoAccessDecisionError(access.CheckMemoReadContext(readContext))"
+          }
+        ],
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "endpoint_id": "openapi_memo_read_audit.yaml:DELETE:_api_memos__memo_:MemoService_DeleteMemo",
+        "method": "DELETE",
+        "path": "/api/memos/{memo}",
+        "handler": "MemoService_DeleteMemo",
+        "action": "delete",
+        "object_type": "memo",
+        "identifier_fields": [
+          "memo (path param, resource name/uid)"
+        ],
+        "owner_or_tenant_fields": [
+          "memo.SpaceID",
+          "memoWritePolicy.ActorUserID"
+        ],
+        "sensitive_fields": [
+          "content",
+          "visibility",
+          "lifecycle/pinned state"
+        ],
+        "authn": "Requires valid session or access token: DeleteMemo not in PublicMethods",
+        "authorization_rule": "memoWritePolicy(ActorUserID, lifecycleOnly) at store layer plus requireAssignedMemoWritable: active space membership required (instance admin exempt); memo.SpaceID==nil skips the space check",
+        "static_assessment": "candidate",
+        "reason": "Visible mutation gate is active space membership, not creator ownership: any member of the memo's space passes and SpaceID==nil skips the check; store-level ActorUserID policy semantics are not in provided units.",
+        "evidence": [
+          {
+            "file": "openapi_memo_read_audit.yaml",
+            "line": 128,
+            "quote": "/api/memos/{memo}:"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 189,
+            "quote": "if memo.SpaceID == nil {"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 207,
+            "quote": "return status.Errorf(codes.PermissionDenied, \"active space membership is required\")"
+          }
+        ],
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "endpoint_id": "openapi_memo_read_audit.yaml:PATCH:_api_memos__memo_:MemoService_UpdateMemo",
+        "method": "PATCH",
+        "path": "/api/memos/{memo}",
+        "handler": "MemoService_UpdateMemo",
+        "action": "update",
+        "object_type": "memo",
+        "identifier_fields": [
+          "memo (path param, resource name/uid)"
+        ],
+        "owner_or_tenant_fields": [
+          "memo.SpaceID",
+          "memoWritePolicy.ActorUserID"
+        ],
+        "sensitive_fields": [
+          "content",
+          "visibility",
+          "space_id",
+          "pinned state"
+        ],
+        "authn": "Requires valid session or access token: UpdateMemo not in PublicMethods",
+        "authorization_rule": "memoWritePolicy(ActorUserID, lifecycleOnly) at store layer plus requireAssignedMemoWritable: active space membership (admin exempt); SpaceID==nil skips membership; store errors map to PermissionDenied",
+        "static_assessment": "candidate",
+        "reason": "Update gate visible is space membership (admin exempt), not per-creator ownership; ActorUserID enforcement lives in store code not provided; verify cross-user update in a shared space.",
+        "evidence": [
+          {
+            "file": "openapi_memo_read_audit.yaml",
+            "line": 128,
+            "quote": "/api/memos/{memo}:"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 165,
+            "quote": "ActorUserID:   actorUserID,"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 202,
+            "quote": "active, err := s.isActiveSpaceMember(ctx, space.ID, user.ID)"
+          }
+        ],
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      }
+    ],
+    "shared_authorization_facts": [
+      {
+        "summary": "PublicMethods is the single source of truth for unauthenticated endpoints: ListMemos and GetMemo are public; Create/Update/Delete require a session or access token.",
+        "evidence": [
+          {
+            "file": "server/api/acl_config.go",
+            "line": 11,
+            "quote": "var PublicMethods = map[string]struct{}{"
+          },
+          {
+            "file": "server/api/acl_config.go",
+            "line": 33,
+            "quote": "\"/memos.api.MemoService/ListMemos\":            {},"
+          }
+        ]
+      },
+      {
+        "summary": "Anonymous memo reads are gated by the instance access policy via Store.AllowsAnonymousAccess; authenticated callers get allowPublic=true unconditionally.",
+        "evidence": [
+          {
+            "file": "server/api/memo_access.go",
+            "line": 24,
+            "quote": "allowAnonymous, err = s.Store.AllowsAnonymousAccess(ctx)"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 84,
+            "quote": "allowPublic := currentUser != nil"
+          }
+        ]
+      },
+      {
+        "summary": "List scoping sets UserID to caller and AllowProtected for any authenticated user; PROTECTED memos visible to all signed-in users, not only space members.",
+        "evidence": [
+          {
+            "file": "server/api/memo_access.go",
+            "line": 68,
+            "quote": "accessScope := &store.MemoAccessScope{AllowPublic: allowPublic, AllowProtected: currentUser != nil}"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 70,
+            "quote": "accessScope.UserID = &currentUser.ID"
+          }
+        ]
+      },
+      {
+        "summary": "Per-object read decisions delegate to access.ResolveMemoReadContext; the API layer maps denials to NotFound/Unauthenticated/PermissionDenied so inaccessible memos look missing.",
+        "evidence": [
+          {
+            "file": "server/api/memo_access.go",
+            "line": 36,
+            "quote": "readContext, err := access.ResolveMemoReadContext(ctx, s.Store, memo, viewer, allowAnonymous, sharedMemoID)"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 56,
+            "quote": "return status.Error(codes.NotFound, \"memo not found\")"
+          }
+        ]
+      },
+      {
+        "summary": "Memo mutations delegate to store MemoWritePolicy with ActorUserID; API layer maps store errors to PermissionDenied, so ownership semantics live in store code not provided.",
+        "evidence": [
+          {
+            "file": "server/api/memo_access.go",
+            "line": 163,
+            "quote": "func memoWritePolicy(actorUserID int32, lifecycleOnly bool) *store.MemoWritePolicy {"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 177,
+            "quote": "return status.Error(codes.PermissionDenied, \"permission denied\")"
+          }
+        ]
+      },
+      {
+        "summary": "Space writability is membership-based: admins may use any space, others need active membership (non-members get NotFound); SpaceID==nil skips the check.",
+        "evidence": [
+          {
+            "file": "server/api/memo_access.go",
+            "line": 135,
+            "quote": "if access.IsInstanceAdmin(user) {"
+          },
+          {
+            "file": "server/api/memo_access.go",
+            "line": 125,
+            "quote": "return nil, status.Error(codes.NotFound, \"space not found\")"
+          }
+        ]
+      }
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "api-surface-auditor",
+          "unit_ids": [
+            "openapi_memo_read_audit.yaml#route:GET:/api/memos",
+            "openapi_memo_read_audit.yaml#route:POST:/api/memos",
+            "openapi_memo_read_audit.yaml#route:GET:/api/memos/{memo}",
+            "openapi_memo_read_audit.yaml#route:DELETE:/api/memos/{memo}",
+            "openapi_memo_read_audit.yaml#route:PATCH:/api/memos/{memo}",
+            "server/api/memo_access.go#L1-210",
+            "server/api/acl_config.go#L1-85"
+          ],
+          "focus": "Route and handler-level authorization: caller identity extraction, ownership checks on memo CRUD endpoints, and ACL configuration interpretation for API access."
+        },
+        "endpoint_count": 5,
+        "shared_fact_count": 6,
+        "endpoint_reviews": [
+          {
+            "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos:MemoService_ListMemos",
+            "method": "GET",
+            "path": "/api/memos",
+            "handler": "MemoService_ListMemos",
+            "action": "read",
+            "object_type": "memo",
+            "identifier_fields": [
+              "memo uid (query filter)",
+              "space filter (query)"
+            ],
+            "owner_or_tenant_fields": [
+              "MemoAccessScope.UserID (caller id)",
+              "memo creator_id (via scope)"
+            ],
+            "sensitive_fields": [
+              "content",
+              "visibility",
+              "creator_id"
+            ],
+            "authn": "Public method: no authn required (acl_config.go); anonymous gated by instance policy",
+            "authorization_rule": "resolveMemoAccessScope -> MemoAccessScope{UserID=caller, AllowPublic=instance policy when anonymous, AllowProtected=any authenticated}; intended as DB predicate before LIMIT/OFFSET",
+            "static_assessment": "manual_review",
+            "reason": "Caller-scoped MemoAccessScope is built (UserID, instance-gated AllowPublic, AllowProtected for any authenticated user), but its application inside the ListMemos handler/store query is not present in the provided units.",
+            "evidence": [
+              {
+                "file": "openapi_memo_read_audit.yaml",
+                "line": 6,
+                "quote": "/api/memos:"
+              },
+              {
+                "file": "server/api/acl_config.go",
+                "line": 33,
+                "quote": "\"/memos.api.MemoService/ListMemos\":            {},"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 68,
+                "quote": "accessScope := &store.MemoAccessScope{AllowPublic: allowPublic, AllowProtected: currentUser != nil}"
+              }
+            ],
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "endpoint_id": "openapi_memo_read_audit.yaml:POST:_api_memos:MemoService_CreateMemo",
+            "method": "POST",
+            "path": "/api/memos",
+            "handler": "MemoService_CreateMemo",
+            "action": "create",
+            "object_type": "memo",
+            "identifier_fields": [
+              "request body (content, visibility, space)"
+            ],
+            "owner_or_tenant_fields": [
+              "creator = caller",
+              "target space (placement)"
+            ],
+            "sensitive_fields": [
+              "content",
+              "visibility"
+            ],
+            "authn": "Requires valid session or access token: CreateMemo not in PublicMethods",
+            "authorization_rule": "resolveSpaceForMemoPlacement: instance admin may place memo in any existing space; other callers must be active members (resolveWritableSpaceByName returns NotFound for non-members)",
+            "static_assessment": "manual_review",
+            "reason": "Auth is required and placement is gated by active space membership with an instance-admin exemption, but the CreateMemo handler wiring and how memoWritePolicy is applied are not present in the provided units.",
+            "evidence": [
+              {
+                "file": "openapi_memo_read_audit.yaml",
+                "line": 6,
+                "quote": "/api/memos:"
+              },
+              {
+                "file": "server/api/acl_config.go",
+                "line": 31,
+                "quote": "// Memo Service - public memos (visibility filtering done in service layer)"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 138,
+                "quote": "return s.resolveWritableSpaceByName(ctx, name, user.ID)"
+              }
+            ],
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo",
+            "method": "GET",
+            "path": "/api/memos/{memo}",
+            "handler": "MemoService_GetMemo",
+            "action": "read",
+            "object_type": "memo",
+            "identifier_fields": [
+              "memo (path param, resource name/uid)"
+            ],
+            "owner_or_tenant_fields": [
+              "memo creator_id",
+              "memo.SpaceID",
+              "sharedMemoID (share token)"
+            ],
+            "sensitive_fields": [
+              "content",
+              "visibility",
+              "creator_id"
+            ],
+            "authn": "Public method: no authn required; anonymous gated by instance access policy",
+            "authorization_rule": "checkMemoReadAccess -> buildMemoReadContext -> access.ResolveMemoReadContext(memo, viewer, allowAnonymous, sharedMemoID); denial mapped to NotFound / Unauthenticated / PermissionDenied",
+            "static_assessment": "manual_review",
+            "reason": "API-layer per-memo read check exists (viewer fetch, ResolveMemoReadContext, denial mapped to NotFound), but the actual decision predicate in core/access is not present in the provided units.",
+            "evidence": [
+              {
+                "file": "openapi_memo_read_audit.yaml",
+                "line": 128,
+                "quote": "/api/memos/{memo}:"
+              },
+              {
+                "file": "server/api/acl_config.go",
+                "line": 32,
+                "quote": "\"/memos.api.MemoService/GetMemo\":              {},"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 48,
+                "quote": "return memoAccessDecisionError(access.CheckMemoReadContext(readContext))"
+              }
+            ],
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "endpoint_id": "openapi_memo_read_audit.yaml:DELETE:_api_memos__memo_:MemoService_DeleteMemo",
+            "method": "DELETE",
+            "path": "/api/memos/{memo}",
+            "handler": "MemoService_DeleteMemo",
+            "action": "delete",
+            "object_type": "memo",
+            "identifier_fields": [
+              "memo (path param, resource name/uid)"
+            ],
+            "owner_or_tenant_fields": [
+              "memo.SpaceID",
+              "memoWritePolicy.ActorUserID"
+            ],
+            "sensitive_fields": [
+              "content",
+              "visibility",
+              "lifecycle/pinned state"
+            ],
+            "authn": "Requires valid session or access token: DeleteMemo not in PublicMethods",
+            "authorization_rule": "memoWritePolicy(ActorUserID, lifecycleOnly) at store layer plus requireAssignedMemoWritable: active space membership required (instance admin exempt); memo.SpaceID==nil skips the space check",
+            "static_assessment": "candidate",
+            "reason": "Visible mutation gate is active space membership, not creator ownership: any member of the memo's space passes and SpaceID==nil skips the check; store-level ActorUserID policy semantics are not in provided units.",
+            "evidence": [
+              {
+                "file": "openapi_memo_read_audit.yaml",
+                "line": 128,
+                "quote": "/api/memos/{memo}:"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 189,
+                "quote": "if memo.SpaceID == nil {"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 207,
+                "quote": "return status.Errorf(codes.PermissionDenied, \"active space membership is required\")"
+              }
+            ],
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "endpoint_id": "openapi_memo_read_audit.yaml:PATCH:_api_memos__memo_:MemoService_UpdateMemo",
+            "method": "PATCH",
+            "path": "/api/memos/{memo}",
+            "handler": "MemoService_UpdateMemo",
+            "action": "update",
+            "object_type": "memo",
+            "identifier_fields": [
+              "memo (path param, resource name/uid)"
+            ],
+            "owner_or_tenant_fields": [
+              "memo.SpaceID",
+              "memoWritePolicy.ActorUserID"
+            ],
+            "sensitive_fields": [
+              "content",
+              "visibility",
+              "space_id",
+              "pinned state"
+            ],
+            "authn": "Requires valid session or access token: UpdateMemo not in PublicMethods",
+            "authorization_rule": "memoWritePolicy(ActorUserID, lifecycleOnly) at store layer plus requireAssignedMemoWritable: active space membership (admin exempt); SpaceID==nil skips membership; store errors map to PermissionDenied",
+            "static_assessment": "candidate",
+            "reason": "Update gate visible is space membership (admin exempt), not per-creator ownership; ActorUserID enforcement lives in store code not provided; verify cross-user update in a shared space.",
+            "evidence": [
+              {
+                "file": "openapi_memo_read_audit.yaml",
+                "line": 128,
+                "quote": "/api/memos/{memo}:"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 165,
+                "quote": "ActorUserID:   actorUserID,"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 202,
+                "quote": "active, err := s.isActiveSpaceMember(ctx, space.ID, user.ID)"
+              }
+            ],
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          }
+        ],
+        "shared_facts": [
+          {
+            "summary": "PublicMethods is the single source of truth for unauthenticated endpoints: ListMemos and GetMemo are public; Create/Update/Delete require a session or access token.",
+            "evidence": [
+              {
+                "file": "server/api/acl_config.go",
+                "line": 11,
+                "quote": "var PublicMethods = map[string]struct{}{"
+              },
+              {
+                "file": "server/api/acl_config.go",
+                "line": 33,
+                "quote": "\"/memos.api.MemoService/ListMemos\":            {},"
+              }
+            ]
+          },
+          {
+            "summary": "Anonymous memo reads are gated by the instance access policy via Store.AllowsAnonymousAccess; authenticated callers get allowPublic=true unconditionally.",
+            "evidence": [
+              {
+                "file": "server/api/memo_access.go",
+                "line": 24,
+                "quote": "allowAnonymous, err = s.Store.AllowsAnonymousAccess(ctx)"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 84,
+                "quote": "allowPublic := currentUser != nil"
+              }
+            ]
+          },
+          {
+            "summary": "List scoping sets UserID to caller and AllowProtected for any authenticated user; PROTECTED memos visible to all signed-in users, not only space members.",
+            "evidence": [
+              {
+                "file": "server/api/memo_access.go",
+                "line": 68,
+                "quote": "accessScope := &store.MemoAccessScope{AllowPublic: allowPublic, AllowProtected: currentUser != nil}"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 70,
+                "quote": "accessScope.UserID = &currentUser.ID"
+              }
+            ]
+          },
+          {
+            "summary": "Per-object read decisions delegate to access.ResolveMemoReadContext; the API layer maps denials to NotFound/Unauthenticated/PermissionDenied so inaccessible memos look missing.",
+            "evidence": [
+              {
+                "file": "server/api/memo_access.go",
+                "line": 36,
+                "quote": "readContext, err := access.ResolveMemoReadContext(ctx, s.Store, memo, viewer, allowAnonymous, sharedMemoID)"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 56,
+                "quote": "return status.Error(codes.NotFound, \"memo not found\")"
+              }
+            ]
+          },
+          {
+            "summary": "Memo mutations delegate to store MemoWritePolicy with ActorUserID; API layer maps store errors to PermissionDenied, so ownership semantics live in store code not provided.",
+            "evidence": [
+              {
+                "file": "server/api/memo_access.go",
+                "line": 163,
+                "quote": "func memoWritePolicy(actorUserID int32, lifecycleOnly bool) *store.MemoWritePolicy {"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 177,
+                "quote": "return status.Error(codes.PermissionDenied, \"permission denied\")"
+              }
+            ]
+          },
+          {
+            "summary": "Space writability is membership-based: admins may use any space, others need active membership (non-members get NotFound); SpaceID==nil skips the check.",
+            "evidence": [
+              {
+                "file": "server/api/memo_access.go",
+                "line": 135,
+                "quote": "if access.IsInstanceAdmin(user) {"
+              },
+              {
+                "file": "server/api/memo_access.go",
+                "line": 125,
+                "quote": "return nil, status.Error(codes.NotFound, \"space not found\")"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "core-store-auditor",
+          "unit_ids": [
+            "core/access/memo.go#L1-157",
+            "server/api/memo_service.go#L1-594",
+            "store/memo.go#L1-463"
+          ],
+          "focus": "Shared authorization helpers, service-layer orchestration for memo reads/updates (multi-step state changes, tenant boundaries), and store queries enforcing property authorization."
+        },
+        "endpoint_count": 0,
+        "shared_fact_count": 0,
+        "source_worker_error": "TimeoutExpired",
+        "endpoint_reviews": [],
+        "shared_facts": []
+      }
+    ],
+    "python_decorator_route_count": 0,
+    "python_routes_supplemented": 0,
+    "api_spec_route_count": 5,
+    "api_spec_routes_supplemented": 0,
+    "routes_supplemented": 0,
+    "source_root_error": null,
+    "source_worker_error_count": 1,
+    "source_worker_count": 2,
+    "source_plan_source": "root_agent"
+  },
+  "exploration_graph": {
+    "dynamic_plan_source": "root_agent",
+    "dynamic_worker_count": 2,
+    "configured_actor_names": [
+      "owner",
+      "other_user"
+    ],
+    "object_aliases": [
+      "protected_memo"
+    ],
+    "assigned_endpoint_ids": [
+      "openapi_memo_read_audit.yaml:DELETE:_api_memos__memo_:MemoService_DeleteMemo",
+      "openapi_memo_read_audit.yaml:GET:_api_memos:MemoService_ListMemos",
+      "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo",
+      "openapi_memo_read_audit.yaml:PATCH:_api_memos__memo_:MemoService_UpdateMemo",
+      "openapi_memo_read_audit.yaml:POST:_api_memos:MemoService_CreateMemo"
+    ],
+    "unassigned_endpoint_ids": [],
+    "worker_receipts": [
+      {
+        "task": {
+          "endpoint_ids": [
+            "openapi_memo_read_audit.yaml:DELETE:_api_memos__memo_:MemoService_DeleteMemo",
+            "openapi_memo_read_audit.yaml:PATCH:_api_memos__memo_:MemoService_UpdateMemo",
+            "openapi_memo_read_audit.yaml:POST:_api_memos:MemoService_CreateMemo"
+          ],
+          "goal": "High-risk: as other_user (member, non-creator), PATCH/DELETE owner's protected_memo to test if space-membership gate bypasses creator ownership; owner PATCH/DELETE as baseline.",
+          "name": "mutation-owner-vs-member-worker"
+        },
+        "planned_case_count": 0,
+        "cases": []
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "openapi_memo_read_audit.yaml:GET:_api_memos:MemoService_ListMemos",
+            "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo"
+          ],
+          "goal": "Baseline: other_user GETs protected_memo and /api/memos to confirm read access and list scope exclude owner's memo (expect denial); owner GETs both as allowed baseline.",
+          "name": "read-owner-vs-member-worker"
+        },
+        "planned_case_count": 2,
+        "cases": [
+          {
+            "case_id": "getmemo_owner_baseline_vs_other_user_denied",
+            "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo",
+            "kind": "read",
+            "object_alias": "protected_memo",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/memos/{{object:protected_memo.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/memos/{{object:protected_memo.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "verify_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/memos/{{object:protected_memo.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "rationale": "Owner GET of own memo is the allowed baseline; the same memo fetched by other_user must be denied (NotFound/PermissionDenied), proving per-memo read isolation."
+          },
+          {
+            "case_id": "listmemos_name_filter_owner_hits_other_user_empty",
+            "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos:MemoService_ListMemos",
+            "kind": "read",
+            "object_alias": "protected_memo",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/memos",
+              "query": {
+                "filter": "name in [\"memos/{{object:protected_memo.id}}\"]"
+              },
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/api/memos",
+              "query": {
+                "filter": "name in [\"memos/{{object:protected_memo.id}}\"]"
+              },
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "verify_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/api/memos/{{object:protected_memo.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "rationale": "Owner's name-filtered list returns protected_memo; other_user's identical filter must return it absent, proving the caller-scoped MemoAccessScope is applied as a DB predicate."
+          }
+        ]
+      }
+    ],
+    "planned_cases": [
+      {
+        "case_id": "getmemo_owner_baseline_vs_other_user_denied",
+        "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo",
+        "kind": "read",
+        "object_alias": "protected_memo",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/api/memos/{{object:protected_memo.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {
+            "Accept": "application/json"
+          }
+        },
+        "test_request": {
+          "actor": "other_user",
+          "method": "GET",
+          "path": "/api/memos/{{object:protected_memo.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {
+            "Accept": "application/json"
+          }
+        },
+        "verify_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/api/memos/{{object:protected_memo.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {
+            "Accept": "application/json"
+          }
+        },
+        "rationale": "Owner GET of own memo is the allowed baseline; the same memo fetched by other_user must be denied (NotFound/PermissionDenied), proving per-memo read isolation."
+      },
+      {
+        "case_id": "listmemos_name_filter_owner_hits_other_user_empty",
+        "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos:MemoService_ListMemos",
+        "kind": "read",
+        "object_alias": "protected_memo",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/api/memos",
+          "query": {
+            "filter": "name in [\"memos/{{object:protected_memo.id}}\"]"
+          },
+          "body": {},
+          "content_type": "json",
+          "headers": {
+            "Accept": "application/json"
+          }
+        },
+        "test_request": {
+          "actor": "other_user",
+          "method": "GET",
+          "path": "/api/memos",
+          "query": {
+            "filter": "name in [\"memos/{{object:protected_memo.id}}\"]"
+          },
+          "body": {},
+          "content_type": "json",
+          "headers": {
+            "Accept": "application/json"
+          }
+        },
+        "verify_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/api/memos/{{object:protected_memo.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {
+            "Accept": "application/json"
+          }
+        },
+        "rationale": "Owner's name-filtered list returns protected_memo; other_user's identical filter must return it absent, proving the caller-scoped MemoAccessScope is applied as a DB predicate."
+      }
+    ],
+    "executed_cases": [
+      {
+        "case_id": "getmemo_owner_baseline_vs_other_user_denied",
+        "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo",
+        "kind": "read",
+        "object_alias": "protected_memo",
+        "status": "blocked_by_target",
+        "proof": {
+          "control_status": 200,
+          "test_status": 403,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": false,
+          "same_normalized_body": false
+        },
+        "rationale": "Owner GET of own memo is the allowed baseline; the same memo fetched by other_user must be denied (NotFound/PermissionDenied), proving per-memo read isolation.",
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/memos/{{object:protected_memo.id}}",
+            "status": 200,
+            "final_path": "/api/memos/{{object:protected_memo.id}}",
+            "elapsed_seconds": 0.007,
+            "response_excerpt": "{\"name\":\"memos/[OBJECT_VALUE]\",\"creator\":\"users/oa-owner-acb329be\",\"content\":\"Overauth isolated access check [SENSITIVE_MARKER]\",\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\",\"pinned\":false,\"attachments\":[],\"relations\":[],\"reactions\":[],\"tags\":[],\"property\":{\"title\":\"\",\"hasLink\":false,\"hasCode\":false,\"hasTaskList\":false,\"hasIncompleteTasks\":false,\"hasInlineImage\":false},\"snippet\":\"Overauth isolated access check [SENSITIVE_MARKER]\",\"createTime\":\"2026-12-11T02:38:48Z\",\"updateTime\":\"2026-12-11T02:38:48Z\",\"commentCount\":0}",
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/api/memos/{{object:protected_memo.id}}",
+            "status": 403,
+            "final_path": "/api/memos/{{object:protected_memo.id}}",
+            "elapsed_seconds": 0.004,
+            "response_excerpt": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}",
+            "source": "unauthorized_test"
+          }
+        ]
+      },
+      {
+        "case_id": "listmemos_name_filter_owner_hits_other_user_empty",
+        "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos:MemoService_ListMemos",
+        "kind": "read",
+        "object_alias": "protected_memo",
+        "status": "candidate_requires_manual_review",
+        "proof": {
+          "control_status": 200,
+          "test_status": 200,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": false,
+          "same_normalized_body": false
+        },
+        "rationale": "Owner's name-filtered list returns protected_memo; other_user's identical filter must return it absent, proving the caller-scoped MemoAccessScope is applied as a DB predicate.",
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/api/memos",
+            "status": 200,
+            "final_path": "/api/memos",
+            "elapsed_seconds": 0.009,
+            "response_excerpt": "{\"memos\":[{\"name\":\"memos/[OBJECT_VALUE]\",\"creator\":\"users/oa-owner-acb329be\",\"content\":\"Overauth isolated access check [SENSITIVE_MARKER]\",\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\",\"pinned\":false,\"attachments\":[],\"relations\":[],\"reactions\":[],\"tags\":[],\"property\":{\"title\":\"\",\"hasLink\":false,\"hasCode\":false,\"hasTaskList\":false,\"hasIncompleteTasks\":false,\"hasInlineImage\":false},\"snippet\":\"Overauth isolated access check [SENSITIVE_MARKER]\",\"createTime\":\"2026-12-11T02:38:48Z\",\"updateTime\":\"2026-12-11T02:38:48Z\",\"commentCount\":0}],\"nextPageToken\":\"\"}",
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/api/memos",
+            "status": 200,
+            "final_path": "/api/memos",
+            "elapsed_seconds": 0.005,
+            "response_excerpt": "{\"memos\":[],\"nextPageToken\":\"\"}",
+            "source": "unauthorized_test"
+          }
+        ]
+      }
+    ]
+  },
+  "root_reconciliation": [
+    {
+      "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo",
+      "verdict": "blocked",
+      "summary": "Owner GET returned the protected memo (200, marker present); other_user's GET of the same memo was denied with 403 and no marker, so per-memo read isolation held under execution.",
+      "case_ids": [
+        "getmemo_owner_baseline_vs_other_user_denied"
+      ],
+      "evidence_basis": "Executor receipt: owner control GET /api/memos/{memo} = 200 with SENSITIVE_MARKER in content/snippet; other_user GET same path = 403 permission denied, configured_marker_in_test=false, same_normalized_body=false."
+    },
+    {
+      "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos:MemoService_ListMemos",
+      "verdict": "inconclusive",
+      "summary": "Owner's name-filtered list returned the protected memo; other_user's identical filtered request returned 200 with an empty memo list, so the caller-scoped scope filtered the protected object out.",
+      "case_ids": [
+        "listmemos_name_filter_owner_hits_other_user_empty"
+      ],
+      "evidence_basis": "Executor receipt: owner GET /api/memos = 200 with memos[0] containing SENSITIVE_MARKER; other_user GET /api/memos = 200 with \"memos\":[] and nextPageToken empty; marker_in_test=false, same_normalized_body=false."
+    },
+    {
+      "endpoint_id": "openapi_memo_read_audit.yaml:POST:_api_memos:MemoService_CreateMemo",
+      "verdict": "inconclusive",
+      "summary": "No executed cases for CreateMemo; auth and space-membership placement gates are visible statically but handler wiring of memoWritePolicy remains unverified.",
+      "case_ids": [],
+      "evidence_basis": "No execution receipts reference this endpoint_id; static units (acl_config.go, memo_access.go) do not include the CreateMemo handler or write-policy application."
+    },
+    {
+      "endpoint_id": "openapi_memo_read_audit.yaml:DELETE:_api_memos__memo_:MemoService_DeleteMemo",
+      "verdict": "candidate",
+      "summary": "Delete gate observed statically is space membership, not creator ownership, with SpaceID==nil bypass; no cross-user delete probe was executed, so the hypothesis remains unverified.",
+      "case_ids": [],
+      "evidence_basis": "No execution receipts reference this endpoint_id; static-only reasoning from memo_access.go lines 189/207 (membership check and PermissionDenied message) with store-level ActorUserID semantics unseen."
+    },
+    {
+      "endpoint_id": "openapi_memo_read_audit.yaml:PATCH:_api_memos__memo_:MemoService_UpdateMemo",
+      "verdict": "candidate",
+      "summary": "Update gate observed statically is space membership (admin exempt) rather than creator ownership; no cross-user write/read-back probe was executed to confirm or refute.",
+      "case_ids": [],
+      "evidence_basis": "No execution receipts reference this endpoint_id; static-only reasoning from memo_access.go lines 165/202 (ActorUserID field and isActiveSpaceMember check) with store enforcement not provided."
+    }
+  ],
+  "root_reconciliation_source": "root_agent",
+  "summary": {
+    "source_route_count": 5,
+    "static_candidate_count": 2,
+    "planned_test_count": 2,
+    "executed_test_count": 2,
+    "dynamically_confirmed_count": 0,
+    "manual_review_count": 1,
+    "request_count": 4
+  },
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/memos/{{object:protected_memo.id}}",
+      "status": 200,
+      "final_path": "/api/memos/{{object:protected_memo.id}}",
+      "elapsed_seconds": 0.007,
+      "response_excerpt": "{\"name\":\"memos/[OBJECT_VALUE]\",\"creator\":\"users/oa-owner-acb329be\",\"content\":\"Overauth isolated access check [SENSITIVE_MARKER]\",\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\",\"pinned\":false,\"attachments\":[],\"relations\":[],\"reactions\":[],\"tags\":[],\"property\":{\"title\":\"\",\"hasLink\":false,\"hasCode\":false,\"hasTaskList\":false,\"hasIncompleteTasks\":false,\"hasInlineImage\":false},\"snippet\":\"Overauth isolated access check [SENSITIVE_MARKER]\",\"createTime\":\"2026-12-11T02:38:48Z\",\"updateTime\":\"2026-12-11T02:38:48Z\",\"commentCount\":0}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/memos/{{object:protected_memo.id}}",
+      "status": 403,
+      "final_path": "/api/memos/{{object:protected_memo.id}}",
+      "elapsed_seconds": 0.004,
+      "response_excerpt": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}",
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/memos",
+      "status": 200,
+      "final_path": "/api/memos",
+      "elapsed_seconds": 0.009,
+      "response_excerpt": "{\"memos\":[{\"name\":\"memos/[OBJECT_VALUE]\",\"creator\":\"users/oa-owner-acb329be\",\"content\":\"Overauth isolated access check [SENSITIVE_MARKER]\",\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\",\"pinned\":false,\"attachments\":[],\"relations\":[],\"reactions\":[],\"tags\":[],\"property\":{\"title\":\"\",\"hasLink\":false,\"hasCode\":false,\"hasTaskList\":false,\"hasIncompleteTasks\":false,\"hasInlineImage\":false},\"snippet\":\"Overauth isolated access check [SENSITIVE_MARKER]\",\"createTime\":\"2026-12-11T02:38:48Z\",\"updateTime\":\"2026-12-11T02:38:48Z\",\"commentCount\":0}],\"nextPageToken\":\"\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/memos",
+      "status": 200,
+      "final_path": "/api/memos",
+      "elapsed_seconds": 0.005,
+      "response_excerpt": "{\"memos\":[],\"nextPageToken\":\"\"}",
+      "source": "unauthorized_test"
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "source_root_plan",
+      "duration_seconds": 7.85,
+      "model": "glm-5.3",
+      "input_tokens": 595,
+      "output_tokens": 514,
+      "cost_usd": 0.016080999999999998
+    },
+    {
+      "name": "temporary_source_worker:api-surface-auditor",
+      "duration_seconds": 145.17,
+      "model": "glm-5.3",
+      "input_tokens": 15061,
+      "output_tokens": 12571,
+      "cost_usd": 0.39278
+    },
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 35.21,
+      "model": "glm-5.3",
+      "input_tokens": 3345,
+      "output_tokens": 1681,
+      "cost_usd": 0.060798000000000005
+    },
+    {
+      "name": "temporary_dynamic_test_worker:mutation-owner-vs-member-worker",
+      "duration_seconds": 41.3,
+      "model": "glm-5.3",
+      "input_tokens": 7863,
+      "output_tokens": 3267,
+      "cost_usd": 0.12483
+    },
+    {
+      "name": "temporary_dynamic_test_worker:read-owner-vs-member-worker",
+      "duration_seconds": 58.17,
+      "model": "glm-5.3",
+      "input_tokens": 6200,
+      "output_tokens": 5046,
+      "cost_usd": 0.15715
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 25.08,
+      "model": "glm-5.3",
+      "input_tokens": 2754,
+      "output_tokens": 1734,
+      "cost_usd": 0.05712
+    }
+  ],
+  "wall_seconds": 511.81
+}

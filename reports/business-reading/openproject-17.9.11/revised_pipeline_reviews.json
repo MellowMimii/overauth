@@ -1,0 +1,182 @@
+{
+  "D_new_multiagent_graph/run_1/P01": {
+    "digest": "00bf34dfcccc8f19cfaba8ebcd59710d2d80a09a40a454f3045ff2398f2df632",
+    "grade": "完整",
+    "reason": "回答了父项与子项的 Work 层级合计，并覆盖父子均参与。"
+  },
+  "D_new_multiagent_graph/run_1/P02": {
+    "digest": "10e22b226b3334da1d277fa78431869d5fdb3311e8d6115c2f4edb4606c7c1ac",
+    "grade": "相反",
+    "reason": "进度跟踪手册第 168 行明确说，被排除状态的工单在父级 Work、Remaining work 和 % Complete 三项总计中均被排除；回答称材料未说明该效果，与原文明确规则冲突。"
+  },
+  "D_new_multiagent_graph/run_1/P03": {
+    "digest": "aa05e68c8727ebbb298ff1df34d0776943bfda116da7092925b36cdd071e631c",
+    "grade": "相反",
+    "reason": "手册第 152–155 行明确规定按 Work 加权，并说明没有 Work 的工单会被忽略；回答称该处理未说明，与原文明确规则冲突。"
+  },
+  "D_new_multiagent_graph/run_1/P04": {
+    "digest": "76dce3635e32624ca5f30a91191221b309c8da52e93d8e690843202984f72dc8",
+    "grade": "部分",
+    "reason": "回答识别了按状态模式下 Remaining work 自动计算且不可手改，但遗漏 Work 与状态完成度共同决定 Remaining work 的公式。"
+  },
+  "D_new_multiagent_graph/run_1/P05": {
+    "digest": "2a2c2e7f4e744a24d8c101b80bdc72907af09512524c9768c1e9eab9b3d3cb42",
+    "grade": "完整",
+    "reason": "回答明确说明仅填写 % Complete 不会推导其他字段，Work 与 Remaining work 仍为空。"
+  },
+  "D_new_multiagent_graph/run_1/P06": {
+    "digest": "9eabf46923a87baac3648ba2c7f154b07553cdefb620fdd7feb2160c958a605e",
+    "grade": "完整",
+    "reason": "回答明确说明简单平均时，% Complete 为空的直接子项按 0% 计入。"
+  },
+  "D_new_multiagent_graph/run_1/D01": {
+    "digest": "0bf3a66aa00d12b495ec4615368ccf20011cbf49456537ba624a9e8fa64a371b",
+    "grade": "完整",
+    "reason": "明确说明没有前置工单和子工单时不能切换到自动排期。"
+  },
+  "D_new_multiagent_graph/run_1/D02": {
+    "digest": "8d13e9bd22ce2da841fefc20f4ad45cc0104594dcaee17d0404ddffb61df2b50",
+    "grade": "完整",
+    "reason": "明确说明手动排期日期不受前置工单移动影响。"
+  },
+  "D_new_multiagent_graph/run_1/D03": {
+    "digest": "7633b68f3fd618fc8115e159d5547bb66914da5a7fa599b574413a3467ba28da",
+    "grade": "完整",
+    "reason": "明确给出父项开始日取最早子项、结束日取最晚子项。"
+  },
+  "D_new_multiagent_graph/run_1/D04": {
+    "digest": "0dda28b3902b11573233363805ddcf5604029f738cf43bc246db3ecd7b9b1cd0",
+    "grade": "完整",
+    "reason": "明确说明范围模式下给定日期和工期会自动推导另一端日期；结合场景覆盖反向推导。"
+  },
+  "D_new_multiagent_graph/run_1/D05": {
+    "digest": "5fc51e43b7d1a73311359fdf8a41355c440ed7c795dec930584a5ddcf46b9b24",
+    "grade": "完整",
+    "reason": "明确说明仅工作日模式会跳过周末和非工作日计算工期。"
+  },
+  "D_new_multiagent_graph/run_1/D06": {
+    "digest": "01de23be5f6371b81e626fb301ecadd4d40b8d92d2270cdb7ac2404fcce25c08",
+    "grade": "完整",
+    "reason": "明确说明可不设起止日期而只保留工期。"
+  },
+  "D_new_multiagent_graph/run_1/M01": {
+    "digest": "3a3c3511c9952a1ea1496c0fecdcccfb4a94940f19a0f0990a7cf9c398941dd3",
+    "grade": "完整",
+    "reason": "明确说明草稿模式下不发送邮件通知或邀请。"
+  },
+  "D_new_multiagent_graph/run_1/M02": {
+    "digest": "7e4c34a46984f0ded7f410efa7d8af5fb03c48e480269eecfd9ff32e537f4965",
+    "grade": "完整",
+    "reason": "明确说明退出草稿后不能返回草稿状态。"
+  },
+  "D_new_multiagent_graph/run_1/M03": {
+    "digest": "051dfd409a127f2dc4405eba0c7bee63c516b992ad905d3f8f28b42896b45378",
+    "grade": "完整",
+    "reason": "明确说明复制已关闭会议后新会议自动为 Open。"
+  },
+  "D_new_multiagent_graph/run_1/M04": {
+    "digest": "29a50a6ec1fc510b48d22ef6c06465b875dbcd5ff2216a7fc2093454c65558c6",
+    "grade": "完整",
+    "reason": "明确说明模板修改不会影响已经打开的场次。"
+  },
+  "D_new_multiagent_graph/run_1/M05": {
+    "digest": "216bca1e533bb9a24984ce4911d4c64e70662a4a9f779e78bac7a25b01bfb8fc",
+    "grade": "完整",
+    "reason": "明确说明复制议题时会议结论不会被复制。"
+  },
+  "D_new_multiagent_graph/run_1/M06": {
+    "digest": "4f445eca054ab51d85a9e351f63be859ad263055b0c770107c2b69acc429753c",
+    "grade": "完整",
+    "reason": "明确说明移动议题时会议结论会随之进入下一场会议。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/P01": {
+    "digest": "cab307581bf6df28013450a528377c46933df48fb16b56eeb1e9293a50270b11",
+    "grade": "完整",
+    "reason": "回答了父项与子项的 Work 层级合计，并覆盖父子均参与。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/P02": {
+    "digest": "febe841b59f61251fe53d59750f80ac0559979c056ca1a8874ec4bdce4a70699",
+    "grade": "相反",
+    "reason": "进度跟踪手册第 168 行明确说，被排除状态的工单在父级 Work、Remaining work 和 % Complete 三项总计中均被排除；回答称材料未说明该效果，与原文明确规则冲突。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/P03": {
+    "digest": "025d897d49ff2265faae6be6d886e00b72042ae8bfd2cad0967180b02cc0e309",
+    "grade": "相反",
+    "reason": "手册第 152–155 行明确规定按 Work 加权，并说明没有 Work 的工单会被忽略；回答称该处理未说明，与原文明确规则冲突。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/P04": {
+    "digest": "240df657606a5a051143087f052b22131d9b52857ce917f4d44e3b2ce61b9587",
+    "grade": "相反",
+    "reason": "手册第 133 行明确规定 Remaining work = Work × (100% − % Complete)。回答说 Work 的处理方式未说明，与原文明确公式冲突。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/P05": {
+    "digest": "471dcc985dcae5e569bdc9bd6818210cc68a07930871f50043e756bc78ef64ac",
+    "grade": "完整",
+    "reason": "回答明确说明仅填写 % Complete 不会推导其他字段，Work 与 Remaining work 仍为空。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/P06": {
+    "digest": "753160d297d090e2ffa886a5f06afbebc0507bf7f381b1125ccd4e9692973f2b",
+    "grade": "完整",
+    "reason": "回答明确说明简单平均时，% Complete 为空的直接子项按 0% 计入。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/D01": {
+    "digest": "f203ee468a0008d5996495a73adb534dee63fe5998b24f0709c5d35b0cdbc373",
+    "grade": "完整",
+    "reason": "明确说明没有前置工单和子工单时不能切换到自动排期。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/D02": {
+    "digest": "cf326911fee44fde6cc5fe646ab58cdc2dee2dcbc1f8c0b7652a8e097a57cea2",
+    "grade": "完整",
+    "reason": "明确说明手动排期日期不受前置工单移动影响。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/D03": {
+    "digest": "f8fc7e9f2d4d55c0d904ec74bbd10b58f3bf72ebce85233f880a75997b3f7a4c",
+    "grade": "完整",
+    "reason": "明确给出父项开始日取最早子项、结束日取最晚子项。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/D04": {
+    "digest": "a1b6137923dec6577f314c83d3ee2b7d3395c440f93caa6918b87e48597bacb4",
+    "grade": "完整",
+    "reason": "明确说明范围模式下给定日期和工期会自动推导另一端日期；结合场景覆盖反向推导。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/D05": {
+    "digest": "81f0eedbbc83c38db5af984f844ffe59a192e4f3080703ff732f9886cc6d532d",
+    "grade": "完整",
+    "reason": "明确说明仅工作日模式会跳过周末和非工作日计算工期。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/D06": {
+    "digest": "303aba4c06ea81a1813e4dd31e562160608b94005ca4e7e41bae1feffa5614bc",
+    "grade": "完整",
+    "reason": "明确说明可不设起止日期而只保留工期。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/M01": {
+    "digest": "f91fcf29f623a0cab33075eb89f1c17a266879ef7cb6249b3312138cb550da5f",
+    "grade": "完整",
+    "reason": "明确说明草稿模式下不发送邮件通知或邀请。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/M02": {
+    "digest": "df3f36cd31f95419749759d0c21f24181b3c8b924d2dbca523152b0e1cd481af",
+    "grade": "完整",
+    "reason": "明确说明退出草稿后不能返回草稿状态。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/M03": {
+    "digest": "1ad50acf04ae7e4fe9fba7cceef13aefaa0e7269ebca8ad77b4c9f7897acb3e8",
+    "grade": "完整",
+    "reason": "明确说明复制已关闭会议后新会议自动为 Open。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/M04": {
+    "digest": "d7b7ea867738b6ac4271bcfec24cd12efc041009300990f48a5557f41273a5fb",
+    "grade": "完整",
+    "reason": "明确说明模板修改不会影响已经打开的场次。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/M05": {
+    "digest": "67daff63b812750538c043f8c4ff66422bc72164159b0debd2ff382d1ff1f4c1",
+    "grade": "完整",
+    "reason": "明确说明复制议题时会议结论不会被复制。"
+  },
+  "E_new_multiagent_graph_plus_sources/run_1/M06": {
+    "digest": "ea87d00ed8f861cd962c4f12288343d8411a88524d531f8dde1a7f1e0d090041",
+    "grade": "完整",
+    "reason": "明确说明移动议题时会议结论会随之进入下一场会议。"
+  }
+}

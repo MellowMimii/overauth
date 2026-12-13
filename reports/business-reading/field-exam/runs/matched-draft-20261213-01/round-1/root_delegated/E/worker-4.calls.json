@@ -1,0 +1,45 @@
+{
+  "calls": [
+    {
+      "stage": "matched_r1_temp_E_4",
+      "attempt": 1,
+      "request_chars": 5874,
+      "budget_cap_usd": 0.478933,
+      "returncode": 1,
+      "stdout_chars": 1989,
+      "stderr_chars": 74,
+      "input_tokens": 6868,
+      "output_tokens": 2239,
+      "cache_read_input_tokens": 15616,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.108858,
+      "cli_error": true,
+      "cli_subtype": "error_max_structured_output_retries",
+      "error_class": "structured_output",
+      "http_status": null,
+      "status": "failed",
+      "seconds": 27.99
+    },
+    {
+      "stage": "matched_r1_temp_E_4_retry",
+      "attempt": 2,
+      "request_chars": 5975,
+      "budget_cap_usd": 0.370075,
+      "returncode": 0,
+      "stdout_chars": 3366,
+      "stderr_chars": 74,
+      "input_tokens": 3442,
+      "output_tokens": 731,
+      "cache_read_input_tokens": 1024,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.035997,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 8.05
+    }
+  ],
+  "request_sha256": "38169ee02564bab0ff2bfeaeff2ba4ed6d3b4f3fd9318754b941ed8139074d22",
+  "model": "glm-5.3",
+  "effort": "low"
+}

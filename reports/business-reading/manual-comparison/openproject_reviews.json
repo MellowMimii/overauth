@@ -1,0 +1,1505 @@
+{
+  "quoted/run_1/D06": {
+    "digest": "00c9074b999cd40c39de8af3ee3f7286958d2bbee48d4a63009153eeea812ffc",
+    "grade": "完整",
+    "reason": "明确指出可只保留工期无需日期，引用段落直接支撑该结论，还补充了日期推导规则。",
+    "resolved_refs": [
+      "D242",
+      "D245"
+    ]
+  },
+  "rules/run_3/M06": {
+    "digest": "00cf2a6b20c3f95ecc095c5419d9d1615bd8a32da27c9309dc23d5432f611ea1",
+    "grade": "完整",
+    "reason": "回答明确会议结论随议题移到紧接着一次会议，并区分复制不带走结论，引用直接支撑。",
+    "resolved_refs": [
+      "R165",
+      "R184",
+      "R161"
+    ]
+  },
+  "rules/run_2/M04": {
+    "digest": "0152a935b06e83bac6fa4e9092977cfdc8b26da2a33845cbad0be7f3ec1d5ae3",
+    "grade": "完整",
+    "reason": "回答模板修改不影响已打开的会议，引用两处均支撑该结论。",
+    "resolved_refs": [
+      "R119",
+      "R105"
+    ]
+  },
+  "manual/run_3/M06": {
+    "digest": "01c7810d511bc2940dc87e14e20e0a8116cb8c64306185b2a51d01d4fba92d82",
+    "grade": "完整",
+    "reason": "明确结论随议题移入下一次会议，引用段落支持。",
+    "resolved_refs": [
+      "R165",
+      "R184"
+    ]
+  },
+  "rules/run_1/P06": {
+    "digest": "02f9fc88fad35df4abff4e3f7d85c97e9398c84b21df3e3d20aae2c371a56f59",
+    "grade": "完整",
+    "reason": "明确叶子子项完成百分比为空时以 0% 计入平均，引用直接支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "rules/run_2/M02": {
+    "digest": "051a9afe70c63b1154d694355918bae32ddf28b9e46bac7817560a9be0208d6c",
+    "grade": "完整",
+    "reason": "明确不能返回草稿状态，引用直接支撑。",
+    "resolved_refs": [
+      "O126",
+      "O128",
+      "O121"
+    ]
+  },
+  "quoted/run_1/M05": {
+    "digest": "06c8d41bcb867e698da977d3d3ad4365f7fcbd7fedf87846a97f2a559f235d72",
+    "grade": "完整",
+    "reason": "明确复制时会议结论不会随议题复制，引用直接支撑。",
+    "resolved_refs": [
+      "R184",
+      "R181"
+    ]
+  },
+  "rules/run_3/M03": {
+    "digest": "08111b23f31432111023b9b64d9eb357b1a6d1f18f542c04e8a4255f4e9838e1",
+    "grade": "完整",
+    "reason": "核心点：新会议自动处于打开状态，已明确说明并有引用支撑，其余细节无关。",
+    "resolved_refs": [
+      "O573",
+      "O571"
+    ]
+  },
+  "manual/run_3/P05": {
+    "digest": "08c1315e7aa951ce8d33bb6604f2522f77782ecb8ec9783ddac4ce693cf4f8eb",
+    "grade": "完整",
+    "reason": "明确 Work 和 Remaining work 保持为空，引用直接支撑。",
+    "resolved_refs": [
+      "P91",
+      "P93",
+      "P67"
+    ]
+  },
+  "manual/run_1/M04": {
+    "digest": "097d14cfed3577fc328d210f8d199c82660c376b4225838372d7e5ea9c273182",
+    "grade": "完整",
+    "reason": "明确模板修改不影响已打开会议，引用支撑。",
+    "resolved_refs": [
+      "R105",
+      "R119"
+    ]
+  },
+  "rules/run_3/D04": {
+    "digest": "09bf7aef937c13bca03055e4dd22b68bccfc22f2299611bab784fb38b28aaeb5",
+    "grade": "完整",
+    "reason": "明确自动推导另一端日期，且结束日加工期可倒推开始日，引用举例支撑。",
+    "resolved_refs": [
+      "D236",
+      "D238"
+    ]
+  },
+  "manual/run_2/M06": {
+    "digest": "106b0ed6b7c4154bbb8bf5709e6863f8ad1cd9039f15bb97fc38f0a3a791aa94",
+    "grade": "完整",
+    "reason": "明确议程项及其结论移入紧接着的会议，引用支撑。",
+    "resolved_refs": [
+      "R165",
+      "R184"
+    ]
+  },
+  "manual/run_2/M05": {
+    "digest": "11d87ef9a1deff7c846d52fd1b92ea49284c2a3aca9a37cb5f58c36438c68e17",
+    "grade": "完整",
+    "reason": "回答明确指出复制时会议结论不会被复制，并说明副本与原议题保留情况，与预期一致，引用原文支撑。",
+    "resolved_refs": [
+      "R184",
+      "R181"
+    ]
+  },
+  "rules/run_3/P05": {
+    "digest": "12f749c41caf200162fae14c347a152996db4e18394729aa61ac142eb1f7213f",
+    "grade": "完整",
+    "reason": "回答指出仅填完成百分比时 Work 和 Remaining work 保持为空，% Complete 独立可手动编辑，命中预期且引用相符。",
+    "resolved_refs": [
+      "P93",
+      "P67"
+    ]
+  },
+  "quoted/run_2/P03": {
+    "digest": "15bfdf0249190c2b57ee765e084d867f088dddd59dff54616f212fe6960782f2",
+    "grade": "完整",
+    "reason": "回答明确指出未填 Work 的工单在按 Work 加权总计中被忽略，不参与计算，引用原文直接支撑。",
+    "resolved_refs": [
+      "P152",
+      "P155"
+    ]
+  },
+  "manual/run_1/P04": {
+    "digest": "17bda20f56a51a023b70a4e9d71518534c255cdc289a1b83e144536f777973d3",
+    "grade": "完整",
+    "reason": "回答说明按状态模式下 Remaining work 由 Work 和状态完成度自动计算且不可手动编辑，并给出公式，引用支撑核心结论。",
+    "resolved_refs": [
+      "P127",
+      "P131",
+      "P133",
+      "P137"
+    ]
+  },
+  "rules/run_2/D04": {
+    "digest": "1d44d3b5445b677c20ea1269f9db2b815c2499a2b473bb180e7234dd9e3c707a",
+    "grade": "完整",
+    "reason": "回答覆盖开始日期+工期自动推导结束日期，以及给定结束日+工期倒推开始日，符合预期的两个关键点，引用相符。",
+    "resolved_refs": [
+      "D238",
+      "D236"
+    ]
+  },
+  "rules/run_3/D02": {
+    "digest": "20f4c04b70dc17bf454e6768881d8b79d066c7bdec058ea797b263837f88c7c4",
+    "grade": "完整",
+    "reason": "回答明确指出手动排期工单日期不随前置工单移动，即使前置在时间上向后移动也保持不变，引用直接支撑。",
+    "resolved_refs": [
+      "G33",
+      "G31"
+    ]
+  },
+  "manual/run_1/D05": {
+    "digest": "2116defdd76bd24d020d56fed31899fad2b31d71323253f02ef8ca639052c589",
+    "grade": "完整",
+    "reason": "回答指出仅工作日模式下非工作日不可点击且不计入工期推导，并给出跨周末示例，命中预期，引用相符。",
+    "resolved_refs": [
+      "D211",
+      "D231"
+    ]
+  },
+  "manual/run_1/D02": {
+    "digest": "23104e4c953c292e8d9cb296e8b27df641adc5d02f9a263416e060ebfd861c97",
+    "grade": "完整",
+    "reason": "回答明确说明前置工单移动不影响手动排期工单的日期，核心判断与预期一致，引用支撑。",
+    "resolved_refs": [
+      "G31",
+      "G33",
+      "D104"
+    ]
+  },
+  "quoted/run_1/M02": {
+    "digest": "26784b21e5afe0a29f5154633e58a29bb4695795b08c484111a8053291469ee2",
+    "grade": "完整",
+    "reason": "回答指出退出草稿后无法再返回草稿模式，另附状态变化与退出对话框细节，均与引用相符，核心结论命中。",
+    "resolved_refs": [
+      "O126",
+      "O128",
+      "O121"
+    ]
+  },
+  "quoted/run_2/D02": {
+    "digest": "26cd942ac3cec1509d6c52544ac42f7dd88ebb086c840419d994956552dddf82",
+    "grade": "完整",
+    "reason": "回答指出任何其他工单（含前置）不影响手动设定日期，前置向后移动工单保持不变，命中预期，引用支撑。",
+    "resolved_refs": [
+      "G33",
+      "D104",
+      "D106"
+    ]
+  },
+  "rules/run_2/M05": {
+    "digest": "275863e0b34d7c9f5a05804c03487e43af3a9aa0ac76c58d9f3f3d9a95ba454e",
+    "grade": "完整",
+    "reason": "回答明确说明复制议题时会议结论不会随之复制，仅在移动时才复制，并说明副本与原议题情况，引用相符。",
+    "resolved_refs": [
+      "R184",
+      "R181"
+    ]
+  },
+  "rules/run_1/M05": {
+    "digest": "2a8886a9b4ec7d82a029cd0e349c897f1ef70a86e84c2fd85fbab2f5e9e9e7f7",
+    "grade": "完整",
+    "reason": "回答说明复制到下一次会议时结论不会被复制、仅移动时才复制，并补充目的地选择与原议题保留，核心结论命中且有引用支撑。",
+    "resolved_refs": [
+      "R177",
+      "R169",
+      "R184"
+    ]
+  },
+  "manual/run_1/P02": {
+    "digest": "2c4100adeb5308b4a32d408925ddb950cc89f86b4fb252bb5918a16b0db8ab64",
+    "grade": "完整",
+    "reason": "明确指出该状态工单不参与父项 Work、Remaining work 和 % Complete 全部字段汇总，引用段落直接支撑，并补充提示图标细节。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "manual/run_3/M05": {
+    "digest": "2e9d7a14a547c61bc73ecfa631180e37052ef591a20a3c7a5278b63bb0df97d7",
+    "grade": "完整",
+    "reason": "明确回答复制时会议结论不会被复制，仅移动时才带走，引用原文直接支撑核心结论。",
+    "resolved_refs": [
+      "R184",
+      "R181"
+    ]
+  },
+  "rules/run_3/M02": {
+    "digest": "3053088c603a075facfd807812c1204d5a926f38d4ba5a66f7f3d8d649160cb3",
+    "grade": "完整",
+    "reason": "明确回答退出草稿模式后不能再返回草稿，引用原文完全对应。",
+    "resolved_refs": [
+      "O126",
+      "O128"
+    ]
+  },
+  "manual/run_3/D04": {
+    "digest": "308e414abfade9d625844843b31b0eea97f165a0a09caf59b93736ca321413b0",
+    "grade": "完整",
+    "reason": "回答另一日期自动推导，且给出结束日加工期反向推开始日的示例，与预期一致。",
+    "resolved_refs": [
+      "D236",
+      "D238"
+    ]
+  },
+  "quoted/run_3/P05": {
+    "digest": "31ed960f0cf6af250d051de21a52c854355adeacc695512ea63a6079ea7fbcf2",
+    "grade": "完整",
+    "reason": "明确指出仅填 % Complete 时 Work 和 Remaining work 保持为空，引用直接支撑。",
+    "resolved_refs": [
+      "P93",
+      "P67"
+    ]
+  },
+  "manual/run_1/M06": {
+    "digest": "3257fb87d98ba0e673c9d01f090d323680b54da905eefa46dd6fba95408be0b5",
+    "grade": "完整",
+    "reason": "明确回答议题连同会议结论一起移入下一次紧邻会议，引用原文支撑核心结论。",
+    "resolved_refs": [
+      "R161",
+      "R165",
+      "R183"
+    ]
+  },
+  "rules/run_2/D01": {
+    "digest": "327338c9d4499762f721dc65acf9e79cf85da168c1dd483d95b0fbbdc3901ec8",
+    "grade": "完整",
+    "reason": "明确回答无前置和子工单时无法进入自动排期模式，需至少其一，并说明默认手动排期，引用支撑。",
+    "resolved_refs": [
+      "G50",
+      "D114",
+      "D14"
+    ]
+  },
+  "rules/run_2/D03": {
+    "digest": "340e3e080ccf0b6ae078ebaff504045ef8b1238ecc58af5817303859e4bb82a0",
+    "grade": "完整",
+    "reason": "明确回答父工单开始日取最早子项开始日、结束日取最晚子项结束日，引用原文一致。",
+    "resolved_refs": [
+      "G57",
+      "D76"
+    ]
+  },
+  "rules/run_1/D06": {
+    "digest": "3676a31b235b647712821817e79be9f8c76589e32ea636b446fae4ac1d9b073d",
+    "grade": "完整",
+    "reason": "明确回答可只保留工期不设任何起止日期，引用原文直接支撑。",
+    "resolved_refs": [
+      "D242",
+      "D247",
+      "D245"
+    ]
+  },
+  "manual/run_2/M01": {
+    "digest": "370164be40ac3f84de7d660baad59cb6f5c002664926d09f5206d20ed8c2c33d",
+    "grade": "完整",
+    "reason": "明确回答草稿模式下不发送邮件通知或邀请，并补充草稿模式特性，引用支撑。",
+    "resolved_refs": [
+      "O109",
+      "O111",
+      "O117"
+    ]
+  },
+  "manual/run_2/D06": {
+    "digest": "3ba8c4856de7b5f3495c1aaf992a3dc79abbfaaa869343e4e45c50167e447f7d",
+    "grade": "完整",
+    "reason": "明确回答可以只设工期不设起止日期，并补充添加日期后自动推导等限制，引用支撑。",
+    "resolved_refs": [
+      "D242",
+      "D244",
+      "D236"
+    ]
+  },
+  "rules/run_3/D03": {
+    "digest": "3c3546e077371cf4a0ecf2485cae3c4d521c85c695fa033441b339d088e479b1",
+    "grade": "完整",
+    "reason": "明确回答父工单开始日取最早子项开始日、结束日取最晚子项结束日，引用原文一致。",
+    "resolved_refs": [
+      "G57",
+      "D76"
+    ]
+  },
+  "manual/run_2/D02": {
+    "digest": "3eae6fbc3f1ef69778aa72daf409d34e308bdb26c1bd905d009993fa5994fb66",
+    "grade": "完整",
+    "reason": "回答明确指出前置工单向后移动时手动排期工单日期保持不变，与预期一致且引用段落支撑。",
+    "resolved_refs": [
+      "G31",
+      "G33"
+    ]
+  },
+  "quoted/run_3/M04": {
+    "digest": "3eb4da93a133ce47c987dcdd367663b7735bfa5ba0d604821840ad2c548673e2",
+    "grade": "完整",
+    "reason": "回答说明已打开会议不受后续模板修改影响，引用'Once a meeting is open, changes to the template do not affect it'，与预期一致。",
+    "resolved_refs": [
+      "R119",
+      "R105"
+    ]
+  },
+  "manual/run_3/D05": {
+    "digest": "3f60bb45a1545ef81fa2355ae56885dda0a89f20087b2ac808a4714515650a52",
+    "grade": "完整",
+    "reason": "回答指出非工作日不计入工期计算且不能在非工作日开始或结束，引用直接支撑核心结论。",
+    "resolved_refs": [
+      "D211",
+      "D231"
+    ]
+  },
+  "manual/run_3/P06": {
+    "digest": "40f4d0d427606e4bfc49410bb768afbd3a383074e2396ae1be8d0954edac3a45",
+    "grade": "完整",
+    "reason": "回答明确叶子子项 % Complete 为空时按 0% 计入简单平均，引用段落完整支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "manual/run_2/P05": {
+    "digest": "41aa8800e168e3a85ca652bb079d214b406976deef66c61d3f2765f68b9ff00a",
+    "grade": "完整",
+    "reason": "回答说明仅填写 % Complete 时 Work 和 Remaining Work 保持为空，引用直接支撑预期。",
+    "resolved_refs": [
+      "P93"
+    ]
+  },
+  "rules/run_1/M03": {
+    "digest": "42042c3a0bc3fbe8b0e2b875ee9db435d0fe3a814ac72c99ca646f9ae78dd89c",
+    "grade": "完整",
+    "reason": "回答明确复制已关闭会议后新会议状态自动设为打开，引用支撑，并补充复制操作细节。",
+    "resolved_refs": [
+      "O567",
+      "O571",
+      "O573"
+    ]
+  },
+  "manual/run_2/P06": {
+    "digest": "43dc103ac0791c1e9544f564adea3e7ea871671de5d30fa52680069771babe6e",
+    "grade": "完整",
+    "reason": "回答明确叶子且 % Complete 为空的直接子项按 0% 计入简单平均，与预期一致且引用支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "manual/run_2/P04": {
+    "digest": "45a2175463c773a019a391fe1040b35936c3e9f6a46be1ce8af3083756002bd1",
+    "grade": "完整",
+    "reason": "回答说明状态模式下 Remaining work 由 Work×(100%-完成度) 自动计算且不可手动编辑，引用支撑预期。",
+    "resolved_refs": [
+      "P131",
+      "P133",
+      "P137"
+    ]
+  },
+  "quoted/run_2/M03": {
+    "digest": "45eccdd3b24c4d120628610581209b948208105b74930faa3f724f0960e0bc62",
+    "grade": "完整",
+    "reason": "回答明确复制已关闭会议时新状态自动为 open，需点 Create meeting 保存，引用直接支撑预期。",
+    "resolved_refs": [
+      "O573",
+      "O571"
+    ]
+  },
+  "manual/run_3/M02": {
+    "digest": "46df9d3e09a19bf593c6eb96b87a38cccd26112d0eea7d222d1d2f281ae85e87",
+    "grade": "完整",
+    "reason": "回答指出打开会议退出草稿模式后无法再返回草稿，引用'can no longer return to it'支撑。",
+    "resolved_refs": [
+      "O126",
+      "O128"
+    ]
+  },
+  "rules/run_3/P01": {
+    "digest": "47c22b31460560a15cefdfcde98de0de9ed48ed8ab518fe87c98311be22ef170",
+    "grade": "完整",
+    "reason": "回答说明系统自动显示含父项与子项 Work 的层级合计（Σ 标示），并补充 % Complete 计算依赖模式，核心命中。",
+    "resolved_refs": [
+      "P146",
+      "P160"
+    ]
+  },
+  "manual/run_2/D03": {
+    "digest": "47fe81d644cfa10598f09cd6001741f472b54f361172185162e3d0f9ebd5cfca",
+    "grade": "完整",
+    "reason": "回答明确父工单开始日取最早开始子项、结束日取最晚结束子项，引用直接支撑预期。",
+    "resolved_refs": [
+      "G57",
+      "D76"
+    ]
+  },
+  "manual/run_2/M02": {
+    "digest": "4ad2ba2f50cba0b98f53e20a4e42f654d72d74afb9e6ceea6f4072257a3fa05b",
+    "grade": "完整",
+    "reason": "回答明确指出退出草稿后不能再返回草稿状态，并说明状态变为Open，引用原文直接支撑。",
+    "resolved_refs": [
+      "O126",
+      "O128"
+    ]
+  },
+  "quoted/run_3/P03": {
+    "digest": "4c0984bb8e03dcf83ed837bdb4cdddec8fadee638b0168ef8dafddda8497938e",
+    "grade": "完整",
+    "reason": "回答指出未填Work的工单在按Work加权的层级完成度计算中被忽略，引用原文支撑。",
+    "resolved_refs": [
+      "P152",
+      "P155"
+    ]
+  },
+  "rules/run_1/P01": {
+    "digest": "4c3ec84744b6f750115c908e4202c2b8bc93bf3475b1d7c88ca577ec7f4837fa",
+    "grade": "完整",
+    "reason": "回答说明系统自动显示含父项自身及子项Work的层级合计（Σ符号），引用直接支撑。",
+    "resolved_refs": [
+      "P146",
+      "P150",
+      "P152"
+    ]
+  },
+  "quoted/run_2/D05": {
+    "digest": "4c95d0c06556af23c615ba0df29f34995152327ff96f57e008b1cf4779fe685e",
+    "grade": "完整",
+    "reason": "回答明确说明开启仅工作日时非工作日不计入工期，并给跳过周末示例，引用支撑。",
+    "resolved_refs": [
+      "D211",
+      "D231"
+    ]
+  },
+  "manual/run_2/D05": {
+    "digest": "4d74fc6d38d9f3e6ee9c94ff67dc2fca93a187deb9406b3a046e1c286c1ab148",
+    "grade": "完整",
+    "reason": "回答说明非工作日不计入工期且不能作为开始/结束日，示例日期与预期一致，引用支撑。",
+    "resolved_refs": [
+      "D211",
+      "D231"
+    ]
+  },
+  "manual/run_3/P02": {
+    "digest": "56209d0040a124f24d3e53d3c2d5d9d3943969f1f82af7e7bc0440524bf84cd3",
+    "grade": "完整",
+    "reason": "回答指出该状态工单在Work、Remaining work、%Complete三项父项汇总中均被排除，引用支撑。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "rules/run_3/M01": {
+    "digest": "57709034e9b2d3e2bf68bf0969223d1a3d883a3f1ac3860e922e06cb7a076ae5",
+    "grade": "完整",
+    "reason": "回答明确说明草稿模式下不发送邮件通知或邀请，并补充草稿模式其他正确要点，引用支撑。",
+    "resolved_refs": [
+      "O109",
+      "O111",
+      "O113"
+    ]
+  },
+  "quoted/run_2/D01": {
+    "digest": "590901a972cac20c31a9638f50549151f567621b74f9f31763088bb354fd4657",
+    "grade": "完整",
+    "reason": "回答指出无前置且无子工单无法启用自动排期，需至少有其一，引用直接支撑。",
+    "resolved_refs": [
+      "G63",
+      "D114",
+      "D14"
+    ]
+  },
+  "rules/run_3/P04": {
+    "digest": "5b0e4f00ee8ce79ee5c232e1cb6b9474fd331836d3f710d6c0903b2291f64a7a",
+    "grade": "完整",
+    "reason": "回答说明已填Work时Remaining work按Work×(100%-%Complete)自动计算且不能手动编辑，引用含公式示例支撑。",
+    "resolved_refs": [
+      "P137",
+      "P133",
+      "P131"
+    ]
+  },
+  "rules/run_1/P05": {
+    "digest": "5c3ad8ab36f3be0fcf4cf4dc4b1194cb14eff5a47944b5495b3b5773135dcfc8",
+    "grade": "完整",
+    "reason": "回答指出仅填%Complete时Work和Remaining work保持为空，%Complete独立手动可编辑，引用直接支撑。",
+    "resolved_refs": [
+      "P93",
+      "P95",
+      "P67",
+      "P64"
+    ]
+  },
+  "manual/run_1/M03": {
+    "digest": "5c41ef8f9709ac89ea800125d44016a4ecd0fbebbfbc33df35a9edea274ab490",
+    "grade": "完整",
+    "reason": "回答指出复制已关闭会议时新会议状态自动设为Open，并提示需保存，引用直接支撑。",
+    "resolved_refs": [
+      "O573"
+    ]
+  },
+  "manual/run_1/P03": {
+    "digest": "5d0d7ba5bac505e9ec5041680c57621cace680caf3ca8a39017988ee321a3f5e",
+    "grade": "完整",
+    "reason": "回答说明按Work加权下未填Work的工单被忽略不参与计算，引用原文支撑。",
+    "resolved_refs": [
+      "P152",
+      "P155"
+    ]
+  },
+  "manual/run_1/D01": {
+    "digest": "5d8c03fbf6e3717294dbd65e17deae903fb55b17e7ce3af6f554131d69a66702",
+    "grade": "完整",
+    "reason": "回答明确指出无前置或子工单无法启用自动排期，并引用支撑段落，与预期一致。",
+    "resolved_refs": [
+      "G50",
+      "G63",
+      "D114"
+    ]
+  },
+  "manual/run_3/P04": {
+    "digest": "5fd102f62be6203a4dc05159f4f378f60c8ac4f78bf34572c21b90dad2c01ed2",
+    "grade": "完整",
+    "reason": "回答说明按状态模式下Remaining work由Work和完成度自动计算且不可手工填写，引用原文公式支撑，核心结论齐全。",
+    "resolved_refs": [
+      "P131",
+      "P133",
+      "P137"
+    ]
+  },
+  "rules/run_2/D05": {
+    "digest": "61209a833225830f9daa3791203951a9e63826bc81139e29cb128c90d3a81d37",
+    "grade": "完整",
+    "reason": "回答明确非工作日不计入工期，并补充不能在非工作日开始结束，引用支撑，符合预期。",
+    "resolved_refs": [
+      "D231",
+      "D211"
+    ]
+  },
+  "rules/run_3/M05": {
+    "digest": "6176c39a2f6a17905d978cb4185cb2df60d492a5af64c9c56690ba92dfe7ba3f",
+    "grade": "完整",
+    "reason": "回答明确指出复制议程项到下一次会议时outcomes不会复制，引用原文支撑，与预期一致。",
+    "resolved_refs": [
+      "R184",
+      "R181",
+      "R173"
+    ]
+  },
+  "manual/run_1/M02": {
+    "digest": "6371a3995c52e6683ae8838062dc33fd439a5736089a36226e33d5b6c0c56370",
+    "grade": "完整",
+    "reason": "回答指出退出草稿模式后无法返回草稿，引用原文支撑，核心结论命中。",
+    "resolved_refs": [
+      "O126",
+      "O128"
+    ]
+  },
+  "quoted/run_3/M06": {
+    "digest": "6443e4079e8430b74eaeb8c81a42b837e3bb95fdf00f8ec03a0f46db227b37de",
+    "grade": "完整",
+    "reason": "回答明确议程项及结论一同移动到紧接着的下一次会议，引用支撑，与预期一致。",
+    "resolved_refs": [
+      "R161",
+      "R165",
+      "R184"
+    ]
+  },
+  "quoted/run_2/D03": {
+    "digest": "65b58132b93767e0269bc708b2e07c90a0c6254781d482975c193af91e3cc05a",
+    "grade": "完整",
+    "reason": "回答说明开始日取最早子项开始日、结束日取最晚子项结束日，且覆盖子项日期范围，引用支撑。",
+    "resolved_refs": [
+      "G57",
+      "D76"
+    ]
+  },
+  "quoted/run_1/M03": {
+    "digest": "68bdf680d4df5dc5da50d9445608dd85a951341ec696243b52e5f46c1cff70bf",
+    "grade": "完整",
+    "reason": "回答明确复制已关闭会议时新会议状态自动设为open，引用支撑，核心结论命中。",
+    "resolved_refs": [
+      "O573",
+      "O571"
+    ]
+  },
+  "quoted/run_2/P06": {
+    "digest": "68d8438fa3637212b608dd96c5b77309bf811f38faf2a28e16c20730f8554c5b",
+    "grade": "完整",
+    "reason": "回答指出简单平均模式下完成度为空的叶子子项按0%计入平均，引用原文规则支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "quoted/run_3/M01": {
+    "digest": "6ad4a7f16a1d10f4f39f5030f51a258d6213762d0efb37f3e7c5e1b1eb219961",
+    "grade": "完整",
+    "reason": "回答明确草稿模式不发送邮件通知或邀请，并引用支撑，符合预期。",
+    "resolved_refs": [
+      "O111",
+      "O109"
+    ]
+  },
+  "manual/run_1/M01": {
+    "digest": "6eee5c86d936b7ea362aad790e0b6a38ced266cfde32219ec5c337623b86025d",
+    "grade": "完整",
+    "reason": "回答明确草稿模式不发送邮件通知或邀请，引用支撑，核心结论命中。",
+    "resolved_refs": [
+      "O107",
+      "O111",
+      "O113"
+    ]
+  },
+  "quoted/run_1/D04": {
+    "digest": "6f216aac61534f49f0e0344f8a6be682f711d83ce8570071d1363b88f6ef444a",
+    "grade": "完整",
+    "reason": "回答说明范围模式下给定一个日期和工期会自动推导另一端日期，且结束日可倒推开始日，引用原文支撑。",
+    "resolved_refs": [
+      "D236",
+      "D238"
+    ]
+  },
+  "quoted/run_3/P01": {
+    "digest": "70fb657fe371ecf082e80cff646f423c29e80e437f88922059ec474912f4a8fb",
+    "grade": "完整",
+    "reason": "回答说明OpenProject自动在工单层级显示Work等总计且Σ表示父项与子项数值合计，与预期一致并有引用支撑。",
+    "resolved_refs": [
+      "P146"
+    ]
+  },
+  "quoted/run_1/M06": {
+    "digest": "71ad62690ea9f47b0f5073ea8e87af9c11ffbd2e558c1431385131227b105b3f",
+    "grade": "完整",
+    "reason": "回答明确结论会随议题移动到下一次最近会议并从当前会议移除，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "R184",
+      "R161",
+      "R165"
+    ]
+  },
+  "rules/run_3/P02": {
+    "digest": "7228d630b516ebd36a2c5742f5b35c67ae356fead75bfdd287ccebd157dc7b65",
+    "grade": "完整",
+    "reason": "回答指出该状态工单从父项Work、Remaining work和%Complete全部总计中排除，覆盖三项字段，与预期一致。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "manual/run_2/P02": {
+    "digest": "7279ea35d450e6d115d72ed45e5781165c46e0bb6a8a54b7a2678c7e24909c21",
+    "grade": "完整",
+    "reason": "回答涵盖三个汇总字段的排除结论，与预期一致且引用支撑。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "quoted/run_2/M04": {
+    "digest": "741e0074d9d8cce685528364951364849a1ac68f86da99ed9dd32832274c615b",
+    "grade": "完整",
+    "reason": "回答说明会议打开后模板修改不影响该会议，也不影响过去或已创建的会议，与预期一致。",
+    "resolved_refs": [
+      "R119",
+      "R105"
+    ]
+  },
+  "quoted/run_2/P02": {
+    "digest": "75926dd97ca0ed08e0d78c279364a3355dcd64c5185b1818414a14659abf5c6a",
+    "grade": "完整",
+    "reason": "回答明确该状态工单在父项三项总计计算中被排除，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "quoted/run_3/M02": {
+    "digest": "7599de51430b95d8c09ae8a21e2334235aa106a4f212711d5d517aedcde23446",
+    "grade": "完整",
+    "reason": "回答明确退出草稿模式后不能再返回，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "O126",
+      "O128",
+      "O113"
+    ]
+  },
+  "quoted/run_1/P06": {
+    "digest": "763981f8ddac6723d0ebadacd507f60560b85756f2978b728c26408478074071",
+    "grade": "完整",
+    "reason": "回答说明叶子子项%Complete为空时按0%计入简单平均，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "rules/run_2/P02": {
+    "digest": "76553feaec3c955c813878a40d2ecdc27dc9cf69e726725f3c77bfc8e61f5da9",
+    "grade": "完整",
+    "reason": "回答涵盖三项字段全部排除的结论，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "quoted/run_1/D02": {
+    "digest": "7681ba5b5c566a5edc570a5f9da359028bc200df1081bbfada200e39e3faa965",
+    "grade": "完整",
+    "reason": "回答说明手动排期工单日期不随前置工单移动，关系不影响手动日期，与预期一致。",
+    "resolved_refs": [
+      "G33",
+      "G31"
+    ]
+  },
+  "rules/run_2/P05": {
+    "digest": "768a3cab448cc7e274736e30adbe328eedb4f6af55a4e9b06ae385ded30db140",
+    "grade": "部分",
+    "reason": "回答的空值处理正确。P91 只引出多种计算分支，P67 说明完成度可独立编辑，均未明确说明只输入完成度后两个工时字段仍为空，缺少 P93 或同等依据。",
+    "resolved_refs": [
+      "P91",
+      "P67"
+    ],
+    "blind_review": {
+      "digest": "768a3cab448cc7e274736e30adbe328eedb4f6af55a4e9b06ae385ded30db140",
+      "grade": "完整",
+      "reason": "回答说明仅填%Complete时Work和Remaining work保持为空，字段独立可编辑，与预期一致。"
+    }
+  },
+  "rules/run_3/P06": {
+    "digest": "79826f7d55eb2c103064488f3ac5a7d94be438e0a66bd0e3939b2cd13662b889",
+    "grade": "完整",
+    "reason": "回答说明空值叶子子项以0%参与简单平均，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "manual/run_3/D03": {
+    "digest": "7b91abfd98f68a4ae7fd5a69ef1f780cb3456f9156f7332e20bf181aa6ba0b8e",
+    "grade": "完整",
+    "reason": "命中父工单开始日取最早子项开始日、结束日取最晚子项结束日，引用段落直接支撑",
+    "resolved_refs": [
+      "G57",
+      "D76"
+    ]
+  },
+  "quoted/run_2/P01": {
+    "digest": "7ce09f491feb38e6c8d3f4a7136f7c47c34e95a9dc0b11b89b2d560b0a45cede",
+    "grade": "完整",
+    "reason": "回答说明系统自动显示包含父项及子项的 Work 等合计，并说明汇总以Σ显示，与预期一致且有引用依据",
+    "resolved_refs": [
+      "P146"
+    ]
+  },
+  "manual/run_2/M04": {
+    "digest": "80e2162141737f637bd752a002c48b2f92165165144f9b94ad0fa057e5b76f79",
+    "grade": "完整",
+    "reason": "命中模板修改不追溯影响已打开的会议，引用直接支撑",
+    "resolved_refs": [
+      "R119",
+      "R105"
+    ]
+  },
+  "rules/run_1/D02": {
+    "digest": "817f95c083ee15223800a1a126c667b6c9787425358e5d9ec174f772e6f03e46",
+    "grade": "完整",
+    "reason": "命中手动排期日期不受前置工单移动影响，引用支撑",
+    "resolved_refs": [
+      "G33",
+      "G31"
+    ]
+  },
+  "quoted/run_1/P03": {
+    "digest": "8255da041cdbdbf307278bcc090b04496aedecc2dd1d8fe72ad819bc292c6794",
+    "grade": "完整",
+    "reason": "命中按 Work 加权时未填 Work 的工单被忽略，引用明确支持",
+    "resolved_refs": [
+      "P152",
+      "P155"
+    ]
+  },
+  "quoted/run_3/D02": {
+    "digest": "83a946a4bb403d79a18524995f1c4d3bd9f935e83540f3a47c250d8960f29ff7",
+    "grade": "完整",
+    "reason": "命中手动日期不随前置工单移动，引用支撑",
+    "resolved_refs": [
+      "G33",
+      "G31"
+    ]
+  },
+  "quoted/run_3/D04": {
+    "digest": "8409ca4e8465eaaa9ac417300028e1f7470157b19e5a85a1b37e60495b313ffc",
+    "grade": "完整",
+    "reason": "命中范围模式下另一端日期自动推导，含从结束日倒推开始日，引用支持",
+    "resolved_refs": [
+      "D236",
+      "D245",
+      "D238"
+    ]
+  },
+  "quoted/run_2/M02": {
+    "digest": "85bd81404bffb2f73bfe95a7ec0090789413edf7664aec13a1604d0e5ac8022a",
+    "grade": "完整",
+    "reason": "命中打开会议后不能再返回草稿模式，引用直接支撑",
+    "resolved_refs": [
+      "O126",
+      "O128"
+    ]
+  },
+  "quoted/run_2/M01": {
+    "digest": "86dbfbfdbd31ea0d48a34430c9b2ecd82fd1278e87f25e2d7341fbd3a23eeaa7",
+    "grade": "完整",
+    "reason": "命中草稿模式不发送邮件通知或邀请，引用支撑",
+    "resolved_refs": [
+      "O109",
+      "O111"
+    ]
+  },
+  "quoted/run_3/D03": {
+    "digest": "896e93b9d8969bde1ea91ff5095e8660243a4fb02daa971aa04f2033c167951d",
+    "grade": "完整",
+    "reason": "命中父工单起止日期由最早开始、最晚结束的子项决定，引用支撑",
+    "resolved_refs": [
+      "G57",
+      "D76"
+    ]
+  },
+  "quoted/run_2/P05": {
+    "digest": "89981d14b7ffd03336aecc1298f910b9f036d03fb3b819dd620680dbd67e2609",
+    "grade": "完整",
+    "reason": "命中仅填 % Complete 时 Work 和 Remaining work 保持为空，引用直接支撑",
+    "resolved_refs": [
+      "P91",
+      "P93"
+    ]
+  },
+  "manual/run_2/P03": {
+    "digest": "8f18820bbcd5b582f71b22b422905b92fafb9d43d5180ccadda6344ace4a4900",
+    "grade": "完整",
+    "reason": "命中未填 Work 的工单在加权计算中被忽略，引用明确支持",
+    "resolved_refs": [
+      "P152",
+      "P155"
+    ]
+  },
+  "rules/run_1/M06": {
+    "digest": "9087e3efdcfa2fa83dc97197e524eb1950cf56e5a7327f61d371661ef805d560",
+    "grade": "完整",
+    "reason": "明确说明议题连同会议结论一起移入紧接着的下一次会议，引文直接支撑，符合预期。",
+    "resolved_refs": [
+      "R161",
+      "R165",
+      "R184",
+      "R169"
+    ]
+  },
+  "quoted/run_2/P04": {
+    "digest": "913de9877b668843f450076d8bb200cb11174ea5a6b714130a06ea6aec5fcb00",
+    "grade": "完整",
+    "reason": "指出按状态模式下 Remaining work 按 Work×(100%-% Complete) 自动计算且不能手动编辑并举例，引文支撑充分。",
+    "resolved_refs": [
+      "P131",
+      "P133",
+      "P137",
+      "P127"
+    ]
+  },
+  "rules/run_3/M04": {
+    "digest": "916261b0d29422f12e1f343adb8f8161ad80fc25128a085eb3edb4de29ac61dc",
+    "grade": "完整",
+    "reason": "明确说明已打开的会议不受后续模板修改影响，引文一致。",
+    "resolved_refs": [
+      "R119",
+      "R105"
+    ]
+  },
+  "rules/run_2/P04": {
+    "digest": "93e918d9201c25e9e0ec18b6c59786438061810e826e45342a58ad04aa3753cb",
+    "grade": "完整",
+    "reason": "说明 Remaining work 由 Work 和状态完成度自动计算且不可手工填写，引文支撑。",
+    "resolved_refs": [
+      "P127",
+      "P133",
+      "P131",
+      "P137"
+    ]
+  },
+  "manual/run_3/M04": {
+    "digest": "973602bfb65a7abaaab7d4754dd8fe2aaf4f170f3e07a3311c223991ba533452",
+    "grade": "完整",
+    "reason": "明确指出已打开会议不受模板修改追溯影响，引文一致。",
+    "resolved_refs": [
+      "R119",
+      "R105"
+    ]
+  },
+  "quoted/run_2/D06": {
+    "digest": "9a102b56397e368fb0ff1f1965863bcb67e7be22c51255139877cf98078b0647",
+    "grade": "完整",
+    "reason": "明确说明可只设工期而无起止日期，并补充日期推导规则，引文支撑。",
+    "resolved_refs": [
+      "D242",
+      "D245"
+    ]
+  },
+  "rules/run_2/P06": {
+    "digest": "9add50198c58cf613ccd6a6b55d25d956e92684d326d1304b12ecf26bd26fa24",
+    "grade": "完整",
+    "reason": "明确说明空 % Complete 的叶子子项按 0% 计入简单平均，引文支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "rules/run_1/M01": {
+    "digest": "9b9899de58b09e08f6c08b5cc250bf44b8db706a1f9c05feec417549775d390a",
+    "grade": "完整",
+    "reason": "明确说明草稿模式不发邮件通知或邀请，引文支撑。",
+    "resolved_refs": [
+      "O109",
+      "O111",
+      "O113"
+    ]
+  },
+  "quoted/run_3/P06": {
+    "digest": "9de1c5a676c3c655182f7d7f6b58b8ad079eb30e014c89becb047f156f180989",
+    "grade": "完整",
+    "reason": "明确说明空完成百分比的叶子子项以 0% 计入平均，引文支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "rules/run_2/M03": {
+    "digest": "a03a5c2695c2df6317e339a23873be35c2ab360be9013601ceb3f6ca7916dc25",
+    "grade": "完整",
+    "reason": "明确说明复制已关闭会议时新会议状态自动设为 open，引文支撑。",
+    "resolved_refs": [
+      "O573",
+      "O571"
+    ]
+  },
+  "quoted/run_1/D05": {
+    "digest": "a14051ded80e3704ed4f3024988efa888a3aeaa07ac6cb7900b64baa8e1ae6b6",
+    "grade": "完整",
+    "reason": "明确说明非工作日不计入工期并举例跳过周末推导日期，引文支撑。",
+    "resolved_refs": [
+      "D211",
+      "D231"
+    ]
+  },
+  "rules/run_1/D05": {
+    "digest": "a18817fccd67d866ad991744643c084e02819571a5e5c53d921fb42599f60675",
+    "grade": "完整",
+    "reason": "明确说明非工作日不计入工期，完成日期推导跳过非工作日，引文支撑。",
+    "resolved_refs": [
+      "D231",
+      "D211"
+    ]
+  },
+  "quoted/run_1/M01": {
+    "digest": "a26906bb4616f40adb544f0015a877d4379bdcddc28735989f9f995489413737",
+    "grade": "完整",
+    "reason": "回答明确指出草稿模式不发送邮件通知或邀请，与预期一致，且引用段落直接支撑该结论。",
+    "resolved_refs": [
+      "O109",
+      "O111",
+      "O113"
+    ]
+  },
+  "manual/run_2/D04": {
+    "digest": "a3196c721b27e1947871bf0c8ac172370abafcfd7fd96c6de419b768f4c34712",
+    "grade": "完整",
+    "reason": "回答说明系统自动推导另一端日期，并含给定结束日与工期倒推开始日的情形，引用原文示例相符。",
+    "resolved_refs": [
+      "D236",
+      "D238"
+    ]
+  },
+  "quoted/run_2/D04": {
+    "digest": "a351f1c8c07780570c96dd9539f047b64ef704c208c54d2c21d9bb0db8badfe5",
+    "grade": "完整",
+    "reason": "回答覆盖自动推导另一端日期及由结束日倒推开始日两个关键点，引用示例支撑。",
+    "resolved_refs": [
+      "D238",
+      "D236"
+    ]
+  },
+  "manual/run_3/D02": {
+    "digest": "a8dde1eac92f2f8c6f595691724c0123f92af72e3f8781e3213be620714d2d98",
+    "grade": "完整",
+    "reason": "回答明确手动排期工单的日期不随前置工单后移而改变，引用原文示例一致。",
+    "resolved_refs": [
+      "G31",
+      "G33"
+    ]
+  },
+  "quoted/run_1/M04": {
+    "digest": "a916387196ad04024e4bd801f1d3f2ea714bfb1dcb5689c3e12f73a1193d37ea",
+    "grade": "完整",
+    "reason": "回答说明已打开的会议不受后续模板修改的追溯影响，引用两处原文支撑。",
+    "resolved_refs": [
+      "R119",
+      "R105"
+    ]
+  },
+  "manual/run_2/D01": {
+    "digest": "aaa6bb6feb791b60c2271b16580d836e1a7fdcf41e002d94778e2d7f7630a4b2",
+    "grade": "完整",
+    "reason": "回答指出无前置/子工单无法启用自动排期，需至少其一，引用原文一致。",
+    "resolved_refs": [
+      "G63",
+      "G50",
+      "D114"
+    ]
+  },
+  "quoted/run_1/P05": {
+    "digest": "ad1e13b6b5e9d89b2e522b858dcfd30d939e28cc4a6bc6cc074146fbd2ac6add",
+    "grade": "完整",
+    "reason": "回答明确仅填完成百分比时 Work 与 Remaining Work 保持为空，符合预期，引用支撑。",
+    "resolved_refs": [
+      "P93",
+      "P67"
+    ]
+  },
+  "rules/run_2/P01": {
+    "digest": "aecc9bac194e19d275e35509a4604b3a7047b44c99d795cb7f18de8cb426ee39",
+    "grade": "完整",
+    "reason": "回答说明系统自动显示含父项自身及子项的层级合计，并提及 Σ 标识与加权情形，引用支撑。",
+    "resolved_refs": [
+      "P146",
+      "P152"
+    ]
+  },
+  "quoted/run_3/M03": {
+    "digest": "aef223268471e648b8429bb8f7b069ef947f8e31d9e36fbc22b5c31075f33c59",
+    "grade": "完整",
+    "reason": "回答明确复制已关闭会议时新会议自动设为 open 状态，引用原文一致。",
+    "resolved_refs": [
+      "O573",
+      "O571"
+    ]
+  },
+  "rules/run_1/D01": {
+    "digest": "b0dc2bc6b0e3e7731368247cf35f2ea24acf3f208ea282e9f1165f730e1f5f12",
+    "grade": "完整",
+    "reason": "回答指出无前置/子工单不能切换到自动排期，只能手动，引用原文支撑。",
+    "resolved_refs": [
+      "G50",
+      "G63",
+      "G61"
+    ]
+  },
+  "rules/run_1/P03": {
+    "digest": "b0dfbe6e0dd8b4863c9376c55518227d1d6eac706cc58901788f9ce82b86cc21",
+    "grade": "完整",
+    "reason": "回答明确未填写 Work 的工单在加权计算中被忽略，引用原文直接支撑。",
+    "resolved_refs": [
+      "P152",
+      "P155"
+    ]
+  },
+  "quoted/run_1/D01": {
+    "digest": "b0f8932943f7caa4e36731666e60afe548ea20cea50050731f2a57a278779ab6",
+    "grade": "完整",
+    "reason": "回答指出无前置/子工单无法设置自动排期模式，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "G50",
+      "G63",
+      "D114"
+    ]
+  },
+  "rules/run_3/D01": {
+    "digest": "b46bffa83c312b0ce14b148dc5d27601333e616948bb4bd11992ecd5f6234528",
+    "grade": "完整",
+    "reason": "明确指出既无前置也无子工单无法启用自动排期，需至少一种，引用原文直接支撑，核心结论与预期一致。",
+    "resolved_refs": [
+      "G50",
+      "D114",
+      "G29"
+    ]
+  },
+  "quoted/run_1/P02": {
+    "digest": "b6eca607af981626568da6edbcdea658bb2091db63b910df545c557be06aa48a",
+    "grade": "完整",
+    "reason": "回答覆盖该状态工单在父项 Work、Remaining work、% Complete 三项汇总中均被排除，并附信息图标细节，引用支撑充分。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "manual/run_3/M03": {
+    "digest": "b93a48f874dc54d8cf991b0f98e13769438292793ad785b28b86db192e23e2c9",
+    "grade": "完整",
+    "reason": "命中核心结论：复制已关闭的单次会议，新会议自动为打开状态；还补充保存与复制选项，引用直接支撑。",
+    "resolved_refs": [
+      "O573"
+    ]
+  },
+  "manual/run_3/M01": {
+    "digest": "ba799ebf79e39bbc589f0c60559fdd50a9d6487477368d77330b15b3ac4cbb87",
+    "grade": "完整",
+    "reason": "命中预期：草稿模式不发送邮件通知或邀请，并附状态指示器无下拉、可调整与会者等相符细节。",
+    "resolved_refs": [
+      "O109",
+      "O111"
+    ]
+  },
+  "rules/run_3/D05": {
+    "digest": "bbf9a9b0e6bc72bfc1fca5a8109545bcc841b69e7de14ddf605b356d862e184e",
+    "grade": "完整",
+    "reason": "命中非工作日不计入工期、不能开始或结束在非工作日，并给出开关开/关的结束日期例证，引用充分。",
+    "resolved_refs": [
+      "D211",
+      "D231",
+      "D232"
+    ]
+  },
+  "manual/run_1/P05": {
+    "digest": "bca3bf9c90402a3451a88ff3aa190b516af7eeafe9fa349cdc72ab1d838c6eff",
+    "grade": "完整",
+    "reason": "命中三字段全空时仅填 % Complete 则 Work 和 Remaining Work 保持为空，引用原文直接支撑。",
+    "resolved_refs": [
+      "P91",
+      "P93"
+    ]
+  },
+  "rules/run_1/P02": {
+    "digest": "bcd0093544e9468098d1b7c8eeb3199b60fe10964db6f04aab14e784ccfe92d3",
+    "grade": "完整",
+    "reason": "覆盖三项汇总（Work、Remaining work、% Complete）均排除及信息图标，引用支撑核心结论。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "quoted/run_3/D01": {
+    "digest": "be4331e6822cb2172ebd235e580a87cc58e0332af1e3c4aec5d73f98bd063d9e",
+    "grade": "完整",
+    "reason": "命中无法启用自动排期、需至少有前置或子工单之一，并说明手动排期为默认，引用原文支撑。",
+    "resolved_refs": [
+      "G50",
+      "G63",
+      "D114"
+    ]
+  },
+  "quoted/run_3/D06": {
+    "digest": "c0d98efc190eac065296c92626929bb85a483c21e18f8be2f690de74c447d62e",
+    "grade": "完整",
+    "reason": "命中可只保留工期不设日期，并补充添加任一日期会自动推导另一日期，引用原文支撑。",
+    "resolved_refs": [
+      "D242",
+      "D247",
+      "D245"
+    ]
+  },
+  "manual/run_2/P01": {
+    "digest": "c1d1891862b6a73773a5c106cf35c28bdc56296327f550a22603636ddb236491",
+    "grade": "完整",
+    "reason": "命中系统自动显示包含父项自身及子项的层级合计（Work、Remaining work、% Complete 带 Σ），引用支撑。",
+    "resolved_refs": [
+      "P144",
+      "P146"
+    ]
+  },
+  "rules/run_1/M04": {
+    "digest": "c34ca603464e87e8eaeeb785c094b0125577ac87685e7312dee45b13c0d634a9",
+    "grade": "完整",
+    "reason": "命中修改模板不影响已打开的会议，也不影响过去会议，引用原文直接支撑。",
+    "resolved_refs": [
+      "R105",
+      "R119"
+    ]
+  },
+  "manual/run_3/D06": {
+    "digest": "c4c8bf773d3737b409a29f3f17ed9c183e773af445d22b00bac359cc8d312757",
+    "grade": "完整",
+    "reason": "命中可只设工期不提供日期，并补充单日期自动推导及关系推导的例外，引用支撑。",
+    "resolved_refs": [
+      "D242",
+      "D244",
+      "D245"
+    ]
+  },
+  "rules/run_2/P03": {
+    "digest": "cbc8568377aa92c1416bc380a7c77d3cc6c98d11a5f2bf1616cd42a6ebd7353b",
+    "grade": "完整",
+    "reason": "明确指出未填 Work 的工单在按工时加权模式下被忽略，引用段落直接支撑。",
+    "resolved_refs": [
+      "P155"
+    ]
+  },
+  "quoted/run_1/D03": {
+    "digest": "cc3ebf980a994150625a1e191004944247b14970ea0dd9ecaa36871c15990aed",
+    "grade": "完整",
+    "reason": "完整说明父工单开始日取最早子项、结束日取最晚子项，并说明父项日期覆盖所有子项，引用充分。",
+    "resolved_refs": [
+      "G57",
+      "D76"
+    ]
+  },
+  "manual/run_3/P03": {
+    "digest": "ccb29a7809acad2c12098ca038958614e3f1b3e991b8a8ba9f555f4263120201",
+    "grade": "完整",
+    "reason": "说明无 Work 的工单在 Work 加权模式下被忽略、不计入加权计算，引用 Weighted by work 和 ignore 语句支撑。",
+    "resolved_refs": [
+      "P152",
+      "P155"
+    ]
+  },
+  "quoted/run_3/P04": {
+    "digest": "ce037f2dae2680594b0edd87c0a38a7e5296ce5b9e174303139072f59d38fca0",
+    "grade": "完整",
+    "reason": "说明状态模式下 Remaining work = Work×(100%-% Complete) 自动计算且不可手工编辑，引用含公式与不可编辑说明。",
+    "resolved_refs": [
+      "P131",
+      "P133",
+      "P137"
+    ]
+  },
+  "rules/run_1/P04": {
+    "digest": "ceceb150a1ef5f9da23ebb82d4a0b428261d1ddce9ce66bca7ebb59e034d45bc",
+    "grade": "完整",
+    "reason": "覆盖状态模式固定百分比及 Remaining work 自动计算、不可手工填写，含公式引用，核心结论命中。",
+    "resolved_refs": [
+      "P125",
+      "P131",
+      "P133"
+    ]
+  },
+  "rules/run_1/D03": {
+    "digest": "d4566ebf5b82c9cc8cf7ae0bd13f17be43b118b00c345928d8e82f1508c2a50d",
+    "grade": "完整",
+    "reason": "回答父工单起止日期由最早开始和最晚结束的子工单决定，引用原文直接支撑。",
+    "resolved_refs": [
+      "G57",
+      "D76"
+    ]
+  },
+  "manual/run_1/D06": {
+    "digest": "d49f26fe49318bf3dd18396e1a5806bff51513844eeb41d7b725606ccff63aac",
+    "grade": "完整",
+    "reason": "明确工单可只设工期不设起止日期，并补充日期推导规则，引用支撑。",
+    "resolved_refs": [
+      "D242",
+      "D245"
+    ]
+  },
+  "quoted/run_3/D05": {
+    "digest": "d55d59bfece35861672351e90c984d6faf239a63308fd6311d4b581b33ea0380",
+    "grade": "完整",
+    "reason": "说明非工作日不计入工期，含默认开启、日期不可点击及推导示例，引用充分。",
+    "resolved_refs": [
+      "D211",
+      "D231"
+    ]
+  },
+  "rules/run_1/D04": {
+    "digest": "d5ce207edf18086ced176803db75c11010049fefde0e9a9e5571746b9b45eeed",
+    "grade": "完整",
+    "reason": "说明给定一个日期加工期自动推导另一日期，且结束日可倒推开始日，引用 range mode 例子支撑。",
+    "resolved_refs": [
+      "D238",
+      "D236",
+      "D245"
+    ]
+  },
+  "quoted/run_3/P02": {
+    "digest": "d82dbfc5ac9fda275ec5ac78b0bea8a6c8e2c43f2a64278925b11841ec433834",
+    "grade": "完整",
+    "reason": "说明该状态工单对 Work、Remaining work 和 % Complete 三项汇总全部排除，并提及信息图标，引用支撑。",
+    "resolved_refs": [
+      "P168",
+      "P170"
+    ]
+  },
+  "manual/run_1/M05": {
+    "digest": "d8e3fbb9da72382890ccb614555066bba792979391b0b7b8980c5c728685398a",
+    "grade": "完整",
+    "reason": "明确会议结论不随议题复制，仅在移动时才被带走，引用直接支撑。",
+    "resolved_refs": [
+      "R183",
+      "R184"
+    ]
+  },
+  "manual/run_1/P06": {
+    "digest": "de89c35f287a3ba777b7ac31c68c212f29669ad11f43bed3022018df26526052",
+    "grade": "完整",
+    "reason": "说明简单平均模式下叶子子项完成百分比为空按 0% 计入平均，引用规则原文直接支撑。",
+    "resolved_refs": [
+      "P157"
+    ]
+  },
+  "manual/run_3/D01": {
+    "digest": "dfa1b4fb84ce806bb2bf56359984d2de7e51aa5429d650270145d69183756ff4",
+    "grade": "完整",
+    "reason": "回答明确说明无前置和子工单时无法启用自动排期，与预期一致且引用段落直接支撑。",
+    "resolved_refs": [
+      "G50",
+      "G63",
+      "D114"
+    ]
+  },
+  "quoted/run_1/P01": {
+    "digest": "e03723f31a40604a773bb74e41d89ed0d15c9a19195f26b4d3a77a9b0ee1e1fe",
+    "grade": "完整",
+    "reason": "回答说明系统自动显示父项及子项的 Work 等层级合计，并引用原文支撑，符合预期。",
+    "resolved_refs": [
+      "P146"
+    ]
+  },
+  "rules/run_2/M06": {
+    "digest": "e1054acbea5f31353bf60f974653c93e83e8722c9d610fea0e4031a3e3a8e693",
+    "grade": "完整",
+    "reason": "回答明确会议结论随议题移入下一次（紧邻的）系列会议，引用段落支撑核心结论。",
+    "resolved_refs": [
+      "R161",
+      "R165",
+      "R184"
+    ]
+  },
+  "rules/run_3/D06": {
+    "digest": "e35f0daf5c0411c61c3c2b44448be5b8312577506d8447f887a04a9cad93c4a4",
+    "grade": "完整",
+    "reason": "回答确认可只设工期不设起止日期，并补充单一日期限制，引用原文支撑预期结论。",
+    "resolved_refs": [
+      "D242",
+      "D245",
+      "D236"
+    ]
+  },
+  "quoted/run_2/M06": {
+    "digest": "e7af3813193e5145c046223ef73e9c281fe60281b17235381f69d20e9ed78f2e",
+    "grade": "完整",
+    "reason": "回答指出移动时结论随议题移入下一次紧邻系列会议，引用原文支撑，符合预期。",
+    "resolved_refs": [
+      "R184",
+      "R165"
+    ]
+  },
+  "manual/run_1/D03": {
+    "digest": "eb38dbc40c7ab1bd435bba6069e5b984863ffe58d2476e0c67fa13920f4ee9c3",
+    "grade": "完整",
+    "reason": "回答明确父项开始取最早子项开始日、结束取最晚子项结束日，引用段落直接支撑。",
+    "resolved_refs": [
+      "G57"
+    ]
+  },
+  "rules/run_2/M01": {
+    "digest": "f1945c4fa668de22269824c707b39c775e615ff369cef0ccf0ad3285d5115c56",
+    "grade": "完整",
+    "reason": "回答明确草稿模式不发送邮件通知或邀请，并附相关引用，符合预期核心结论。",
+    "resolved_refs": [
+      "O109",
+      "O111",
+      "O113"
+    ]
+  },
+  "manual/run_1/P01": {
+    "digest": "f2f2118029adebd2efd36b676bc84e601723c400f33b98e4dbad9624c5dbcee1",
+    "grade": "完整",
+    "reason": "回答说明自动计算含父项与子项 Work 的层级合计（Σ 显示），引用原文支撑。",
+    "resolved_refs": [
+      "P144",
+      "P146"
+    ]
+  },
+  "manual/run_1/D04": {
+    "digest": "f399f8e495346c09c5328e656c6c830c27a5d83c7fff263764b3085838ee916e",
+    "grade": "完整",
+    "reason": "回答说明另一端日期自动推导，含给定结束日倒推开始日的例子，引用段落支撑。",
+    "resolved_refs": [
+      "D236",
+      "D238"
+    ]
+  },
+  "rules/run_3/P03": {
+    "digest": "f554f133cda60cef9fb02ef6ab36dbc07f3e9010ed859d4b3b5fb63dc0368c6c",
+    "grade": "完整",
+    "reason": "回答指出未填 Work 的工单在按 Work 加权的层级完成度中被忽略，引用原文直接支撑。",
+    "resolved_refs": [
+      "P152",
+      "P155"
+    ]
+  },
+  "rules/run_2/D06": {
+    "digest": "f5e0a8bef830434d115aedb9f814dafe80d2b5cf177b63b6c83a554849ad0848",
+    "grade": "完整",
+    "reason": "回答确认可只保留工期不设日期，并补充关系派生日期的细节，引用支撑预期。",
+    "resolved_refs": [
+      "D242",
+      "D245",
+      "D236"
+    ]
+  },
+  "quoted/run_3/M05": {
+    "digest": "f9240017e1ff532d1e7e0d7cf3e3222cf44edc9a57a0b4d278a8296e214d1e25",
+    "grade": "完整",
+    "reason": "回答明确复制到下一次会议时结论不会复制，仅移动时才复制，引用原文支撑。",
+    "resolved_refs": [
+      "R184",
+      "R181",
+      "R173"
+    ]
+  },
+  "manual/run_2/M03": {
+    "digest": "fb7e2ab6f43242dc39bf1d60eef5bf48ba55da9605e83abf281c21214abf6173",
+    "grade": "完整",
+    "reason": "回答明确指出复制已关闭会议后新会议自动设为open，与预期一致，引用直接支撑。",
+    "resolved_refs": [
+      "O571",
+      "O573"
+    ]
+  },
+  "rules/run_2/D02": {
+    "digest": "fbfc14375c9a592e11d8e278b44088920fc5fbd1ea3464442825feb39d48f3ab",
+    "grade": "完整",
+    "reason": "回答指出手动排期工单不随前置工单移动，与预期一致，引用明确支撑。",
+    "resolved_refs": [
+      "G33",
+      "G31"
+    ]
+  },
+  "quoted/run_2/M05": {
+    "digest": "fd39ef1a64d6ddfe0450d6b7aedf274dc3279ebb8a68c8e292b17d712c83a6b8",
+    "grade": "完整",
+    "reason": "回答明确说明复制议题时会议结论不会被复制，与预期一致，引用直接支撑。",
+    "resolved_refs": [
+      "R184",
+      "R181"
+    ]
+  },
+  "manual/run_3/P01": {
+    "digest": "ff509cd4bc74cd6398023aab2fa0d1feb72e61d50d43967a9e0d7fcca1fd2755",
+    "grade": "完整",
+    "reason": "回答说明系统自动在层级显示Work等总计，为父项及子项的总和，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "P146",
+      "P162"
+    ]
+  },
+  "rules/run_1/M02": {
+    "digest": "ff9b972aae6e483cfcef5b530a1e1a5de85ca79e5a7fd1a4d64c9001f0e0b32a",
+    "grade": "完整",
+    "reason": "回答明确说明退出草稿后不能再返回草稿状态，与预期一致，引用直接支撑。",
+    "resolved_refs": [
+      "O126",
+      "O128",
+      "O121"
+    ]
+  },
+  "quoted/run_1/P04": {
+    "digest": "ffa459fdf9e2e72c694c11d3d12e7af15820185ee0559feaa0a539dfcb18ddca",
+    "grade": "完整",
+    "reason": "回答说明状态模式下Remaining work由Work和状态完成度自动计算且不可手动编辑，与预期一致，引用支撑。",
+    "resolved_refs": [
+      "P131",
+      "P133",
+      "P137"
+    ]
+  }
+}

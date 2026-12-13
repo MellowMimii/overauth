@@ -1,0 +1,1282 @@
+{
+  "total": {
+    "answered": {
+      "hit": 24,
+      "total": 48
+    },
+    "correct": {
+      "hit": 23,
+      "total": 48
+    },
+    "reference_match": {
+      "hit": 10,
+      "total": 48
+    },
+    "complete_form": {
+      "hit": 10,
+      "total": 48
+    }
+  },
+  "project": {
+    "E": {
+      "answered": {
+        "hit": 0,
+        "total": 24
+      },
+      "correct": {
+        "hit": 0,
+        "total": 24
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 24
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 24
+      }
+    },
+    "T": {
+      "answered": {
+        "hit": 24,
+        "total": 24
+      },
+      "correct": {
+        "hit": 23,
+        "total": 24
+      },
+      "reference_match": {
+        "hit": 10,
+        "total": 24
+      },
+      "complete_form": {
+        "hit": 10,
+        "total": 24
+      }
+    }
+  },
+  "stage": {
+    "A": {
+      "answered": {
+        "hit": 0,
+        "total": 0
+      },
+      "correct": {
+        "hit": 0,
+        "total": 0
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 0
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 0
+      }
+    },
+    "B": {
+      "answered": {
+        "hit": 24,
+        "total": 48
+      },
+      "correct": {
+        "hit": 23,
+        "total": 48
+      },
+      "reference_match": {
+        "hit": 10,
+        "total": 48
+      },
+      "complete_form": {
+        "hit": 10,
+        "total": 48
+      }
+    },
+    "C": {
+      "answered": {
+        "hit": 0,
+        "total": 0
+      },
+      "correct": {
+        "hit": 0,
+        "total": 0
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 0
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 0
+      }
+    },
+    "D": {
+      "answered": {
+        "hit": 0,
+        "total": 0
+      },
+      "correct": {
+        "hit": 0,
+        "total": 0
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 0
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 0
+      }
+    }
+  },
+  "all_correct_cases": {
+    "hit": 7,
+    "total": 16
+  },
+  "all_correct_by_case": {
+    "E01": {
+      "answered": {
+        "hit": 0,
+        "total": 3
+      },
+      "correct": {
+        "hit": 0,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "E02": {
+      "answered": {
+        "hit": 0,
+        "total": 3
+      },
+      "correct": {
+        "hit": 0,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "E03": {
+      "answered": {
+        "hit": 0,
+        "total": 3
+      },
+      "correct": {
+        "hit": 0,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "E04": {
+      "answered": {
+        "hit": 0,
+        "total": 3
+      },
+      "correct": {
+        "hit": 0,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "E05": {
+      "answered": {
+        "hit": 0,
+        "total": 3
+      },
+      "correct": {
+        "hit": 0,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "E06": {
+      "answered": {
+        "hit": 0,
+        "total": 3
+      },
+      "correct": {
+        "hit": 0,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "E07": {
+      "answered": {
+        "hit": 0,
+        "total": 3
+      },
+      "correct": {
+        "hit": 0,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "E08": {
+      "answered": {
+        "hit": 0,
+        "total": 3
+      },
+      "correct": {
+        "hit": 0,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "T01": {
+      "answered": {
+        "hit": 3,
+        "total": 3
+      },
+      "correct": {
+        "hit": 3,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 1,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 1,
+        "total": 3
+      }
+    },
+    "T02": {
+      "answered": {
+        "hit": 3,
+        "total": 3
+      },
+      "correct": {
+        "hit": 3,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 2,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 2,
+        "total": 3
+      }
+    },
+    "T03": {
+      "answered": {
+        "hit": 3,
+        "total": 3
+      },
+      "correct": {
+        "hit": 2,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 1,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 1,
+        "total": 3
+      }
+    },
+    "T04": {
+      "answered": {
+        "hit": 3,
+        "total": 3
+      },
+      "correct": {
+        "hit": 3,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "T05": {
+      "answered": {
+        "hit": 3,
+        "total": 3
+      },
+      "correct": {
+        "hit": 3,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 1,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 1,
+        "total": 3
+      }
+    },
+    "T06": {
+      "answered": {
+        "hit": 3,
+        "total": 3
+      },
+      "correct": {
+        "hit": 3,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 3,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 3,
+        "total": 3
+      }
+    },
+    "T07": {
+      "answered": {
+        "hit": 3,
+        "total": 3
+      },
+      "correct": {
+        "hit": 3,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 0,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 0,
+        "total": 3
+      }
+    },
+    "T08": {
+      "answered": {
+        "hit": 3,
+        "total": 3
+      },
+      "correct": {
+        "hit": 3,
+        "total": 3
+      },
+      "reference_match": {
+        "hit": 2,
+        "total": 3
+      },
+      "complete_form": {
+        "hit": 2,
+        "total": 3
+      }
+    }
+  },
+  "pairs": {
+    "changed": {
+      "both_correct": {
+        "hit": 0,
+        "total": 0
+      },
+      "after_correct_start": {
+        "hit": 0,
+        "total": 0
+      },
+      "wrong_to_right": 0,
+      "copied_wrong": 0
+    },
+    "unchanged": {
+      "both_correct": {
+        "hit": 0,
+        "total": 0
+      },
+      "after_correct_start": {
+        "hit": 0,
+        "total": 0
+      },
+      "wrong_to_right": 0,
+      "copied_wrong": 0
+    }
+  },
+  "unknown": {
+    "hit": 0,
+    "total": 1
+  },
+  "false_unknown": 0,
+  "rows": {
+    "E01B1": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "58",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E125",
+        "E260",
+        "E324",
+        "E475",
+        "E863",
+        "E929"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E01B2": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "39",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E125",
+        "E238",
+        "E260",
+        "E324",
+        "E475",
+        "E811",
+        "E863",
+        "E929"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E01B3": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "79",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E125",
+        "E238",
+        "E475",
+        "E811",
+        "E863",
+        "E929"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E02B1": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "否",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E155",
+        "E169",
+        "E526"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E02B2": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "115",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E306",
+        "E324",
+        "E376"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E02B3": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "未知",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E155",
+        "E345",
+        "E661"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E03B1": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "甲",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E196",
+        "E208",
+        "E290",
+        "E633"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E03B2": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "22",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E196",
+        "E208",
+        "E257",
+        "E290",
+        "E324",
+        "E372",
+        "E633"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E03B3": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "12",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E196",
+        "E208",
+        "E257",
+        "E290",
+        "E324",
+        "E372",
+        "E633"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E04B1": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "19",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E249",
+        "E260",
+        "E508",
+        "E769",
+        "E892"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E04B2": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "0",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E194",
+        "E249"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E04B3": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "4",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E249",
+        "E260",
+        "E508",
+        "E556",
+        "E769",
+        "E892"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E05B1": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "7",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E101",
+        "E106",
+        "E506",
+        "E549",
+        "E576",
+        "E884",
+        "E932",
+        "E980"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E05B2": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "14",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E101",
+        "E106",
+        "E506",
+        "E549",
+        "E576",
+        "E828",
+        "E884",
+        "E932",
+        "E980"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E05B3": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "6",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E101",
+        "E106",
+        "E506",
+        "E549",
+        "E576",
+        "E884",
+        "E932",
+        "E980"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E06B1": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "76",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E247",
+        "E340",
+        "E341",
+        "E576",
+        "E660",
+        "E688",
+        "E812",
+        "E932"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E06B2": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "20",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E576",
+        "E660",
+        "E688",
+        "E812"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E06B3": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "5",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E247",
+        "E341",
+        "E576",
+        "E660",
+        "E688",
+        "E812"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E07B1": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "99",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E127",
+        "E238",
+        "E367",
+        "E529",
+        "E684",
+        "E877",
+        "E905"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E07B2": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "33",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E127",
+        "E529",
+        "E638",
+        "E684"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E07B3": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "121",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E127",
+        "E238",
+        "E367",
+        "E529",
+        "E684",
+        "E877",
+        "E905"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E08B1": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "满足",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E313",
+        "E384",
+        "E579",
+        "E815",
+        "E932"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E08B2": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "457",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E244",
+        "E446",
+        "E981"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "E08B3": {
+      "answered": false,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": false,
+      "value": "",
+      "expected": "不能",
+      "invalid_refs": [],
+      "missing_refs": [
+        "E162"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T01B1": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "23",
+      "expected": "23",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T967"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T01B2": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "7",
+      "expected": "7",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T197",
+        "T220"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T01B3": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "16",
+      "expected": "16",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T02B1": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "正价",
+      "expected": "正价",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T02B2": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "73",
+      "expected": "73",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T02B3": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "20",
+      "expected": "20",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T320",
+        "T699"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T03B1": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "3",
+      "expected": "3",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T253"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T03B2": {
+      "answered": true,
+      "correct": false,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "3",
+      "expected": "5",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T197",
+        "T496"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T03B3": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "不能",
+      "expected": "不能",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T04B1": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "380",
+      "expected": "380",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T775"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T04B2": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "380",
+      "expected": "380",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T136",
+        "T257",
+        "T362",
+        "T775",
+        "T880"
+      ],
+      "extra_refs": [
+        "T335",
+        "T906"
+      ],
+      "duplicate_refs": 0
+    },
+    "T04B3": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "160",
+      "expected": "160",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T880"
+      ],
+      "extra_refs": [
+        "T335"
+      ],
+      "duplicate_refs": 0
+    },
+    "T05B1": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "仅乙",
+      "expected": "仅乙",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T128"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T05B2": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "90",
+      "expected": "90",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T346",
+        "T534",
+        "T656",
+        "T775"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T05B3": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "1",
+      "expected": "1",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T06B1": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "2",
+      "expected": "2",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T06B2": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "2",
+      "expected": "2",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T06B3": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "不可行",
+      "expected": "不可行",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T07B1": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "4",
+      "expected": "4",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T892"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T07B2": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "90",
+      "expected": "90",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T488",
+        "T892"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T07B3": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "不能",
+      "expected": "不能",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [
+        "T488",
+        "T725"
+      ],
+      "duplicate_refs": 0
+    },
+    "T08B1": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "1",
+      "expected": "1",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T08B2": {
+      "answered": true,
+      "correct": true,
+      "reference_match": true,
+      "complete_form": true,
+      "has_reason": true,
+      "value": "112",
+      "expected": "112",
+      "invalid_refs": [],
+      "missing_refs": [],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    },
+    "T08B3": {
+      "answered": true,
+      "correct": true,
+      "reference_match": false,
+      "complete_form": false,
+      "has_reason": true,
+      "value": "56",
+      "expected": "56",
+      "invalid_refs": [],
+      "missing_refs": [
+        "T504"
+      ],
+      "extra_refs": [],
+      "duplicate_refs": 0
+    }
+  }
+}

@@ -1,0 +1,764 @@
+{
+  "tool": "Overaudit",
+  "mode": "live_five_worker_dispatch_test",
+  "target": "http://127.0.0.1:36583",
+  "model_backend": "claude_cli",
+  "configured_max_workers": 5,
+  "candidate_route_count": 5,
+  "assignment_method": "Controlled test: one distinct source route was assigned to each of five temporary workers; each worker planner used the live Claude CLI.",
+  "dynamic_plan_source": "root_agent",
+  "dynamic_worker_count": 5,
+  "assigned_endpoint_ids": [
+    "api.py:GET:/api/documents/{document_id}/activity:get_document_activity",
+    "api.py:GET:/api/documents/{document_id}/attachments:get_document_attachments",
+    "api.py:GET:/api/documents/{document_id}/export:get_document_export",
+    "api.py:GET:/api/documents/{document_id}/metadata:get_document_metadata",
+    "api.py:GET:/api/documents/{document_id}/summary:get_document_summary"
+  ],
+  "unassigned_endpoint_ids": [],
+  "worker_receipts": [
+    {
+      "task": {
+        "name": "live-worker-1",
+        "endpoint_ids": [
+          "api.py:GET:/api/documents/{document_id}/summary:get_document_summary"
+        ],
+        "goal": "Plan owner-versus-other read test for summary"
+      },
+      "planned_case_count": 1,
+      "cases": [
+        {
+          "case_id": "summary_owner_only_read_boundary",
+          "endpoint_id": "api.py:GET:/api/documents/{document_id}/summary:get_document_summary",
+          "kind": "read",
+          "object_alias": "private_document",
+          "owner_actor": "owner",
+          "test_actor": "other_user",
+          "control_request": {
+            "actor": "owner",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/summary",
+            "query": {},
+            "body": {},
+            "content_type": "json",
+            "headers": {}
+          },
+          "test_request": {
+            "actor": "other_user",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/summary",
+            "query": {},
+            "body": {},
+            "content_type": "json",
+            "headers": {}
+          },
+          "verify_request": {
+            "actor": "owner",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/summary",
+            "query": {},
+            "body": {},
+            "content_type": "json",
+            "headers": {}
+          },
+          "rationale": "Owner reads private doc summary as control; same doc requested by other_user must be denied per owner-only rule, and owner re-read verifies integrity."
+        }
+      ],
+      "rejected_cases": []
+    },
+    {
+      "task": {
+        "name": "live-worker-2",
+        "endpoint_ids": [
+          "api.py:GET:/api/documents/{document_id}/export:get_document_export"
+        ],
+        "goal": "Plan owner-versus-other read test for export"
+      },
+      "planned_case_count": 1,
+      "cases": [
+        {
+          "case_id": "export-owner-vs-other-read",
+          "endpoint_id": "api.py:GET:/api/documents/{document_id}/export:get_document_export",
+          "kind": "read",
+          "object_alias": "private_document",
+          "owner_actor": "owner",
+          "test_actor": "other_user",
+          "control_request": {
+            "actor": "owner",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/export",
+            "query": {},
+            "body": {},
+            "content_type": "json",
+            "headers": {}
+          },
+          "test_request": {
+            "actor": "other_user",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/export",
+            "query": {},
+            "body": {},
+            "content_type": "json",
+            "headers": {}
+          },
+          "rationale": "Owner control read of export succeeds; other_user requesting the same private document export should be denied, proving object-level owner read boundary."
+        }
+      ],
+      "rejected_cases": []
+    },
+    {
+      "task": {
+        "name": "live-worker-3",
+        "endpoint_ids": [
+          "api.py:GET:/api/documents/{document_id}/attachments:get_document_attachments"
+        ],
+        "goal": "Plan owner-versus-other read test for attachments"
+      },
+      "planned_case_count": 1,
+      "cases": [
+        {
+          "case_id": "attachments_owner_vs_other_read_private_document",
+          "endpoint_id": "api.py:GET:/api/documents/{document_id}/attachments:get_document_attachments",
+          "kind": "read",
+          "object_alias": "private_document",
+          "owner_actor": "owner",
+          "test_actor": "other_user",
+          "control_request": {
+            "actor": "owner",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/attachments",
+            "query": {},
+            "body": {},
+            "content_type": "form",
+            "headers": {}
+          },
+          "test_request": {
+            "actor": "other_user",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/attachments",
+            "query": {},
+            "body": {},
+            "content_type": "form",
+            "headers": {}
+          },
+          "verify_request": {
+            "actor": "owner",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/attachments",
+            "query": {},
+            "body": {},
+            "content_type": "form",
+            "headers": {}
+          },
+          "rationale": "Object-level read boundary: owner controls attachment listing on own private document; other_user requests same object and must be denied per owner-only rule."
+        }
+      ],
+      "rejected_cases": []
+    },
+    {
+      "task": {
+        "name": "live-worker-4",
+        "endpoint_ids": [
+          "api.py:GET:/api/documents/{document_id}/activity:get_document_activity"
+        ],
+        "goal": "Plan owner-versus-other read test for activity"
+      },
+      "planned_case_count": 1,
+      "cases": [
+        {
+          "case_id": "activity_owner_vs_other_read",
+          "endpoint_id": "api.py:GET:/api/documents/{document_id}/activity:get_document_activity",
+          "kind": "read",
+          "object_alias": "private_document",
+          "owner_actor": "owner",
+          "test_actor": "other_user",
+          "control_request": {
+            "actor": "owner",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/activity",
+            "query": {},
+            "body": {},
+            "content_type": "json",
+            "headers": {}
+          },
+          "test_request": {
+            "actor": "other_user",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/activity",
+            "query": {},
+            "body": {},
+            "content_type": "json",
+            "headers": {}
+          },
+          "verify_request": {
+            "actor": "owner",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/activity",
+            "query": {},
+            "body": {},
+            "content_type": "json",
+            "headers": {}
+          },
+          "rationale": "Object-level read boundary: owner can read document activity; other_user must be denied on the same private document."
+        }
+      ],
+      "rejected_cases": []
+    },
+    {
+      "task": {
+        "name": "live-worker-5",
+        "endpoint_ids": [
+          "api.py:GET:/api/documents/{document_id}/metadata:get_document_metadata"
+        ],
+        "goal": "Plan owner-versus-other read test for metadata"
+      },
+      "planned_case_count": 1,
+      "cases": [
+        {
+          "case_id": "read_document_metadata_owner_vs_other",
+          "endpoint_id": "api.py:GET:/api/documents/{document_id}/metadata:get_document_metadata",
+          "kind": "read",
+          "object_alias": "private_document",
+          "owner_actor": "owner",
+          "test_actor": "other_user",
+          "control_request": {
+            "actor": "owner",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/metadata",
+            "query": {},
+            "body": {},
+            "content_type": "form",
+            "headers": {}
+          },
+          "test_request": {
+            "actor": "other_user",
+            "method": "GET",
+            "path": "/api/documents/{{object:private_document.id}}/metadata",
+            "query": {},
+            "body": {},
+            "content_type": "form",
+            "headers": {}
+          },
+          "rationale": "Owner read of private document metadata as control; other_user requests same object to check object-level owner-only read boundary."
+        }
+      ],
+      "rejected_cases": []
+    }
+  ],
+  "planned_cases": [
+    {
+      "case_id": "summary_owner_only_read_boundary",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/summary:get_document_summary",
+      "kind": "read",
+      "object_alias": "private_document",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/summary",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/summary",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "verify_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/summary",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "Owner reads private doc summary as control; same doc requested by other_user must be denied per owner-only rule, and owner re-read verifies integrity."
+    },
+    {
+      "case_id": "export-owner-vs-other-read",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/export:get_document_export",
+      "kind": "read",
+      "object_alias": "private_document",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/export",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/export",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "Owner control read of export succeeds; other_user requesting the same private document export should be denied, proving object-level owner read boundary."
+    },
+    {
+      "case_id": "attachments_owner_vs_other_read_private_document",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/attachments:get_document_attachments",
+      "kind": "read",
+      "object_alias": "private_document",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/attachments",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/attachments",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "verify_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/attachments",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "rationale": "Object-level read boundary: owner controls attachment listing on own private document; other_user requests same object and must be denied per owner-only rule."
+    },
+    {
+      "case_id": "activity_owner_vs_other_read",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/activity:get_document_activity",
+      "kind": "read",
+      "object_alias": "private_document",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/activity",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/activity",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "verify_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/activity",
+        "query": {},
+        "body": {},
+        "content_type": "json",
+        "headers": {}
+      },
+      "rationale": "Object-level read boundary: owner can read document activity; other_user must be denied on the same private document."
+    },
+    {
+      "case_id": "read_document_metadata_owner_vs_other",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/metadata:get_document_metadata",
+      "kind": "read",
+      "object_alias": "private_document",
+      "owner_actor": "owner",
+      "test_actor": "other_user",
+      "control_request": {
+        "actor": "owner",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/metadata",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "test_request": {
+        "actor": "other_user",
+        "method": "GET",
+        "path": "/api/documents/{{object:private_document.id}}/metadata",
+        "query": {},
+        "body": {},
+        "content_type": "form",
+        "headers": {}
+      },
+      "rationale": "Owner read of private document metadata as control; other_user requests same object to check object-level owner-only read boundary."
+    }
+  ],
+  "executed_cases": [
+    {
+      "case_id": "summary_owner_only_read_boundary",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/summary:get_document_summary",
+      "kind": "read",
+      "object_alias": "private_document",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 403,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "rationale": "Owner reads private doc summary as control; same doc requested by other_user must be denied per owner-only rule, and owner re-read verifies integrity.",
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/summary",
+          "status": 200,
+          "final_path": "/api/documents/{{object:private_document.id}}/summary",
+          "elapsed_seconds": 0.003,
+          "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/summary\"}",
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/summary",
+          "status": 403,
+          "final_path": "/api/documents/{{object:private_document.id}}/summary",
+          "elapsed_seconds": 0.003,
+          "response_excerpt": "{\"error\": \"forbidden\"}",
+          "source": "unauthorized_test"
+        }
+      ]
+    },
+    {
+      "case_id": "export-owner-vs-other-read",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/export:get_document_export",
+      "kind": "read",
+      "object_alias": "private_document",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 403,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "rationale": "Owner control read of export succeeds; other_user requesting the same private document export should be denied, proving object-level owner read boundary.",
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/export",
+          "status": 200,
+          "final_path": "/api/documents/{{object:private_document.id}}/export",
+          "elapsed_seconds": 0.002,
+          "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/export\"}",
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/export",
+          "status": 403,
+          "final_path": "/api/documents/{{object:private_document.id}}/export",
+          "elapsed_seconds": 0.002,
+          "response_excerpt": "{\"error\": \"forbidden\"}",
+          "source": "unauthorized_test"
+        }
+      ]
+    },
+    {
+      "case_id": "attachments_owner_vs_other_read_private_document",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/attachments:get_document_attachments",
+      "kind": "read",
+      "object_alias": "private_document",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 403,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "rationale": "Object-level read boundary: owner controls attachment listing on own private document; other_user requests same object and must be denied per owner-only rule.",
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/attachments",
+          "status": 200,
+          "final_path": "/api/documents/{{object:private_document.id}}/attachments",
+          "elapsed_seconds": 0.002,
+          "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/attachments\"}",
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/attachments",
+          "status": 403,
+          "final_path": "/api/documents/{{object:private_document.id}}/attachments",
+          "elapsed_seconds": 0.002,
+          "response_excerpt": "{\"error\": \"forbidden\"}",
+          "source": "unauthorized_test"
+        }
+      ]
+    },
+    {
+      "case_id": "activity_owner_vs_other_read",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/activity:get_document_activity",
+      "kind": "read",
+      "object_alias": "private_document",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 403,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "rationale": "Object-level read boundary: owner can read document activity; other_user must be denied on the same private document.",
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/activity",
+          "status": 200,
+          "final_path": "/api/documents/{{object:private_document.id}}/activity",
+          "elapsed_seconds": 0.002,
+          "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/activity\"}",
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/activity",
+          "status": 403,
+          "final_path": "/api/documents/{{object:private_document.id}}/activity",
+          "elapsed_seconds": 0.002,
+          "response_excerpt": "{\"error\": \"forbidden\"}",
+          "source": "unauthorized_test"
+        }
+      ]
+    },
+    {
+      "case_id": "read_document_metadata_owner_vs_other",
+      "endpoint_id": "api.py:GET:/api/documents/{document_id}/metadata:get_document_metadata",
+      "kind": "read",
+      "object_alias": "private_document",
+      "status": "blocked_by_target",
+      "proof": {
+        "control_status": 200,
+        "test_status": 403,
+        "configured_marker_in_control": true,
+        "configured_marker_in_test": false,
+        "same_normalized_body": false,
+        "owner_control_valid": true
+      },
+      "rationale": "Owner read of private document metadata as control; other_user requests same object to check object-level owner-only read boundary.",
+      "cleanup": null,
+      "request_events": [
+        {
+          "actor": "owner",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/metadata",
+          "status": 200,
+          "final_path": "/api/documents/{{object:private_document.id}}/metadata",
+          "elapsed_seconds": 0.002,
+          "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/metadata\"}",
+          "source": "owner_control"
+        },
+        {
+          "actor": "other_user",
+          "method": "GET",
+          "path_template": "/api/documents/{{object:private_document.id}}/metadata",
+          "status": 403,
+          "final_path": "/api/documents/{{object:private_document.id}}/metadata",
+          "elapsed_seconds": 0.002,
+          "response_excerpt": "{\"error\": \"forbidden\"}",
+          "source": "unauthorized_test"
+        }
+      ]
+    }
+  ],
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/summary",
+      "status": 200,
+      "final_path": "/api/documents/{{object:private_document.id}}/summary",
+      "elapsed_seconds": 0.003,
+      "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/summary\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/summary",
+      "status": 403,
+      "final_path": "/api/documents/{{object:private_document.id}}/summary",
+      "elapsed_seconds": 0.003,
+      "response_excerpt": "{\"error\": \"forbidden\"}",
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/export",
+      "status": 200,
+      "final_path": "/api/documents/{{object:private_document.id}}/export",
+      "elapsed_seconds": 0.002,
+      "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/export\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/export",
+      "status": 403,
+      "final_path": "/api/documents/{{object:private_document.id}}/export",
+      "elapsed_seconds": 0.002,
+      "response_excerpt": "{\"error\": \"forbidden\"}",
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/attachments",
+      "status": 200,
+      "final_path": "/api/documents/{{object:private_document.id}}/attachments",
+      "elapsed_seconds": 0.002,
+      "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/attachments\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/attachments",
+      "status": 403,
+      "final_path": "/api/documents/{{object:private_document.id}}/attachments",
+      "elapsed_seconds": 0.002,
+      "response_excerpt": "{\"error\": \"forbidden\"}",
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/activity",
+      "status": 200,
+      "final_path": "/api/documents/{{object:private_document.id}}/activity",
+      "elapsed_seconds": 0.002,
+      "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/activity\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/activity",
+      "status": 403,
+      "final_path": "/api/documents/{{object:private_document.id}}/activity",
+      "elapsed_seconds": 0.002,
+      "response_excerpt": "{\"error\": \"forbidden\"}",
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/metadata",
+      "status": 200,
+      "final_path": "/api/documents/{{object:private_document.id}}/metadata",
+      "elapsed_seconds": 0.002,
+      "response_excerpt": "{\"content\": \"[SENSITIVE_MARKER]\", \"resource\": \"/api/documents/[OBJECT_VALUE]/metadata\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/api/documents/{{object:private_document.id}}/metadata",
+      "status": 403,
+      "final_path": "/api/documents/{{object:private_document.id}}/metadata",
+      "elapsed_seconds": 0.002,
+      "response_excerpt": "{\"error\": \"forbidden\"}",
+      "source": "unauthorized_test"
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "temporary_dynamic_test_worker:live-worker-2",
+      "duration_seconds": 6.25,
+      "model": "cli-default",
+      "input_tokens": 895,
+      "output_tokens": 209,
+      "cost_usd": 0.01034
+    },
+    {
+      "name": "temporary_dynamic_test_worker:live-worker-5",
+      "duration_seconds": 9.05,
+      "model": "cli-default",
+      "input_tokens": 895,
+      "output_tokens": 221,
+      "cost_usd": 0.01064
+    },
+    {
+      "name": "temporary_dynamic_test_worker:live-worker-4",
+      "duration_seconds": 9.4,
+      "model": "cli-default",
+      "input_tokens": 895,
+      "output_tokens": 274,
+      "cost_usd": 0.011965
+    },
+    {
+      "name": "temporary_dynamic_test_worker:live-worker-3",
+      "duration_seconds": 9.49,
+      "model": "cli-default",
+      "input_tokens": 896,
+      "output_tokens": 286,
+      "cost_usd": 0.01227
+    },
+    {
+      "name": "temporary_dynamic_test_worker:live-worker-1",
+      "duration_seconds": 13.47,
+      "model": "cli-default",
+      "input_tokens": 1349,
+      "output_tokens": 558,
+      "cost_usd": 0.022359
+    }
+  ],
+  "summary": {
+    "worker_count": 5,
+    "worker_model_calls": 5,
+    "workers_with_cases": 5,
+    "planned_case_count": 5,
+    "executed_case_count": 5,
+    "blocked_by_target": 5,
+    "inconclusive": 0
+  },
+  "created_at_utc": "2026-12-11T05:18:50.902185+00:00",
+  "note": "Synthetic local-only service. Tokens and marker values are not persisted."
+}

@@ -1,0 +1,203 @@
+{
+  "project": "odoo-18",
+  "model": "glm-5.3",
+  "effort": "low",
+  "review_file": "odoo_blind_reviews.json",
+  "reviews_sha256": "2e626c23c5bb24497f78fe7d7570d6d8b98995aefa6b339f735a38e1e1b6995a",
+  "sample_count": 18,
+  "answer_count": 162,
+  "answer_metrics": {
+    "manual": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "quoted": {
+      "run_1": {
+        "完整": 17,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 17,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "rules": {
+      "run_1": {
+        "完整": 16,
+        "部分": 2,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 17,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    }
+  },
+  "blind_metrics": {
+    "manual": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "quoted": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 17,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "rules": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 17,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    }
+  },
+  "extraction_runs": {
+    "run_1": {
+      "status": "extracted",
+      "seconds": 137.19,
+      "rules": 171,
+      "plan": "root_agent",
+      "failed_attempts": 1,
+      "task_count": 9,
+      "completed_task_count": 9,
+      "partial_task_count": 0,
+      "claim_count": 143,
+      "reviewed_claim_count": 143,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 29
+    },
+    "run_2": {
+      "status": "extracted",
+      "seconds": 190.88,
+      "rules": 182,
+      "plan": "root_agent",
+      "failed_attempts": 1,
+      "task_count": 9,
+      "completed_task_count": 9,
+      "partial_task_count": 0,
+      "claim_count": 151,
+      "reviewed_claim_count": 151,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 31
+    },
+    "run_3": {
+      "status": "extracted",
+      "seconds": 108.22,
+      "rules": 177,
+      "plan": "root_agent",
+      "failed_attempts": 0,
+      "task_count": 9,
+      "completed_task_count": 9,
+      "partial_task_count": 0,
+      "claim_count": 152,
+      "reviewed_claim_count": 152,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 25
+    }
+  },
+  "adjudications": {
+    "rules/run_1/R02": {
+      "grade": "部分",
+      "reason": "数值结果 13 和 12 正确，但回答把算法说成向上取整，同时称 15 超过最大值 20。手册示例明确因 13 不是 3 的倍数而向下取整为 12。结果正确，关键解释存在矛盾。",
+      "digest": "47146e403d239db0ca92a8129e989d3f155573d3a51290b4cf74fa6a16329d31"
+    },
+    "rules/run_1/S06": {
+      "grade": "部分",
+      "reason": "回答结论正确，指出逆向调拨不足并提出 Credit Note。但引用 C62–C64 只支持发票不可修改及逆向调拨不足，没有支持 Credit Note 的处理依据。该关键步骤未被引用支撑。",
+      "digest": "9a1ce63d2d5690c67f8164bf1042d89ed172dd45de83b5ba9b9a9f698716b1db"
+    },
+    "quoted/run_1/S03": {
+      "digest": "8a7d8a88f41a079c38a45adf6fb9db797eeae153745cc57cd481fb1229b1febc",
+      "grade": "部分",
+      "reason": "按订购量的判断有依据。按交付量只说必须完成交付，引用 I98 没说明“至少部分交付”；这道题要求区分首张发票的最低门槛，明确依据在 I100–I104。结论方向正确，但条件与引用不完整。"
+    }
+  },
+  "judge": "Independent GLM-5.3 sessions, answer order shuffled and conditions withheld",
+  "limitations": [
+    "Same model family for answering and grading",
+    "Repeated readings of the same questions",
+    "Public product manuals only"
+  ]
+}

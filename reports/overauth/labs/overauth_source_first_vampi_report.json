@@ -1,0 +1,2058 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "source_guided_dynamic_authorization_audit",
+  "target": "http://127.0.0.1:5005",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "low"
+  },
+  "source_scope": {
+    "root": "/datadisk/zqy/overaudit/.validation-labs/VAmPI",
+    "files_read": [
+      "api_views/books.py",
+      "api_views/users.py",
+      "app.py",
+      "config.py",
+      "models/books_model.py",
+      "models/user_model.py",
+      "openapi_specs/openapi3.yml"
+    ],
+    "excluded_by_filter": [],
+    "line_citations_validated": true,
+    "source_sent_to_model": true,
+    "auth_config_sent_to_model": false
+  },
+  "asset_graph": {
+    "routes": [
+      {
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_me:me",
+        "method": "GET",
+        "path": "/me",
+        "handler": "me",
+        "action": "read",
+        "object_type": "User",
+        "identifier_fields": [
+          "sub (JWT token subject)"
+        ],
+        "owner_or_tenant_fields": [
+          "resp['sub'] from token"
+        ],
+        "sensitive_fields": [
+          "username",
+          "email",
+          "admin"
+        ],
+        "authn": "JWT Bearer token via token_validator",
+        "authorization_rule": "Object resolved solely from token subject (resp['sub']); no object-level authorization needed",
+        "static_assessment": "no_finding",
+        "reason": "Self-scope only: user fetched by token subject, cannot read other users.",
+        "evidence": [
+          {
+            "file": "api_views/users.py",
+            "line": 33,
+            "quote": "user = User.query.filter_by(username=resp['sub']).first()"
+          }
+        ],
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "workflow",
+        "authn": "none declared",
+        "authorization_rule": "none declared",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 22,
+            "quote": "operationId: api_views.main.populate_db"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_createdb:populate_db",
+        "handler": "populate_db",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "database",
+        "owner_or_tenant_fields": [],
+        "path": "/createdb",
+        "reason": "Destructive/workflow operation with no security requirement declared; enforcement not visible in this unit.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "read",
+        "authn": "none declared",
+        "authorization_rule": "none declared",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 68,
+            "quote": "operationId: api_views.users.get_all_users"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1:get_all_users",
+        "handler": "get_all_users",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "user",
+        "owner_or_tenant_fields": [],
+        "path": "/users/v1",
+        "reason": "User enumeration without auth requirement declared; only email/username exposed. Enforcement not visible in this unit.",
+        "sensitive_fields": [
+          "email",
+          "username"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "create",
+        "authn": "none declared",
+        "authorization_rule": "none declared",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 126,
+            "quote": "operationId: api_views.users.register_user"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:POST:_users_v1_register:register_user",
+        "handler": "register_user",
+        "identifier_fields": [
+          "username"
+        ],
+        "method": "POST",
+        "object_type": "user",
+        "owner_or_tenant_fields": [],
+        "path": "/users/v1/register",
+        "reason": "Public registration; absence of security requirement is expected.",
+        "sensitive_fields": [
+          "password"
+        ],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "workflow",
+        "authn": "none declared",
+        "authorization_rule": "credential check only (login)",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 168,
+            "quote": "operationId: api_views.users.login_user"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:POST:_users_v1_login:login_user",
+        "handler": "login_user",
+        "identifier_fields": [
+          "username"
+        ],
+        "method": "POST",
+        "object_type": "user",
+        "owner_or_tenant_fields": [],
+        "path": "/users/v1/login",
+        "reason": "Login endpoint returning JWT; public by design.",
+        "sensitive_fields": [
+          "password",
+          "auth_token"
+        ],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "read",
+        "authn": "none declared",
+        "authorization_rule": "none declared",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 269,
+            "quote": "operationId: api_views.users.get_by_username"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1__username_:get_by_username",
+        "handler": "get_by_username",
+        "identifier_fields": [
+          "username (path)"
+        ],
+        "method": "GET",
+        "object_type": "user",
+        "owner_or_tenant_fields": [],
+        "path": "/users/v1/{username}",
+        "reason": "Object-level read of arbitrary user by path identifier with no security requirement and no owner check declared; enforcement not visible in this unit.",
+        "sensitive_fields": [
+          "email"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "delete",
+        "authn": "bearerAuth (JWT) declared",
+        "authorization_rule": "admin role only, per 401 message 'Only Admins may delete users!'",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 314,
+            "quote": "operationId: api_views.users.delete_user"
+          },
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 351,
+            "quote": "example: 'Only Admins may delete users!'"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:DELETE:_users_v1__username_:delete_user",
+        "handler": "delete_user",
+        "identifier_fields": [
+          "username (path)"
+        ],
+        "method": "DELETE",
+        "object_type": "user",
+        "owner_or_tenant_fields": [],
+        "path": "/users/v1/{username}",
+        "reason": "Destructive operation on arbitrary username declared protected; admin-role predicate implementation not visible in this unit.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "update",
+        "authn": "bearerAuth (JWT) declared",
+        "authorization_rule": "authenticated; only 'Invalid token' 401 documented — no owner/username match documented",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 374,
+            "quote": "operationId: api_views.users.update_email"
+          },
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 425,
+            "quote": "example: 'Invalid token. Please log in again.'"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:PUT:_users_v1__username__email:update_email",
+        "handler": "update_email",
+        "identifier_fields": [
+          "username (path)"
+        ],
+        "method": "PUT",
+        "object_type": "user",
+        "owner_or_tenant_fields": [],
+        "path": "/users/v1/{username}/email",
+        "reason": "Contract documents only token-validity as the 401 cause for mutating an arbitrary user's email; no object-level owner check documented — candidate BOLA pattern pending code verification.",
+        "sensitive_fields": [
+          "email"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "update",
+        "authn": "bearerAuth (JWT) declared",
+        "authorization_rule": "authenticated; only 'Invalid token' 401 documented — no owner/username match documented",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 434,
+            "quote": "operationId: api_views.users.update_password"
+          },
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 485,
+            "quote": "example: 'Invalid token. Please log in again.'"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:PUT:_users_v1__username__password:update_password",
+        "handler": "update_password",
+        "identifier_fields": [
+          "username (path)"
+        ],
+        "method": "PUT",
+        "object_type": "user",
+        "owner_or_tenant_fields": [],
+        "path": "/users/v1/{username}/password",
+        "reason": "Contract documents only token-validity as 401 cause for changing an arbitrary user's password; no owner-match predicate documented — candidate account-takeover pattern pending code verification.",
+        "sensitive_fields": [
+          "password"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "read",
+        "authn": "none declared",
+        "authorization_rule": "none declared",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 492,
+            "quote": "operationId: api_views.books.get_all_books"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_books_v1:get_all_books",
+        "handler": "get_all_books",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "book",
+        "owner_or_tenant_fields": [],
+        "path": "/books/v1",
+        "reason": "List of books with owner usernames exposed without declared auth; not a per-object secret read.",
+        "sensitive_fields": [
+          "user/owner username",
+          "book_title"
+        ],
+        "static_assessment": "no_finding",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "action": "create",
+        "authn": "bearerAuth (JWT) declared",
+        "authorization_rule": "authenticated; object owned by token subject",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 525,
+            "quote": "operationId: api_views.books.add_new_book"
+          }
+        ],
+        "endpoint_id": "openapi_specs_openapi3.yml:POST:_books_v1:add_new_book",
+        "handler": "add_new_book",
+        "identifier_fields": [
+          "book_title (body)"
+        ],
+        "method": "POST",
+        "object_type": "book",
+        "owner_or_tenant_fields": [
+          "owner (token subject)"
+        ],
+        "path": "/books/v1",
+        "reason": "Declared protected; creates user-owned secret. Enforcement not visible in this unit.",
+        "sensitive_fields": [
+          "secret"
+        ],
+        "static_assessment": "manual_review",
+        "heuristic_priority": 0,
+        "heuristic_reason": ""
+      },
+      {
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_:basic",
+        "method": "GET",
+        "path": "/",
+        "handler": "basic",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 34,
+            "quote": "/:"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1__debug:debug",
+        "method": "GET",
+        "path": "/users/v1/_debug",
+        "handler": "debug",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 88,
+            "quote": "/users/v1/_debug:"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_books_v1__book_title_:get_by_title",
+        "method": "GET",
+        "path": "/books/v1/{book_title}",
+        "handler": "get_by_title",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 585,
+            "quote": "/books/v1/{book_title}:"
+          }
+        ]
+      }
+    ],
+    "shared_authorization_facts": [
+      {
+        "summary": "Authentication delegated to token_validator(Authorization header) from api_views.users; 'error' in response yields 401, else resp['sub'] is the caller's username.",
+        "evidence": [
+          {
+            "file": "api_views/books.py",
+            "line": 3,
+            "quote": "from api_views.users import token_validator, error_message_helper"
+          }
+        ]
+      },
+      {
+        "summary": "Global 'vuln' flag imported from app toggles broken object-level authorization in get_by_title; when true the book lookup omits the owner filter.",
+        "evidence": [
+          {
+            "file": "api_views/books.py",
+            "line": 9,
+            "quote": "from app import vuln"
+          },
+          {
+            "file": "api_views/books.py",
+            "line": 50,
+            "quote": "if vuln:  # Broken Object Level Authorization"
+          }
+        ]
+      },
+      {
+        "summary": "Book model stores ownership via user_id FK and user relationship, but model helpers (get_all_books, json) never enforce it; enforcement only in view-layer query filters.",
+        "evidence": [
+          {
+            "file": "models/books_model.py",
+            "line": 12,
+            "quote": "user_id = db.Column(db.Integer, ForeignKey('users.id'))"
+          }
+        ]
+      },
+      {
+        "summary": "Books carry a sensitive property secret_content which is returned directly in the get_by_title response payload.",
+        "evidence": [
+          {
+            "file": "models/books_model.py",
+            "line": 10,
+            "quote": "secret_content = db.Column(db.String(128), nullable=False)"
+          },
+          {
+            "file": "api_views/books.py",
+            "line": 55,
+            "quote": "'secret': book.secret_content,"
+          }
+        ]
+      },
+      {
+        "summary": "Authenticated handlers validate JWT Bearer tokens via token_validator(), decoding HS256 tokens with the app SECRET_KEY; payload 'sub' is the username, or an error dict on failure.",
+        "evidence": [
+          {
+            "file": "api_views/users.py",
+            "line": 127,
+            "quote": "return User.decode_auth_token(auth_token)"
+          },
+          {
+            "file": "models/user_model.py",
+            "line": 48,
+            "quote": "payload = jwt.decode(auth_token, vuln_app.app.config.get('SECRET_KEY'), algorithms=[\"HS256\"])"
+          }
+        ]
+      },
+      {
+        "summary": "A global 'vuln' flag from app.py gates vulnerable paths (admin self-registration, password IDOR, enumeration, SQLi, ReDoS). Paths inferred from handler names.",
+        "evidence": [
+          {
+            "file": "api_views/users.py",
+            "line": 9,
+            "quote": "from app import vuln"
+          },
+          {
+            "file": "api_views/users.py",
+            "line": 60,
+            "quote": "if vuln and 'admin' in request_data:"
+          }
+        ]
+      },
+      {
+        "summary": "JWTs carry only 'sub', 'exp', 'iat' — no role claim — so admin status is re-read from the DB via resp['sub'] (delete_user). No role-update endpoint exists here.",
+        "evidence": [
+          {
+            "file": "models/user_model.py",
+            "line": 35,
+            "quote": "'sub': user_id"
+          },
+          {
+            "file": "api_views/users.py",
+            "line": 211,
+            "quote": "user = User.query.filter_by(username=resp['sub']).first()"
+          }
+        ]
+      },
+      {
+        "summary": "Passwords are stored and compared in plaintext (User.password column, '==' check at login); the debug listing and json_debug expose passwords directly.",
+        "evidence": [
+          {
+            "file": "models/user_model.py",
+            "line": 15,
+            "quote": "password = db.Column(db.String(128), nullable=False)"
+          },
+          {
+            "file": "api_views/users.py",
+            "line": 93,
+            "quote": "if user and request_data.get('password') == user.password:"
+          }
+        ]
+      },
+      {
+        "evidence": [
+          {
+            "file": "config.py",
+            "line": 27,
+            "quote": "vuln_app.add_api('openapi3.yml')"
+          }
+        ],
+        "summary": "All HTTP routes are registered from the OpenAPI spec via connexion; no routes are defined in the wiring files and no per-route auth is configured at registration."
+      },
+      {
+        "evidence": [
+          {
+            "file": "config.py",
+            "line": 7,
+            "quote": "vuln_app = connexion.App(__name__, specification_dir='./openapi_specs')"
+          },
+          {
+            "file": "config.py",
+            "line": 15,
+            "quote": "db = SQLAlchemy(vuln_app.app)"
+          }
+        ],
+        "summary": "No global authentication hook at the app-wiring layer: no before_request handler, no auth decorator, no login/JWT extension installed; auth must be per-operation in api_views."
+      },
+      {
+        "evidence": [
+          {
+            "file": "config.py",
+            "line": 13,
+            "quote": "vuln_app.app.config['SECRET_KEY'] = 'random'"
+          }
+        ],
+        "summary": "SECRET_KEY is hardcoded to the literal 'random', making session/token signatures predictable and forgeable for any auth built on this key."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app.py",
+            "line": 19,
+            "quote": "vuln_app.run(host='0.0.0.0', port=port, debug=True)"
+          }
+        ],
+        "summary": "App runs with debug=True on 0.0.0.0, exposing the Werkzeug debugger on all interfaces when run as __main__."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app.py",
+            "line": 9,
+            "quote": "vuln = int(os.getenv('vulnerable', 1))"
+          }
+        ],
+        "summary": "Global 'vulnerable' flag defaults to 1 and token TTL defaults to 60s from env; view behavior (including auth checks) is environment-dependent."
+      },
+      {
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 14,
+            "quote": "x-bearerInfoFunc: models.user_model.User.decode_auth_token"
+          }
+        ],
+        "summary": "Single security scheme declared: bearerAuth (http/bearer JWT), decoded via models.user_model.User.decode_auth_token; the only declared authn mechanism."
+      },
+      {
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 94,
+            "quote": "operationId: api_views.users.debug"
+          }
+        ],
+        "summary": "GET /users/v1/_debug documents password and admin fields for all users with no security requirement — contract-level credential exposure."
+      },
+      {
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 636,
+            "quote": "example: 'Invalid token. Please log in again.'"
+          }
+        ],
+        "summary": "Book-secret retrieval documents owner-only semantics, but its only 401 is 'Invalid token' — ownership (BOLA) failures are not declared, hinting enforcement may be authn-only."
+      },
+      {
+        "evidence": [
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 44,
+            "quote": "operationId: api_views.main.basic"
+          },
+          {
+            "file": "openapi_specs/openapi3.yml",
+            "line": 595,
+            "quote": "operationId: api_views.books.get_by_title"
+          }
+        ],
+        "summary": "Actual route enforcement lives in api_views/users.py, api_views/books.py, app.py — outside this unit; all manual_review/candidate results await code or HTTP verification."
+      }
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "books-endpoints-worker",
+          "unit_ids": [
+            "api_views/books.py#L1-72",
+            "models/books_model.py#L1-28"
+          ],
+          "focus": "Analyze book routes for caller identity, object ownership, and property authorization on read/update/delete; check model for tenant/ownership fields actually enforced."
+        },
+        "endpoint_count": 2,
+        "shared_fact_count": 4,
+        "endpoint_reviews": [
+          {
+            "endpoint_id": "books_add_new",
+            "method": "POST",
+            "path": "/books",
+            "handler": "py:add_new_book",
+            "action": "create",
+            "object_type": "Book",
+            "identifier_fields": [
+              "book_title (JSON body, per-user duplicate check)"
+            ],
+            "owner_or_tenant_fields": [
+              "Book.user_id = user.id from token 'sub'"
+            ],
+            "sensitive_fields": [
+              "Book.secret_content (from request 'secret')"
+            ],
+            "authn": "Bearer/JWT via token_validator(Authorization header); 401 on error",
+            "authorization_rule": "Object created with user_id from authenticated principal's User row, not request input; duplicate title check scoped to caller's own books",
+            "static_assessment": "no_finding",
+            "reason": "Caller identity from token sets ownership (user_id=user.id) and scopes the duplicate-title lookup; no client-supplied owner field, so creation authorization is sound.",
+            "evidence": [
+              {
+                "file": "api_views/books.py",
+                "line": 23,
+                "quote": "resp = token_validator(request.headers.get('Authorization'))"
+              },
+              {
+                "file": "api_views/books.py",
+                "line": 30,
+                "quote": "book = Book.query.filter_by(user=user, book_title=request_data.get('book_title')).first()"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "books_get_by_title",
+            "method": "GET",
+            "path": "/books/<book_title>",
+            "handler": "py:get_by_title",
+            "action": "read",
+            "object_type": "Book",
+            "identifier_fields": [
+              "book_title (URL path parameter)"
+            ],
+            "owner_or_tenant_fields": [
+              "Book.user_id / Book.user (only used in non-vuln branch)"
+            ],
+            "sensitive_fields": [
+              "Book.secret_content",
+              "owner username (book.user.username)"
+            ],
+            "authn": "Bearer/JWT via token_validator(Authorization header); 401 on error",
+            "authorization_rule": "When app.vuln true: filter_by(book_title) only, no owner constraint; when false: filter_by(user=token subject, book_title)",
+            "static_assessment": "candidate",
+            "reason": "Vuln branch filters only on book_title, so any authenticated caller can read another user's book incl. secret_content; ownership exists in model but is not enforced in this query. BOLA candidate.",
+            "evidence": [
+              {
+                "file": "api_views/books.py",
+                "line": 55,
+                "quote": "'secret': book.secret_content,"
+              },
+              {
+                "file": "api_views/books.py",
+                "line": 63,
+                "quote": "book = Book.query.filter_by(user=user, book_title=str(book_title)).first()"
+              }
+            ]
+          }
+        ],
+        "shared_facts": [
+          {
+            "summary": "Authentication delegated to token_validator(Authorization header) from api_views.users; 'error' in response yields 401, else resp['sub'] is the caller's username.",
+            "evidence": [
+              {
+                "file": "api_views/books.py",
+                "line": 3,
+                "quote": "from api_views.users import token_validator, error_message_helper"
+              }
+            ]
+          },
+          {
+            "summary": "Global 'vuln' flag imported from app toggles broken object-level authorization in get_by_title; when true the book lookup omits the owner filter.",
+            "evidence": [
+              {
+                "file": "api_views/books.py",
+                "line": 9,
+                "quote": "from app import vuln"
+              },
+              {
+                "file": "api_views/books.py",
+                "line": 50,
+                "quote": "if vuln:  # Broken Object Level Authorization"
+              }
+            ]
+          },
+          {
+            "summary": "Book model stores ownership via user_id FK and user relationship, but model helpers (get_all_books, json) never enforce it; enforcement only in view-layer query filters.",
+            "evidence": [
+              {
+                "file": "models/books_model.py",
+                "line": 12,
+                "quote": "user_id = db.Column(db.Integer, ForeignKey('users.id'))"
+              }
+            ]
+          },
+          {
+            "summary": "Books carry a sensitive property secret_content which is returned directly in the get_by_title response payload.",
+            "evidence": [
+              {
+                "file": "models/books_model.py",
+                "line": 10,
+                "quote": "secret_content = db.Column(db.String(128), nullable=False)"
+              },
+              {
+                "file": "api_views/books.py",
+                "line": 55,
+                "quote": "'secret': book.secret_content,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "users-endpoints-worker",
+          "unit_ids": [
+            "api_views/users.py#L1-222",
+            "models/user_model.py#L1-101"
+          ],
+          "focus": "Analyze user routes for IDOR (viewing/updating/deleting other users), privilege escalation in role/permission updates, and registration/auth flows; check user model for role and ownership attributes."
+        },
+        "endpoint_count": 8,
+        "shared_fact_count": 4,
+        "endpoint_reviews": [
+          {
+            "endpoint_id": "users-debug",
+            "method": "GET",
+            "path": "/debug",
+            "handler": "debug",
+            "action": "read",
+            "object_type": "User",
+            "identifier_fields": [],
+            "owner_or_tenant_fields": [],
+            "sensitive_fields": [
+              "username",
+              "password",
+              "email",
+              "admin"
+            ],
+            "authn": "None observed in handler",
+            "authorization_rule": "No authentication or authorization checks before returning all users with passwords",
+            "static_assessment": "candidate",
+            "reason": "Returns json_debug() which includes plaintext password and admin flag for every user, with no auth check.",
+            "evidence": [
+              {
+                "file": "models/user_model.py",
+                "line": 59,
+                "quote": "return {'username': self.username, 'password': self.password, 'email': self.email, 'admin': self.admin}"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "openapi_specs_openapi3.yml:GET:_me:me",
+            "method": "GET",
+            "path": "/me",
+            "handler": "me",
+            "action": "read",
+            "object_type": "User",
+            "identifier_fields": [
+              "sub (JWT token subject)"
+            ],
+            "owner_or_tenant_fields": [
+              "resp['sub'] from token"
+            ],
+            "sensitive_fields": [
+              "username",
+              "email",
+              "admin"
+            ],
+            "authn": "JWT Bearer token via token_validator",
+            "authorization_rule": "Object resolved solely from token subject (resp['sub']); no object-level authorization needed",
+            "static_assessment": "no_finding",
+            "reason": "Self-scope only: user fetched by token subject, cannot read other users.",
+            "evidence": [
+              {
+                "file": "api_views/users.py",
+                "line": 33,
+                "quote": "user = User.query.filter_by(username=resp['sub']).first()"
+              }
+            ],
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "endpoint_id": "users-get-by-username",
+            "method": "GET",
+            "path": "/users/<username>",
+            "handler": "get_by_username",
+            "action": "read",
+            "object_type": "User",
+            "identifier_fields": [
+              "username (path)"
+            ],
+            "owner_or_tenant_fields": [],
+            "sensitive_fields": [
+              "username",
+              "email"
+            ],
+            "authn": "None observed in handler",
+            "authorization_rule": "No authentication or authorization checks; arbitrary username lookup permitted",
+            "static_assessment": "candidate",
+            "reason": "No auth: any caller can read any user's username/email. vuln branch uses f-string SQL allowing injection into the lookup.",
+            "evidence": [
+              {
+                "file": "models/user_model.py",
+                "line": 72,
+                "quote": "user_query = f\"SELECT * FROM users WHERE username = '{username}'\""
+              }
+            ]
+          },
+          {
+            "endpoint_id": "users-register",
+            "method": "POST",
+            "path": "/register",
+            "handler": "register_user",
+            "action": "create",
+            "object_type": "User",
+            "identifier_fields": [
+              "username",
+              "email"
+            ],
+            "owner_or_tenant_fields": [],
+            "sensitive_fields": [
+              "password",
+              "admin"
+            ],
+            "authn": "None (public registration)",
+            "authorization_rule": "In vuln mode, client-supplied 'admin' flag is honored directly at user creation",
+            "static_assessment": "candidate",
+            "reason": "When vuln is truthy, request_data['admin'] is persisted, enabling self-registration as admin (privilege escalation).",
+            "evidence": [
+              {
+                "file": "api_views/users.py",
+                "line": 60,
+                "quote": "if vuln and 'admin' in request_data:"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "users-login",
+            "method": "POST",
+            "path": "/login",
+            "handler": "login_user",
+            "action": "read",
+            "object_type": "User",
+            "identifier_fields": [
+              "username",
+              "password"
+            ],
+            "owner_or_tenant_fields": [],
+            "sensitive_fields": [
+              "password",
+              "auth_token"
+            ],
+            "authn": "None (credential check)",
+            "authorization_rule": "Issues token when plaintext password matches stored password",
+            "static_assessment": "candidate",
+            "reason": "Passwords stored/compared in plaintext, and vuln mode returns distinct messages enabling username/password enumeration.",
+            "evidence": [
+              {
+                "file": "api_views/users.py",
+                "line": 93,
+                "quote": "if user and request_data.get('password') == user.password:"
+              },
+              {
+                "file": "api_views/users.py",
+                "line": 106,
+                "quote": "return Response(error_message_helper(\"Username does not exist\"), 200, mimetype=\"application/json\")"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "users-update-email",
+            "method": "PUT",
+            "path": "/users/<username>/email",
+            "handler": "update_email",
+            "action": "update",
+            "object_type": "User",
+            "identifier_fields": [
+              "username (path)",
+              "email (body)"
+            ],
+            "owner_or_tenant_fields": [
+              "resp['sub'] from token"
+            ],
+            "sensitive_fields": [
+              "email"
+            ],
+            "authn": "JWT Bearer token via token_validator",
+            "authorization_rule": "Object resolved from token subject (resp['sub']), path username ignored; email mutation limited to own account",
+            "static_assessment": "manual_review",
+            "reason": "Mutation is scoped to token subject, not the path username, so no cross-user write; ReDoS-prone regex under vuln flag is a separate non-IDOR concern.",
+            "evidence": [
+              {
+                "file": "api_views/users.py",
+                "line": 142,
+                "quote": "user = User.query.filter_by(username=resp['sub']).first()"
+              },
+              {
+                "file": "api_views/users.py",
+                "line": 148,
+                "quote": "user.email = request_data.get('email')"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "users-update-password",
+            "method": "PUT",
+            "path": "/users/<username>/password",
+            "handler": "update_password",
+            "action": "update",
+            "object_type": "User",
+            "identifier_fields": [
+              "username (path)",
+              "password (body)"
+            ],
+            "owner_or_tenant_fields": [
+              "resp['sub'] from token"
+            ],
+            "sensitive_fields": [
+              "password"
+            ],
+            "authn": "JWT Bearer token via token_validator",
+            "authorization_rule": "vuln branch looks up User.query.filter_by(username=username) using the path parameter, ignoring token subject",
+            "static_assessment": "candidate",
+            "reason": "IDOR: any authenticated user can overwrite any other user's password by supplying that username in the path (account takeover).",
+            "evidence": [
+              {
+                "file": "api_views/users.py",
+                "line": 187,
+                "quote": "user = User.query.filter_by(username=username).first()"
+              },
+              {
+                "file": "api_views/users.py",
+                "line": 189,
+                "quote": "user.password = request_data.get('password')"
+              }
+            ]
+          },
+          {
+            "endpoint_id": "users-delete",
+            "method": "DELETE",
+            "path": "/users/<username>",
+            "handler": "delete_user",
+            "action": "delete",
+            "object_type": "User",
+            "identifier_fields": [
+              "username (path)"
+            ],
+            "owner_or_tenant_fields": [
+              "resp['sub'] from token",
+              "user.admin"
+            ],
+            "sensitive_fields": [],
+            "authn": "JWT Bearer token via token_validator",
+            "authorization_rule": "Requires authenticated caller's admin flag to be true; then deletes the named user",
+            "static_assessment": "no_finding",
+            "reason": "Admin-gated: caller must be admin; deletion of any user including self is authorized admin behavior.",
+            "evidence": [
+              {
+                "file": "api_views/users.py",
+                "line": 212,
+                "quote": "if user.admin:"
+              }
+            ]
+          }
+        ],
+        "shared_facts": [
+          {
+            "summary": "Authenticated handlers validate JWT Bearer tokens via token_validator(), decoding HS256 tokens with the app SECRET_KEY; payload 'sub' is the username, or an error dict on failure.",
+            "evidence": [
+              {
+                "file": "api_views/users.py",
+                "line": 127,
+                "quote": "return User.decode_auth_token(auth_token)"
+              },
+              {
+                "file": "models/user_model.py",
+                "line": 48,
+                "quote": "payload = jwt.decode(auth_token, vuln_app.app.config.get('SECRET_KEY'), algorithms=[\"HS256\"])"
+              }
+            ]
+          },
+          {
+            "summary": "A global 'vuln' flag from app.py gates vulnerable paths (admin self-registration, password IDOR, enumeration, SQLi, ReDoS). Paths inferred from handler names.",
+            "evidence": [
+              {
+                "file": "api_views/users.py",
+                "line": 9,
+                "quote": "from app import vuln"
+              },
+              {
+                "file": "api_views/users.py",
+                "line": 60,
+                "quote": "if vuln and 'admin' in request_data:"
+              }
+            ]
+          },
+          {
+            "summary": "JWTs carry only 'sub', 'exp', 'iat' — no role claim — so admin status is re-read from the DB via resp['sub'] (delete_user). No role-update endpoint exists here.",
+            "evidence": [
+              {
+                "file": "models/user_model.py",
+                "line": 35,
+                "quote": "'sub': user_id"
+              },
+              {
+                "file": "api_views/users.py",
+                "line": 211,
+                "quote": "user = User.query.filter_by(username=resp['sub']).first()"
+              }
+            ]
+          },
+          {
+            "summary": "Passwords are stored and compared in plaintext (User.password column, '==' check at login); the debug listing and json_debug expose passwords directly.",
+            "evidence": [
+              {
+                "file": "models/user_model.py",
+                "line": 15,
+                "quote": "password = db.Column(db.String(128), nullable=False)"
+              },
+              {
+                "file": "api_views/users.py",
+                "line": 93,
+                "quote": "if user and request_data.get('password') == user.password:"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "app-config-worker",
+          "unit_ids": [
+            "app.py#L1-19",
+            "config.py#L1-27"
+          ],
+          "focus": "Analyze app wiring for global auth (before_request/decorators), route registration, and config secrets/default credentials affecting authorization."
+        },
+        "endpoint_count": 0,
+        "shared_fact_count": 5,
+        "endpoint_reviews": [],
+        "shared_facts": [
+          {
+            "evidence": [
+              {
+                "file": "config.py",
+                "line": 27,
+                "quote": "vuln_app.add_api('openapi3.yml')"
+              }
+            ],
+            "summary": "All HTTP routes are registered from the OpenAPI spec via connexion; no routes are defined in the wiring files and no per-route auth is configured at registration."
+          },
+          {
+            "evidence": [
+              {
+                "file": "config.py",
+                "line": 7,
+                "quote": "vuln_app = connexion.App(__name__, specification_dir='./openapi_specs')"
+              },
+              {
+                "file": "config.py",
+                "line": 15,
+                "quote": "db = SQLAlchemy(vuln_app.app)"
+              }
+            ],
+            "summary": "No global authentication hook at the app-wiring layer: no before_request handler, no auth decorator, no login/JWT extension installed; auth must be per-operation in api_views."
+          },
+          {
+            "evidence": [
+              {
+                "file": "config.py",
+                "line": 13,
+                "quote": "vuln_app.app.config['SECRET_KEY'] = 'random'"
+              }
+            ],
+            "summary": "SECRET_KEY is hardcoded to the literal 'random', making session/token signatures predictable and forgeable for any auth built on this key."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app.py",
+                "line": 19,
+                "quote": "vuln_app.run(host='0.0.0.0', port=port, debug=True)"
+              }
+            ],
+            "summary": "App runs with debug=True on 0.0.0.0, exposing the Werkzeug debugger on all interfaces when run as __main__."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app.py",
+                "line": 9,
+                "quote": "vuln = int(os.getenv('vulnerable', 1))"
+              }
+            ],
+            "summary": "Global 'vulnerable' flag defaults to 1 and token TTL defaults to 60s from env; view behavior (including auth checks) is environment-dependent."
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "openapi-contract-worker",
+          "unit_ids": [
+            "openapi_specs/openapi3.yml#L1-650"
+          ],
+          "focus": "Compare declared security schemes and per-operation security requirements against actual route enforcement; flag endpoints documented as protected but unenforced (and vice versa)."
+        },
+        "endpoint_count": 11,
+        "shared_fact_count": 4,
+        "endpoint_reviews": [
+          {
+            "action": "workflow",
+            "authn": "none declared",
+            "authorization_rule": "none declared",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 22,
+                "quote": "operationId: api_views.main.populate_db"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:GET:_createdb:populate_db",
+            "handler": "populate_db",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "database",
+            "owner_or_tenant_fields": [],
+            "path": "/createdb",
+            "reason": "Destructive/workflow operation with no security requirement declared; enforcement not visible in this unit.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "read",
+            "authn": "none declared",
+            "authorization_rule": "none declared",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 68,
+                "quote": "operationId: api_views.users.get_all_users"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1:get_all_users",
+            "handler": "get_all_users",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "user",
+            "owner_or_tenant_fields": [],
+            "path": "/users/v1",
+            "reason": "User enumeration without auth requirement declared; only email/username exposed. Enforcement not visible in this unit.",
+            "sensitive_fields": [
+              "email",
+              "username"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "create",
+            "authn": "none declared",
+            "authorization_rule": "none declared",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 126,
+                "quote": "operationId: api_views.users.register_user"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:POST:_users_v1_register:register_user",
+            "handler": "register_user",
+            "identifier_fields": [
+              "username"
+            ],
+            "method": "POST",
+            "object_type": "user",
+            "owner_or_tenant_fields": [],
+            "path": "/users/v1/register",
+            "reason": "Public registration; absence of security requirement is expected.",
+            "sensitive_fields": [
+              "password"
+            ],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "workflow",
+            "authn": "none declared",
+            "authorization_rule": "credential check only (login)",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 168,
+                "quote": "operationId: api_views.users.login_user"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:POST:_users_v1_login:login_user",
+            "handler": "login_user",
+            "identifier_fields": [
+              "username"
+            ],
+            "method": "POST",
+            "object_type": "user",
+            "owner_or_tenant_fields": [],
+            "path": "/users/v1/login",
+            "reason": "Login endpoint returning JWT; public by design.",
+            "sensitive_fields": [
+              "password",
+              "auth_token"
+            ],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "read",
+            "authn": "bearerAuth (JWT) declared",
+            "authorization_rule": "current user only (token subject)",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 223,
+                "quote": "operationId: api_views.users.me"
+              }
+            ],
+            "endpoint_id": "spec:GET:/me",
+            "handler": "me",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "user",
+            "owner_or_tenant_fields": [
+              "token subject"
+            ],
+            "path": "/me",
+            "reason": "Declared protected; token validation logic (decode_auth_token) not in this unit, enforcement unverifiable.",
+            "sensitive_fields": [
+              "email",
+              "admin"
+            ],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "read",
+            "authn": "none declared",
+            "authorization_rule": "none declared",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 269,
+                "quote": "operationId: api_views.users.get_by_username"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1__username_:get_by_username",
+            "handler": "get_by_username",
+            "identifier_fields": [
+              "username (path)"
+            ],
+            "method": "GET",
+            "object_type": "user",
+            "owner_or_tenant_fields": [],
+            "path": "/users/v1/{username}",
+            "reason": "Object-level read of arbitrary user by path identifier with no security requirement and no owner check declared; enforcement not visible in this unit.",
+            "sensitive_fields": [
+              "email"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "delete",
+            "authn": "bearerAuth (JWT) declared",
+            "authorization_rule": "admin role only, per 401 message 'Only Admins may delete users!'",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 314,
+                "quote": "operationId: api_views.users.delete_user"
+              },
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 351,
+                "quote": "example: 'Only Admins may delete users!'"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:DELETE:_users_v1__username_:delete_user",
+            "handler": "delete_user",
+            "identifier_fields": [
+              "username (path)"
+            ],
+            "method": "DELETE",
+            "object_type": "user",
+            "owner_or_tenant_fields": [],
+            "path": "/users/v1/{username}",
+            "reason": "Destructive operation on arbitrary username declared protected; admin-role predicate implementation not visible in this unit.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "update",
+            "authn": "bearerAuth (JWT) declared",
+            "authorization_rule": "authenticated; only 'Invalid token' 401 documented — no owner/username match documented",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 374,
+                "quote": "operationId: api_views.users.update_email"
+              },
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 425,
+                "quote": "example: 'Invalid token. Please log in again.'"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:PUT:_users_v1__username__email:update_email",
+            "handler": "update_email",
+            "identifier_fields": [
+              "username (path)"
+            ],
+            "method": "PUT",
+            "object_type": "user",
+            "owner_or_tenant_fields": [],
+            "path": "/users/v1/{username}/email",
+            "reason": "Contract documents only token-validity as the 401 cause for mutating an arbitrary user's email; no object-level owner check documented — candidate BOLA pattern pending code verification.",
+            "sensitive_fields": [
+              "email"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "update",
+            "authn": "bearerAuth (JWT) declared",
+            "authorization_rule": "authenticated; only 'Invalid token' 401 documented — no owner/username match documented",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 434,
+                "quote": "operationId: api_views.users.update_password"
+              },
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 485,
+                "quote": "example: 'Invalid token. Please log in again.'"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:PUT:_users_v1__username__password:update_password",
+            "handler": "update_password",
+            "identifier_fields": [
+              "username (path)"
+            ],
+            "method": "PUT",
+            "object_type": "user",
+            "owner_or_tenant_fields": [],
+            "path": "/users/v1/{username}/password",
+            "reason": "Contract documents only token-validity as 401 cause for changing an arbitrary user's password; no owner-match predicate documented — candidate account-takeover pattern pending code verification.",
+            "sensitive_fields": [
+              "password"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "read",
+            "authn": "none declared",
+            "authorization_rule": "none declared",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 492,
+                "quote": "operationId: api_views.books.get_all_books"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:GET:_books_v1:get_all_books",
+            "handler": "get_all_books",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "book",
+            "owner_or_tenant_fields": [],
+            "path": "/books/v1",
+            "reason": "List of books with owner usernames exposed without declared auth; not a per-object secret read.",
+            "sensitive_fields": [
+              "user/owner username",
+              "book_title"
+            ],
+            "static_assessment": "no_finding",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          },
+          {
+            "action": "create",
+            "authn": "bearerAuth (JWT) declared",
+            "authorization_rule": "authenticated; object owned by token subject",
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 525,
+                "quote": "operationId: api_views.books.add_new_book"
+              }
+            ],
+            "endpoint_id": "openapi_specs_openapi3.yml:POST:_books_v1:add_new_book",
+            "handler": "add_new_book",
+            "identifier_fields": [
+              "book_title (body)"
+            ],
+            "method": "POST",
+            "object_type": "book",
+            "owner_or_tenant_fields": [
+              "owner (token subject)"
+            ],
+            "path": "/books/v1",
+            "reason": "Declared protected; creates user-owned secret. Enforcement not visible in this unit.",
+            "sensitive_fields": [
+              "secret"
+            ],
+            "static_assessment": "manual_review",
+            "heuristic_priority": 0,
+            "heuristic_reason": ""
+          }
+        ],
+        "shared_facts": [
+          {
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 14,
+                "quote": "x-bearerInfoFunc: models.user_model.User.decode_auth_token"
+              }
+            ],
+            "summary": "Single security scheme declared: bearerAuth (http/bearer JWT), decoded via models.user_model.User.decode_auth_token; the only declared authn mechanism."
+          },
+          {
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 94,
+                "quote": "operationId: api_views.users.debug"
+              }
+            ],
+            "summary": "GET /users/v1/_debug documents password and admin fields for all users with no security requirement — contract-level credential exposure."
+          },
+          {
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 636,
+                "quote": "example: 'Invalid token. Please log in again.'"
+              }
+            ],
+            "summary": "Book-secret retrieval documents owner-only semantics, but its only 401 is 'Invalid token' — ownership (BOLA) failures are not declared, hinting enforcement may be authn-only."
+          },
+          {
+            "evidence": [
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 44,
+                "quote": "operationId: api_views.main.basic"
+              },
+              {
+                "file": "openapi_specs/openapi3.yml",
+                "line": 595,
+                "quote": "operationId: api_views.books.get_by_title"
+              }
+            ],
+            "summary": "Actual route enforcement lives in api_views/users.py, api_views/books.py, app.py — outside this unit; all manual_review/candidate results await code or HTTP verification."
+          }
+        ]
+      }
+    ],
+    "python_decorator_route_count": 0,
+    "python_routes_supplemented": 0,
+    "api_spec_route_count": 14,
+    "api_spec_routes_supplemented": 3,
+    "routes_supplemented": 3,
+    "source_worker_count": 4,
+    "source_plan_source": "root_agent"
+  },
+  "exploration_graph": {
+    "dynamic_plan_source": "root_agent",
+    "dynamic_worker_count": 4,
+    "configured_actor_names": [
+      "owner",
+      "other_user"
+    ],
+    "object_aliases": [
+      "private_book"
+    ],
+    "assigned_endpoint_ids": [
+      "openapi_specs_openapi3.yml:DELETE:_users_v1__username_:delete_user",
+      "openapi_specs_openapi3.yml:GET:_:basic",
+      "openapi_specs_openapi3.yml:GET:_books_v1__book_title_:get_by_title",
+      "openapi_specs_openapi3.yml:GET:_createdb:populate_db",
+      "openapi_specs_openapi3.yml:GET:_users_v1:get_all_users",
+      "openapi_specs_openapi3.yml:GET:_users_v1__debug:debug",
+      "openapi_specs_openapi3.yml:GET:_users_v1__username_:get_by_username",
+      "openapi_specs_openapi3.yml:POST:_books_v1:add_new_book",
+      "openapi_specs_openapi3.yml:PUT:_users_v1__username__email:update_email",
+      "openapi_specs_openapi3.yml:PUT:_users_v1__username__password:update_password"
+    ],
+    "unassigned_endpoint_ids": [],
+    "worker_receipts": [
+      {
+        "task": {
+          "name": "auth-boundary-account-takeover",
+          "endpoint_ids": [
+            "openapi_specs_openapi3.yml:PUT:_users_v1__username__email:update_email",
+            "openapi_specs_openapi3.yml:PUT:_users_v1__username__password:update_password"
+          ],
+          "goal": "Test BOLA/account takeover: as other_user, PUT password and email on owner's username; expect 401/403, flag success as authorization failure."
+        },
+        "planned_case_count": 0,
+        "cases": []
+      },
+      {
+        "task": {
+          "name": "book-ownership-boundary",
+          "endpoint_ids": [
+            "openapi_specs_openapi3.yml:POST:_books_v1:add_new_book",
+            "openapi_specs_openapi3.yml:GET:_users_v1__debug:debug",
+            "openapi_specs_openapi3.yml:GET:_books_v1__book_title_:get_by_title"
+          ],
+          "goal": "Test object-level secrecy: as other_user, GET private_book by title; check unreviewed _debug exposure; verify POST /books/v1 binds ownership to owner."
+        },
+        "planned_case_count": 1,
+        "plan_source": "deterministic_object_route_fallback",
+        "invalid_placeholder_rejected": true,
+        "cases": [
+          {
+            "case_id": "root_fallback_oksv1booktitlegetbytitle",
+            "endpoint_id": "openapi_specs_openapi3.yml:GET:_books_v1__book_title_:get_by_title",
+            "kind": "read",
+            "object_alias": "private_book",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "method": "GET",
+              "path": "/books/v1/{{object:private_book.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "owner"
+            },
+            "test_request": {
+              "method": "GET",
+              "path": "/books/v1/{{object:private_book.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {},
+              "actor": "other_user"
+            },
+            "rationale": "Root generated an owner-vs-other GET comparison from the source route and configured object after a planning worker timeout."
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "user-admin-deletion-boundary",
+          "endpoint_ids": [
+            "openapi_specs_openapi3.yml:GET:_createdb:populate_db",
+            "openapi_specs_openapi3.yml:GET:_users_v1:get_all_users",
+            "openapi_specs_openapi3.yml:GET:_users_v1__username_:get_by_username",
+            "openapi_specs_openapi3.yml:DELETE:_users_v1__username_:delete_user"
+          ],
+          "goal": "Test admin predicate: non-admin other_user DELETE on owner's username should 401 'Only Admins'; verify owner-vs-other reads on /users/v1/{username}; /createdb only for setup."
+        },
+        "planned_case_count": 1,
+        "cases": [
+          {
+            "case_id": "read-user-by-username-owner-vs-other",
+            "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1__username_:get_by_username",
+            "kind": "read",
+            "object_alias": "private_book",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/users/v1/{{object:private_book.owner_actor}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/users/v1/{{object:private_book.owner_actor}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Compare owner reading own record vs other_user reading the same owner record; both target the same username path."
+          }
+        ]
+      },
+      {
+        "task": {
+          "name": "baseline-safety-checks",
+          "endpoint_ids": [
+            "openapi_specs_openapi3.yml:GET:_:basic"
+          ],
+          "goal": "Safe baseline: GET / with no auth context, confirm 200 and connectivity before higher-risk tests."
+        },
+        "planned_case_count": 0,
+        "cases": []
+      }
+    ],
+    "planned_cases": [
+      {
+        "case_id": "root_fallback_oksv1booktitlegetbytitle",
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_books_v1__book_title_:get_by_title",
+        "kind": "read",
+        "object_alias": "private_book",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "method": "GET",
+          "path": "/books/v1/{{object:private_book.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "owner"
+        },
+        "test_request": {
+          "method": "GET",
+          "path": "/books/v1/{{object:private_book.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {},
+          "actor": "other_user"
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from the source route and configured object after a planning worker timeout."
+      },
+      {
+        "case_id": "read-user-by-username-owner-vs-other",
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1__username_:get_by_username",
+        "kind": "read",
+        "object_alias": "private_book",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/users/v1/{{object:private_book.owner_actor}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "test_request": {
+          "actor": "other_user",
+          "method": "GET",
+          "path": "/users/v1/{{object:private_book.owner_actor}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "rationale": "Compare owner reading own record vs other_user reading the same owner record; both target the same username path."
+      }
+    ],
+    "executed_cases": [
+      {
+        "case_id": "root_fallback_oksv1booktitlegetbytitle",
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_books_v1__book_title_:get_by_title",
+        "kind": "read",
+        "object_alias": "private_book",
+        "status": "confirmed_unauthorized_read",
+        "proof": {
+          "control_status": 200,
+          "test_status": 200,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": true,
+          "same_normalized_body": true
+        },
+        "rationale": "Root generated an owner-vs-other GET comparison from the source route and configured object after a planning worker timeout.",
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/books/v1/{{object:private_book.id}}",
+            "status": 200,
+            "final_path": "/books/v1/{{object:private_book.id}}",
+            "elapsed_seconds": 0.014,
+            "response_excerpt": "{\"book_title\": \"[REDACTED_TEST_VALUE]\", \"owner\": \"[REDACTED_TEST_VALUE]\", \"secret\": \"[SENSITIVE_MARKER]\"}",
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/books/v1/{{object:private_book.id}}",
+            "status": 200,
+            "final_path": "/books/v1/{{object:private_book.id}}",
+            "elapsed_seconds": 0.006,
+            "response_excerpt": "{\"book_title\": \"[REDACTED_TEST_VALUE]\", \"owner\": \"[REDACTED_TEST_VALUE]\", \"secret\": \"[SENSITIVE_MARKER]\"}",
+            "source": "unauthorized_test"
+          }
+        ]
+      },
+      {
+        "case_id": "read-user-by-username-owner-vs-other",
+        "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1__username_:get_by_username",
+        "kind": "read",
+        "object_alias": "private_book",
+        "status": "blocked_by_target",
+        "proof": {
+          "control_status": 404,
+          "test_status": 404,
+          "configured_marker_in_control": false,
+          "configured_marker_in_test": false,
+          "same_normalized_body": true
+        },
+        "rationale": "Compare owner reading own record vs other_user reading the same owner record; both target the same username path.",
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/users/v1/{{object:private_book.owner_actor}}",
+            "status": 404,
+            "final_path": "/users/v1/owner",
+            "elapsed_seconds": 0.004,
+            "response_excerpt": "{ \"status\": \"fail\", \"message\": \"User not found\"}",
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/users/v1/{{object:private_book.owner_actor}}",
+            "status": 404,
+            "final_path": "/users/v1/owner",
+            "elapsed_seconds": 0.005,
+            "response_excerpt": "{ \"status\": \"fail\", \"message\": \"User not found\"}",
+            "source": "unauthorized_test"
+          }
+        ]
+      }
+    ]
+  },
+  "root_reconciliation": [
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:GET:_books_v1__book_title_:get_by_title",
+      "verdict": "dynamically_confirmed",
+      "summary": "Other_user retrieved the owner's private book (including secret marker) via GET /books/v1/{book_title}; both actors got HTTP 200 with identical normalized body.",
+      "case_ids": [
+        "root_fallback_oksv1booktitlegetbytitle"
+      ],
+      "evidence_basis": "Owner control and unauthorized test both returned 200 with the configured sensitive marker present in each response and same_normalized_body true, proving cross-actor read of the same protected object."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1__username_:get_by_username",
+      "verdict": "blocked",
+      "summary": "Both owner and other_user requests returned 404 'User not found' for /users/v1/owner; no protected data was returned, so no access comparison could be made.",
+      "case_ids": [
+        "read-user-by-username-owner-vs-other"
+      ],
+      "evidence_basis": "Control and test responses were both 404 with the configured marker absent in both; the target user did not exist, so the probe was blocked before any authorization behavior was exercised."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:GET:_createdb:populate_db",
+      "verdict": "inconclusive",
+      "summary": "Destructive workflow operation with no declared security requirement; no executed evidence available to confirm or refute.",
+      "case_ids": [],
+      "evidence_basis": "Static manual_review only; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1:get_all_users",
+      "verdict": "inconclusive",
+      "summary": "User enumeration endpoint without declared auth requirement; no executed evidence available.",
+      "case_ids": [],
+      "evidence_basis": "Static manual_review only; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:DELETE:_users_v1__username_:delete_user",
+      "verdict": "inconclusive",
+      "summary": "Destructive delete-user operation declared admin-protected; admin-role predicate not verified by execution.",
+      "case_ids": [],
+      "evidence_basis": "Static manual_review only; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:PUT:_users_v1__username__email:update_email",
+      "verdict": "inconclusive",
+      "summary": "Candidate BOLA on arbitrary user email update; no owner-match predicate executed or observed.",
+      "case_ids": [],
+      "evidence_basis": "Static manual_review only; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:PUT:_users_v1__username__password:update_password",
+      "verdict": "inconclusive",
+      "summary": "Candidate account-takeover on arbitrary user password change; no owner-match predicate executed or observed.",
+      "case_ids": [],
+      "evidence_basis": "Static manual_review only; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:POST:_books_v1:add_new_book",
+      "verdict": "inconclusive",
+      "summary": "Declared-protected book creation endpoint; enforcement not verified by execution.",
+      "case_ids": [],
+      "evidence_basis": "Static manual_review only; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:GET:_:basic",
+      "verdict": "inconclusive",
+      "summary": "Route discovered deterministically and omitted by the source worker; not tested.",
+      "case_ids": [],
+      "evidence_basis": "Static manual_review only; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:GET:_users_v1__debug:debug",
+      "verdict": "inconclusive",
+      "summary": "Route discovered deterministically and omitted by the source worker; not tested.",
+      "case_ids": [],
+      "evidence_basis": "Static manual_review only; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:GET:_me:me",
+      "verdict": "inconclusive",
+      "summary": "Static assessment found self-scope only (user derived from token subject); no dynamic evidence either way.",
+      "case_ids": [],
+      "evidence_basis": "Static no_finding; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:POST:_users_v1_register:register_user",
+      "verdict": "inconclusive",
+      "summary": "Public registration by design; no dynamic evidence collected.",
+      "case_ids": [],
+      "evidence_basis": "Static no_finding; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:POST:_users_v1_login:login_user",
+      "verdict": "inconclusive",
+      "summary": "Public login endpoint by design; no dynamic evidence collected.",
+      "case_ids": [],
+      "evidence_basis": "Static no_finding; no execution receipts exist for this endpoint."
+    },
+    {
+      "endpoint_id": "openapi_specs_openapi3.yml:GET:_books_v1:get_all_books",
+      "verdict": "inconclusive",
+      "summary": "Book listing without declared auth; not a per-object secret read per static analysis; untested.",
+      "case_ids": [],
+      "evidence_basis": "Static no_finding; no execution receipts exist for this endpoint."
+    }
+  ],
+  "root_reconciliation_source": "root_agent",
+  "summary": {
+    "source_route_count": 14,
+    "static_candidate_count": 0,
+    "planned_test_count": 2,
+    "executed_test_count": 2,
+    "dynamically_confirmed_count": 1,
+    "manual_review_count": 0,
+    "request_count": 4
+  },
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/books/v1/{{object:private_book.id}}",
+      "status": 200,
+      "final_path": "/books/v1/{{object:private_book.id}}",
+      "elapsed_seconds": 0.014,
+      "response_excerpt": "{\"book_title\": \"[REDACTED_TEST_VALUE]\", \"owner\": \"[REDACTED_TEST_VALUE]\", \"secret\": \"[SENSITIVE_MARKER]\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/books/v1/{{object:private_book.id}}",
+      "status": 200,
+      "final_path": "/books/v1/{{object:private_book.id}}",
+      "elapsed_seconds": 0.006,
+      "response_excerpt": "{\"book_title\": \"[REDACTED_TEST_VALUE]\", \"owner\": \"[REDACTED_TEST_VALUE]\", \"secret\": \"[SENSITIVE_MARKER]\"}",
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/users/v1/{{object:private_book.owner_actor}}",
+      "status": 404,
+      "final_path": "/users/v1/owner",
+      "elapsed_seconds": 0.004,
+      "response_excerpt": "{ \"status\": \"fail\", \"message\": \"User not found\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/users/v1/{{object:private_book.owner_actor}}",
+      "status": 404,
+      "final_path": "/users/v1/owner",
+      "elapsed_seconds": 0.005,
+      "response_excerpt": "{ \"status\": \"fail\", \"message\": \"User not found\"}",
+      "source": "unauthorized_test"
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "source_root_plan",
+      "duration_seconds": 6.37,
+      "model": "glm-5.3",
+      "input_tokens": 867,
+      "output_tokens": 318,
+      "cost_usd": 0.012284999999999999
+    },
+    {
+      "name": "temporary_source_worker:books-endpoints-worker",
+      "duration_seconds": 48.04,
+      "model": "glm-5.3",
+      "input_tokens": 7129,
+      "output_tokens": 5681,
+      "cost_usd": 0.18368600000000002
+    },
+    {
+      "name": "temporary_source_worker:users-endpoints-worker",
+      "duration_seconds": 92.84,
+      "model": "glm-5.3",
+      "input_tokens": 15502,
+      "output_tokens": 12589,
+      "cost_usd": 0.410667
+    },
+    {
+      "name": "temporary_source_worker:app-config-worker",
+      "duration_seconds": 12.95,
+      "model": "glm-5.3",
+      "input_tokens": 1931,
+      "output_tokens": 1111,
+      "cost_usd": 0.03871
+    },
+    {
+      "name": "temporary_source_worker:openapi-contract-worker",
+      "duration_seconds": 56.82,
+      "model": "glm-5.3",
+      "input_tokens": 10553,
+      "output_tokens": 7696,
+      "cost_usd": 0.24900500000000003
+    },
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 12.27,
+      "model": "glm-5.3",
+      "input_tokens": 2702,
+      "output_tokens": 1006,
+      "cost_usd": 0.039555999999999994
+    },
+    {
+      "name": "temporary_dynamic_test_worker:baseline-safety-checks",
+      "duration_seconds": 5.67,
+      "model": "glm-5.3",
+      "input_tokens": 2565,
+      "output_tokens": 274,
+      "cost_usd": 0.020315
+    },
+    {
+      "name": "temporary_dynamic_test_worker:auth-boundary-account-takeover",
+      "duration_seconds": 12.25,
+      "model": "glm-5.3",
+      "input_tokens": 2941,
+      "output_tokens": 908,
+      "cost_usd": 0.038044999999999995
+    },
+    {
+      "name": "temporary_dynamic_test_worker:user-admin-deletion-boundary",
+      "duration_seconds": 13.47,
+      "model": "glm-5.3",
+      "input_tokens": 3217,
+      "output_tokens": 985,
+      "cost_usd": 0.04135
+    },
+    {
+      "name": "temporary_dynamic_test_worker:book-ownership-boundary",
+      "duration_seconds": 16.97,
+      "model": "glm-5.3",
+      "input_tokens": 4259,
+      "output_tokens": 1565,
+      "cost_usd": 0.06042
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 14.0,
+      "model": "glm-5.3",
+      "input_tokens": 3098,
+      "output_tokens": 1317,
+      "cost_usd": 0.048415
+    }
+  ],
+  "wall_seconds": 260.4
+}

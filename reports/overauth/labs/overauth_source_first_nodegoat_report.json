@@ -1,0 +1,2208 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "source_guided_dynamic_authorization_audit",
+  "target": "http://127.0.0.1:14000",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "low"
+  },
+  "source_scope": {
+    "root": "/datadisk/zqy/overaudit/.validation-labs/NodeGoat",
+    "files_read": [
+      "app/data/allocations-dao.js",
+      "app/data/user-dao.js",
+      "app/routes/allocations.js",
+      "app/routes/index.js",
+      "app/routes/session.js",
+      "config/config.js",
+      "server.js"
+    ],
+    "files_sent_to_model": [
+      "app/data/allocations-dao.js",
+      "app/data/user-dao.js",
+      "app/routes/allocations.js",
+      "app/routes/index.js",
+      "app/routes/session.js",
+      "config/config.js",
+      "server.js"
+    ],
+    "api_spec_route_units_compacted": 0,
+    "excluded_by_filter": [
+      "app/assets/vendor/bootstrap/bootstrap-tour.js",
+      "app/assets/vendor/bootstrap/bootstrap.js",
+      "app/assets/vendor/chart/morris-0.4.3.min.js",
+      "app/assets/vendor/chart/raphael-min.js",
+      "app/assets/vendor/html5shiv.js",
+      "app/assets/vendor/jquery.min.js",
+      "test/e2e/integration/allocations_spec.js",
+      "test/e2e/integration/benefits_spec.js",
+      "test/e2e/integration/contributions_spec.js",
+      "test/e2e/integration/dashboard_spec.js",
+      "test/e2e/integration/general_spec.js",
+      "test/e2e/integration/learn_spec.js",
+      "test/e2e/integration/login_spec.js",
+      "test/e2e/integration/logout_spec.js",
+      "test/e2e/integration/memos_spec.js",
+      "test/e2e/integration/profile_spec.js",
+      "test/e2e/integration/research_spec.js",
+      "test/e2e/integration/signup_spec.js",
+      "test/e2e/integration/tutorial_spec.js",
+      "test/e2e/plugins/index.js",
+      "test/e2e/support/commands.js",
+      "test/e2e/support/index.js",
+      "test/security/profile-test.js"
+    ],
+    "line_citations_validated": true,
+    "source_sent_to_model": true,
+    "auth_config_sent_to_model": false
+  },
+  "asset_graph": {
+    "routes": [
+      {
+        "action": "read",
+        "authn": "express-session cookie; if req.session.userId absent, redirect to /login",
+        "authorization_rule": "None beyond session presence; object is the session user's own record (userDAO.getUserById(req.session.userId))",
+        "endpoint_id": "app_data_user-dao.js:GET:_:displayWelcomePage",
+        "evidence": [
+          {
+            "file": "app/data/user-dao.js",
+            "line": 25,
+            "quote": "password //received from request param"
+          }
+        ],
+        "handler": "displayWelcomePage",
+        "identifier_fields": [
+          "req.session.userId"
+        ],
+        "method": "GET",
+        "object_type": "user document (session-owned)",
+        "owner_or_tenant_fields": [
+          "req.session.userId"
+        ],
+        "path": "/",
+        "reason": "Full user doc (incl. plaintext password per user-dao addUser) is spread into the dashboard template; own-object read but sensitive field exposure to the client.",
+        "sensitive_fields": [
+          "password (plaintext, in user doc)",
+          "email",
+          "benefitStartDate"
+        ],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "read",
+        "authn": "none (public form)",
+        "authorization_rule": "Public; renders empty login form",
+        "endpoint_id": "app_routes_session.js:GET:_login:displayLoginPage",
+        "evidence": [
+          {
+            "file": "app/routes/session.js",
+            "line": 45,
+            "quote": "return res.render(\"login\", {"
+          }
+        ],
+        "handler": "displayLoginPage",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "login form",
+        "owner_or_tenant_fields": [],
+        "path": "/login",
+        "reason": "Static page render with no data access; no authorization surface.",
+        "sensitive_fields": [],
+        "static_assessment": "no_finding"
+      },
+      {
+        "action": "create",
+        "authn": "none (public credential check via userDAO.validateLogin)",
+        "authorization_rule": "Authentication endpoint; grants session on userName/password match. No CSRF token and no session id regeneration before assigning privileges.",
+        "endpoint_id": "app_routes_session.js:POST:_login:handleLoginRequest",
+        "evidence": [
+          {
+            "file": "app/routes/session.js",
+            "line": 112,
+            "quote": "// Fix the problem by regenerating a session in each login"
+          },
+          {
+            "file": "app/routes/session.js",
+            "line": 63,
+            "quote": "if (err.noSuchUser) {"
+          }
+        ],
+        "handler": "handleLoginRequest",
+        "identifier_fields": [
+          "req.body.userName"
+        ],
+        "method": "POST",
+        "object_type": "session (user authentication)",
+        "owner_or_tenant_fields": [
+          "req.session.userId (set post-auth)"
+        ],
+        "path": "/login",
+        "reason": "Session fixation: session id not regenerated on login (fix only a comment, L112-116); userId set on pre-existing session. Unauthenticated POST with no CSRF protection and distinct username/password errors (enumeration).",
+        "sensitive_fields": [
+          "req.body.password",
+          "user.password (compared plaintext)"
+        ],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "read",
+        "authn": "none (public form)",
+        "authorization_rule": "Public; renders empty signup form",
+        "endpoint_id": "app_routes_session.js:GET:_signup:displaySignupPage",
+        "evidence": [
+          {
+            "file": "app/routes/session.js",
+            "line": 126,
+            "quote": "res.render(\"signup\", {"
+          }
+        ],
+        "handler": "displaySignupPage",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "signup form",
+        "owner_or_tenant_fields": [],
+        "path": "/signup",
+        "reason": "Static page render with no data access; no authorization surface.",
+        "sensitive_fields": [],
+        "static_assessment": "no_finding"
+      },
+      {
+        "action": "create",
+        "authn": "none (public account creation)",
+        "authorization_rule": "Public; validates signup input, rejects duplicate userName, creates user, regenerates session and logs the new user in",
+        "endpoint_id": "app_data_user-dao.js:POST:_signup:handleSignup",
+        "evidence": [
+          {
+            "file": "app/data/user-dao.js",
+            "line": 25,
+            "quote": "password //received from request param"
+          },
+          {
+            "file": "app/routes/session.js",
+            "line": 144,
+            "quote": "const PASS_RE = /^.{1,20}$/;"
+          }
+        ],
+        "handler": "handleSignup",
+        "identifier_fields": [
+          "req.body.userName"
+        ],
+        "method": "POST",
+        "object_type": "user account (users collection)",
+        "owner_or_tenant_fields": [
+          "req.session.userId (new session for created user)"
+        ],
+        "path": "/signup",
+        "reason": "Plaintext password storage (bcrypt fix commented out in addUser) and weak 1-20 char password policy; no CSRF token on unauthenticated POST. Session IS regenerated here, unlike login.",
+        "sensitive_fields": [
+          "password (stored plaintext)",
+          "email"
+        ],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "delete",
+        "authn": "none; no session or ownership check",
+        "authorization_rule": "None; any GET request (incl. cross-site) destroys the caller's session",
+        "endpoint_id": "app_routes_session.js:GET:_logout:displayLogoutPage",
+        "evidence": [
+          {
+            "file": "app/routes/session.js",
+            "line": 122,
+            "quote": "req.session.destroy(() => res.redirect(\"/\"));"
+          },
+          {
+            "file": "app/routes/index.js",
+            "line": 41,
+            "quote": "app.get(\"/logout\", sessionHandler.displayLogoutPage);"
+          }
+        ],
+        "handler": "displayLogoutPage",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "session",
+        "owner_or_tenant_fields": [],
+        "path": "/logout",
+        "reason": "State-changing GET with no auth/CSRF check enables CSRF-forced logout; low impact, flagged for completeness.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "read",
+        "authn": "isLoggedInMiddleware: requires req.session.userId else redirect /login",
+        "authorization_rule": "Login-only; own-object read via session userId (same handler as GET /)",
+        "endpoint_id": "app_routes_index.js:GET:_dashboard:displayWelcomePage",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 44,
+            "quote": "app.get(\"/dashboard\", isLoggedIn, sessionHandler.displayWelcomePage);"
+          },
+          {
+            "file": "app/routes/session.js",
+            "line": 266,
+            "quote": "userDAO.getUserById(userId, (err, doc) => {"
+          }
+        ],
+        "handler": "displayWelcomePage",
+        "identifier_fields": [
+          "req.session.userId"
+        ],
+        "method": "GET",
+        "object_type": "user document (session-owned)",
+        "owner_or_tenant_fields": [
+          "req.session.userId"
+        ],
+        "path": "/dashboard",
+        "reason": "Same sensitive-field exposure as GET /: full user doc incl. plaintext password spread into dashboard template.",
+        "sensitive_fields": [
+          "password (plaintext)",
+          "email",
+          "benefitStartDate"
+        ],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "read",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only (isAdmin middleware exists but is commented out for /benefits)",
+        "endpoint_id": "app_routes_index.js:GET:_benefits:displayBenefits",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 55,
+            "quote": "app.get(\"/benefits\", isLoggedIn, benefitsHandler.displayBenefits);"
+          },
+          {
+            "file": "app/routes/index.js",
+            "line": 58,
+            "quote": "app.get(\"/benefits\", isLoggedIn, isAdmin, benefitsHandler.displayBenefits);"
+          },
+          {
+            "file": "app/routes/session.js",
+            "line": 28,
+            "quote": "return user && user.isAdmin ? next() : res.redirect(\"/login\");"
+          }
+        ],
+        "handler": "displayBenefits",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "benefits data",
+        "owner_or_tenant_fields": [
+          "req.session.userId"
+        ],
+        "path": "/benefits",
+        "reason": "Function-level access control gap: benefits pages gated only by isLoggedIn; isAdmin variant commented out (index.js L57-60). Handler body out of my units.",
+        "sensitive_fields": [],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "update",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only (isAdmin variant commented out)",
+        "endpoint_id": "app_routes_index.js:POST:_benefits:updateBenefits",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 56,
+            "quote": "app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits);"
+          },
+          {
+            "file": "app/routes/index.js",
+            "line": 57,
+            "quote": "/* Fix for A7 - checks user role to implement  Function Level Access Control"
+          }
+        ],
+        "handler": "updateBenefits",
+        "identifier_fields": [],
+        "method": "POST",
+        "object_type": "benefits data",
+        "owner_or_tenant_fields": [
+          "req.session.userId"
+        ],
+        "path": "/benefits",
+        "reason": "Same missing admin gate as GET /benefits on a state-changing POST; also no CSRF token. Handler body out of my units.",
+        "sensitive_fields": [],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "read",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only; handler in profile.js (out of assigned units)",
+        "endpoint_id": "app_routes_index.js:GET:_profile:displayProfile",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 47,
+            "quote": "app.get(\"/profile\", isLoggedIn, profileHandler.displayProfile);"
+          }
+        ],
+        "handler": "displayProfile",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "user profile",
+        "owner_or_tenant_fields": [
+          "req.session.userId (presumed)"
+        ],
+        "path": "/profile",
+        "reason": "Only routing-level login gate observed; handler source not in assigned units, so object-level checks cannot be assessed statically.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "update",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only; handler in profile.js (out of assigned units)",
+        "endpoint_id": "app_routes_index.js:POST:_profile:handleProfileUpdate",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 48,
+            "quote": "app.post(\"/profile\", isLoggedIn, profileHandler.handleProfileUpdate);"
+          }
+        ],
+        "handler": "handleProfileUpdate",
+        "identifier_fields": [],
+        "method": "POST",
+        "object_type": "user profile",
+        "owner_or_tenant_fields": [
+          "req.session.userId (presumed)"
+        ],
+        "path": "/profile",
+        "reason": "Privilege escalation via user-record mutation (e.g., isAdmin field) cannot be verified without profile.js source; no CSRF middleware observed.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "read",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only; handler out of assigned units",
+        "endpoint_id": "app_routes_index.js:GET:_contributions:displayContributions",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 51,
+            "quote": "app.get(\"/contributions\", isLoggedIn, contributionsHandler.displayContributions);"
+          }
+        ],
+        "handler": "displayContributions",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "contributions",
+        "owner_or_tenant_fields": [
+          "req.session.userId (presumed)"
+        ],
+        "path": "/contributions",
+        "reason": "Only routing-level login gate observed; handler source not in assigned units.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "update",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only; handler out of assigned units",
+        "endpoint_id": "app_routes_index.js:POST:_contributions:handleContributionsUpdate",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 52,
+            "quote": "app.post(\"/contributions\", isLoggedIn, contributionsHandler.handleContributionsUpdate);"
+          }
+        ],
+        "handler": "handleContributionsUpdate",
+        "identifier_fields": [],
+        "method": "POST",
+        "object_type": "contributions",
+        "owner_or_tenant_fields": [
+          "req.session.userId (presumed)"
+        ],
+        "path": "/contributions",
+        "reason": "Only routing-level login gate observed; handler source not in assigned units; no CSRF middleware observed.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "read",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only; path param userId is attacker-controlled — object-level authorization depends on allocations.js handler (out of assigned units)",
+        "endpoint_id": "app_routes_index.js:GET:_allocations_:userId:displayAllocations",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 63,
+            "quote": "app.get(\"/allocations/:userId\", isLoggedIn, allocationsHandler.displayAllocations);"
+          }
+        ],
+        "handler": "displayAllocations",
+        "identifier_fields": [
+          "req.params.userId"
+        ],
+        "method": "GET",
+        "object_type": "allocations (per-user)",
+        "owner_or_tenant_fields": [
+          "req.session.userId vs req.params.userId"
+        ],
+        "path": "/allocations/:userId",
+        "reason": "Route takes a userId path param with only login gating; whether the handler compares it to req.session.userId must be verified in allocations.js. Prime BOLA candidate.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "read",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only; handler out of assigned units",
+        "endpoint_id": "app_routes_index.js:GET:_memos:displayMemos",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 66,
+            "quote": "app.get(\"/memos\", isLoggedIn, memosHandler.displayMemos);"
+          }
+        ],
+        "handler": "displayMemos",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "memos",
+        "owner_or_tenant_fields": [
+          "req.session.userId (presumed)"
+        ],
+        "path": "/memos",
+        "reason": "Only routing-level login gate observed; handler source not in assigned units.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "create",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only; handler out of assigned units",
+        "endpoint_id": "app_routes_index.js:POST:_memos:addMemos",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 67,
+            "quote": "app.post(\"/memos\", isLoggedIn, memosHandler.addMemos);"
+          }
+        ],
+        "handler": "addMemos",
+        "identifier_fields": [],
+        "method": "POST",
+        "object_type": "memos",
+        "owner_or_tenant_fields": [
+          "req.session.userId (presumed)"
+        ],
+        "path": "/memos",
+        "reason": "Only routing-level login gate observed; handler source not in assigned units; no CSRF middleware observed.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "workflow",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "None on the redirect target",
+        "endpoint_id": "app_routes_index.js:GET:_learn:js_",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 70,
+            "quote": "app.get(\"/learn\", isLoggedIn, (req, res) => {"
+          },
+          {
+            "file": "app/routes/index.js",
+            "line": 72,
+            "quote": "return res.redirect(req.query.url);"
+          }
+        ],
+        "handler": "js)",
+        "identifier_fields": [
+          "req.query.url"
+        ],
+        "method": "GET",
+        "object_type": "redirect target",
+        "owner_or_tenant_fields": [],
+        "path": "/learn",
+        "reason": "Unvalidated open redirect: response Location taken directly from query string with no allowlist.",
+        "sensitive_fields": [],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "read",
+        "authn": "isLoggedInMiddleware",
+        "authorization_rule": "Login-only; handler out of assigned units",
+        "endpoint_id": "app_routes_index.js:GET:_research:displayResearch",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 76,
+            "quote": "app.get(\"/research\", isLoggedIn, researchHandler.displayResearch);"
+          }
+        ],
+        "handler": "displayResearch",
+        "identifier_fields": [],
+        "method": "GET",
+        "object_type": "research content",
+        "owner_or_tenant_fields": [],
+        "path": "/research",
+        "reason": "Only routing-level login gate observed; handler source not in assigned units.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "unknown",
+        "authn": "unknown; sub-router mounted without session middleware at the mount site",
+        "authorization_rule": "Unknown; tutorialRouter mounted at /tutorial with no auth middleware applied here",
+        "endpoint_id": "app_routes_index.js:USE:_tutorial:tutorialRouter",
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 79,
+            "quote": "app.use(\"/tutorial\", tutorialRouter);"
+          }
+        ],
+        "handler": "tutorialRouter",
+        "identifier_fields": [],
+        "method": "USE",
+        "object_type": "tutorial pages",
+        "owner_or_tenant_fields": [],
+        "path": "/tutorial",
+        "reason": "Sub-router mounted without auth middleware at mount site; internal routes must be inspected in tutorial.js (out of my units).",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "read",
+        "authn": "Presumed session-authenticated (app-level middleware); not visible in provided units",
+        "authorization_rule": "None: userId comes from URL path param and is passed directly to DAO lookup; commented-out fix shows session userId intended but not applied. No comparison to req.session.userId.",
+        "endpoint_id": "app_routes_allocations.js:GET:_allocations_:userId:displayAllocations",
+        "evidence": [
+          {
+            "file": "app/routes/allocations.js",
+            "line": 23,
+            "quote": "allocationsDAO.getByUserIdAndThreshold(userId, threshold, (err, allocations) => {"
+          },
+          {
+            "file": "app/data/allocations-dao.js",
+            "line": 78,
+            "quote": "$where: `this.userId == ${parsedUserId} && this.stocks > '${threshold}'`"
+          }
+        ],
+        "handler": "displayAllocations",
+        "identifier_fields": [
+          "userId (URL path param)",
+          "threshold (query param)"
+        ],
+        "method": "GET",
+        "object_type": "allocation (user financial allocations document)",
+        "owner_or_tenant_fields": [
+          "userId (owner id, attacker-controlled via URL)"
+        ],
+        "path": "/allocations/:userId",
+        "reason": "IDOR: lookup key userId taken from request URL, not session; any authenticated user can read another user's allocations. threshold is also interpolated into $where, enabling NoSQL injection.",
+        "sensitive_fields": [
+          "stocks",
+          "funds",
+          "bonds",
+          "userName",
+          "firstName",
+          "lastName"
+        ],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "unknown",
+        "authn": "express-session cookie-based session (secret from config.cookieSecret)",
+        "authorization_rule": "None at entrypoint level; delegated entirely to mounted route modules",
+        "endpoint_id": "server.js:_:___all_routes_registered_via_routes_app__db__:routes",
+        "handler": "routes",
+        "identifier_fields": [],
+        "method": "*",
+        "object_type": "all application routes (mounted route tree)",
+        "owner_or_tenant_fields": [],
+        "path": "/ (all routes registered via routes(app, db))",
+        "reason": "Route handlers and authorization predicates are defined in app/routes (outside this assignment); entrypoint only mounts them, so endpoint-level authorization cannot be assessed here.",
+        "sensitive_fields": [],
+        "static_assessment": "manual_review",
+        "evidence": [
+          {
+            "file": "server.js",
+            "line": 132,
+            "quote": "routes(app, db);"
+          }
+        ]
+      }
+    ],
+    "shared_authorization_facts": [
+      {
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 58,
+            "quote": "app.get(\"/benefits\", isLoggedIn, isAdmin, benefitsHandler.displayBenefits);"
+          }
+        ],
+        "summary": "isAdminUserMiddleware checks user.isAdmin but is never applied to a live route — the isAdmin variant for /benefits is commented out."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/routes/session.js",
+            "line": 116,
+            "quote": "req.session.userId = user._id;"
+          }
+        ],
+        "summary": "Session fixation: on POST /login the session id is not regenerated; the req.session.regenerate fix is only a comment. Signup, in contrast, does regenerate."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/data/user-dao.js",
+            "line": 61,
+            "quote": "return fromDB === fromUser;"
+          },
+          {
+            "file": "app/data/user-dao.js",
+            "line": 25,
+            "quote": "password //received from request param"
+          }
+        ],
+        "summary": "Passwords are stored and compared in plaintext: addUser stores the raw request password (bcrypt fix commented out) and validateLogin uses === instead of bcrypt.compareSync."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/routes/session.js",
+            "line": 94,
+            "quote": "loginError: invalidPasswordErrorMessage,"
+          }
+        ],
+        "summary": "Login returns distinguishable errors for unknown user vs wrong password (generic-message fix commented out), enabling username enumeration; username is also logged unsanitized."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/routes/index.js",
+            "line": 34,
+            "quote": "app.post(\"/login\", sessionHandler.handleLoginRequest);"
+          },
+          {
+            "file": "app/routes/index.js",
+            "line": 56,
+            "quote": "app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits);"
+          }
+        ],
+        "summary": "No CSRF middleware or token anywhere in index routing: state-changing POSTs (/login, /signup, /profile, /contributions, /benefits, /memos) and GET /logout are unprotected."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/data/user-dao.js",
+            "line": 99,
+            "quote": "_id: parseInt(userId)"
+          }
+        ],
+        "summary": "getUserById keys on parseInt(userId), getUserByUserName on userName; in session.js they are only invoked with session-derived or request-validated values."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/routes/allocations.js",
+            "line": 18,
+            "quote": "} = req.params;"
+          }
+        ],
+        "summary": "Handler reads owner identifier (userId) from req.params, not req.session; commented-out fix confirms session identity intended, so no object-level authorization on the read."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/data/allocations-dao.js",
+            "line": 18,
+            "quote": "this.update = (userId, stocks, funds, bonds, callback) => {"
+          },
+          {
+            "file": "app/routes/allocations.js",
+            "line": 11,
+            "quote": "this.displayAllocations = (req, res, next) => {"
+          }
+        ],
+        "summary": "DAO.update (upsert by userId) exists but is not invoked by this route handler; no create/allocate/deallocate state changes reachable from the provided unit."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/data/allocations-dao.js",
+            "line": 78,
+            "quote": "$where: `this.userId == ${parsedUserId} && this.stocks > '${threshold}'`"
+          },
+          {
+            "file": "app/data/allocations-dao.js",
+            "line": 86,
+            "quote": "allocationsCol.find(searchCriteria()).toArray((err, allocations) => {"
+          }
+        ],
+        "summary": "getByUserIdAndThreshold builds a MongoDB $where predicate via template-string interpolation of userId and raw query param threshold (unvalidated), a NoSQL/JS injection point."
+      },
+      {
+        "evidence": [
+          {
+            "file": "app/data/allocations-dao.js",
+            "line": 97,
+            "quote": "alloc.userName = user.userName;"
+          }
+        ],
+        "summary": "DAO enriches each allocation with the owning user's userName, firstName, lastName via userDAO.getUserById, exposing PII of the attacker-supplied userId."
+      },
+      {
+        "summary": "CSRF protection middleware (csurf) is commented out; no CSRF token is generated or validated for any state-changing route mounted after this point.",
+        "evidence": [
+          {
+            "file": "server.js",
+            "line": 7,
+            "quote": "// const csrf = require('csurf');"
+          },
+          {
+            "file": "server.js",
+            "line": 107,
+            "quote": "app.use(csrf());"
+          }
+        ]
+      },
+      {
+        "summary": "express-session enabled with saveUninitialized: true and resave: true; cookie hardening (httpOnly, secure, maxAge) is commented out, so cookies lack httpOnly/secure flags.",
+        "evidence": [
+          {
+            "file": "server.js",
+            "line": 84,
+            "quote": "saveUninitialized: true,"
+          },
+          {
+            "file": "server.js",
+            "line": 96,
+            "quote": "httpOnly: true"
+          }
+        ]
+      },
+      {
+        "summary": "Session middleware is registered before express.static; the TODO notes assets should be declared before app.use(session()), so sessions are created even for static asset requests.",
+        "evidence": [
+          {
+            "file": "server.js",
+            "line": 121,
+            "quote": "app.use(express.static(`${__dirname}/app/assets`));"
+          }
+        ]
+      },
+      {
+        "summary": "Security header middleware (helmet, nosniff, x-powered-by disable) is entirely commented out, so no frameguard, noCache, CSP, HSTS, or nosniff protections apply to any route.",
+        "evidence": [
+          {
+            "file": "server.js",
+            "line": 10,
+            "quote": "// const helmet = require(\"helmet\");"
+          },
+          {
+            "file": "server.js",
+            "line": 42,
+            "quote": "app.disable(\"x-powered-by\");"
+          }
+        ]
+      },
+      {
+        "summary": "Server listens over plain HTTP only; the HTTPS server creation is commented out, so session cookies and any credentials are transmitted unencrypted.",
+        "evidence": [
+          {
+            "file": "server.js",
+            "line": 145,
+            "quote": "http.createServer(app).listen(port, () => {"
+          },
+          {
+            "file": "server.js",
+            "line": 152,
+            "quote": "https.createServer(httpsOptions, app).listen(port, () => {"
+          }
+        ]
+      },
+      {
+        "summary": "Session secret comes from config cookieSecret; config.js logs the entire merged config via console.log(util.inspect(config)), which may print secrets at startup.",
+        "evidence": [
+          {
+            "file": "server.js",
+            "line": 82,
+            "quote": "secret: cookieSecret,"
+          },
+          {
+            "file": "config/config.js",
+            "line": 13,
+            "quote": "console.log(util.inspect(config, false, null));"
+          }
+        ]
+      },
+      {
+        "summary": "config.js builds an env require path via string concatenation of NODE_ENV; path-like values could load an unexpected config file, and require() || {} never returns the fallback.",
+        "evidence": [
+          {
+            "file": "config/config.js",
+            "line": 8,
+            "quote": "const envConf = require(path.resolve(__dirname + \"/../config/env/\" + finalEnv.toLowerCase() + \".js\")) || {};"
+          },
+          {
+            "file": "config/config.js",
+            "line": 5,
+            "quote": "const finalEnv = process.env.NODE_ENV || \"development\";"
+          }
+        ]
+      },
+      {
+        "summary": "swig templating is configured with autoescape: false (the fix is commented out) and marked with sanitize: true; template output is unescaped, affecting rendering for all routes.",
+        "evidence": [
+          {
+            "file": "server.js",
+            "line": 137,
+            "quote": "autoescape: false"
+          },
+          {
+            "file": "server.js",
+            "line": 127,
+            "quote": "sanitize: true"
+          }
+        ]
+      }
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "focus": "Session lifecycle (login/logout, CSRF, fixation), index routing, and user-dao: caller identity verification, credential handling, privilege escalation via user records.",
+          "name": "Session & Identity Worker",
+          "unit_ids": [
+            "app/routes/session.js#L1-277",
+            "app/routes/index.js#L1-85",
+            "app/data/user-dao.js#L1-123"
+          ]
+        },
+        "endpoint_count": 19,
+        "shared_fact_count": 6,
+        "endpoint_reviews": [
+          {
+            "action": "read",
+            "authn": "express-session cookie; if req.session.userId absent, redirect to /login",
+            "authorization_rule": "None beyond session presence; object is the session user's own record (userDAO.getUserById(req.session.userId))",
+            "endpoint_id": "app_data_user-dao.js:GET:_:displayWelcomePage",
+            "evidence": [
+              {
+                "file": "app/data/user-dao.js",
+                "line": 25,
+                "quote": "password //received from request param"
+              }
+            ],
+            "handler": "displayWelcomePage",
+            "identifier_fields": [
+              "req.session.userId"
+            ],
+            "method": "GET",
+            "object_type": "user document (session-owned)",
+            "owner_or_tenant_fields": [
+              "req.session.userId"
+            ],
+            "path": "/",
+            "reason": "Full user doc (incl. plaintext password per user-dao addUser) is spread into the dashboard template; own-object read but sensitive field exposure to the client.",
+            "sensitive_fields": [
+              "password (plaintext, in user doc)",
+              "email",
+              "benefitStartDate"
+            ],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "read",
+            "authn": "none (public form)",
+            "authorization_rule": "Public; renders empty login form",
+            "endpoint_id": "app_routes_session.js:GET:_login:displayLoginPage",
+            "evidence": [
+              {
+                "file": "app/routes/session.js",
+                "line": 45,
+                "quote": "return res.render(\"login\", {"
+              }
+            ],
+            "handler": "displayLoginPage",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "login form",
+            "owner_or_tenant_fields": [],
+            "path": "/login",
+            "reason": "Static page render with no data access; no authorization surface.",
+            "sensitive_fields": [],
+            "static_assessment": "no_finding"
+          },
+          {
+            "action": "create",
+            "authn": "none (public credential check via userDAO.validateLogin)",
+            "authorization_rule": "Authentication endpoint; grants session on userName/password match. No CSRF token and no session id regeneration before assigning privileges.",
+            "endpoint_id": "app_routes_session.js:POST:_login:handleLoginRequest",
+            "evidence": [
+              {
+                "file": "app/routes/session.js",
+                "line": 112,
+                "quote": "// Fix the problem by regenerating a session in each login"
+              },
+              {
+                "file": "app/routes/session.js",
+                "line": 63,
+                "quote": "if (err.noSuchUser) {"
+              }
+            ],
+            "handler": "handleLoginRequest",
+            "identifier_fields": [
+              "req.body.userName"
+            ],
+            "method": "POST",
+            "object_type": "session (user authentication)",
+            "owner_or_tenant_fields": [
+              "req.session.userId (set post-auth)"
+            ],
+            "path": "/login",
+            "reason": "Session fixation: session id not regenerated on login (fix only a comment, L112-116); userId set on pre-existing session. Unauthenticated POST with no CSRF protection and distinct username/password errors (enumeration).",
+            "sensitive_fields": [
+              "req.body.password",
+              "user.password (compared plaintext)"
+            ],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "read",
+            "authn": "none (public form)",
+            "authorization_rule": "Public; renders empty signup form",
+            "endpoint_id": "app_routes_session.js:GET:_signup:displaySignupPage",
+            "evidence": [
+              {
+                "file": "app/routes/session.js",
+                "line": 126,
+                "quote": "res.render(\"signup\", {"
+              }
+            ],
+            "handler": "displaySignupPage",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "signup form",
+            "owner_or_tenant_fields": [],
+            "path": "/signup",
+            "reason": "Static page render with no data access; no authorization surface.",
+            "sensitive_fields": [],
+            "static_assessment": "no_finding"
+          },
+          {
+            "action": "create",
+            "authn": "none (public account creation)",
+            "authorization_rule": "Public; validates signup input, rejects duplicate userName, creates user, regenerates session and logs the new user in",
+            "endpoint_id": "app_data_user-dao.js:POST:_signup:handleSignup",
+            "evidence": [
+              {
+                "file": "app/data/user-dao.js",
+                "line": 25,
+                "quote": "password //received from request param"
+              },
+              {
+                "file": "app/routes/session.js",
+                "line": 144,
+                "quote": "const PASS_RE = /^.{1,20}$/;"
+              }
+            ],
+            "handler": "handleSignup",
+            "identifier_fields": [
+              "req.body.userName"
+            ],
+            "method": "POST",
+            "object_type": "user account (users collection)",
+            "owner_or_tenant_fields": [
+              "req.session.userId (new session for created user)"
+            ],
+            "path": "/signup",
+            "reason": "Plaintext password storage (bcrypt fix commented out in addUser) and weak 1-20 char password policy; no CSRF token on unauthenticated POST. Session IS regenerated here, unlike login.",
+            "sensitive_fields": [
+              "password (stored plaintext)",
+              "email"
+            ],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "delete",
+            "authn": "none; no session or ownership check",
+            "authorization_rule": "None; any GET request (incl. cross-site) destroys the caller's session",
+            "endpoint_id": "app_routes_session.js:GET:_logout:displayLogoutPage",
+            "evidence": [
+              {
+                "file": "app/routes/session.js",
+                "line": 122,
+                "quote": "req.session.destroy(() => res.redirect(\"/\"));"
+              },
+              {
+                "file": "app/routes/index.js",
+                "line": 41,
+                "quote": "app.get(\"/logout\", sessionHandler.displayLogoutPage);"
+              }
+            ],
+            "handler": "displayLogoutPage",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "session",
+            "owner_or_tenant_fields": [],
+            "path": "/logout",
+            "reason": "State-changing GET with no auth/CSRF check enables CSRF-forced logout; low impact, flagged for completeness.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "read",
+            "authn": "isLoggedInMiddleware: requires req.session.userId else redirect /login",
+            "authorization_rule": "Login-only; own-object read via session userId (same handler as GET /)",
+            "endpoint_id": "app_routes_index.js:GET:_dashboard:displayWelcomePage",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 44,
+                "quote": "app.get(\"/dashboard\", isLoggedIn, sessionHandler.displayWelcomePage);"
+              },
+              {
+                "file": "app/routes/session.js",
+                "line": 266,
+                "quote": "userDAO.getUserById(userId, (err, doc) => {"
+              }
+            ],
+            "handler": "displayWelcomePage",
+            "identifier_fields": [
+              "req.session.userId"
+            ],
+            "method": "GET",
+            "object_type": "user document (session-owned)",
+            "owner_or_tenant_fields": [
+              "req.session.userId"
+            ],
+            "path": "/dashboard",
+            "reason": "Same sensitive-field exposure as GET /: full user doc incl. plaintext password spread into dashboard template.",
+            "sensitive_fields": [
+              "password (plaintext)",
+              "email",
+              "benefitStartDate"
+            ],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "read",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only (isAdmin middleware exists but is commented out for /benefits)",
+            "endpoint_id": "app_routes_index.js:GET:_benefits:displayBenefits",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 55,
+                "quote": "app.get(\"/benefits\", isLoggedIn, benefitsHandler.displayBenefits);"
+              },
+              {
+                "file": "app/routes/index.js",
+                "line": 58,
+                "quote": "app.get(\"/benefits\", isLoggedIn, isAdmin, benefitsHandler.displayBenefits);"
+              },
+              {
+                "file": "app/routes/session.js",
+                "line": 28,
+                "quote": "return user && user.isAdmin ? next() : res.redirect(\"/login\");"
+              }
+            ],
+            "handler": "displayBenefits",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "benefits data",
+            "owner_or_tenant_fields": [
+              "req.session.userId"
+            ],
+            "path": "/benefits",
+            "reason": "Function-level access control gap: benefits pages gated only by isLoggedIn; isAdmin variant commented out (index.js L57-60). Handler body out of my units.",
+            "sensitive_fields": [],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "update",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only (isAdmin variant commented out)",
+            "endpoint_id": "app_routes_index.js:POST:_benefits:updateBenefits",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 56,
+                "quote": "app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits);"
+              },
+              {
+                "file": "app/routes/index.js",
+                "line": 57,
+                "quote": "/* Fix for A7 - checks user role to implement  Function Level Access Control"
+              }
+            ],
+            "handler": "updateBenefits",
+            "identifier_fields": [],
+            "method": "POST",
+            "object_type": "benefits data",
+            "owner_or_tenant_fields": [
+              "req.session.userId"
+            ],
+            "path": "/benefits",
+            "reason": "Same missing admin gate as GET /benefits on a state-changing POST; also no CSRF token. Handler body out of my units.",
+            "sensitive_fields": [],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "read",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only; handler in profile.js (out of assigned units)",
+            "endpoint_id": "app_routes_index.js:GET:_profile:displayProfile",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 47,
+                "quote": "app.get(\"/profile\", isLoggedIn, profileHandler.displayProfile);"
+              }
+            ],
+            "handler": "displayProfile",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "user profile",
+            "owner_or_tenant_fields": [
+              "req.session.userId (presumed)"
+            ],
+            "path": "/profile",
+            "reason": "Only routing-level login gate observed; handler source not in assigned units, so object-level checks cannot be assessed statically.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "update",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only; handler in profile.js (out of assigned units)",
+            "endpoint_id": "app_routes_index.js:POST:_profile:handleProfileUpdate",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 48,
+                "quote": "app.post(\"/profile\", isLoggedIn, profileHandler.handleProfileUpdate);"
+              }
+            ],
+            "handler": "handleProfileUpdate",
+            "identifier_fields": [],
+            "method": "POST",
+            "object_type": "user profile",
+            "owner_or_tenant_fields": [
+              "req.session.userId (presumed)"
+            ],
+            "path": "/profile",
+            "reason": "Privilege escalation via user-record mutation (e.g., isAdmin field) cannot be verified without profile.js source; no CSRF middleware observed.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "read",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only; handler out of assigned units",
+            "endpoint_id": "app_routes_index.js:GET:_contributions:displayContributions",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 51,
+                "quote": "app.get(\"/contributions\", isLoggedIn, contributionsHandler.displayContributions);"
+              }
+            ],
+            "handler": "displayContributions",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "contributions",
+            "owner_or_tenant_fields": [
+              "req.session.userId (presumed)"
+            ],
+            "path": "/contributions",
+            "reason": "Only routing-level login gate observed; handler source not in assigned units.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "update",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only; handler out of assigned units",
+            "endpoint_id": "app_routes_index.js:POST:_contributions:handleContributionsUpdate",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 52,
+                "quote": "app.post(\"/contributions\", isLoggedIn, contributionsHandler.handleContributionsUpdate);"
+              }
+            ],
+            "handler": "handleContributionsUpdate",
+            "identifier_fields": [],
+            "method": "POST",
+            "object_type": "contributions",
+            "owner_or_tenant_fields": [
+              "req.session.userId (presumed)"
+            ],
+            "path": "/contributions",
+            "reason": "Only routing-level login gate observed; handler source not in assigned units; no CSRF middleware observed.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "read",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only; path param userId is attacker-controlled — object-level authorization depends on allocations.js handler (out of assigned units)",
+            "endpoint_id": "app_routes_index.js:GET:_allocations_:userId:displayAllocations",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 63,
+                "quote": "app.get(\"/allocations/:userId\", isLoggedIn, allocationsHandler.displayAllocations);"
+              }
+            ],
+            "handler": "displayAllocations",
+            "identifier_fields": [
+              "req.params.userId"
+            ],
+            "method": "GET",
+            "object_type": "allocations (per-user)",
+            "owner_or_tenant_fields": [
+              "req.session.userId vs req.params.userId"
+            ],
+            "path": "/allocations/:userId",
+            "reason": "Route takes a userId path param with only login gating; whether the handler compares it to req.session.userId must be verified in allocations.js. Prime BOLA candidate.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "read",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only; handler out of assigned units",
+            "endpoint_id": "app_routes_index.js:GET:_memos:displayMemos",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 66,
+                "quote": "app.get(\"/memos\", isLoggedIn, memosHandler.displayMemos);"
+              }
+            ],
+            "handler": "displayMemos",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "memos",
+            "owner_or_tenant_fields": [
+              "req.session.userId (presumed)"
+            ],
+            "path": "/memos",
+            "reason": "Only routing-level login gate observed; handler source not in assigned units.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "create",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only; handler out of assigned units",
+            "endpoint_id": "app_routes_index.js:POST:_memos:addMemos",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 67,
+                "quote": "app.post(\"/memos\", isLoggedIn, memosHandler.addMemos);"
+              }
+            ],
+            "handler": "addMemos",
+            "identifier_fields": [],
+            "method": "POST",
+            "object_type": "memos",
+            "owner_or_tenant_fields": [
+              "req.session.userId (presumed)"
+            ],
+            "path": "/memos",
+            "reason": "Only routing-level login gate observed; handler source not in assigned units; no CSRF middleware observed.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "workflow",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "None on the redirect target",
+            "endpoint_id": "app_routes_index.js:GET:_learn:js_",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 70,
+                "quote": "app.get(\"/learn\", isLoggedIn, (req, res) => {"
+              },
+              {
+                "file": "app/routes/index.js",
+                "line": 72,
+                "quote": "return res.redirect(req.query.url);"
+              }
+            ],
+            "handler": "js)",
+            "identifier_fields": [
+              "req.query.url"
+            ],
+            "method": "GET",
+            "object_type": "redirect target",
+            "owner_or_tenant_fields": [],
+            "path": "/learn",
+            "reason": "Unvalidated open redirect: response Location taken directly from query string with no allowlist.",
+            "sensitive_fields": [],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "read",
+            "authn": "isLoggedInMiddleware",
+            "authorization_rule": "Login-only; handler out of assigned units",
+            "endpoint_id": "app_routes_index.js:GET:_research:displayResearch",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 76,
+                "quote": "app.get(\"/research\", isLoggedIn, researchHandler.displayResearch);"
+              }
+            ],
+            "handler": "displayResearch",
+            "identifier_fields": [],
+            "method": "GET",
+            "object_type": "research content",
+            "owner_or_tenant_fields": [],
+            "path": "/research",
+            "reason": "Only routing-level login gate observed; handler source not in assigned units.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "unknown",
+            "authn": "unknown; sub-router mounted without session middleware at the mount site",
+            "authorization_rule": "Unknown; tutorialRouter mounted at /tutorial with no auth middleware applied here",
+            "endpoint_id": "app_routes_index.js:USE:_tutorial:tutorialRouter",
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 79,
+                "quote": "app.use(\"/tutorial\", tutorialRouter);"
+              }
+            ],
+            "handler": "tutorialRouter",
+            "identifier_fields": [],
+            "method": "USE",
+            "object_type": "tutorial pages",
+            "owner_or_tenant_fields": [],
+            "path": "/tutorial",
+            "reason": "Sub-router mounted without auth middleware at mount site; internal routes must be inspected in tutorial.js (out of my units).",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review"
+          }
+        ],
+        "shared_facts": [
+          {
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 58,
+                "quote": "app.get(\"/benefits\", isLoggedIn, isAdmin, benefitsHandler.displayBenefits);"
+              }
+            ],
+            "summary": "isAdminUserMiddleware checks user.isAdmin but is never applied to a live route — the isAdmin variant for /benefits is commented out."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/routes/session.js",
+                "line": 116,
+                "quote": "req.session.userId = user._id;"
+              }
+            ],
+            "summary": "Session fixation: on POST /login the session id is not regenerated; the req.session.regenerate fix is only a comment. Signup, in contrast, does regenerate."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/data/user-dao.js",
+                "line": 61,
+                "quote": "return fromDB === fromUser;"
+              },
+              {
+                "file": "app/data/user-dao.js",
+                "line": 25,
+                "quote": "password //received from request param"
+              }
+            ],
+            "summary": "Passwords are stored and compared in plaintext: addUser stores the raw request password (bcrypt fix commented out) and validateLogin uses === instead of bcrypt.compareSync."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/routes/session.js",
+                "line": 94,
+                "quote": "loginError: invalidPasswordErrorMessage,"
+              }
+            ],
+            "summary": "Login returns distinguishable errors for unknown user vs wrong password (generic-message fix commented out), enabling username enumeration; username is also logged unsanitized."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/routes/index.js",
+                "line": 34,
+                "quote": "app.post(\"/login\", sessionHandler.handleLoginRequest);"
+              },
+              {
+                "file": "app/routes/index.js",
+                "line": 56,
+                "quote": "app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits);"
+              }
+            ],
+            "summary": "No CSRF middleware or token anywhere in index routing: state-changing POSTs (/login, /signup, /profile, /contributions, /benefits, /memos) and GET /logout are unprotected."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/data/user-dao.js",
+                "line": 99,
+                "quote": "_id: parseInt(userId)"
+              }
+            ],
+            "summary": "getUserById keys on parseInt(userId), getUserByUserName on userName; in session.js they are only invoked with session-derived or request-validated values."
+          }
+        ]
+      },
+      {
+        "task": {
+          "focus": "Trace allocation routes to DAO: ownership checks, user/tenant boundaries, property-level authorization, and multi-step state changes (create/allocate/deallocate).",
+          "name": "Allocations Authorization Worker",
+          "unit_ids": [
+            "app/routes/allocations.js#L1-34",
+            "app/data/allocations-dao.js#L1-114"
+          ]
+        },
+        "endpoint_count": 1,
+        "shared_fact_count": 4,
+        "endpoint_reviews": [
+          {
+            "action": "read",
+            "authn": "Presumed session-authenticated (app-level middleware); not visible in provided units",
+            "authorization_rule": "None: userId comes from URL path param and is passed directly to DAO lookup; commented-out fix shows session userId intended but not applied. No comparison to req.session.userId.",
+            "endpoint_id": "app_routes_allocations.js:GET:_allocations_:userId:displayAllocations",
+            "evidence": [
+              {
+                "file": "app/routes/allocations.js",
+                "line": 23,
+                "quote": "allocationsDAO.getByUserIdAndThreshold(userId, threshold, (err, allocations) => {"
+              },
+              {
+                "file": "app/data/allocations-dao.js",
+                "line": 78,
+                "quote": "$where: `this.userId == ${parsedUserId} && this.stocks > '${threshold}'`"
+              }
+            ],
+            "handler": "displayAllocations",
+            "identifier_fields": [
+              "userId (URL path param)",
+              "threshold (query param)"
+            ],
+            "method": "GET",
+            "object_type": "allocation (user financial allocations document)",
+            "owner_or_tenant_fields": [
+              "userId (owner id, attacker-controlled via URL)"
+            ],
+            "path": "/allocations/:userId",
+            "reason": "IDOR: lookup key userId taken from request URL, not session; any authenticated user can read another user's allocations. threshold is also interpolated into $where, enabling NoSQL injection.",
+            "sensitive_fields": [
+              "stocks",
+              "funds",
+              "bonds",
+              "userName",
+              "firstName",
+              "lastName"
+            ],
+            "static_assessment": "candidate"
+          }
+        ],
+        "shared_facts": [
+          {
+            "evidence": [
+              {
+                "file": "app/routes/allocations.js",
+                "line": 18,
+                "quote": "} = req.params;"
+              }
+            ],
+            "summary": "Handler reads owner identifier (userId) from req.params, not req.session; commented-out fix confirms session identity intended, so no object-level authorization on the read."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/data/allocations-dao.js",
+                "line": 18,
+                "quote": "this.update = (userId, stocks, funds, bonds, callback) => {"
+              },
+              {
+                "file": "app/routes/allocations.js",
+                "line": 11,
+                "quote": "this.displayAllocations = (req, res, next) => {"
+              }
+            ],
+            "summary": "DAO.update (upsert by userId) exists but is not invoked by this route handler; no create/allocate/deallocate state changes reachable from the provided unit."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/data/allocations-dao.js",
+                "line": 78,
+                "quote": "$where: `this.userId == ${parsedUserId} && this.stocks > '${threshold}'`"
+              },
+              {
+                "file": "app/data/allocations-dao.js",
+                "line": 86,
+                "quote": "allocationsCol.find(searchCriteria()).toArray((err, allocations) => {"
+              }
+            ],
+            "summary": "getByUserIdAndThreshold builds a MongoDB $where predicate via template-string interpolation of userId and raw query param threshold (unvalidated), a NoSQL/JS injection point."
+          },
+          {
+            "evidence": [
+              {
+                "file": "app/data/allocations-dao.js",
+                "line": 97,
+                "quote": "alloc.userName = user.userName;"
+              }
+            ],
+            "summary": "DAO enriches each allocation with the owning user's userName, firstName, lastName via userDAO.getUserById, exposing PII of the attacker-supplied userId."
+          }
+        ]
+      },
+      {
+        "task": {
+          "focus": "Server middleware (session cookies, CSRF, static files, error handling) and config for secrets, trust settings, and route mounting that could weaken authorization.",
+          "name": "Config & Entrypoint Worker",
+          "unit_ids": [
+            "server.js#L1-157",
+            "config/config.js#L1-15"
+          ]
+        },
+        "endpoint_count": 1,
+        "shared_fact_count": 8,
+        "endpoint_reviews": [
+          {
+            "action": "unknown",
+            "authn": "express-session cookie-based session (secret from config.cookieSecret)",
+            "authorization_rule": "None at entrypoint level; delegated entirely to mounted route modules",
+            "endpoint_id": "server.js:_:___all_routes_registered_via_routes_app__db__:routes",
+            "handler": "routes",
+            "identifier_fields": [],
+            "method": "*",
+            "object_type": "all application routes (mounted route tree)",
+            "owner_or_tenant_fields": [],
+            "path": "/ (all routes registered via routes(app, db))",
+            "reason": "Route handlers and authorization predicates are defined in app/routes (outside this assignment); entrypoint only mounts them, so endpoint-level authorization cannot be assessed here.",
+            "sensitive_fields": [],
+            "static_assessment": "manual_review",
+            "evidence": [
+              {
+                "file": "server.js",
+                "line": 132,
+                "quote": "routes(app, db);"
+              }
+            ]
+          }
+        ],
+        "shared_facts": [
+          {
+            "summary": "CSRF protection middleware (csurf) is commented out; no CSRF token is generated or validated for any state-changing route mounted after this point.",
+            "evidence": [
+              {
+                "file": "server.js",
+                "line": 7,
+                "quote": "// const csrf = require('csurf');"
+              },
+              {
+                "file": "server.js",
+                "line": 107,
+                "quote": "app.use(csrf());"
+              }
+            ]
+          },
+          {
+            "summary": "express-session enabled with saveUninitialized: true and resave: true; cookie hardening (httpOnly, secure, maxAge) is commented out, so cookies lack httpOnly/secure flags.",
+            "evidence": [
+              {
+                "file": "server.js",
+                "line": 84,
+                "quote": "saveUninitialized: true,"
+              },
+              {
+                "file": "server.js",
+                "line": 96,
+                "quote": "httpOnly: true"
+              }
+            ]
+          },
+          {
+            "summary": "Session middleware is registered before express.static; the TODO notes assets should be declared before app.use(session()), so sessions are created even for static asset requests.",
+            "evidence": [
+              {
+                "file": "server.js",
+                "line": 121,
+                "quote": "app.use(express.static(`${__dirname}/app/assets`));"
+              }
+            ]
+          },
+          {
+            "summary": "Security header middleware (helmet, nosniff, x-powered-by disable) is entirely commented out, so no frameguard, noCache, CSP, HSTS, or nosniff protections apply to any route.",
+            "evidence": [
+              {
+                "file": "server.js",
+                "line": 10,
+                "quote": "// const helmet = require(\"helmet\");"
+              },
+              {
+                "file": "server.js",
+                "line": 42,
+                "quote": "app.disable(\"x-powered-by\");"
+              }
+            ]
+          },
+          {
+            "summary": "Server listens over plain HTTP only; the HTTPS server creation is commented out, so session cookies and any credentials are transmitted unencrypted.",
+            "evidence": [
+              {
+                "file": "server.js",
+                "line": 145,
+                "quote": "http.createServer(app).listen(port, () => {"
+              },
+              {
+                "file": "server.js",
+                "line": 152,
+                "quote": "https.createServer(httpsOptions, app).listen(port, () => {"
+              }
+            ]
+          },
+          {
+            "summary": "Session secret comes from config cookieSecret; config.js logs the entire merged config via console.log(util.inspect(config)), which may print secrets at startup.",
+            "evidence": [
+              {
+                "file": "server.js",
+                "line": 82,
+                "quote": "secret: cookieSecret,"
+              },
+              {
+                "file": "config/config.js",
+                "line": 13,
+                "quote": "console.log(util.inspect(config, false, null));"
+              }
+            ]
+          },
+          {
+            "summary": "config.js builds an env require path via string concatenation of NODE_ENV; path-like values could load an unexpected config file, and require() || {} never returns the fallback.",
+            "evidence": [
+              {
+                "file": "config/config.js",
+                "line": 8,
+                "quote": "const envConf = require(path.resolve(__dirname + \"/../config/env/\" + finalEnv.toLowerCase() + \".js\")) || {};"
+              },
+              {
+                "file": "config/config.js",
+                "line": 5,
+                "quote": "const finalEnv = process.env.NODE_ENV || \"development\";"
+              }
+            ]
+          },
+          {
+            "summary": "swig templating is configured with autoescape: false (the fix is commented out) and marked with sanitize: true; template output is unescaped, affecting rendering for all routes.",
+            "evidence": [
+              {
+                "file": "server.js",
+                "line": 137,
+                "quote": "autoescape: false"
+              },
+              {
+                "file": "server.js",
+                "line": 127,
+                "quote": "sanitize: true"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "python_decorator_route_count": 0,
+    "python_routes_supplemented": 0,
+    "api_spec_route_count": 0,
+    "api_spec_routes_supplemented": 0,
+    "routes_supplemented": 0,
+    "source_root_error": null,
+    "source_worker_error_count": 0,
+    "source_worker_count": 3,
+    "source_plan_source": "root_agent"
+  },
+  "exploration_graph": {
+    "dynamic_plan_source": "root_agent",
+    "dynamic_worker_count": 3,
+    "configured_actor_names": [
+      "owner",
+      "other_user"
+    ],
+    "object_aliases": [
+      "protected_allocation"
+    ],
+    "assigned_endpoint_ids": [
+      "app_data_user-dao.js:GET:_:displayWelcomePage",
+      "app_data_user-dao.js:POST:_signup:handleSignup",
+      "app_routes_allocations.js:GET:_allocations_:userId:displayAllocations",
+      "app_routes_index.js:GET:_allocations_:userId:displayAllocations",
+      "app_routes_index.js:GET:_benefits:displayBenefits",
+      "app_routes_index.js:GET:_contributions:displayContributions",
+      "app_routes_index.js:GET:_dashboard:displayWelcomePage",
+      "app_routes_index.js:GET:_learn:js_",
+      "app_routes_index.js:GET:_memos:displayMemos",
+      "app_routes_index.js:GET:_profile:displayProfile",
+      "app_routes_index.js:POST:_benefits:updateBenefits",
+      "app_routes_session.js:POST:_login:handleLoginRequest"
+    ],
+    "unassigned_endpoint_ids": [
+      "app_routes_index.js:GET:_research:displayResearch",
+      "app_routes_index.js:POST:_contributions:handleContributionsUpdate",
+      "app_routes_index.js:POST:_memos:addMemos",
+      "app_routes_index.js:POST:_profile:handleProfileUpdate",
+      "app_routes_index.js:USE:_tutorial:tutorialRouter",
+      "app_routes_session.js:GET:_logout:displayLogoutPage",
+      "server.js:_:___all_routes_registered_via_routes_app__db__:routes"
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "endpoint_ids": [
+            "app_routes_session.js:POST:_login:handleLoginRequest",
+            "app_routes_index.js:GET:_learn:js_",
+            "app_routes_allocations.js:GET:_allocations_:userId:displayAllocations",
+            "app_routes_index.js:GET:_allocations_:userId:displayAllocations"
+          ],
+          "goal": "BOLA test on GET /allocations/:userId with protected_allocation id: owner reads own data; other_user reads owner's allocations to confirm path userId is not checked against session.",
+          "name": "bola-allocations-tester"
+        },
+        "planned_case_count": 1,
+        "cases": [
+          {
+            "case_id": "bola-allocations-cross-user-read",
+            "endpoint_id": "app_routes_allocations.js:GET:_allocations_:userId:displayAllocations",
+            "kind": "read",
+            "object_alias": "protected_allocation",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/allocations/{{object:protected_allocation.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/allocations/{{object:protected_allocation.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "verify_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/allocations/{{object:protected_allocation.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "form",
+              "headers": {}
+            },
+            "rationale": "userId comes from req.params and is passed directly to DAO with no session check, so other_user reading owner's allocations URL should leak the owner's data (BOLA)."
+          }
+        ]
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "app_data_user-dao.js:POST:_signup:handleSignup",
+            "app_routes_index.js:GET:_benefits:displayBenefits",
+            "app_routes_index.js:POST:_benefits:updateBenefits"
+          ],
+          "goal": "Function-level test on /benefits: authenticated member other_user (non-admin) attempts GET and POST /benefits to confirm the commented-out isAdmin gate allows non-admin access.",
+          "name": "function-level-benefits-tester"
+        },
+        "planned_case_count": 0,
+        "cases": []
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "app_data_user-dao.js:GET:_:displayWelcomePage",
+            "app_routes_index.js:GET:_dashboard:displayWelcomePage",
+            "app_routes_index.js:GET:_profile:displayProfile",
+            "app_routes_index.js:GET:_contributions:displayContributions",
+            "app_routes_index.js:GET:_memos:displayMemos"
+          ],
+          "goal": "Baseline own-object reads for owner and other_user; verify only session user's data is served and no sensitive fields (plaintext password) are exposed in responses.",
+          "name": "own-object-baseline-tester"
+        },
+        "planned_case_count": 0,
+        "cases": []
+      }
+    ],
+    "planned_cases": [
+      {
+        "case_id": "bola-allocations-cross-user-read",
+        "endpoint_id": "app_routes_allocations.js:GET:_allocations_:userId:displayAllocations",
+        "kind": "read",
+        "object_alias": "protected_allocation",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/allocations/{{object:protected_allocation.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "form",
+          "headers": {}
+        },
+        "test_request": {
+          "actor": "other_user",
+          "method": "GET",
+          "path": "/allocations/{{object:protected_allocation.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "form",
+          "headers": {}
+        },
+        "verify_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/allocations/{{object:protected_allocation.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "form",
+          "headers": {}
+        },
+        "rationale": "userId comes from req.params and is passed directly to DAO with no session check, so other_user reading owner's allocations URL should leak the owner's data (BOLA)."
+      }
+    ],
+    "executed_cases": [
+      {
+        "case_id": "bola-allocations-cross-user-read",
+        "endpoint_id": "app_routes_allocations.js:GET:_allocations_:userId:displayAllocations",
+        "kind": "read",
+        "object_alias": "protected_allocation",
+        "status": "confirmed_unauthorized_read",
+        "proof": {
+          "control_status": 200,
+          "test_status": 200,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": true,
+          "same_normalized_body": true
+        },
+        "rationale": "userId comes from req.params and is passed directly to DAO with no session check, so other_user reading owner's allocations URL should leak the owner's data (BOLA).",
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/login",
+            "status": 200,
+            "final_path": "/login",
+            "elapsed_seconds": 0.034,
+            "response_excerpt": "[authentication preflight response omitted]",
+            "source": "login_preflight"
+          },
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/allocations/{{object:protected_allocation.id}}",
+            "status": 200,
+            "final_path": "/allocations/{{object:protected_allocation.id}}",
+            "elapsed_seconds": 0.008,
+            "response_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <meta name=\"description\" content=\"\">\n    <meta name=\"author\" content=\"\">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href=\"/vendor/bootstrap/bootstrap.css\" rel=\"stylesheet\">\n\n    <!-- Add custom CSS here -->\n    <link href=\"/vendor/theme/sb-admin.css\" rel=\"stylesheet\">\n    <link rel=\"stylesheet\" href=\"/vendor/theme/font-awesome/css/font-awesome.min.css\">\n    <link rel=\"stylesheet\" href=\"/vendor/bootstrap/bootstrap-tour.css\">\n    <!--[if lt IE 9]><script src=\"/vendor/html5shiv.js\"><![endif]-->\n</head>\n\n<body>\n\n    <div id=\"wrapper\">\n\n        <!-- Sidebar -->\n        <nav class=\"navbar navbar-inverse navbar-fixed-top\" role=\"navigation\">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class=\"navbar-header\">\n                <button type=\"button\" class=\"navbar-toggle\" data-toggle=\"collapse\" data-target=\".navbar-ex1-collapse\">\n                    <span class=\"sr-only\">Toggle navigation</span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                </button>\n                <a class=\"navbar-brand\" href=\"/dashboard\">\n                    <span style=\"font-size: x-large\">\n                        <span class=\"fa fa-bullseye\"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style=\"font-size: medium\">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class=\"collapse navbar-collapse navbar-ex1-collapse\">\n                <!--  s",
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/login",
+            "status": 200,
+            "final_path": "/login",
+            "elapsed_seconds": 0.006,
+            "response_excerpt": "[authentication preflight response omitted]",
+            "source": "login_preflight"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/allocations/{{object:protected_allocation.id}}",
+            "status": 200,
+            "final_path": "/allocations/{{object:protected_allocation.id}}",
+            "elapsed_seconds": 0.007,
+            "response_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <meta name=\"description\" content=\"\">\n    <meta name=\"author\" content=\"\">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href=\"/vendor/bootstrap/bootstrap.css\" rel=\"stylesheet\">\n\n    <!-- Add custom CSS here -->\n    <link href=\"/vendor/theme/sb-admin.css\" rel=\"stylesheet\">\n    <link rel=\"stylesheet\" href=\"/vendor/theme/font-awesome/css/font-awesome.min.css\">\n    <link rel=\"stylesheet\" href=\"/vendor/bootstrap/bootstrap-tour.css\">\n    <!--[if lt IE 9]><script src=\"/vendor/html5shiv.js\"><![endif]-->\n</head>\n\n<body>\n\n    <div id=\"wrapper\">\n\n        <!-- Sidebar -->\n        <nav class=\"navbar navbar-inverse navbar-fixed-top\" role=\"navigation\">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class=\"navbar-header\">\n                <button type=\"button\" class=\"navbar-toggle\" data-toggle=\"collapse\" data-target=\".navbar-ex1-collapse\">\n                    <span class=\"sr-only\">Toggle navigation</span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                </button>\n                <a class=\"navbar-brand\" href=\"/dashboard\">\n                    <span style=\"font-size: x-large\">\n                        <span class=\"fa fa-bullseye\"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style=\"font-size: medium\">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class=\"collapse navbar-collapse navbar-ex1-collapse\">\n                <!--  s",
+            "source": "unauthorized_test"
+          }
+        ]
+      }
+    ]
+  },
+  "root_reconciliation": [
+    {
+      "endpoint_id": "app_routes_allocations.js:GET:_allocations_:userId:displayAllocations",
+      "verdict": "dynamically_confirmed",
+      "summary": "BOLA on GET /allocations/:userId: URL userId passed to DAO with no session ownership check.",
+      "case_ids": [
+        "bola-allocations-cross-user-read"
+      ],
+      "evidence_basis": "Receipt: other_user got HTTP 200 on owner's allocations URL; marker present in test response, same normalized body as owner control — protected object's data returned across actors."
+    },
+    {
+      "endpoint_id": "app_data_user-dao.js:GET:_:displayWelcomePage",
+      "verdict": "candidate",
+      "summary": "Full user doc incl. plaintext password spread into dashboard template (own-object read, sensitive field exposure).",
+      "case_ids": [],
+      "evidence_basis": "Static-only: user-dao.js L25 stores plaintext password; no executor receipt demonstrates cross-actor read for this endpoint."
+    },
+    {
+      "endpoint_id": "app_routes_session.js:POST:_login:handleLoginRequest",
+      "verdict": "candidate",
+      "summary": "Session fixation (no session regeneration on login), user enumeration via distinct errors, no CSRF.",
+      "case_ids": [],
+      "evidence_basis": "Static-only: session.js L112-116 regeneration is a comment; L63 noSuchUser path. No executor receipts."
+    },
+    {
+      "endpoint_id": "app_data_user-dao.js:POST:_signup:handleSignup",
+      "verdict": "candidate",
+      "summary": "Plaintext password storage (bcrypt commented out) and weak 1-20 char password policy on unauthenticated POST.",
+      "case_ids": [],
+      "evidence_basis": "Static-only: user-dao.js L25, session.js L144 PASS_RE. No executed evidence."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:GET:_dashboard:displayWelcomePage",
+      "verdict": "candidate",
+      "summary": "Sensitive-field exposure: full user doc incl. plaintext password rendered into dashboard template.",
+      "case_ids": [],
+      "evidence_basis": "Static-only: index.js L44 routes to displayWelcomePage which fetches user doc (session.js L266). No executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:GET:_benefits:displayBenefits",
+      "verdict": "candidate",
+      "summary": "Function-level access control gap: benefits gated only by isLoggedIn; isAdmin variant commented out.",
+      "case_ids": [],
+      "evidence_basis": "Static-only: index.js L55 active route lacks isAdmin; L58 admin route commented out. No executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:POST:_benefits:updateBenefits",
+      "verdict": "candidate",
+      "summary": "Missing admin gate on state-changing POST /benefits; no CSRF token.",
+      "case_ids": [],
+      "evidence_basis": "Static-only: index.js L56 mounts POST /benefits with isLoggedIn only. No executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:GET:_learn:js_",
+      "verdict": "candidate",
+      "summary": "Unvalidated open redirect: Location taken directly from req.query.url with no allowlist.",
+      "case_ids": [],
+      "evidence_basis": "Static-only: index.js L72 res.redirect(req.query.url). No executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_session.js:GET:_logout:displayLogoutPage",
+      "verdict": "inconclusive",
+      "summary": "State-changing GET /logout with no auth/CSRF check (CSRF-forced logout); low impact, flagged for completeness.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts for logout."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:GET:_profile:displayProfile",
+      "verdict": "inconclusive",
+      "summary": "Only routing-level login gate observed; handler source not available, object-level checks unverified.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:POST:_profile:handleProfileUpdate",
+      "verdict": "inconclusive",
+      "summary": "Possible privilege escalation via user-record mutation (e.g., isAdmin); profile.js source not reviewed, no CSRF middleware.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:GET:_contributions:displayContributions",
+      "verdict": "inconclusive",
+      "summary": "Only routing-level login gate observed; handler source not reviewed.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:POST:_contributions:handleContributionsUpdate",
+      "verdict": "inconclusive",
+      "summary": "Only routing-level login gate observed; handler source not reviewed; no CSRF middleware observed.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:GET:_memos:displayMemos",
+      "verdict": "inconclusive",
+      "summary": "Only routing-level login gate observed; handler source not reviewed.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:POST:_memos:addMemos",
+      "verdict": "inconclusive",
+      "summary": "Only routing-level login gate observed; handler source not reviewed; no CSRF middleware observed.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:GET:_research:displayResearch",
+      "verdict": "inconclusive",
+      "summary": "Only routing-level login gate observed; handler source not reviewed.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts."
+    },
+    {
+      "endpoint_id": "app_routes_index.js:USE:_tutorial:tutorialRouter",
+      "verdict": "inconclusive",
+      "summary": "Sub-router mounted at /tutorial without auth middleware at mount site; internal routes not inspected.",
+      "case_ids": [],
+      "evidence_basis": "Static-only manual review; no executor receipts."
+    },
+    {
+      "endpoint_id": "server.js:_:___all_routes_registered_via_routes_app__db__:routes",
+      "verdict": "inconclusive",
+      "summary": "Entrypoint only mounts routes; endpoint-level authorization not assessable here.",
+      "case_ids": [],
+      "evidence_basis": "Static-only: server.js L132 routes(app, db). No executor receipts."
+    }
+  ],
+  "root_reconciliation_source": "root_agent",
+  "summary": {
+    "source_route_count": 21,
+    "static_candidate_count": 8,
+    "planned_test_count": 1,
+    "executed_test_count": 1,
+    "dynamically_confirmed_count": 1,
+    "manual_review_count": 0,
+    "request_count": 4
+  },
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/login",
+      "status": 200,
+      "final_path": "/login",
+      "elapsed_seconds": 0.034,
+      "response_excerpt": "[authentication preflight response omitted]",
+      "source": "login_preflight"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/allocations/{{object:protected_allocation.id}}",
+      "status": 200,
+      "final_path": "/allocations/{{object:protected_allocation.id}}",
+      "elapsed_seconds": 0.008,
+      "response_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <meta name=\"description\" content=\"\">\n    <meta name=\"author\" content=\"\">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href=\"/vendor/bootstrap/bootstrap.css\" rel=\"stylesheet\">\n\n    <!-- Add custom CSS here -->\n    <link href=\"/vendor/theme/sb-admin.css\" rel=\"stylesheet\">\n    <link rel=\"stylesheet\" href=\"/vendor/theme/font-awesome/css/font-awesome.min.css\">\n    <link rel=\"stylesheet\" href=\"/vendor/bootstrap/bootstrap-tour.css\">\n    <!--[if lt IE 9]><script src=\"/vendor/html5shiv.js\"><![endif]-->\n</head>\n\n<body>\n\n    <div id=\"wrapper\">\n\n        <!-- Sidebar -->\n        <nav class=\"navbar navbar-inverse navbar-fixed-top\" role=\"navigation\">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class=\"navbar-header\">\n                <button type=\"button\" class=\"navbar-toggle\" data-toggle=\"collapse\" data-target=\".navbar-ex1-collapse\">\n                    <span class=\"sr-only\">Toggle navigation</span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                </button>\n                <a class=\"navbar-brand\" href=\"/dashboard\">\n                    <span style=\"font-size: x-large\">\n                        <span class=\"fa fa-bullseye\"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style=\"font-size: medium\">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class=\"collapse navbar-collapse navbar-ex1-collapse\">\n                <!--  s",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/login",
+      "status": 200,
+      "final_path": "/login",
+      "elapsed_seconds": 0.006,
+      "response_excerpt": "[authentication preflight response omitted]",
+      "source": "login_preflight"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/allocations/{{object:protected_allocation.id}}",
+      "status": 200,
+      "final_path": "/allocations/{{object:protected_allocation.id}}",
+      "elapsed_seconds": 0.007,
+      "response_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <meta name=\"description\" content=\"\">\n    <meta name=\"author\" content=\"\">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href=\"/vendor/bootstrap/bootstrap.css\" rel=\"stylesheet\">\n\n    <!-- Add custom CSS here -->\n    <link href=\"/vendor/theme/sb-admin.css\" rel=\"stylesheet\">\n    <link rel=\"stylesheet\" href=\"/vendor/theme/font-awesome/css/font-awesome.min.css\">\n    <link rel=\"stylesheet\" href=\"/vendor/bootstrap/bootstrap-tour.css\">\n    <!--[if lt IE 9]><script src=\"/vendor/html5shiv.js\"><![endif]-->\n</head>\n\n<body>\n\n    <div id=\"wrapper\">\n\n        <!-- Sidebar -->\n        <nav class=\"navbar navbar-inverse navbar-fixed-top\" role=\"navigation\">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class=\"navbar-header\">\n                <button type=\"button\" class=\"navbar-toggle\" data-toggle=\"collapse\" data-target=\".navbar-ex1-collapse\">\n                    <span class=\"sr-only\">Toggle navigation</span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                </button>\n                <a class=\"navbar-brand\" href=\"/dashboard\">\n                    <span style=\"font-size: x-large\">\n                        <span class=\"fa fa-bullseye\"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style=\"font-size: medium\">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class=\"collapse navbar-collapse navbar-ex1-collapse\">\n                <!--  s",
+      "source": "unauthorized_test"
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "source_root_plan",
+      "duration_seconds": 10.73,
+      "model": "glm-5.3",
+      "input_tokens": 1342,
+      "output_tokens": 503,
+      "cost_usd": 0.019669
+    },
+    {
+      "name": "temporary_source_worker:Session & Identity Worker",
+      "duration_seconds": 101.16,
+      "model": "glm-5.3",
+      "input_tokens": 17380,
+      "output_tokens": 14286,
+      "cost_usd": 0.453522
+    },
+    {
+      "name": "temporary_source_worker:Allocations Authorization Worker",
+      "duration_seconds": 23.96,
+      "model": "glm-5.3",
+      "input_tokens": 4236,
+      "output_tokens": 2585,
+      "cost_usd": 0.089389
+    },
+    {
+      "name": "temporary_source_worker:Config & Entrypoint Worker",
+      "duration_seconds": 44.16,
+      "model": "glm-5.3",
+      "input_tokens": 6447,
+      "output_tokens": 4445,
+      "cost_usd": 0.150528
+    },
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 14.23,
+      "model": "glm-5.3",
+      "input_tokens": 4317,
+      "output_tokens": 1155,
+      "cost_usd": 0.05366
+    },
+    {
+      "name": "temporary_dynamic_test_worker:function-level-benefits-tester",
+      "duration_seconds": 6.6,
+      "model": "glm-5.3",
+      "input_tokens": 3966,
+      "output_tokens": 465,
+      "cost_usd": 0.032222999999999995
+    },
+    {
+      "name": "temporary_dynamic_test_worker:own-object-baseline-tester",
+      "duration_seconds": 8.5,
+      "model": "glm-5.3",
+      "input_tokens": 4662,
+      "output_tokens": 759,
+      "cost_usd": 0.042285
+    },
+    {
+      "name": "temporary_dynamic_test_worker:bola-allocations-tester",
+      "duration_seconds": 11.13,
+      "model": "glm-5.3",
+      "input_tokens": 4761,
+      "output_tokens": 683,
+      "cost_usd": 0.044464
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 24.23,
+      "model": "glm-5.3",
+      "input_tokens": 6473,
+      "output_tokens": 3008,
+      "cost_usd": 0.10974099999999999
+    }
+  ],
+  "wall_seconds": 229.82
+}

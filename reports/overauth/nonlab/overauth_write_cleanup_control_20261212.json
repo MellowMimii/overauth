@@ -1,0 +1,80 @@
+{
+  "tool": "overauth",
+  "mode": "loopback_versioned_write_positive_control",
+  "target": "http://127.0.0.1:18343",
+  "summary": {
+    "route": "PATCH /api/v1/records/{id}",
+    "confirmed_status": "confirmed_unauthorized_change",
+    "permission": {
+      "actor": "tester",
+      "resource": "record",
+      "action": "PATCH /api/v1/records/{id}",
+      "expected": "deny",
+      "observed": "allowed",
+      "verdict": "unexpected_access",
+      "basis": "The fixture record is owner-only; the positive control intentionally omits the update authorization check."
+    },
+    "proof": {
+      "control_status": 200,
+      "test_status": 200,
+      "verify_status": 200,
+      "unique_probe_visible_after_test": true,
+      "owner_control_valid": true
+    },
+    "cleanup": {
+      "attempted": true,
+      "status": 200,
+      "succeeded": true
+    },
+    "postcheck_http": 200,
+    "original_value_restored": true,
+    "version_advanced_through_rollback": true,
+    "request_count": 5,
+    "request_events": [
+      {
+        "actor": "owner",
+        "method": "GET",
+        "path_template": "/api/v1/records/{{object:record.id}}",
+        "status": 200,
+        "final_path": "/api/v1/records/{{object:record.id}}",
+        "redirect_path": null,
+        "elapsed_seconds": 0.004,
+        "response_excerpt": null,
+        "source": "owner_control"
+      },
+      {
+        "actor": "tester",
+        "method": "PATCH",
+        "path_template": "/api/v1/records/{{object:record.id}}",
+        "status": 200,
+        "final_path": "/api/v1/records/{{object:record.id}}",
+        "redirect_path": null,
+        "elapsed_seconds": 0.003,
+        "response_excerpt": null,
+        "source": "unauthorized_test"
+      },
+      {
+        "actor": "owner",
+        "method": "GET",
+        "path_template": "/api/v1/records/{{object:record.id}}",
+        "status": 200,
+        "final_path": "/api/v1/records/{{object:record.id}}",
+        "redirect_path": null,
+        "elapsed_seconds": 0.002,
+        "response_excerpt": null,
+        "source": "owner_verify"
+      },
+      {
+        "actor": "owner",
+        "method": "PATCH",
+        "path_template": "/api/v1/records/{{object:record.id}}",
+        "status": 200,
+        "final_path": "/api/v1/records/{{object:record.id}}",
+        "redirect_path": null,
+        "elapsed_seconds": 0.002,
+        "response_excerpt": null,
+        "source": "cleanup"
+      }
+    ]
+  }
+}

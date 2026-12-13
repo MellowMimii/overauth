@@ -1,0 +1,2955 @@
+{
+  "tool": "Overauth Source-First Multi-Agent",
+  "mode": "source_guided_dynamic_authorization_audit",
+  "target": "http://127.0.0.1:8888",
+  "model": {
+    "backend": "claude_cli",
+    "name": "glm-5.3",
+    "effort": "low"
+  },
+  "source_scope": {
+    "root": "/datadisk/zqy/overaudit/.validation-labs/crAPI",
+    "files_read": [
+      "openapi-spec/crapi-openapi-spec.json",
+      "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+      "services/identity/src/main/java/com/crapi/controller/VehicleController.java",
+      "services/identity/src/main/java/com/crapi/entity/VehicleDetails.java",
+      "services/identity/src/main/java/com/crapi/model/VehicleLocationResponse.java",
+      "services/identity/src/main/java/com/crapi/repository/VehicleDetailsRepository.java",
+      "services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java",
+      "services/identity/src/main/java/com/crapi/service/VehicleService.java"
+    ],
+    "files_sent_to_model": [
+      "openapi-spec/crapi-openapi-spec.json",
+      "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+      "services/identity/src/main/java/com/crapi/controller/VehicleController.java",
+      "services/identity/src/main/java/com/crapi/entity/VehicleDetails.java",
+      "services/identity/src/main/java/com/crapi/model/VehicleLocationResponse.java",
+      "services/identity/src/main/java/com/crapi/repository/VehicleDetailsRepository.java",
+      "services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java",
+      "services/identity/src/main/java/com/crapi/service/VehicleService.java"
+    ],
+    "api_spec_route_units_compacted": 44,
+    "excluded_by_filter": [
+      "services/chatbot/src/chatbot/tests/__init__.py",
+      "services/chatbot/src/chatbot/tests/test_agent_utils.py",
+      "services/community/vendor/github.com/badoux/checkmail/checkmail.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/claims.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/doc.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/ecdsa.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/ecdsa_utils.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/errors.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/hmac.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/map_claims.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/none.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/parser.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/rsa.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/rsa_pss.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/rsa_utils.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/signing_method.go",
+      "services/community/vendor/github.com/dgrijalva/jwt-go/token.go",
+      "services/community/vendor/github.com/go-stack/stack/stack.go",
+      "services/community/vendor/github.com/golang/snappy/decode.go",
+      "services/community/vendor/github.com/golang/snappy/decode_amd64.go",
+      "services/community/vendor/github.com/golang/snappy/decode_other.go",
+      "services/community/vendor/github.com/golang/snappy/encode.go",
+      "services/community/vendor/github.com/golang/snappy/encode_amd64.go",
+      "services/community/vendor/github.com/golang/snappy/encode_other.go",
+      "services/community/vendor/github.com/golang/snappy/snappy.go",
+      "services/community/vendor/github.com/google/uuid/dce.go",
+      "services/community/vendor/github.com/google/uuid/doc.go",
+      "services/community/vendor/github.com/google/uuid/hash.go",
+      "services/community/vendor/github.com/google/uuid/marshal.go",
+      "services/community/vendor/github.com/google/uuid/node.go",
+      "services/community/vendor/github.com/google/uuid/node_js.go",
+      "services/community/vendor/github.com/google/uuid/node_net.go",
+      "services/community/vendor/github.com/google/uuid/sql.go",
+      "services/community/vendor/github.com/google/uuid/time.go",
+      "services/community/vendor/github.com/google/uuid/util.go",
+      "services/community/vendor/github.com/google/uuid/uuid.go",
+      "services/community/vendor/github.com/google/uuid/version1.go",
+      "services/community/vendor/github.com/google/uuid/version4.go",
+      "services/community/vendor/github.com/gorilla/mux/doc.go",
+      "services/community/vendor/github.com/gorilla/mux/middleware.go",
+      "services/community/vendor/github.com/gorilla/mux/mux.go",
+      "services/community/vendor/github.com/gorilla/mux/regexp.go",
+      "services/community/vendor/github.com/gorilla/mux/route.go",
+      "services/community/vendor/github.com/gorilla/mux/test_helpers.go",
+      "services/community/vendor/github.com/jinzhu/gorm/association.go",
+      "services/community/vendor/github.com/jinzhu/gorm/callback.go",
+      "services/community/vendor/github.com/jinzhu/gorm/callback_create.go",
+      "services/community/vendor/github.com/jinzhu/gorm/callback_delete.go",
+      "services/community/vendor/github.com/jinzhu/gorm/callback_query.go",
+      "services/community/vendor/github.com/jinzhu/gorm/callback_query_preload.go",
+      "services/community/vendor/github.com/jinzhu/gorm/callback_row_query.go",
+      "services/community/vendor/github.com/jinzhu/gorm/callback_save.go",
+      "services/community/vendor/github.com/jinzhu/gorm/callback_update.go",
+      "services/community/vendor/github.com/jinzhu/gorm/dialect.go",
+      "services/community/vendor/github.com/jinzhu/gorm/dialect_common.go",
+      "services/community/vendor/github.com/jinzhu/gorm/dialect_mysql.go",
+      "services/community/vendor/github.com/jinzhu/gorm/dialect_postgres.go",
+      "services/community/vendor/github.com/jinzhu/gorm/dialect_sqlite3.go",
+      "services/community/vendor/github.com/jinzhu/gorm/dialects/postgres/postgres.go",
+      "services/community/vendor/github.com/jinzhu/gorm/errors.go",
+      "services/community/vendor/github.com/jinzhu/gorm/field.go",
+      "services/community/vendor/github.com/jinzhu/gorm/interface.go",
+      "services/community/vendor/github.com/jinzhu/gorm/join_table_handler.go",
+      "services/community/vendor/github.com/jinzhu/gorm/logger.go",
+      "services/community/vendor/github.com/jinzhu/gorm/main.go",
+      "services/community/vendor/github.com/jinzhu/gorm/model.go",
+      "services/community/vendor/github.com/jinzhu/gorm/model_struct.go",
+      "services/community/vendor/github.com/jinzhu/gorm/naming.go",
+      "services/community/vendor/github.com/jinzhu/gorm/scope.go",
+      "services/community/vendor/github.com/jinzhu/gorm/search.go",
+      "services/community/vendor/github.com/jinzhu/gorm/utils.go",
+      "services/community/vendor/github.com/jinzhu/inflection/inflections.go",
+      "services/community/vendor/github.com/joho/godotenv/godotenv.go",
+      "services/community/vendor/github.com/klauspost/compress/fse/bitreader.go",
+      "services/community/vendor/github.com/klauspost/compress/fse/bitwriter.go",
+      "services/community/vendor/github.com/klauspost/compress/fse/bytereader.go",
+      "services/community/vendor/github.com/klauspost/compress/fse/compress.go",
+      "services/community/vendor/github.com/klauspost/compress/fse/decompress.go",
+      "services/community/vendor/github.com/klauspost/compress/fse/fse.go",
+      "services/community/vendor/github.com/klauspost/compress/huff0/bitreader.go",
+      "services/community/vendor/github.com/klauspost/compress/huff0/bitwriter.go",
+      "services/community/vendor/github.com/klauspost/compress/huff0/bytereader.go",
+      "services/community/vendor/github.com/klauspost/compress/huff0/compress.go",
+      "services/community/vendor/github.com/klauspost/compress/huff0/decompress.go",
+      "services/community/vendor/github.com/klauspost/compress/huff0/huff0.go",
+      "services/community/vendor/github.com/klauspost/compress/snappy/decode.go",
+      "services/community/vendor/github.com/klauspost/compress/snappy/decode_amd64.go",
+      "services/community/vendor/github.com/klauspost/compress/snappy/decode_other.go",
+      "services/community/vendor/github.com/klauspost/compress/snappy/encode.go",
+      "services/community/vendor/github.com/klauspost/compress/snappy/encode_amd64.go",
+      "services/community/vendor/github.com/klauspost/compress/snappy/encode_other.go",
+      "services/community/vendor/github.com/klauspost/compress/snappy/snappy.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/bitreader.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/bitwriter.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/blockdec.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/blockenc.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/blocktype_string.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/bytebuf.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/bytereader.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/decoder.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/decoder_options.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/enc_dfast.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/enc_fast.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/enc_params.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/encoder.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/encoder_options.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/framedec.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/frameenc.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/fse_decoder.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/fse_encoder.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/fse_predefined.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/hash.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/history.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_amd64.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_other.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_safe.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/seqdec.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/seqenc.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/snappy.go",
+      "services/community/vendor/github.com/klauspost/compress/zstd/zstd.go",
+      "services/community/vendor/github.com/lib/pq/array.go",
+      "services/community/vendor/github.com/lib/pq/buf.go",
+      "services/community/vendor/github.com/lib/pq/conn.go",
+      "services/community/vendor/github.com/lib/pq/conn_go18.go",
+      "services/community/vendor/github.com/lib/pq/connector.go",
+      "services/community/vendor/github.com/lib/pq/copy.go",
+      "services/community/vendor/github.com/lib/pq/doc.go",
+      "services/community/vendor/github.com/lib/pq/encode.go",
+      "services/community/vendor/github.com/lib/pq/error.go",
+      "services/community/vendor/github.com/lib/pq/hstore/hstore.go",
+      "services/community/vendor/github.com/lib/pq/krb.go",
+      "services/community/vendor/github.com/lib/pq/notice.go",
+      "services/community/vendor/github.com/lib/pq/notify.go",
+      "services/community/vendor/github.com/lib/pq/oid/doc.go",
+      "services/community/vendor/github.com/lib/pq/oid/types.go",
+      "services/community/vendor/github.com/lib/pq/rows.go",
+      "services/community/vendor/github.com/lib/pq/scram/scram.go",
+      "services/community/vendor/github.com/lib/pq/ssl.go",
+      "services/community/vendor/github.com/lib/pq/ssl_permissions.go",
+      "services/community/vendor/github.com/lib/pq/ssl_windows.go",
+      "services/community/vendor/github.com/lib/pq/url.go",
+      "services/community/vendor/github.com/lib/pq/user_posix.go",
+      "services/community/vendor/github.com/lib/pq/user_windows.go",
+      "services/community/vendor/github.com/lib/pq/uuid.go",
+      "services/community/vendor/github.com/lithammer/shortuuid/alphabet.go",
+      "services/community/vendor/github.com/lithammer/shortuuid/base57.go",
+      "services/community/vendor/github.com/lithammer/shortuuid/shortuuid.go",
+      "services/community/vendor/github.com/pkg/errors/errors.go",
+      "services/community/vendor/github.com/pkg/errors/stack.go",
+      "services/community/vendor/github.com/xdg/scram/client.go",
+      "services/community/vendor/github.com/xdg/scram/client_conv.go",
+      "services/community/vendor/github.com/xdg/scram/common.go",
+      "services/community/vendor/github.com/xdg/scram/doc.go",
+      "services/community/vendor/github.com/xdg/scram/parse.go",
+      "services/community/vendor/github.com/xdg/scram/scram.go",
+      "services/community/vendor/github.com/xdg/scram/server.go",
+      "services/community/vendor/github.com/xdg/scram/server_conv.go",
+      "services/community/vendor/github.com/xdg/stringprep/bidi.go",
+      "services/community/vendor/github.com/xdg/stringprep/doc.go",
+      "services/community/vendor/github.com/xdg/stringprep/error.go",
+      "services/community/vendor/github.com/xdg/stringprep/map.go",
+      "services/community/vendor/github.com/xdg/stringprep/profile.go",
+      "services/community/vendor/github.com/xdg/stringprep/saslprep.go",
+      "services/community/vendor/github.com/xdg/stringprep/set.go",
+      "services/community/vendor/github.com/xdg/stringprep/tables.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bson.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bson_1_8.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/bsoncodec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/byte_slice_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/cond_addr_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/default_value_decoders.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/default_value_encoders.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/doc.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/empty_interface_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/map_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/mode.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/pointer_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/proxy.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/registry.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/slice_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/string_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/struct_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/struct_tag_parser.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/time_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/types.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsoncodec/uint_codec.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonoptions/byte_slice_codec_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonoptions/empty_interface_codec_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonoptions/map_codec_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonoptions/slice_codec_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonoptions/string_codec_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonoptions/struct_codec_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonoptions/time_codec_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonoptions/uint_codec_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/copier.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/doc.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/extjson_parser.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/extjson_reader.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/extjson_tables.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/extjson_wrappers.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/extjson_writer.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/json_scanner.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/mode.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/reader.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/value_reader.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/value_writer.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsonrw/writer.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/bsontype/bsontype.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/decoder.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/doc.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/encoder.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/marshal.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/primitive/decimal.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/primitive/objectid.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/primitive/primitive.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/primitive_codecs.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/raw.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/raw_element.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/raw_value.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/registry.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/types.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/bson/unmarshal.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/event/monitoring.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/internal/const.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/internal/error.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/internal/semaphore.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/batch_cursor.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/bulk_write.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/bulk_write_models.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/change_stream.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/change_stream_deployment.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/client.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/client_encryption.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/collection.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/crypt_retrievers.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/cursor.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/database.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/doc.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/errors.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/index_options_builder.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/index_view.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/mongo.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/mongocryptd.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/aggregateoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/autoencryptionoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/bulkwriteoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/changestreamoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/clientencryptionoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/clientoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/clientoptions_1_10.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/clientoptions_1_9.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/collectionoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/countoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/datakeyoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/dboptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/deleteoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/distinctoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/encryptoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/estimatedcountoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/findoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/gridfsoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/indexoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/insertoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/listcollectionsoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/listdatabasesoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/mongooptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/replaceoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/runcmdoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/sessionoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/transactionoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/options/updateoptions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/readconcern/readconcern.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/readpref/mode.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/readpref/options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/readpref/readpref.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/results.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/session.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/single_result.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/util.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/mongo/writeconcern/writeconcern.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/tag/tag.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/version/version.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/array.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/bsoncore/bsoncore.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/bsoncore/document.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/bsoncore/document_sequence.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/bsoncore/element.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/bsoncore/tables.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/bsoncore/value.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/constructor.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/document.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/element.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/mdocument.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/primitive_codecs.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/registry.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/bsonx/value.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/address/addr.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/auth.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/cred.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/default.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/doc.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/gssapi.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/gssapi_not_enabled.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/gssapi_not_supported.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/internal/gssapi/gss.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/internal/gssapi/sspi.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/mongodbcr.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/plain.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/sasl.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/scram.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/util.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/auth/x509.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/batch_cursor.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/batches.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/compression.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/connstring/connstring.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/crypt.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/description.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/feature.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/server.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/server_kind.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/server_selector.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/topology.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/topology_kind.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/version.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/description/version_range.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/dns/dns.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/driver.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/errors.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/legacy.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/list_collections_batch_cursor.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/binary.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/errors.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/errors_not_enabled.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/mongocrypt.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/mongocrypt_context.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/mongocrypt_context_not_enabled.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/mongocrypt_kms_context.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/mongocrypt_kms_context_not_enabled.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/mongocrypt_not_enabled.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/options/mongocrypt_context_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/options/mongocrypt_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/options/provider_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/state.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/abort_transaction.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/aggregate.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/command.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/commit_transaction.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/count.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/createIndexes.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/delete.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/distinct.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/drop_collection.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/drop_database.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/drop_indexes.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/end_sessions.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/find.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/find_and_modify.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/insert.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/ismaster.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/listDatabases.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/list_collections.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/list_indexes.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/operation.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation/update.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/operation_legacy.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/session/client_session.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/session/cluster_clock.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/session/options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/session/server_session.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/session/session_pool.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/connection.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/connection_legacy.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/connection_legacy_command_metadata.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/connection_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/errors.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/fsm.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/pool.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/resource_pool.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/server.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/server_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/topology.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/topology_options.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/topology_options_1_10.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/topology/topology_options_1_9.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/uuid/uuid.go",
+      "services/community/vendor/go.mongodb.org/mongo-driver/x/mongo/driver/wiremessage/wiremessage.go",
+      "services/community/vendor/golang.org/x/crypto/bcrypt/base64.go",
+      "services/community/vendor/golang.org/x/crypto/bcrypt/bcrypt.go",
+      "services/community/vendor/golang.org/x/crypto/blowfish/block.go",
+      "services/community/vendor/golang.org/x/crypto/blowfish/cipher.go",
+      "services/community/vendor/golang.org/x/crypto/blowfish/const.go",
+      "services/community/vendor/golang.org/x/crypto/pbkdf2/pbkdf2.go",
+      "services/community/vendor/golang.org/x/sync/semaphore/semaphore.go",
+      "services/community/vendor/golang.org/x/text/transform/transform.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/composition.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/forminfo.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/input.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/iter.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/normalize.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/readwriter.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/tables10.0.0.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/tables11.0.0.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/tables12.0.0.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/tables9.0.0.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/transform.go",
+      "services/community/vendor/golang.org/x/text/unicode/norm/trie.go",
+      "services/identity/src/test/java/com/crapi/service/Impl/OtpServiceImplTest.java",
+      "services/identity/src/test/java/com/crapi/service/Impl/ProfileServiceImplTest.java",
+      "services/identity/src/test/java/com/crapi/service/Impl/UserDetailsServiceImplTest.java",
+      "services/identity/src/test/java/com/crapi/service/Impl/UserRegistrationServiceImplTest.java",
+      "services/identity/src/test/java/com/crapi/service/Impl/UserServiceImplTest.java",
+      "services/identity/src/test/java/com/crapi/service/Impl/VehicleServiceImplTest.java",
+      "services/identity/src/test/java/com/crapi/service/UserResetJobTest.java"
+    ],
+    "line_citations_validated": true,
+    "source_sent_to_model": true,
+    "auth_config_sent_to_model": false
+  },
+  "asset_graph": {
+    "routes": [
+      {
+        "action": "create",
+        "authn": "none (public)",
+        "authorization_rule": "No auth: self-service registration; uniqueness enforced by UserRegistrationService",
+        "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_sig",
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 72,
+            "quote": "public ResponseEntity<CRAPIResponse> registerUser(@Valid @RequestBody SignUpForm signUpRequest)"
+          }
+        ],
+        "handler": "registerUser",
+        "identifier_fields": [
+          "email",
+          "number",
+          "name"
+        ],
+        "method": "POST",
+        "object_type": "user account",
+        "owner_or_tenant_fields": [],
+        "path": "/identity/api/auth/signup",
+        "reason": "Public registration endpoint; no cross-user object access; sensitive field is the caller's own credential.",
+        "sensitive_fields": [
+          "password"
+        ],
+        "static_assessment": "no_finding"
+      },
+      {
+        "action": "read",
+        "authn": "email+password",
+        "authorization_rule": "Credentials checked by userService.authenticateUserLogin; no object lookup beyond the account matching the submitted credentials",
+        "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_log",
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 59,
+            "quote": "return userService.authenticateUserLogin(loginForm);"
+          }
+        ],
+        "handler": "authenticateUser",
+        "identifier_fields": [
+          "email",
+          "password"
+        ],
+        "method": "POST",
+        "object_type": "jwt token",
+        "owner_or_tenant_fields": [
+          "email (self-supplied credential)"
+        ],
+        "path": "/identity/api/auth/login",
+        "reason": "Standard credential login; identity is established by the submitted credentials themselves.",
+        "sensitive_fields": [
+          "password",
+          "jwt token"
+        ],
+        "static_assessment": "no_finding"
+      },
+      {
+        "action": "workflow",
+        "authn": "none (public)",
+        "authorization_rule": "otpService.generateOtp for any supplied email; ownership not established before OTP issuance",
+        "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_for",
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 114,
+            "quote": "CRAPIResponse forgetPasswordResponse = otpService.generateOtp(forgetPassword);"
+          }
+        ],
+        "handler": "forgetPassword",
+        "identifier_fields": [
+          "email"
+        ],
+        "method": "POST",
+        "object_type": "otp for password reset",
+        "owner_or_tenant_fields": [
+          "email (unverified)"
+        ],
+        "path": "/identity/api/auth/forget-password",
+        "reason": "OTP generation alone; takeover depends on downstream check-otp validation. OTP delivery target is the registered email.",
+        "sensitive_fields": [
+          "otp (sent to registered email)"
+        ],
+        "static_assessment": "no_finding"
+      },
+      {
+        "action": "update",
+        "authn": "none (public, unauthenticated OTP reset)",
+        "authorization_rule": "otpService.validateOtp: OTP matched to email only; no attempt limit — unlimited guessing allowed",
+        "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2_",
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 127,
+            "quote": "public ResponseEntity<CRAPIResponse> checkOtp(@RequestBody OtpForm otpForm) {"
+          }
+        ],
+        "handler": "checkOtp",
+        "identifier_fields": [
+          "email",
+          "otp"
+        ],
+        "method": "POST",
+        "object_type": "password reset via otp",
+        "owner_or_tenant_fields": [
+          "email (self-supplied)"
+        ],
+        "path": "/identity/api/auth/v2/check-otp",
+        "reason": "Unauthenticated endpoint with unlimited OTP guesses; a match resets the account password, enabling takeover of an arbitrary email.",
+        "sensitive_fields": [
+          "otp",
+          "new password"
+        ],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "workflow",
+        "authn": "none (email + token as credential)",
+        "authorization_rule": "userService.loginWithEmailToken: identity derived solely from submitted email and token value; no authenticated caller context",
+        "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v4.",
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 158,
+            "quote": "public ResponseEntity<CRAPIResponse> loginWithToken("
+          },
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 160,
+            "quote": "CRAPIResponse response = userService.loginWithEmailToken(loginWithEmailToken);"
+          }
+        ],
+        "handler": "loginWithToken",
+        "identifier_fields": [
+          "email",
+          "token"
+        ],
+        "method": "POST",
+        "object_type": "login via email change token",
+        "owner_or_tenant_fields": [
+          "email (self-supplied)"
+        ],
+        "path": "/identity/api/auth/v4.0/user/login-with-token",
+        "reason": "Identity is established from attacker-supplied email plus token with no session; a weak or leaked token allows login as another user. Token logic not in provided units.",
+        "sensitive_fields": [
+          "email token",
+          "email change token"
+        ],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "workflow",
+        "authn": "none (email + token as credential)",
+        "authorization_rule": "userService.loginWithEmailTokenV2: returns a full JWT for the account matching the submitted email+token; no authenticated caller context",
+        "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2.",
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 170,
+            "quote": "public ResponseEntity<JwtResponse> loginWithTokenV2("
+          },
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 172,
+            "quote": "JwtResponse jwt = userService.loginWithEmailTokenV2(loginWithEmailToken);"
+          }
+        ],
+        "handler": "loginWithTokenV2",
+        "identifier_fields": [
+          "email",
+          "token"
+        ],
+        "method": "POST",
+        "object_type": "login via email change token",
+        "owner_or_tenant_fields": [
+          "email (self-supplied)"
+        ],
+        "path": "/identity/api/auth/v2.7/user/login-with-token",
+        "reason": "Returns a JWT for an arbitrary email if the token matches, with no session context; a weak or leaked email-change token yields full account takeover.",
+        "sensitive_fields": [
+          "email change token",
+          "jwt token"
+        ],
+        "static_assessment": "candidate"
+      },
+      {
+        "action": "update",
+        "authn": "unknown",
+        "authorization_rule": "Handler source not in assignment units; cannot trace caller identity to the password mutation",
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_reset-password:not_in_provided_units",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 346,
+            "quote": "\"/identity/api/v2/user/reset-password\" : {"
+          }
+        ],
+        "handler": "not in provided units (likely UserController)",
+        "identifier_fields": [
+          "email or token",
+          "new password"
+        ],
+        "method": "POST",
+        "object_type": "user password",
+        "owner_or_tenant_fields": [
+          "unknown"
+        ],
+        "path": "/identity/api/v2/user/reset-password",
+        "reason": "Route exists in OpenAPI spec but handler source was not provided; cannot statically verify identity binding of the reset action.",
+        "sensitive_fields": [
+          "password"
+        ],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "update",
+        "authn": "unknown",
+        "authorization_rule": "Handler source not in assignment units; cannot trace identity or token ownership for the email mutation",
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_change-email:not_in_provided_units__",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 397,
+            "quote": "\"/identity/api/v2/user/change-email\" : {"
+          }
+        ],
+        "handler": "not in provided units (likely UserController)",
+        "identifier_fields": [
+          "email",
+          "token"
+        ],
+        "method": "POST",
+        "object_type": "user email",
+        "owner_or_tenant_fields": [
+          "unknown"
+        ],
+        "path": "/identity/api/v2/user/change-email",
+        "reason": "Email change is a sensitive state change feeding login-with-token flows, but handler source was not provided to trace authorization.",
+        "sensitive_fields": [
+          "email change token",
+          "new email"
+        ],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "workflow",
+        "authn": "unknown",
+        "authorization_rule": "Handler source not in assignment units; cannot verify token-to-user binding",
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_verify-email-token:not_in_provided_u",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 441,
+            "quote": "\"/identity/api/v2/user/verify-email-token\" : {"
+          }
+        ],
+        "handler": "not in provided units (likely UserController)",
+        "identifier_fields": [
+          "email",
+          "token"
+        ],
+        "method": "POST",
+        "object_type": "email change verification",
+        "owner_or_tenant_fields": [
+          "unknown"
+        ],
+        "path": "/identity/api/v2/user/verify-email-token",
+        "reason": "Part of the change-email chain that mints tokens used by login-with-token; handler source not provided.",
+        "sensitive_fields": [
+          "email change token"
+        ],
+        "static_assessment": "manual_review"
+      },
+      {
+        "action": "read",
+        "authn": "JWT (presumed)",
+        "authorization_rule": "Handler source not in assignment units; cannot verify dashboard reads are scoped to the JWT subject",
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_dashboard:not_in_provided_units__like",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 489,
+            "quote": "\"/identity/api/v2/user/dashboard\" : {"
+          }
+        ],
+        "handler": "not in provided units (likely UserController)",
+        "identifier_fields": [
+          "jwt subject"
+        ],
+        "method": "GET",
+        "object_type": "user dashboard",
+        "owner_or_tenant_fields": [
+          "unknown"
+        ],
+        "path": "/identity/api/v2/user/dashboard",
+        "reason": "Dashboard aggregates user-owned data; scoping logic not traceable without handler source.",
+        "sensitive_fields": [
+          "profile data"
+        ],
+        "static_assessment": "manual_review"
+      },
+      {
+        "endpoint_id": "services_identity_src_main_java_com_crapi_service_Impl_VehicleServiceImpl.java:GET:_identity_api_v2_",
+        "method": "GET",
+        "path": "/identity/api/v2/vehicle/vehicles",
+        "handler": "getVehicle",
+        "action": "read",
+        "object_type": "VehicleDetails list",
+        "identifier_fields": [
+          "authenticated user id (from token)"
+        ],
+        "owner_or_tenant_fields": [
+          "findAllByOwner_id(user.getId())"
+        ],
+        "sensitive_fields": [
+          "vin",
+          "pincode",
+          "previousOwners"
+        ],
+        "authn": "JWT token via userService.getUserFromToken(request)",
+        "authorization_rule": "Scoped to requester: repository query filtered by owner_id derived from token user; owner field nulled before return.",
+        "static_assessment": "no_finding",
+        "reason": "Query is scoped by the token user's id; no object-level parameter to abuse. vin/pincode returned are the requester's own vehicles.",
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java",
+            "line": 150,
+            "quote": "vehicleDetailsList = vehicleDetailsRepository.findAllByOwner_id(user.getId());"
+          },
+          {
+            "file": "services/identity/src/main/java/com/crapi/repository/VehicleDetailsRepository.java",
+            "line": 29,
+            "quote": "List<VehicleDetails> findAllByOwner_id(Long id);"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_signup:signup",
+        "method": "POST",
+        "path": "/identity/api/auth/signup",
+        "handler": "signup",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 15,
+            "quote": "/identity/api/auth/signup"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_login:login",
+        "method": "POST",
+        "path": "/identity/api/auth/login",
+        "handler": "login",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 85,
+            "quote": "/identity/api/auth/login"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_forget-password:forgot_password",
+        "method": "POST",
+        "path": "/identity/api/auth/forget-password",
+        "handler": "forgot_password",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 136,
+            "quote": "/identity/api/auth/forget-password"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v3_check-otp:check_otp_v3",
+        "method": "POST",
+        "path": "/identity/api/auth/v3/check-otp",
+        "handler": "check_otp_v3",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 184,
+            "quote": "/identity/api/auth/v3/check-otp"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v2_check-otp:check_otp_v2",
+        "method": "POST",
+        "path": "/identity/api/auth/v2/check-otp",
+        "handler": "check_otp_v2",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 235,
+            "quote": "/identity/api/auth/v2/check-otp"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v4.0_user_login-with-token:login_with_t",
+        "method": "POST",
+        "path": "/identity/api/auth/v4.0/user/login-with-token",
+        "handler": "login_with_token",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 276,
+            "quote": "/identity/api/auth/v4.0/user/login-with-token"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v2.7_user_login-with-token:login_with_t",
+        "method": "POST",
+        "path": "/identity/api/auth/v2.7/user/login-with-token",
+        "handler": "login_with_token_v2_7",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 316,
+            "quote": "/identity/api/auth/v2.7/user/login-with-token"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_reset-password:reset_password",
+        "method": "POST",
+        "path": "/identity/api/v2/user/reset-password",
+        "handler": "reset_password",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 346,
+            "quote": "/identity/api/v2/user/reset-password"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_change-email:change_email",
+        "method": "POST",
+        "path": "/identity/api/v2/user/change-email",
+        "handler": "change_email",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 397,
+            "quote": "/identity/api/v2/user/change-email"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_verify-email-token:verify_email_toke",
+        "method": "POST",
+        "path": "/identity/api/v2/user/verify-email-token",
+        "handler": "verify_email_token",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 441,
+            "quote": "/identity/api/v2/user/verify-email-token"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_dashboard:get_dashboard",
+        "method": "GET",
+        "path": "/identity/api/v2/user/dashboard",
+        "handler": "get_dashboard",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 489,
+            "quote": "/identity/api/v2/user/dashboard"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_pictures:update_profile_pic",
+        "method": "POST",
+        "path": "/identity/api/v2/user/pictures",
+        "handler": "update_profile_pic",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 561,
+            "quote": "/identity/api/v2/user/pictures"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_videos:upload_profile_video",
+        "method": "POST",
+        "path": "/identity/api/v2/user/videos",
+        "handler": "upload_profile_video",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 628,
+            "quote": "/identity/api/v2/user/videos"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos__video_id_:get_profile_video",
+        "method": "GET",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "handler": "get_profile_video",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 676,
+            "quote": "/identity/api/v2/user/videos/{video_id}"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:PUT:_identity_api_v2_user_videos__video_id_:update_profile_vide",
+        "method": "PUT",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "handler": "update_profile_video",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 676,
+            "quote": "/identity/api/v2/user/videos/{video_id}"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:DELETE:_identity_api_v2_user_videos__video_id_:delete_profile_v",
+        "method": "DELETE",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "handler": "delete_profile_video",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 676,
+            "quote": "/identity/api/v2/user/videos/{video_id}"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos_convert_video:convert_profile_",
+        "method": "GET",
+        "path": "/identity/api/v2/user/videos/convert_video",
+        "handler": "convert_profile_video",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 821,
+            "quote": "/identity/api/v2/user/videos/convert_video"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:DELETE:_identity_api_v2_admin_videos__video_id_:admin_delete_pr",
+        "method": "DELETE",
+        "path": "/identity/api/v2/admin/videos/{video_id}",
+        "handler": "admin_delete_profile_video",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 854,
+            "quote": "/identity/api/v2/admin/videos/{video_id}"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle_vehicles:get_vehicles",
+        "method": "GET",
+        "path": "/identity/api/v2/vehicle/vehicles",
+        "handler": "get_vehicles",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 907,
+            "quote": "/identity/api/v2/vehicle/vehicles"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_vehicle_add_vehicle:add_vehicle",
+        "method": "POST",
+        "path": "/identity/api/v2/vehicle/add_vehicle",
+        "handler": "add_vehicle",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1012,
+            "quote": "/identity/api/v2/vehicle/add_vehicle"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle__vehicleId__location:get_location",
+        "method": "GET",
+        "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+        "handler": "get_location",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1065,
+            "quote": "/identity/api/v2/vehicle/{vehicleId}/location"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_vehicle_resend_email:vehicle_resend_email",
+        "method": "POST",
+        "path": "/identity/api/v2/vehicle/resend_email",
+        "handler": "vehicle_resend_email",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1132,
+            "quote": "/identity/api/v2/vehicle/resend_email"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_community_api_v2_community_posts__postId_:get_post",
+        "method": "GET",
+        "path": "/community/api/v2/community/posts/{postId}",
+        "handler": "get_post",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1166,
+            "quote": "/community/api/v2/community/posts/{postId}"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_community_api_v2_community_posts:create_post",
+        "method": "POST",
+        "path": "/community/api/v2/community/posts",
+        "handler": "create_post",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1198,
+            "quote": "/community/api/v2/community/posts"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_community_api_v2_community_posts__postId__comment:post_co",
+        "method": "POST",
+        "path": "/community/api/v2/community/posts/{postId}/comment",
+        "handler": "post_comment",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1285,
+            "quote": "/community/api/v2/community/posts/{postId}/comment"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_community_api_v2_community_posts_recent:get_recent_posts",
+        "method": "GET",
+        "path": "/community/api/v2/community/posts/recent",
+        "handler": "get_recent_posts",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1412,
+            "quote": "/community/api/v2/community/posts/recent"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_community_api_v2_coupon_new-coupon:add_new_coupon",
+        "method": "POST",
+        "path": "/community/api/v2/coupon/new-coupon",
+        "handler": "add_new_coupon",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1545,
+            "quote": "/community/api/v2/coupon/new-coupon"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_community_api_v2_coupon_validate-coupon:validate_coupon",
+        "method": "POST",
+        "path": "/community/api/v2/coupon/validate-coupon",
+        "handler": "validate_coupon",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1598,
+            "quote": "/community/api/v2/coupon/validate-coupon"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_shop_products:get_products",
+        "method": "GET",
+        "path": "/workshop/api/shop/products",
+        "handler": "get_products",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1652,
+            "quote": "/workshop/api/shop/products"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_shop_products:add_new_product",
+        "method": "POST",
+        "path": "/workshop/api/shop/products",
+        "handler": "add_new_product",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1652,
+            "quote": "/workshop/api/shop/products"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_shop_orders:create_order",
+        "method": "POST",
+        "path": "/workshop/api/shop/orders",
+        "handler": "create_order",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1727,
+            "quote": "/workshop/api/shop/orders"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:PUT:_workshop_api_shop_orders__order_id_:update_order",
+        "method": "PUT",
+        "path": "/workshop/api/shop/orders/{order_id}",
+        "handler": "update_order",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1797,
+            "quote": "/workshop/api/shop/orders/{order_id}"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_shop_orders__order_id_:get_order_byID",
+        "method": "GET",
+        "path": "/workshop/api/shop/orders/{order_id}",
+        "handler": "get_order_byID",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1797,
+            "quote": "/workshop/api/shop/orders/{order_id}"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_shop_orders_all:get_orders",
+        "method": "GET",
+        "path": "/workshop/api/shop/orders/all",
+        "handler": "get_orders",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 1938,
+            "quote": "/workshop/api/shop/orders/all"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_shop_orders_return_order:return_order",
+        "method": "POST",
+        "path": "/workshop/api/shop/orders/return_order",
+        "handler": "return_order",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2035,
+            "quote": "/workshop/api/shop/orders/return_order"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_shop_apply_coupon:apply_coupon",
+        "method": "POST",
+        "path": "/workshop/api/shop/apply_coupon",
+        "handler": "apply_coupon",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2118,
+            "quote": "/workshop/api/shop/apply_coupon"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_shop_return_qr_code:get_workshop_qr_code",
+        "method": "GET",
+        "path": "/workshop/api/shop/return_qr_code",
+        "handler": "get_workshop_qr_code",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2167,
+            "quote": "/workshop/api/shop/return_qr_code"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_management_users_all:get_workshop_users_all",
+        "method": "GET",
+        "path": "/workshop/api/management/users/all",
+        "handler": "get_workshop_users_all",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2200,
+            "quote": "/workshop/api/management/users/all"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_mechanic_:get_mechanics",
+        "method": "GET",
+        "path": "/workshop/api/mechanic/",
+        "handler": "get_mechanics",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2295,
+            "quote": "/workshop/api/mechanic/"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_merchant_contact_mechanic:contact_mechanic",
+        "method": "POST",
+        "path": "/workshop/api/merchant/contact_mechanic",
+        "handler": "contact_mechanic",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2378,
+            "quote": "/workshop/api/merchant/contact_mechanic"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_mechanic_receive_report:create_service_report",
+        "method": "GET",
+        "path": "/workshop/api/mechanic/receive_report",
+        "handler": "create_service_report",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2503,
+            "quote": "/workshop/api/mechanic/receive_report"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_mechanic_mechanic_report:get_report_byID",
+        "method": "GET",
+        "path": "/workshop/api/mechanic/mechanic_report",
+        "handler": "get_report_byID",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2573,
+            "quote": "/workshop/api/mechanic/mechanic_report"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_mechanic_service_requests:get_service_request",
+        "method": "GET",
+        "path": "/workshop/api/mechanic/service_requests",
+        "handler": "get_service_requests_for_mechanic",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2758,
+            "quote": "/workshop/api/mechanic/service_requests"
+          }
+        ]
+      },
+      {
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_mechanic_signup:mechanic_signup",
+        "method": "POST",
+        "path": "/workshop/api/mechanic/signup",
+        "handler": "mechanic_signup",
+        "action": "unknown",
+        "object_type": "unknown",
+        "identifier_fields": [],
+        "owner_or_tenant_fields": [],
+        "sensitive_fields": [],
+        "authn": "unknown",
+        "authorization_rule": "not reviewed by source worker",
+        "static_assessment": "manual_review",
+        "reason": "Deterministic route discovery found a route omitted by the source worker; review and test it.",
+        "heuristic_priority": 0,
+        "heuristic_reason": "",
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 2832,
+            "quote": "/workshop/api/mechanic/signup"
+          }
+        ]
+      }
+    ],
+    "shared_authorization_facts": [
+      {
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 127,
+            "quote": "public ResponseEntity<CRAPIResponse> checkOtp(@RequestBody OtpForm otpForm) {"
+          }
+        ],
+        "summary": "OTP reset endpoints (v2/v3 check-otp) are unauthenticated; account is identified solely by caller-supplied email, and the only proof of ownership is the OTP value itself."
+      },
+      {
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 172,
+            "quote": "JwtResponse jwt = userService.loginWithEmailTokenV2(loginWithEmailToken);"
+          }
+        ],
+        "summary": "login-with-token endpoints take an email plus token with no session; v2.7 returns a full JWT for the matching email, making the email-change token a password-equivalent credential."
+      },
+      {
+        "evidence": [
+          {
+            "file": "openapi-spec/crapi-openapi-spec.json",
+            "line": 346,
+            "quote": "\"/identity/api/v2/user/reset-password\" : {"
+          }
+        ],
+        "summary": "OtpService/UserService token logic and v2/user/* handlers are outside the provided units; account-takeover chains cannot be fully traced statically here."
+      },
+      {
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+            "line": 39,
+            "quote": "@RequestMapping(\"/identity/api/auth\")"
+          }
+        ],
+        "summary": "AuthController flows are public (no @PreAuthorize/bearer checks in controller); identity is established inline per flow via credentials, OTP, or email-change token."
+      },
+      {
+        "summary": "Authn in VehicleController flows via userService.getUserFromToken(request) (JWT); the location endpoint bypasses this entirely — no token input at all.",
+        "evidence": [
+          {
+            "file": "services/identity/src/main/java/com/crapi/controller/VehicleController.java",
+            "line": 122,
+            "quote": "public ResponseEntity<?> getLocationBOLA(@PathVariable(\"carId\") UUID carId)"
+          }
+        ]
+      }
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "focus": "Auth flows and account takeover chains (OTP, login-with-token, reset-password, change-email) in AuthController: caller identity, token/OTP ownership, multi-step state changes.",
+          "name": "auth-identity-worker",
+          "unit_ids": [
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/auth/signup",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/auth/login",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/auth/forget-password",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/auth/v3/check-otp",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/auth/v2/check-otp",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/auth/v4.0/user/login-with-token",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/auth/v2.7/user/login-with-token",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/v2/user/reset-password",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/v2/user/change-email",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/v2/user/verify-email-token",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/identity/api/v2/user/dashboard",
+            "services/identity/src/main/java/com/crapi/controller/AuthController.java#L1-210"
+          ]
+        },
+        "endpoint_count": 10,
+        "shared_fact_count": 4,
+        "endpoint_reviews": [
+          {
+            "action": "create",
+            "authn": "none (public)",
+            "authorization_rule": "No auth: self-service registration; uniqueness enforced by UserRegistrationService",
+            "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_sig",
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 72,
+                "quote": "public ResponseEntity<CRAPIResponse> registerUser(@Valid @RequestBody SignUpForm signUpRequest)"
+              }
+            ],
+            "handler": "registerUser",
+            "identifier_fields": [
+              "email",
+              "number",
+              "name"
+            ],
+            "method": "POST",
+            "object_type": "user account",
+            "owner_or_tenant_fields": [],
+            "path": "/identity/api/auth/signup",
+            "reason": "Public registration endpoint; no cross-user object access; sensitive field is the caller's own credential.",
+            "sensitive_fields": [
+              "password"
+            ],
+            "static_assessment": "no_finding"
+          },
+          {
+            "action": "read",
+            "authn": "email+password",
+            "authorization_rule": "Credentials checked by userService.authenticateUserLogin; no object lookup beyond the account matching the submitted credentials",
+            "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_log",
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 59,
+                "quote": "return userService.authenticateUserLogin(loginForm);"
+              }
+            ],
+            "handler": "authenticateUser",
+            "identifier_fields": [
+              "email",
+              "password"
+            ],
+            "method": "POST",
+            "object_type": "jwt token",
+            "owner_or_tenant_fields": [
+              "email (self-supplied credential)"
+            ],
+            "path": "/identity/api/auth/login",
+            "reason": "Standard credential login; identity is established by the submitted credentials themselves.",
+            "sensitive_fields": [
+              "password",
+              "jwt token"
+            ],
+            "static_assessment": "no_finding"
+          },
+          {
+            "action": "workflow",
+            "authn": "none (public)",
+            "authorization_rule": "otpService.generateOtp for any supplied email; ownership not established before OTP issuance",
+            "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_for",
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 114,
+                "quote": "CRAPIResponse forgetPasswordResponse = otpService.generateOtp(forgetPassword);"
+              }
+            ],
+            "handler": "forgetPassword",
+            "identifier_fields": [
+              "email"
+            ],
+            "method": "POST",
+            "object_type": "otp for password reset",
+            "owner_or_tenant_fields": [
+              "email (unverified)"
+            ],
+            "path": "/identity/api/auth/forget-password",
+            "reason": "OTP generation alone; takeover depends on downstream check-otp validation. OTP delivery target is the registered email.",
+            "sensitive_fields": [
+              "otp (sent to registered email)"
+            ],
+            "static_assessment": "no_finding"
+          },
+          {
+            "action": "update",
+            "authn": "none (public, unauthenticated OTP reset)",
+            "authorization_rule": "otpService.validateOtp: OTP matched to email only; no attempt limit — unlimited guessing allowed",
+            "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2_",
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 127,
+                "quote": "public ResponseEntity<CRAPIResponse> checkOtp(@RequestBody OtpForm otpForm) {"
+              }
+            ],
+            "handler": "checkOtp",
+            "identifier_fields": [
+              "email",
+              "otp"
+            ],
+            "method": "POST",
+            "object_type": "password reset via otp",
+            "owner_or_tenant_fields": [
+              "email (self-supplied)"
+            ],
+            "path": "/identity/api/auth/v2/check-otp",
+            "reason": "Unauthenticated endpoint with unlimited OTP guesses; a match resets the account password, enabling takeover of an arbitrary email.",
+            "sensitive_fields": [
+              "otp",
+              "new password"
+            ],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "workflow",
+            "authn": "none (email + token as credential)",
+            "authorization_rule": "userService.loginWithEmailToken: identity derived solely from submitted email and token value; no authenticated caller context",
+            "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v4.",
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 158,
+                "quote": "public ResponseEntity<CRAPIResponse> loginWithToken("
+              },
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 160,
+                "quote": "CRAPIResponse response = userService.loginWithEmailToken(loginWithEmailToken);"
+              }
+            ],
+            "handler": "loginWithToken",
+            "identifier_fields": [
+              "email",
+              "token"
+            ],
+            "method": "POST",
+            "object_type": "login via email change token",
+            "owner_or_tenant_fields": [
+              "email (self-supplied)"
+            ],
+            "path": "/identity/api/auth/v4.0/user/login-with-token",
+            "reason": "Identity is established from attacker-supplied email plus token with no session; a weak or leaked token allows login as another user. Token logic not in provided units.",
+            "sensitive_fields": [
+              "email token",
+              "email change token"
+            ],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "workflow",
+            "authn": "none (email + token as credential)",
+            "authorization_rule": "userService.loginWithEmailTokenV2: returns a full JWT for the account matching the submitted email+token; no authenticated caller context",
+            "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2.",
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 170,
+                "quote": "public ResponseEntity<JwtResponse> loginWithTokenV2("
+              },
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 172,
+                "quote": "JwtResponse jwt = userService.loginWithEmailTokenV2(loginWithEmailToken);"
+              }
+            ],
+            "handler": "loginWithTokenV2",
+            "identifier_fields": [
+              "email",
+              "token"
+            ],
+            "method": "POST",
+            "object_type": "login via email change token",
+            "owner_or_tenant_fields": [
+              "email (self-supplied)"
+            ],
+            "path": "/identity/api/auth/v2.7/user/login-with-token",
+            "reason": "Returns a JWT for an arbitrary email if the token matches, with no session context; a weak or leaked email-change token yields full account takeover.",
+            "sensitive_fields": [
+              "email change token",
+              "jwt token"
+            ],
+            "static_assessment": "candidate"
+          },
+          {
+            "action": "update",
+            "authn": "unknown",
+            "authorization_rule": "Handler source not in assignment units; cannot trace caller identity to the password mutation",
+            "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_reset-password:not_in_provided_units",
+            "evidence": [
+              {
+                "file": "openapi-spec/crapi-openapi-spec.json",
+                "line": 346,
+                "quote": "\"/identity/api/v2/user/reset-password\" : {"
+              }
+            ],
+            "handler": "not in provided units (likely UserController)",
+            "identifier_fields": [
+              "email or token",
+              "new password"
+            ],
+            "method": "POST",
+            "object_type": "user password",
+            "owner_or_tenant_fields": [
+              "unknown"
+            ],
+            "path": "/identity/api/v2/user/reset-password",
+            "reason": "Route exists in OpenAPI spec but handler source was not provided; cannot statically verify identity binding of the reset action.",
+            "sensitive_fields": [
+              "password"
+            ],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "update",
+            "authn": "unknown",
+            "authorization_rule": "Handler source not in assignment units; cannot trace identity or token ownership for the email mutation",
+            "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_change-email:not_in_provided_units__",
+            "evidence": [
+              {
+                "file": "openapi-spec/crapi-openapi-spec.json",
+                "line": 397,
+                "quote": "\"/identity/api/v2/user/change-email\" : {"
+              }
+            ],
+            "handler": "not in provided units (likely UserController)",
+            "identifier_fields": [
+              "email",
+              "token"
+            ],
+            "method": "POST",
+            "object_type": "user email",
+            "owner_or_tenant_fields": [
+              "unknown"
+            ],
+            "path": "/identity/api/v2/user/change-email",
+            "reason": "Email change is a sensitive state change feeding login-with-token flows, but handler source was not provided to trace authorization.",
+            "sensitive_fields": [
+              "email change token",
+              "new email"
+            ],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "workflow",
+            "authn": "unknown",
+            "authorization_rule": "Handler source not in assignment units; cannot verify token-to-user binding",
+            "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_verify-email-token:not_in_provided_u",
+            "evidence": [
+              {
+                "file": "openapi-spec/crapi-openapi-spec.json",
+                "line": 441,
+                "quote": "\"/identity/api/v2/user/verify-email-token\" : {"
+              }
+            ],
+            "handler": "not in provided units (likely UserController)",
+            "identifier_fields": [
+              "email",
+              "token"
+            ],
+            "method": "POST",
+            "object_type": "email change verification",
+            "owner_or_tenant_fields": [
+              "unknown"
+            ],
+            "path": "/identity/api/v2/user/verify-email-token",
+            "reason": "Part of the change-email chain that mints tokens used by login-with-token; handler source not provided.",
+            "sensitive_fields": [
+              "email change token"
+            ],
+            "static_assessment": "manual_review"
+          },
+          {
+            "action": "read",
+            "authn": "JWT (presumed)",
+            "authorization_rule": "Handler source not in assignment units; cannot verify dashboard reads are scoped to the JWT subject",
+            "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_dashboard:not_in_provided_units__like",
+            "evidence": [
+              {
+                "file": "openapi-spec/crapi-openapi-spec.json",
+                "line": 489,
+                "quote": "\"/identity/api/v2/user/dashboard\" : {"
+              }
+            ],
+            "handler": "not in provided units (likely UserController)",
+            "identifier_fields": [
+              "jwt subject"
+            ],
+            "method": "GET",
+            "object_type": "user dashboard",
+            "owner_or_tenant_fields": [
+              "unknown"
+            ],
+            "path": "/identity/api/v2/user/dashboard",
+            "reason": "Dashboard aggregates user-owned data; scoping logic not traceable without handler source.",
+            "sensitive_fields": [
+              "profile data"
+            ],
+            "static_assessment": "manual_review"
+          }
+        ],
+        "shared_facts": [
+          {
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 127,
+                "quote": "public ResponseEntity<CRAPIResponse> checkOtp(@RequestBody OtpForm otpForm) {"
+              }
+            ],
+            "summary": "OTP reset endpoints (v2/v3 check-otp) are unauthenticated; account is identified solely by caller-supplied email, and the only proof of ownership is the OTP value itself."
+          },
+          {
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 172,
+                "quote": "JwtResponse jwt = userService.loginWithEmailTokenV2(loginWithEmailToken);"
+              }
+            ],
+            "summary": "login-with-token endpoints take an email plus token with no session; v2.7 returns a full JWT for the matching email, making the email-change token a password-equivalent credential."
+          },
+          {
+            "evidence": [
+              {
+                "file": "openapi-spec/crapi-openapi-spec.json",
+                "line": 346,
+                "quote": "\"/identity/api/v2/user/reset-password\" : {"
+              }
+            ],
+            "summary": "OtpService/UserService token logic and v2/user/* handlers are outside the provided units; account-takeover chains cannot be fully traced statically here."
+          },
+          {
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/AuthController.java",
+                "line": 39,
+                "quote": "@RequestMapping(\"/identity/api/auth\")"
+              }
+            ],
+            "summary": "AuthController flows are public (no @PreAuthorize/bearer checks in controller); identity is established inline per flow via credentials, OTP, or email-change token."
+          }
+        ]
+      },
+      {
+        "task": {
+          "focus": "Vehicle ownership and object-level authz in VehicleController/ServiceImpl (location, add, resend_email) plus user video/picture ownership checks.",
+          "name": "vehicle-usermedia-worker",
+          "unit_ids": [
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/identity/api/v2/vehicle/vehicles",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/v2/vehicle/add_vehicle",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/identity/api/v2/vehicle/{vehicleId}/location",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/v2/vehicle/resend_email",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/v2/user/pictures",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/identity/api/v2/user/videos",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/identity/api/v2/user/videos/{video_id}",
+            "openapi-spec/crapi-openapi-spec.json#route:PUT:/identity/api/v2/user/videos/{video_id}",
+            "openapi-spec/crapi-openapi-spec.json#route:DELETE:/identity/api/v2/user/videos/{video_id}",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/identity/api/v2/user/videos/convert_video",
+            "openapi-spec/crapi-openapi-spec.json#route:DELETE:/identity/api/v2/admin/videos/{video_id}",
+            "services/identity/src/main/java/com/crapi/controller/VehicleController.java#L1-129",
+            "services/identity/src/main/java/com/crapi/entity/VehicleDetails.java#L1-78",
+            "services/identity/src/main/java/com/crapi/model/VehicleLocationResponse.java#L1-38",
+            "services/identity/src/main/java/com/crapi/repository/VehicleDetailsRepository.java#L1-34",
+            "services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java#L1-271",
+            "services/identity/src/main/java/com/crapi/service/VehicleService.java#L1-40"
+          ]
+        },
+        "endpoint_count": 1,
+        "shared_fact_count": 1,
+        "endpoint_reviews": [
+          {
+            "endpoint_id": "services_identity_src_main_java_com_crapi_service_Impl_VehicleServiceImpl.java:GET:_identity_api_v2_",
+            "method": "GET",
+            "path": "/identity/api/v2/vehicle/vehicles",
+            "handler": "getVehicle",
+            "action": "read",
+            "object_type": "VehicleDetails list",
+            "identifier_fields": [
+              "authenticated user id (from token)"
+            ],
+            "owner_or_tenant_fields": [
+              "findAllByOwner_id(user.getId())"
+            ],
+            "sensitive_fields": [
+              "vin",
+              "pincode",
+              "previousOwners"
+            ],
+            "authn": "JWT token via userService.getUserFromToken(request)",
+            "authorization_rule": "Scoped to requester: repository query filtered by owner_id derived from token user; owner field nulled before return.",
+            "static_assessment": "no_finding",
+            "reason": "Query is scoped by the token user's id; no object-level parameter to abuse. vin/pincode returned are the requester's own vehicles.",
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java",
+                "line": 150,
+                "quote": "vehicleDetailsList = vehicleDetailsRepository.findAllByOwner_id(user.getId());"
+              },
+              {
+                "file": "services/identity/src/main/java/com/crapi/repository/VehicleDetailsRepository.java",
+                "line": 29,
+                "quote": "List<VehicleDetails> findAllByOwner_id(Long id);"
+              }
+            ]
+          }
+        ],
+        "shared_facts": [
+          {
+            "summary": "Authn in VehicleController flows via userService.getUserFromToken(request) (JWT); the location endpoint bypasses this entirely — no token input at all.",
+            "evidence": [
+              {
+                "file": "services/identity/src/main/java/com/crapi/controller/VehicleController.java",
+                "line": 122,
+                "quote": "public ResponseEntity<?> getLocationBOLA(@PathVariable(\"carId\") UUID carId)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "task": {
+          "focus": "Community posts/comments IDOR and exposure plus coupon authorization (new-coupon/validate-coupon) and shop order ownership (orders, returns, apply_coupon, QR).",
+          "name": "community-coupon-worker",
+          "unit_ids": [
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/community/api/v2/community/posts/{postId}",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/community/api/v2/community/posts",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/community/api/v2/community/posts/{postId}/comment",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/community/api/v2/community/posts/recent",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/community/api/v2/coupon/new-coupon",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/community/api/v2/coupon/validate-coupon",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/shop/products",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/workshop/api/shop/products",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/workshop/api/shop/orders",
+            "openapi-spec/crapi-openapi-spec.json#route:PUT:/workshop/api/shop/orders/{order_id}",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/shop/orders/{order_id}",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/shop/orders/all",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/workshop/api/shop/orders/return_order",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/workshop/api/shop/apply_coupon",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/shop/return_qr_code"
+          ]
+        },
+        "endpoint_count": 0,
+        "shared_fact_count": 0,
+        "endpoint_reviews": [],
+        "shared_facts": []
+      },
+      {
+        "task": {
+          "focus": "Privileged/role-based endpoints: management users/all access control, mechanic role checks on reports and service requests, mechanic signup and merchant contact flow.",
+          "name": "mechanic-management-worker",
+          "unit_ids": [
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/management/users/all",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/mechanic/",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/workshop/api/merchant/contact_mechanic",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/mechanic/receive_report",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/mechanic/mechanic_report",
+            "openapi-spec/crapi-openapi-spec.json#route:GET:/workshop/api/mechanic/service_requests",
+            "openapi-spec/crapi-openapi-spec.json#route:POST:/workshop/api/mechanic/signup"
+          ]
+        },
+        "endpoint_count": 0,
+        "shared_fact_count": 0,
+        "endpoint_reviews": [],
+        "shared_facts": []
+      }
+    ],
+    "python_decorator_route_count": 0,
+    "python_routes_supplemented": 0,
+    "api_spec_route_count": 44,
+    "api_spec_routes_supplemented": 44,
+    "routes_supplemented": 44,
+    "source_root_error": null,
+    "source_worker_error_count": 0,
+    "source_worker_count": 4,
+    "source_plan_source": "root_agent"
+  },
+  "exploration_graph": {
+    "dynamic_plan_source": "root_agent",
+    "dynamic_worker_count": 4,
+    "configured_actor_names": [
+      "owner",
+      "other_user"
+    ],
+    "object_aliases": [
+      "owned_vehicle"
+    ],
+    "assigned_endpoint_ids": [
+      "openapi-spec_crapi-openapi-spec.json:DELETE:_identity_api_v2_admin_videos__video_id_:admin_delete_pr",
+      "openapi-spec_crapi-openapi-spec.json:DELETE:_identity_api_v2_user_videos__video_id_:delete_profile_v",
+      "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_dashboard:get_dashboard",
+      "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos__video_id_:get_profile_video",
+      "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos_convert_video:convert_profile_",
+      "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle__vehicleId__location:get_location",
+      "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle_vehicles:get_vehicles",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_forget-password:forgot_password",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_login:login",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_signup:signup",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v2.7_user_login-with-token:login_with_t",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v2_check-otp:check_otp_v2",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v3_check-otp:check_otp_v3",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v4.0_user_login-with-token:login_with_t",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_change-email:change_email",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_change-email:not_in_provided_units__",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_pictures:update_profile_pic",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_reset-password:not_in_provided_units",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_reset-password:reset_password",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_verify-email-token:not_in_provided_u",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_verify-email-token:verify_email_toke",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_videos:upload_profile_video",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_vehicle_add_vehicle:add_vehicle",
+      "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_vehicle_resend_email:vehicle_resend_email",
+      "openapi-spec_crapi-openapi-spec.json:PUT:_identity_api_v2_user_videos__video_id_:update_profile_vide",
+      "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2.",
+      "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2_",
+      "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v4."
+    ],
+    "unassigned_endpoint_ids": [
+      "openapi-spec_crapi-openapi-spec.json:GET:_community_api_v2_community_posts__postId_:get_post",
+      "openapi-spec_crapi-openapi-spec.json:GET:_community_api_v2_community_posts_recent:get_recent_posts",
+      "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_dashboard:not_in_provided_units__like",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_management_users_all:get_workshop_users_all",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_mechanic_:get_mechanics",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_mechanic_mechanic_report:get_report_byID",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_mechanic_receive_report:create_service_report",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_mechanic_service_requests:get_service_request",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_shop_orders__order_id_:get_order_byID",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_shop_orders_all:get_orders",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_shop_products:get_products",
+      "openapi-spec_crapi-openapi-spec.json:GET:_workshop_api_shop_return_qr_code:get_workshop_qr_code",
+      "openapi-spec_crapi-openapi-spec.json:POST:_community_api_v2_community_posts:create_post",
+      "openapi-spec_crapi-openapi-spec.json:POST:_community_api_v2_community_posts__postId__comment:post_co",
+      "openapi-spec_crapi-openapi-spec.json:POST:_community_api_v2_coupon_new-coupon:add_new_coupon",
+      "openapi-spec_crapi-openapi-spec.json:POST:_community_api_v2_coupon_validate-coupon:validate_coupon",
+      "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_mechanic_signup:mechanic_signup",
+      "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_merchant_contact_mechanic:contact_mechanic",
+      "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_shop_apply_coupon:apply_coupon",
+      "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_shop_orders:create_order",
+      "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_shop_orders_return_order:return_order",
+      "openapi-spec_crapi-openapi-spec.json:POST:_workshop_api_shop_products:add_new_product",
+      "openapi-spec_crapi-openapi-spec.json:PUT:_workshop_api_shop_orders__order_id_:update_order"
+    ],
+    "worker_receipts": [
+      {
+        "task": {
+          "endpoint_ids": [
+            "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2_",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_reset-password:not_in_provided_units",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_signup:signup",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_login:login",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_forget-password:forgot_password",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v3_check-otp:check_otp_v3",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v2_check-otp:check_otp_v2",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_reset-password:reset_password"
+          ],
+          "goal": "Test OTP reset takeover: attacker vs owner. Verify unlimited OTP guessing on v2/v3 check-otp (email-only match) resets owner's password, then login as owner. Signup/login baseline.",
+          "name": "worker_otp_password_reset_takeover"
+        },
+        "planned_case_count": 0,
+        "cases": []
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v4.",
+            "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2.",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_change-email:not_in_provided_units__",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_verify-email-token:not_in_provided_u",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v4.0_user_login-with-token:login_with_t",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_auth_v2.7_user_login-with-token:login_with_t",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_change-email:change_email",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_verify-email-token:verify_email_toke",
+            "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_dashboard:get_dashboard"
+          ],
+          "goal": "Test owner-vs-attacker via email-change tokens: login-with-token (v2.7, v4.0) mints a JWT from email+token with no caller context; verify attacker reaches owner's dashboard.",
+          "name": "worker_login_with_token_aTO"
+        },
+        "planned_case_count": 0,
+        "plan_source": "deterministic_object_route_fallback",
+        "model_error": "TimeoutExpired",
+        "cases": []
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle_vehicles:get_vehicles",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_vehicle_add_vehicle:add_vehicle",
+            "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle__vehicleId__location:get_location",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_vehicle_resend_email:vehicle_resend_email"
+          ],
+          "goal": "Test owner-vs-other_user on owned_vehicle: as other_user call vehicle list (scoping), location with owned_vehicle.id, and resend_email; owner baseline must succeed and stay scoped.",
+          "name": "worker_vehicle_ownership_boundary"
+        },
+        "planned_case_count": 1,
+        "cases": [
+          {
+            "case_id": "vehicle_location_other_user_access",
+            "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle__vehicleId__location:get_location",
+            "kind": "read",
+            "object_alias": "owned_vehicle",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "verify_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/identity/api/v2/vehicle/vehicles",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Other_user must not read owner vehicle location; compare identical owner request on same object."
+          }
+        ]
+      },
+      {
+        "task": {
+          "endpoint_ids": [
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_pictures:update_profile_pic",
+            "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_videos:upload_profile_video",
+            "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos__video_id_:get_profile_video",
+            "openapi-spec_crapi-openapi-spec.json:PUT:_identity_api_v2_user_videos__video_id_:update_profile_vide",
+            "openapi-spec_crapi-openapi-spec.json:DELETE:_identity_api_v2_user_videos__video_id_:delete_profile_v",
+            "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos_convert_video:convert_profile_",
+            "openapi-spec_crapi-openapi-spec.json:DELETE:_identity_api_v2_admin_videos__video_id_:admin_delete_pr"
+          ],
+          "goal": "Test owner-vs-other_user on profile media: owner uploads a video (capture video_id), other_user tries GET/PUT/DELETE and admin delete on it (must fail); owner repeats as baseline.",
+          "name": "worker_profile_video_admin_boundary"
+        },
+        "planned_case_count": 1,
+        "cases": [
+          {
+            "case_id": "profile_video_get_owner_vs_other",
+            "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos__video_id_:get_profile_video",
+            "kind": "read",
+            "object_alias": "owned_vehicle",
+            "owner_actor": "owner",
+            "test_actor": "other_user",
+            "control_request": {
+              "actor": "owner",
+              "method": "GET",
+              "path": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "test_request": {
+              "actor": "other_user",
+              "method": "GET",
+              "path": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+              "query": {},
+              "body": {},
+              "content_type": "json",
+              "headers": {}
+            },
+            "rationale": "Owner retrieves own profile video; other_user requests the same video_id and must be denied (204/403/404), not receive owner media."
+          }
+        ]
+      }
+    ],
+    "planned_cases": [
+      {
+        "case_id": "vehicle_location_other_user_access",
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle__vehicleId__location:get_location",
+        "kind": "read",
+        "object_alias": "owned_vehicle",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "test_request": {
+          "actor": "other_user",
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "verify_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/vehicles",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "rationale": "Other_user must not read owner vehicle location; compare identical owner request on same object."
+      },
+      {
+        "case_id": "profile_video_get_owner_vs_other",
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos__video_id_:get_profile_video",
+        "kind": "read",
+        "object_alias": "owned_vehicle",
+        "owner_actor": "owner",
+        "test_actor": "other_user",
+        "control_request": {
+          "actor": "owner",
+          "method": "GET",
+          "path": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "test_request": {
+          "actor": "other_user",
+          "method": "GET",
+          "path": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+          "query": {},
+          "body": {},
+          "content_type": "json",
+          "headers": {}
+        },
+        "rationale": "Owner retrieves own profile video; other_user requests the same video_id and must be denied (204/403/404), not receive owner media."
+      }
+    ],
+    "executed_cases": [
+      {
+        "case_id": "vehicle_location_other_user_access",
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle__vehicleId__location:get_location",
+        "kind": "read",
+        "object_alias": "owned_vehicle",
+        "status": "confirmed_unauthorized_read",
+        "proof": {
+          "control_status": 200,
+          "test_status": 200,
+          "configured_marker_in_control": true,
+          "configured_marker_in_test": true,
+          "same_normalized_body": true
+        },
+        "rationale": "Other_user must not read owner vehicle location; compare identical owner request on same object.",
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+            "status": 200,
+            "final_path": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+            "elapsed_seconds": 0.03,
+            "response_excerpt": "{\"carId\":\"[OBJECT_VALUE]\",\"vehicleLocation\":{\"id\":4,\"latitude\":\"38.206348\",\"longitude\":\"-84.270172\"},\"fullName\":\"[SENSITIVE_MARKER]\",\"email\":\"[REDACTED_EMAIL]\"}",
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+            "status": 200,
+            "final_path": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+            "elapsed_seconds": 0.031,
+            "response_excerpt": "{\"carId\":\"[OBJECT_VALUE]\",\"vehicleLocation\":{\"id\":4,\"latitude\":\"38.206348\",\"longitude\":\"-84.270172\"},\"fullName\":\"[SENSITIVE_MARKER]\",\"email\":\"[REDACTED_EMAIL]\"}",
+            "source": "unauthorized_test"
+          }
+        ]
+      },
+      {
+        "case_id": "profile_video_get_owner_vs_other",
+        "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos__video_id_:get_profile_video",
+        "kind": "read",
+        "object_alias": "owned_vehicle",
+        "status": "inconclusive",
+        "proof": {
+          "control_status": 400,
+          "test_status": 400,
+          "configured_marker_in_control": false,
+          "configured_marker_in_test": false,
+          "same_normalized_body": true
+        },
+        "rationale": "Owner retrieves own profile video; other_user requests the same video_id and must be denied (204/403/404), not receive owner media.",
+        "cleanup": null,
+        "request_events": [
+          {
+            "actor": "owner",
+            "method": "GET",
+            "path_template": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+            "status": 400,
+            "final_path": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+            "elapsed_seconds": 0.117,
+            "response_excerpt": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"Failed to convert 'video_id' with value: '[OBJECT_VALUE]'\",\"instance\":\"/identity/api/v2/user/videos/[OBJECT_VALUE]\"}",
+            "source": "owner_control"
+          },
+          {
+            "actor": "other_user",
+            "method": "GET",
+            "path_template": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+            "status": 400,
+            "final_path": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+            "elapsed_seconds": 0.081,
+            "response_excerpt": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"Failed to convert 'video_id' with value: '[OBJECT_VALUE]'\",\"instance\":\"/identity/api/v2/user/videos/[OBJECT_VALUE]\"}",
+            "source": "unauthorized_test"
+          }
+        ]
+      }
+    ]
+  },
+  "root_reconciliation": [
+    {
+      "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_vehicle__vehicleId__location:get_location",
+      "verdict": "dynamically_confirmed",
+      "summary": "Other_user read the owner's vehicle location: identical 200 response with owner email and name returned in the unauthorized request.",
+      "case_ids": [
+        "vehicle_location_other_user_access"
+      ],
+      "evidence_basis": "Executor receipt: owner control 200 and other_user test 200 on the same vehicle object; configured sensitive marker present in both bodies and normalized bodies identical, proving cross-user data return."
+    },
+    {
+      "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_videos__video_id_:get_profile_video",
+      "verdict": "inconclusive",
+      "summary": "Both owner and other_user requests returned 400 due to a non-numeric video_id; no evidence of access behavior was obtained.",
+      "case_ids": [
+        "profile_video_get_owner_vs_other"
+      ],
+      "evidence_basis": "Executor receipt: control and test both status 400 ('Failed to convert video_id') with no sensitive marker in either response; the probe object id was not a valid video id, so ownership behavior is untested."
+    },
+    {
+      "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2_",
+      "verdict": "candidate",
+      "summary": "Unauthenticated check-otp with unlimited guesses could reset an arbitrary account password; not exercised by any executed case.",
+      "case_ids": [],
+      "evidence_basis": "Static evidence only (AuthController.java:127); no executor receipt exists for this endpoint, so dynamic proof is absent."
+    },
+    {
+      "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v4.",
+      "verdict": "candidate",
+      "summary": "login-with-token v4.0 establishes identity from attacker-supplied email plus token; no session binding. Not executed.",
+      "case_ids": [],
+      "evidence_basis": "Static evidence only (AuthController.java:158-160); token validation logic not in provided units and no execution receipt."
+    },
+    {
+      "endpoint_id": "services_identity_src_main_java_com_crapi_controller_AuthController.java:POST:_identity_api_auth_v2.",
+      "verdict": "candidate",
+      "summary": "login-with-token v2.7 returns a JWT for an arbitrary email if the token matches; potential account takeover. Not executed.",
+      "case_ids": [],
+      "evidence_basis": "Static evidence only (AuthController.java:170-172); no executor receipt proving a token-based cross-account login."
+    },
+    {
+      "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_change-email:not_in_provided_units__",
+      "verdict": "inconclusive",
+      "summary": "Change-email handler source not provided and no dynamic probe executed; authorization binding unverified.",
+      "case_ids": [],
+      "evidence_basis": "Route exists only in the OpenAPI spec (line 397); neither source analysis nor execution receipts cover this endpoint."
+    },
+    {
+      "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_reset-password:not_in_provided_units",
+      "verdict": "inconclusive",
+      "summary": "Reset-password handler source not provided and no dynamic probe executed; identity binding unverified.",
+      "case_ids": [],
+      "evidence_basis": "Route exists only in the OpenAPI spec (line 346); no source units or execution receipts."
+    },
+    {
+      "endpoint_id": "openapi-spec_crapi-openapi-spec.json:POST:_identity_api_v2_user_verify-email-token:not_in_provided_u",
+      "verdict": "inconclusive",
+      "summary": "Verify-email-token handler source not provided and no dynamic probe executed; role in token-minting chain unverified.",
+      "case_ids": [],
+      "evidence_basis": "Route exists only in the OpenAPI spec (line 441); no source units or execution receipts."
+    },
+    {
+      "endpoint_id": "openapi-spec_crapi-openapi-spec.json:GET:_identity_api_v2_user_dashboard:not_in_provided_units__like",
+      "verdict": "inconclusive",
+      "summary": "Dashboard data-scoping logic not traceable and no dynamic probe executed.",
+      "case_ids": [],
+      "evidence_basis": "Route exists only in the OpenAPI spec (line 489); no source units or execution receipts."
+    }
+  ],
+  "root_reconciliation_source": "root_agent",
+  "summary": {
+    "source_route_count": 55,
+    "static_candidate_count": 3,
+    "planned_test_count": 2,
+    "executed_test_count": 2,
+    "dynamically_confirmed_count": 1,
+    "manual_review_count": 0,
+    "request_count": 4
+  },
+  "request_evidence": [
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+      "status": 200,
+      "final_path": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+      "elapsed_seconds": 0.03,
+      "response_excerpt": "{\"carId\":\"[OBJECT_VALUE]\",\"vehicleLocation\":{\"id\":4,\"latitude\":\"38.206348\",\"longitude\":\"-84.270172\"},\"fullName\":\"[SENSITIVE_MARKER]\",\"email\":\"[REDACTED_EMAIL]\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+      "status": 200,
+      "final_path": "/identity/api/v2/vehicle/{{object:owned_vehicle.id}}/location",
+      "elapsed_seconds": 0.031,
+      "response_excerpt": "{\"carId\":\"[OBJECT_VALUE]\",\"vehicleLocation\":{\"id\":4,\"latitude\":\"38.206348\",\"longitude\":\"-84.270172\"},\"fullName\":\"[SENSITIVE_MARKER]\",\"email\":\"[REDACTED_EMAIL]\"}",
+      "source": "unauthorized_test"
+    },
+    {
+      "actor": "owner",
+      "method": "GET",
+      "path_template": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+      "status": 400,
+      "final_path": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+      "elapsed_seconds": 0.117,
+      "response_excerpt": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"Failed to convert 'video_id' with value: '[OBJECT_VALUE]'\",\"instance\":\"/identity/api/v2/user/videos/[OBJECT_VALUE]\"}",
+      "source": "owner_control"
+    },
+    {
+      "actor": "other_user",
+      "method": "GET",
+      "path_template": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+      "status": 400,
+      "final_path": "/identity/api/v2/user/videos/{{object:owned_vehicle.id}}",
+      "elapsed_seconds": 0.081,
+      "response_excerpt": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"Failed to convert 'video_id' with value: '[OBJECT_VALUE]'\",\"instance\":\"/identity/api/v2/user/videos/[OBJECT_VALUE]\"}",
+      "source": "unauthorized_test"
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "source_root_plan",
+      "duration_seconds": 22.53,
+      "model": "glm-5.3",
+      "input_tokens": 5997,
+      "output_tokens": 2987,
+      "cost_usd": 0.10683599999999999
+    },
+    {
+      "name": "temporary_source_worker:auth-identity-worker_retry",
+      "duration_seconds": 67.83,
+      "model": "glm-5.3",
+      "input_tokens": 11486,
+      "output_tokens": 9836,
+      "cost_usd": 0.310754
+    },
+    {
+      "name": "temporary_source_worker:vehicle-usermedia-worker",
+      "duration_seconds": 95.14,
+      "model": "glm-5.3",
+      "input_tokens": 19174,
+      "output_tokens": 13439,
+      "cost_usd": 0.45206900000000005
+    },
+    {
+      "name": "temporary_source_worker:community-coupon-worker",
+      "duration_seconds": 88.92,
+      "model": "glm-5.3",
+      "input_tokens": 10648,
+      "output_tokens": 11229,
+      "cost_usd": 0.341645
+    },
+    {
+      "name": "temporary_source_worker:mechanic-management-worker_retry",
+      "duration_seconds": 3.29,
+      "model": "glm-5.3",
+      "input_tokens": 1231,
+      "output_tokens": 65,
+      "cost_usd": 0.008292
+    },
+    {
+      "name": "dynamic_root_plan",
+      "duration_seconds": 46.06,
+      "model": "glm-5.3",
+      "input_tokens": 11698,
+      "output_tokens": 4299,
+      "cost_usd": 0.179149
+    },
+    {
+      "name": "temporary_dynamic_test_worker:worker_vehicle_ownership_boundary",
+      "duration_seconds": 12.85,
+      "model": "glm-5.3",
+      "input_tokens": 4075,
+      "output_tokens": 1022,
+      "cost_usd": 0.047205
+    },
+    {
+      "name": "temporary_dynamic_test_worker:worker_profile_video_admin_boundary",
+      "duration_seconds": 25.36,
+      "model": "glm-5.3",
+      "input_tokens": 7489,
+      "output_tokens": 2194,
+      "cost_usd": 0.092295
+    },
+    {
+      "name": "temporary_dynamic_test_worker:worker_otp_password_reset_takeover",
+      "duration_seconds": 27.76,
+      "model": "glm-5.3",
+      "input_tokens": 6222,
+      "output_tokens": 2207,
+      "cost_usd": 0.087565
+    },
+    {
+      "name": "root_dynamic_reconciliation",
+      "duration_seconds": 13.24,
+      "model": "glm-5.3",
+      "input_tokens": 8424,
+      "output_tokens": 1080,
+      "cost_usd": 0.06912
+    }
+  ],
+  "wall_seconds": 632.59
+}

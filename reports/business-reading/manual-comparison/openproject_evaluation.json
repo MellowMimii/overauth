@@ -1,0 +1,193 @@
+{
+  "project": "openproject-17.9.11",
+  "model": "glm-5.3",
+  "effort": "low",
+  "review_file": "openproject_blind_reviews.json",
+  "reviews_sha256": "b6ee711f5934652e500e012ead4dbe348d8531f07c8da0cdceb7fdbd3c69a0f0",
+  "sample_count": 18,
+  "answer_count": 162,
+  "answer_metrics": {
+    "manual": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "quoted": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "rules": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 17,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    }
+  },
+  "blind_metrics": {
+    "manual": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "quoted": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "rules": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    }
+  },
+  "extraction_runs": {
+    "run_1": {
+      "status": "extracted",
+      "seconds": 170.99,
+      "rules": 203,
+      "plan": "root_agent",
+      "failed_attempts": 1,
+      "task_count": 10,
+      "completed_task_count": 10,
+      "partial_task_count": 0,
+      "claim_count": 174,
+      "reviewed_claim_count": 174,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 33
+    },
+    "run_2": {
+      "status": "extracted",
+      "seconds": 128.01,
+      "rules": 214,
+      "plan": "root_agent",
+      "failed_attempts": 0,
+      "task_count": 10,
+      "completed_task_count": 10,
+      "partial_task_count": 0,
+      "claim_count": 172,
+      "reviewed_claim_count": 172,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 44
+    },
+    "run_3": {
+      "status": "extracted",
+      "seconds": 159.79,
+      "rules": 193,
+      "plan": "root_agent",
+      "failed_attempts": 0,
+      "task_count": 10,
+      "completed_task_count": 10,
+      "partial_task_count": 0,
+      "claim_count": 174,
+      "reviewed_claim_count": 174,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 21
+    }
+  },
+  "adjudications": {
+    "rules/run_2/P05": {
+      "digest": "768a3cab448cc7e274736e30adbe328eedb4f6af55a4e9b06ae385ded30db140",
+      "grade": "部分",
+      "reason": "回答的空值处理正确。P91 只引出多种计算分支，P67 说明完成度可独立编辑，均未明确说明只输入完成度后两个工时字段仍为空，缺少 P93 或同等依据。"
+    }
+  },
+  "judge": "Independent GLM-5.3 sessions, answer order shuffled and conditions withheld",
+  "limitations": [
+    "Same model family for answering and grading",
+    "Repeated readings of the same questions",
+    "Public product manuals only"
+  ]
+}

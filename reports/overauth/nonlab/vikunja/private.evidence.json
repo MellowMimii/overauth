@@ -1,0 +1,11 @@
+{
+  "snapshot": "vikunja-share-qa-private",
+  "observations": [
+    {
+      "actor": "B",
+      "resource": "qa_project",
+      "action": "GET /projects",
+      "observed": "denied"
+    }
+  ]
+}

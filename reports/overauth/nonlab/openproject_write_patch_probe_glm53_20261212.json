@@ -1,0 +1,72 @@
+{
+  "tool": "overauth",
+  "mode": "targeted_source_guided_write_validation",
+  "snapshot": "openproject-local-overauth-full-20261211",
+  "target": "http://localhost:18170",
+  "source_root": "/datadisk/zqy/docker/openproject-overauth-full-api-source-20261211",
+  "config_source": "/datadisk/zqy/docker/openproject-overauth-full.private.json",
+  "mutations_enabled_for_this_probe": true,
+  "case": {
+    "source_route_verified": true,
+    "http_route": "PATCH /api/v3/work_packages/{id}",
+    "test_actor": "other_user",
+    "owner_control_http": 200,
+    "case_status": "blocked_by_target",
+    "permission": {
+      "actor": "other_user",
+      "resource": "protected_work_package",
+      "action": "PATCH /api/v3/work_packages/{id}",
+      "expected": "deny",
+      "observed": "denied",
+      "verdict": "as_expected",
+      "basis": "Source WorkPackagesAPI checks object visibility before PATCH; UpdateContract requires an edit permission, and configured other_user is not a member of this private fixture project."
+    },
+    "proof": {
+      "control_status": 200,
+      "test_status": 404,
+      "verify_status": 200,
+      "unique_probe_visible_after_test": false,
+      "owner_control_valid": true
+    },
+    "cleanup": null,
+    "final_owner_read_http": 200,
+    "original_subject_restored": true,
+    "emergency_restore": null,
+    "request_count": 4,
+    "request_events": [
+      {
+        "actor": "owner",
+        "method": "GET",
+        "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+        "status": 200,
+        "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+        "redirect_path": null,
+        "elapsed_seconds": 0.27,
+        "response_excerpt": null,
+        "source": "owner_control"
+      },
+      {
+        "actor": "other_user",
+        "method": "PATCH",
+        "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+        "status": 404,
+        "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+        "redirect_path": null,
+        "elapsed_seconds": 0.065,
+        "response_excerpt": null,
+        "source": "unauthorized_test"
+      },
+      {
+        "actor": "owner",
+        "method": "GET",
+        "path_template": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+        "status": 200,
+        "final_path": "/api/v3/work_packages/{{object:protected_work_package.id}}",
+        "redirect_path": null,
+        "elapsed_seconds": 0.257,
+        "response_excerpt": null,
+        "source": "owner_verify"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "application": "Vikunja",
+  "version": "v2.8.0",
+  "registration": {
+    "A": {
+      "registration": "accepted",
+      "login_before_confirmation": 412,
+      "email_confirmation": "accepted",
+      "authenticated_profile_matched": true
+    },
+    "B": {
+      "registration": "accepted",
+      "login_before_confirmation": 412,
+      "email_confirmation": "accepted",
+      "authenticated_profile_matched": true
+    }
+  },
+  "distinct_accounts": true,
+  "action": "GET /projects",
+  "resource": "qa_project",
+  "owner_visible_in_both_states": true,
+  "private_list_contains_project": false,
+  "no_direct_grant_to_B_before_sharing": true,
+  "read_only_share_confirmed_by_owner": true,
+  "shared_list_contains_project": true,
+  "recorded_at": "2026-12-11T08:26:23.011230+00:00",
+  "api_base": "/api/v1",
+  "source": "Fixed normal-user registration and sharing acceptance run on a local instance",
+  "image_digest": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3",
+  "scope": "Visibility of this project in the authenticated user project list; no project write was attempted as B",
+  "cleanup": "App and inbox containers, anonymous volumes and temporary Docker network removed. Project database used tmpfs.",
+  "private_grade": "as_expected",
+  "shared_grade": "as_expected"
+}

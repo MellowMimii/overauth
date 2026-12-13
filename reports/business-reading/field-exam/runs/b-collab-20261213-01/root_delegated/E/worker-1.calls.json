@@ -1,0 +1,24 @@
+{
+  "request_sha256": "d3663c4fe662d0d827c9b8f05833b89f7345a7672726c249710c47c45efc9698",
+  "model": "glm-5.3",
+  "effort": "low",
+  "calls": [
+    {
+      "stage": "b_collab_temp_E_WA",
+      "attempt": 1,
+      "request_chars": 5012,
+      "returncode": 0,
+      "stdout_chars": 3476,
+      "stderr_chars": 74,
+      "input_tokens": 3181,
+      "output_tokens": 972,
+      "cache_read_input_tokens": 768,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.040589,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 12.59
+    }
+  ]
+}

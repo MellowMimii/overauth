@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "E01",
+        "E06"
+      ],
+      "focus": "采购与退货核算：主仓滚动预计量、可承诺量、销售/采购两类累计退货及其差异。",
+      "name": "Agent-1-库存与退货"
+    },
+    {
+      "case_ids": [
+        "E02",
+        "E03"
+      ],
+      "focus": "检验样本、入库过账与账面件数，同级上架及二次调拨分配到各仓的数量。",
+      "name": "Agent-2-检验入库与调拨"
+    },
+    {
+      "case_ids": [
+        "E04",
+        "E05"
+      ],
+      "focus": "装箱单余量、分批交付未交付件数、套装最大可发套数与序列号对应、东区剩余量。",
+      "name": "Agent-3-交付与拣货"
+    },
+    {
+      "case_ids": [
+        "E07",
+        "E08"
+      ],
+      "focus": "两级装配螺钉申请与预计量、工序卡完成记录对应关系、工单作业成本与返料停工条件。",
+      "name": "Agent-4-生产工单"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r3_plan_E",
+      "attempt": 1,
+      "request_chars": 2456,
+      "budget_cap_usd": 0.65926,
+      "returncode": 0,
+      "stdout_chars": 2536,
+      "stderr_chars": 74,
+      "input_tokens": 653,
+      "output_tokens": 285,
+      "cache_read_input_tokens": 1024,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.010902,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 4.67
+    }
+  ],
+  "request_sha256": "e37177000006875d2e08dedc293e0f50ddc49c6ac45db41fcdce62772d463b45",
+  "plan_source": "root_agent"
+}

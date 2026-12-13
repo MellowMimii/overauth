@@ -1,0 +1,957 @@
+资料代码映射
+G = docs/user-guide/gantt-chart/scheduling/README.md
+P = docs/user-guide/time-and-costs/progress-tracking/README.md
+D = docs/user-guide/work-packages/set-change-dates/README.md
+O = docs/user-guide/meetings/one-time-meetings/README.md
+R = docs/user-guide/meetings/recurring-meetings/README.md
+
+资料 G：docs/user-guide/gantt-chart/scheduling/README.md
+G1 | ---
+G2 | sidebar_navigation:
+G3 |   title: Automatic and manual scheduling
+G4 |   priority: 999
+G5 | description: Use manual or automatic scheduling mode in OpenProject
+G6 | keywords: Gantt chart, automatic scheduling, manual scheduling, start date, finish date, relations
+G7 | 
+G8 | 
+G9 | ---
+G10 | 
+G11 | # Automatic and manual scheduling modes
+G12 | 
+G13 | <div class="glossary">
+G14 | 
+G15 | To schedule work packages in the Gantt chart, there is an **automatic scheduling mode** and a **manual scheduling mode (default)** (new in [release 15.4](../../../release-notes/15/15-4-0)). To add dependencies between work packages, you can set them as predecessor or successor in the Gantt chart. The automatic and manual scheduling modes determine how work packages behave when the dates of related work packages change.
+G16 | 
+G17 | </div>
+G18 | 
+G19 | Since the scheduling mode only affects individual work packages, you can combine manual scheduling (top-down planning) and automatic scheduling (bottom-up planning) within the same project.
+G20 | 
+G21 | | Topic                                                   | Content                                                      |
+G22 | | ------------------------------------------------------- | ------------------------------------------------------------ |
+G23 | | [Manual scheduling](#manual-scheduling)       | How work packages behave in manual scheduling mode |
+G24 | | [Automatic scheduling](#automatic-scheduling) | How to use automatic scheduling to automatically derive dates |
+G25 | | [Changing modes](#changing-mode)                         | How can I change between manual and automatic scheduling mode? |
+G26 | 
+G27 | ## Manual scheduling
+G28 | 
+G29 | By default, all work packages in OpenProject are manually scheduled. 
+G30 | 
+G31 | In this mode you can select dates at your discretion. Project managers can set timelines based on specific needs, deadlines, or external factors. Manually-scheduled work packages can still have predecessor, successor, parent or child relations, but these relations will not affect the manually input dates.
+G32 | 
+G33 | Manual scheduling is useful because no _other_ work package can affect the dates that are set. For example, a manually scheduled work package can have a predecessor, but even if the predecessor moves forwards in time, the manually scheduled work package will remain unchanged.
+G34 | 
+G35 | The **manual scheduling mode** can makes sense if:
+G36 | 
+G37 | - you want to plan your project top-down without knowing all tasks yet, or
+G38 | - you want to set a parent work package’s date independently from the dates of its children, or
+G39 | - you don't want the start date of a successor be automatically updated when you change the predecessor's finish date.
+G40 | 
+G41 | Moving a child work package in the manual scheduling mode will not move the dates of the parent work package. The scheduling differences will be indicated by a black or red bracket underneath (e.g. when a child is shorter or longer than the parent phase). See [this explanation](../#understanding-the-colors-and-lines-in-the-gantt-chart) to find out more about the lines and colors in the Gantt chart.
+G42 | 
+G43 | <video src="https://openproject-docs.s3.eu-central-1.amazonaws.com/videos/OpenProject-Top-down-Scheduling.mp4"></video>
+G44 | 
+G45 | ## Automatic scheduling
+G46 | 
+G47 | In [automatic scheduling mode](../../work-packages/set-change-dates/#automatic-scheduling), it is not possible to manually enter a start date. This means that when a task is scheduled, the date picker will automatically calculate the appropriate dates.
+G48 | 
+G49 | > [!TIP]
+G50 | > A work package can only be in automatic mode if it has predecessors or children.
+G51 | 
+G52 | An automatically-scheduled work package with predecessors will automatically start one working day after the finish date of the nearest predecessor. You can still enter a duration (and effectively change the finish date). This temporal relationship is maintained even if you the dates of the predecessor are changed. For example, if the predecessor is moved forwards or backwards in time (either because the finish date or duration changed), the automatically-scheduled work package will also change its start date so it starts the day after the new date. This makes it possible to create a dependable chain of automatically scheduled work packages that adjust to planning changes. 
+G53 | 
+G54 | > [!NOTE]
+G55 | > If you would like to change the lag (or the gap) between when the predecessor ends and the successor starts, you can do so by editing lag in the Relations tab of a work package.
+G56 | 
+G57 | For automatically-scheduled work packages with children, the start and finish dates are determined by the earliest-starting and latest-ending children respectively.
+G58 | 
+G59 | ## Changing mode
+G60 | 
+G61 | You can **activate manual or automatic scheduling mode** by clicking on the date of a work package and selecting the respective option in the _Scheduling mode_ toggle in the date picker. This will activate the chosen scheduling mode only for the respective work package. 
+G62 | 
+G63 | While switching to manual mode is always possible, a work package can only be set to automatic mode if it has predecessors or children.
+G64 | 
+G65 | ![The scheduling mode switch in the OpenProject date picker with the choice of manual and automatic scheduling](openproject_user_guide_gantt_chart_scheduling_mode_switch.png)
+G66 | 
+G67 | The auto-date symbol next to the date indicates that a work package is in automatic scheduling mode.
+G68 | 
+G69 | ![Auto-date icon next to the start date indicating that a work package is in automatic scheduling mode](openproject_user_guide_gantt_chart_scheduling_auto_icon.png)
+G70 | 
+G71 | > [!NOTE]
+G72 | > Switching from manual scheduling to automatic scheduling might cause dates to change. When they do, a helpful banner will explain where the derived dates are coming from. Clicking on the "Show relations" button will show all directly-related work packages. 
+
+资料 P：docs/user-guide/time-and-costs/progress-tracking/README.md
+P1 | ---
+P2 | sidebar_navigation:
+P3 |   title: Progress tracking
+P4 |   priority: 800
+P5 | description: How to use OpenProject to track and report progress of work packages in either work-based or status-based reporting modes.
+P6 | keywords: Progress tracking, estimated time, remaining time, work, % complete, percentage complete, remaining work
+P7 | ---
+P8 | 
+P9 | # Progress tracking
+P10 | 
+P11 | OpenProject lets you track and monitor the progress of your work packages.
+P12 | 
+P13 | ## Terms
+P14 | 
+P15 | [OpenProject 13.2](../../../release-notes/13/13-2-0/) introduced important changes in the names of three work package fields:
+P16 | 
+P17 | | **Old term**     | **New term**          |
+P18 | |--------------------|------------------------|
+P19 | | Progress         | %&nbsp;Complete       |
+P20 | | Estimated time   | Work                  |
+P21 | | Remaining time   | Remaining work        |
+P22 | 
+P23 | > [!NOTE]
+P24 | > You will still find the new attributes if you search using their older names (in the list of filters, for example).
+P25 | 
+P26 | ## Units of measurement
+P27 | 
+P28 | Work and Remaining Work can be measured either in **hours** or **days and hours** (this needs to be set by your administrator). 
+P29 | 
+P30 | You can input values for Work and Remaining work in different units. See the examples below:
+P31 | 
+P32 | - Valid inputs for 2 hours and 30 minutes:
+P33 | 
+P34 |   - "2.5"
+P35 |   - "2.5h"
+P36 |   - "2h 30m"
+P37 |   - "2 hours 30 minutes"
+P38 | 
+P39 | - Valid inputs for 6 days:
+P40 | 
+P41 |   - "48"
+P42 |   - "48 hour"
+P43 |   - "6d 0h"
+P44 |   - "6 days"
+P45 | 
+P46 | The default setting is set to be 8 hours per day. Your administrator can change [how many hours are considered a day and select the duration format](../../../system-admin-guide/calendars-and-dates/#working-days-and-hours).
+P47 | 
+P48 | ## Progress reporting modes
+P49 | 
+P50 | OpenProject offers two modes for reporting progress:
+P51 | 
+P52 | - **Work-based progress reporting** enables you to automatically derive progress based on the values you enter for Work and Remaining work. You can also manually enter a value for % Complete. 
+P53 | - **Status-based progress reporting** allows you to assign fixed % Complete values to statuses, and automatically derive Remaining work based on the values for Work you can enter.
+P54 | 
+P55 | > [!NOTE]
+P56 | > The administrator of your instance will have selected a mode for the entire instance. If you are an administrator, you can modify this by following our [admin guide on work package settings](../../../system-admin-guide/manage-work-packages/work-package-progress-tracking).
+P57 | 
+P58 | ### Work-based progress reporting
+P59 | 
+P60 | In the work-based progress reporting mode %&nbsp;Complete can either be automatically calculated based on the values of Work and Remaining work, or entered manually. 
+P61 | 
+P62 | #### Manual values for % Complete
+P63 | 
+P64 | If you prefer to enter the values for % Complete manually, you can. You can do that in the table view and work package details view.  Values for _Work_ and _Remaining work_ are not required to enter  % Complete.
+P65 | 
+P66 | > [!IMPORTANT]
+P67 | > If you do not enter \*Work\* or \*Remaining work\*, the \*% Complete\* field will remain an independent, manually editable field and behave like it did prior to OpenProject 14.0.
+P68 | 
+P69 | ![Manually entering values for % Complete in OpenProject](openproject_user_guide_percentage_complete_manual.png)
+P70 | 
+P71 | #### Automatic values for % Complete
+P72 | 
+P73 | If you enter a value for _% Complete_ and one other field (_Work_ or _Remaining work_), the third one will automatically be derived based on the other two. This means that there can be one value (if % Complete is entered manually) or three values but never just two  values.
+P74 | 
+P75 | >**%&nbsp;Complete** is work done (**Work** - **Remaining work**) divided by **Work**, expressed as a percentage. For example, if Work is set at 50h and Remaining work is 30h, this means that %&nbsp;Complete is _(50h-30h)/50h))_ = **40%**. Please note that these calculations are independent and unrelated to the value of **Spent time** (which is based on actual time logged).
+P76 | 
+P77 | To make this link clear and transparent, clicking on _Work_ or _Remaining work_ to modify them will display the following pop-over:
+P78 | 
+P79 | ![Work estimates and progress pop-over with work-based progress reporting](progress-popover-work-based-days.png)
+P80 | 
+P81 | This allows you to edit Work or Remaining work and get a preview of the updated %&nbsp;Complete value before saving changes. Changing any one field will automatically update the other two.
+P82 | 
+P83 | When you add, edit, or remove a value for _Work_, _Remaining Work_, or _% Complete_, and it affects another field, a helpful message will appear explaining what has changed and why.
+P84 | 
+P85 | ![Helpful hint on progress tracking calculation in OpenProject](openproject_user_guide_percentage_complete_calculation_hint.png)
+P86 | 
+P87 | #### Calculation logic
+P88 | 
+P89 | **When no field is set**
+P90 | 
+P91 | When none of the three fields (% Complete, Work, or Remaining Work) have values set, the field you fill in first will determine how the others are calculated:
+P92 | 
+P93 | - If you enter % Complete only, no other fields will be automatically updated. Work and Remaining Work will remain empty.
+P94 | - If you enter Work only, Remaining Work will automatically match the Work value, and % Complete will be set to 0%. You can manually clear these values if needed.
+P95 | - If you enter Remaining Work only, Work will automatically match the Remaining Work value, and % Complete will be set to 0%. You can manually clear these values if needed.
+P96 | 
+P97 | **When one field is set**
+P98 | 
+P99 | When one field is already set and you enter a value in a second field, the third field will be automatically calculated:
+P100 | 
+P101 | - If Work is already set and you enter % Complete, Remaining Work will be automatically calculated.
+P102 | - If Remaining Work is already set and you enter % Complete, Work will be automatically calculated.
+P103 | - If you enter Remaining Work when Work is already set (or vice versa), % Complete will be automatically calculated.
+P104 | 
+P105 | > [!NOTE]
+P106 | > If you enter a value for Remaining work that is higher than Work, you will see an error message telling you that this is not possible. You will have to enter a value lower than Work to be able to save the new value.
+P107 | > Additionally, the value for Remaining work cannot be removed if a value for Work exists. If you wish to unset Remaining work, you need to also unset Work.
+P108 | 
+P109 | > [!NOTE]
+P110 | > **If you enter a % Complete value of 100% when Remaining work has a value**, this will also result in an error, since Remaining work must be 0h when % Complete is 100%.
+P111 | 
+P112 | **When all values are set**
+P113 | 
+P114 | - **Increasing Work**: When you increase the value of Work, the same amount is added to Remaining Work (since the total Work has increased). This change also updates the % Complete accordingly.
+P115 | - **Decreasing Work**:
+P116 |   - If you decrease _Work_, _Remaining work_ is lowered by the same amount.
+P117 |   - If you decrease _Work_ by more than the current value for _Remaining work_, then _Remaining work_ will be set to 0h and _% Complete_ to 100%
+P118 | - **Changing Remaining work updates % Complete**
+P119 | - **Changing % Complete updates Remaining work**
+P120 | 
+P121 | For more details and examples of progress tracking calculation please refer to this [blog article](https://www.openproject.org/blog/updates-to-progress-tracking-in-14-6-based-on-user-feedback/).
+P122 | 
+P123 | ### Status-based progress reporting
+P124 | 
+P125 | Administrators can also switch to [status-based progress reporting mode](../../../system-admin-guide/manage-work-packages/work-package-settings/) for their instance.
+P126 | 
+P127 | In this mode, each status is associated with a fixed %&nbsp;Complete value in the [admin settings for each one](../../../system-admin-guide/manage-work-packages/work-package-status/), which can be freely updated by changing the status of a work package. This allows teams to report progress simply by changing the status of their work packages over time.
+P128 | 
+P129 | > For example, "New" could be set to 0%, "In progress" to 30%, "In test" to 60% and "Implemented" to 100%. Then, as project members update the status, the %&nbsp;Complete values would reflect these changes automatically.
+P130 | 
+P131 | Unlike in work-based progress reporting mode, in status-based mode, Remaining work is an automatically calculated value that cannot be manually edited.
+P132 | 
+P133 | >**Remaining work** is **Work** times **(100% - %&nbsp;Complete)**, expressed in hours. For example, if the %&nbsp;Complete for a selected status is 50% and Work is 10h, Remaining work is automatically set to 5h.
+P134 | 
+P135 | ![Work estimates and progress pop-over with status-based progress reporting](progress-popover-status-based-days.png)
+P136 | 
+P137 | In Status-based progress reporting mode, Work is not a required value. However, if Work is set, Remaining work is automatically calculated. To make this link clear and transparent, clicking on the value for Work will display the following pop-over:
+P138 | 
+P139 | This allows you to edit %&nbsp;Complete (by changing status) or Work and get a preview of the updated Remaining work before saving changes.
+P140 | 
+P141 | > [!NOTE]
+P142 | > In the upcoming version, statuses cannot have an empty %&nbsp;Complete value in status-based progress reporting mode. When upgrading, all statuses that do not have a value will take the default value of 0%.
+P143 | 
+P144 | ## Hierarchy totals
+P145 | 
+P146 | OpenProject will automatically show totals for Work, Remaining work and % Complete in a work package hierarchy (any parent with children). These appear in a work package table as a number with a Σ sign next to it, indicating that it is a total of the values of the parent _and_ children.
+P147 | 
+P148 | ![Hierarchy totals for Work, Remaining work and % Complete](hierarchy-totals-days.png)
+P149 | 
+P150 | OpenProject offers two modes for calculating _% Complete_ in hierarchy totals:
+P151 | 
+P152 | - **Weighted by work**: The total %&nbsp;Complete value of a hierarchy is a weighted average tied to Work. For example, a feature with Work set to 50h that is 30% done will influence the total of %&nbsp;Complete of the parent more than a feature with Work set to 5h that is 70% done. 
+P153 | 
+P154 | > [!TIP]
+P155 | > Work packages without _Work_ will be ignored.
+P156 | 
+P157 | - **Simple average**: _Work_ is ignored and the _total % Complete_ is calculated as a simple average of the _% Complete_ values from the direct work packages children in the hierarchy. The value used on each direct child for computing the average is its _total % Complete_ value, or its _% Complete_ value if it has no children, or 0% if its _% Complete_ value is empty.
+P158 | 
+P159 | > [!NOTE]
+P160 | > The administrator of your instance will have selected a mode for the entire instance. If you are an administrator, you can modify this by following our [admin guide on work package settings](../../../system-admin-guide/manage-work-packages/work-package-progress-tracking).
+P161 | 
+P162 | Total sums of **Work**, **Remaining work** and **% Complete** will also be shown at the bottom of work package table [if displaying sums is activated](../../work-packages/work-package-table-configuration/#display-sums-in-work-package-table). 
+P163 | 
+P164 | ![Example of total sums displayed for Work, Remaining work and % Complete in OpenProject work package table](openproject_user_guide_progress_reporting_total_sums_displayed.png)
+P165 | 
+P166 | ### Excluding certain work packages from totals
+P167 | 
+P168 | In some cases, you might want to exclude certain work packages (like those with status _rejected_) from total calculations of the parent. Administrators can define these exclusions by going to the [Administration settings for any status](../../../system-admin-guide/manage-work-packages/work-package-settings/) and check a new option called "Exclude from calculation of totals in hierarchy". All work packages with this status will then be excluded when calculating the total value for the parent (for all fields: Work, Remaining work and %&nbsp;Complete).
+P169 | 
+P170 | A small info icon will appear next to excluded values to remind you of this fact:
+P171 | 
+P172 | ![Warning that a work package type is excluded from hierarchy totals](progress-work-estimates-excludedFromParent-days.png)
+P173 | 
+P174 | ## Changing modes
+P175 | 
+P176 | When an administrator changes the progress calculation mode from Work-based to Status-based, the % Complete values might be in a transitional stage.
+P177 | 
+P178 | ## Work- to status-based
+P179 | 
+P180 | When switching from Work-based to Status-based mode, the previous value for %&nbsp;Complete will be replaced by the the %&nbsp;Complete value associated with the current status of that work package. Then there are two cases to consider:
+P181 | 
+P182 | - If Work was previously set, it will be retained and Remaining work will be re-calculated based on the other two values
+P183 | - If Work was previously empty, then Work and Remaining work will remain empty
+P184 | 
+P185 | ## Status- to work-based
+P186 | 
+P187 | In Status-based mode, it is possible for work packages to have a %&nbsp;Complete value (defined by the status) without having values for Work or Remaining work. In other words, the Work and Remaining work can be empty.
+P188 | 
+P189 | When switching to Work-based mode, OpenProject will retain the value for %&nbsp;Complete that was set with status. 
+P190 | 
+P191 | Changing progress calculation mode from status-based to work-based will make the _% Complete_ field freely editable. If you optionally enter values for _Work_ or _Remaining work_, they will also be linked to _% Complete_. Changing _Remaining work_ can then update _% Complete_.
+
+资料 D：docs/user-guide/work-packages/set-change-dates/README.md
+D1 | ---
+D2 | sidebar_navigation:
+D3 |   title: Set and change dates and duration
+D4 |   priority: 970
+D5 | description: How to use the date picker to set and update the start date, finish date and duration of a work packages
+D6 | keywords: date picker start finish dates duration change modify update relations work package
+D7 | ---
+D8 | 
+D9 | # Set and change dates and duration of work packages
+D10 | 
+D11 | OpenProject offers two scheduling modes for work packages: **Manual** and **Automatic**. These modes provide flexibility in project planning while ensuring logical dependencies between tasks. 
+D12 | 
+D13 | > [!NOTE]
+D14 | > OpenProject 15.4 introduced new automatic scheduling mode alongside the manual scheduling. By default, all new work packages will be set to **manual scheduling**.
+D15 | 
+D16 | | Feature                                                   | Documentation for                                            |
+D17 | | --------------------------------------------------------- | ------------------------------------------------------------ |
+D18 | | [Set start and finish dates](#set-start-and-finish-dates) | How to set start and finish dates, and how to change them    |
+D19 | | [Working days and duration](#working-days-and-duration)   | How to set duration, and how it affects start and finish dates |
+D20 | | [Manual scheduling mode](#manual-scheduling)              | Enabling manual scheduling and what it does                  |
+D21 | | [Automatic scheduling mode](#automatic-scheduling)        | Enabling automatic scheduling and what it does               |
+D22 | 
+D23 | ## Set start and finish dates
+D24 | 
+D25 | You can change the start and finish dates of a work package by opening the date picker.  You can open the date picker for a work package from a number of different places:
+D26 | 
+D27 | - By clicking on the date field in the work package [details view](../work-package-views/#full-screen-view)
+D28 | - By clicking the date field in the work package [split screen view](../work-package-views/#split-screen-view) (from any other view, including [notification center](../../notifications), [team planner](../../team-planner/), [boards](../../agile-boards)...)
+D29 | - By clicking the start date, finish date or duration fields in [table view](../work-package-views/#table-view)
+D30 | 
+D31 | Here is an example of the date picker in OpenProject. This is what you will see:
+D32 | 
+D33 | ![The standard OpenProject date picker with different elements highlighted](openproject_user_guide_date_picker.png)
+D34 | 
+D35 | 1. The **information banner** on top of date picker will state what scheduling mode is selected and if there are possible date constraints due to existing work package relations. The message will vary depending on the scheduling mode selected and the existing work package relations. This banner is only shown for work packages that have relations
+D36 | 2. The **show relations** button on the banner will open a Gantt chart view showing an overview of all directly-related work packages
+D37 | 3. The **Relation tabs** let you see a list of relevant relations for the current work packages: _predecessors_, _successors_ or _children_
+D38 | 4. The **scheduling mode toggle** allows you to switch between [manual](#manual-scheduling) and [automatic](#automatic-scheduling) modes
+D39 | 5. The **Working days only** switch, that lets you switch between counting only working days or all days to the total duration
+D40 | 6. **Start date**, **finish date** and **duration** input fields
+D41 | 7. **Mini calendars** for date range preview
+D42 | 8. **Save** and **cancel** buttons.
+D43 | 
+D44 | ## Information and warning banners
+D45 | 
+D46 | Helpful banners on top of the date picker give you important contextual information when changing dates and/or scheduling mode on work packages with relations.
+D47 | 
+D48 | Information banners have a blue or yellow background and display information that is helpful but not critical. Warning banners have an orange background and display information that is critical, with potentially larger consequences to project scheduling.
+D49 | 
+D50 | The information in the banners provides scheduling details, such as:
+D51 | 
+D52 | - When a related work package (predecessor or child) is setting the dates for the current work package in automatic scheduling mode
+D53 | - If there is a gap between predecessors and the current work package in manual mode
+D54 | - If there are overlapping dates between predecessors and the current work package in manual mode
+D55 | 
+D56 | ![Examples of four possible date picker information banners in OpenProject](openproject_user_guide_date_picker_banner_examples.png)
+D57 | 
+D58 | > [!NOTE]
+D59 | > When both an information and a warning banner are applicable to a work package, only the more important warning banner is displayed.
+D60 | 
+D61 | ## Date picker tabs
+D62 | 
+D63 | Apart from the default _Dates_ tab, date picker also includes the following relations related tabs:
+D64 | 
+D65 | - **Predecessors** – Displays all predecessor work packages. 
+D66 |   - _Predecessors_ are tasks that must be completed before the current one can begin.
+D67 |   - In automatic mode, the closest predecessor from which the current work package derives its dates is marked with a **“closest”** label.
+D68 | 
+D69 | - **Successors** – Displays all successor work packages. 
+D70 |   - _Successors_ are tasks that will commence after the current one is finished.
+D71 |   - In automatic mode, the start dates of successors are affected by the current work package’s finish date.
+D72 | 
+D73 | - **Children** – Displays all child work packages. 
+D74 |   - _Children_ are sub-tasks that fall under the current work package.
+D75 |   - If a work package has children, it will **default to automatic scheduling mode**.
+D76 |   - The start and finish dates of the parent work package will cover the dates of all its child work packages.
+D77 |   
+D78 | ![Date picker tab in an OpenProject work package with the children tab opened and showing children work packages](openproject_user_guide_date_picker_children_tab.png)
+D79 | 
+D80 | > [!TIP]
+D81 | > The number of existing related work packages is identified by the number next to the tab name. 
+D82 | 
+D83 | ![Date picker in OpenProject work package with highlighted number or related work packages as shown next to the tab name](openproject_user_guide_date_picker_banner_number_of_related_wp_shown.png)
+D84 | 
+D85 | ## Scheduling mode
+D86 | 
+D87 | OpenProject offers two scheduling modes: **Manual** and **Automatic**. 
+D88 | 
+D89 | In **Manual scheduling mode**, you can freely set start and finish dates independent of any work package relations. In **automatic scheduling mode**, the dates are automatically derived from predecessors or children.
+D90 | 
+D91 | ![Video](https://openproject-docs.s3.eu-central-1.amazonaws.com/videos/OpenProject_automatic_scheduling.mp4)
+D92 | 
+D93 | ### Manual scheduling
+D94 | 
+D95 | Manual scheduling is useful when you need fixed dates, such as when dependencies are uncertain or not yet defined.
+D96 | 
+D97 | Enabling **Manual Scheduling** activates [manual scheduling mode](../../gantt-chart/scheduling/#manual-scheduling) for the work package. This mode allows you to set any start and end dates, ignoring dependencies such as **follows/proceeds**  or **children** relationships. To enable the manual scheduling mode, click the **Manual** button in the **Scheduling mode** switch of the date picker. 
+D98 | 
+D99 | ![A switch on the date picker allows you to enable manual scheduling mode in OpenProject](openproject_user_guide_date_picker_manual_mode_switch.png)
+D100 | 
+D101 | > [!TIP]
+D102 | > With the introduction of the new automatic mode in OpenProject 15.4, **manual scheduling** mode is the default scheduling mode for newly created work packages. [Read more about it in our blog](https://www.openproject.org/blog/new-automatic-scheduling-mode/).
+D103 | 
+D104 | In manual mode, parent and child work packages are no longer linked for scheduling purposes. Parent dates do not adjust based on child dates and children can be scheduled outside the parent’s range. These relationships remain visible in the **Gantt view** but do not affect scheduling unless you switch back to automatic mode.
+D105 | 
+D106 | When switching from automatic to manual scheduling, a warning banner notifies you that **follows/precedes** and **parent/child** relations are now ignored. This allows unrestricted date selection and prevents the work package from affecting others, despite existing relationships.
+D107 | 
+D108 | ![A yellow banner warning the user that manual scheduling will ignore existing relations in OpenProject date picker](openproject_user_guide_date_picker_banner_manual_mode_relations_ignored.png)
+D109 | 
+D110 | ### Automatic scheduling
+D111 | 
+D112 | Automatic scheduling is useful for automatically scheduling work packages with existing dependencies.
+D113 | 
+D114 | A work package can only be in automatic scheduling mode if it has predecessors or children.
+D115 | 
+D116 | An automatically-scheduled work package with predecessors will automatically start one working day after the finish date of the nearest predecessor.  
+D117 | 
+D118 | You can adjust the dates of the successor by either
+D119 | 
+D120 | - changing its **duration** or
+D121 | - by adjusting its **finish date**. You can do this by either typing in a new date manually or clicking on a new date in the date picker. Please note that the dates before the automatically derived start date will be inactive, i.e. the finish date must be set on or after the start date. 
+D122 | 
+D123 | This temporal relationship is maintained even if the dates of the predecessor are changed; for example, if the predecessor is moved forwards or backwards in time (either because the finish date or duration changed), the automatically-scheduled work package will also change its start date so it starts the day after the new date. This makes it possible to create a dependable chain of automatically scheduled work packages that automatically adjust to planning changes. 
+D124 | 
+D125 | ![A switch on the date picker allows you to enable automatic scheduling mode in OpenProject](openproject_user_guide_date_picker_banner_automatic_mode.png)
+D126 | 
+D127 | When switching from manual to automatic scheduling, a warning banner notifies you the dates are now determined by predecessor or child work packages. This allows automatic date setting based on existing relations.
+D128 | 
+D129 | ![A blue banner informing the user that the worked package is automatically scheduled](openproject_user_guide_date_picker_banner_automatic_mode_relations_banner.png)
+D130 | 
+D131 | ### Date picker in OpenProject
+D132 | 
+D133 | With the introduction of the new automatic mode in OpenProject 15.4, there are two date modes in OpenProject, **single-date** and **range** mode. 
+D134 | 
+D135 | #### Single-date mode
+D136 | 
+D137 | By default, new work packages start in single-date mode, with only the **Finish date** field active. This makes it easy to quickly set a deadline for a task.
+D138 | 
+D139 | If you would also like to add a start date, you can do so by clicking on the **+ Start date** button and choosing a start date. The work package will go into _range mode_  with both Start and Finish dates. You can also remove the Finish date and get the date picker to go back to single-date mode but this time with only the Start date as the sole date.
+D140 | 
+D141 | ![A date picker modal for a newly created work package in OpenProject, showing only finish date and a button to add a start date](openproject_user_guide_date_picker_new_wp_single_date_mode.png)
+D142 | 
+D143 | If the [use current date as start date for new work packages](../../../system-admin-guide/manage-work-packages/work-package-settings/) setting is active, the start date will always be set and that date will be the active one. In this case you can add the finish date by clicking the **+ Finish date** button.
+D144 | 
+D145 | ![A date picker modal for a newly created work package in OpenProject, showing only start date and a button to add a finish date](openproject_user_guide_date_picker_new_wp_single_date_mode_finish_date.png)
+D146 | 
+D147 | #### One-day events
+D148 | 
+D149 | Work packages with _only_ a start date or only a finish date are automatically considered one-day events. If you want the work package (for example a Milestone) to start and finish on the same date, simply click the same date twice.
+D150 | 
+D151 | ![Date picker with the same start and finish dates in OpenProject](openproject_user_guide_date_picker_milestone.png)
+D152 | 
+D153 | #### Range mode
+D154 | 
+D155 | **Range mode** is the scheduling mode in which a work package has both start and finish dates, and therefore also a duration.
+D156 | 
+D157 | #### Using the date picker
+D158 | 
+D159 | You can enter dates by typing them in into the start and finish date fields.
+D160 | 
+D161 | > [!NOTE]
+D162 | > Typed dates need to be in the standard ISO 8601 format: **YYYY-MM-DD** (so 12 October 2022 would be 2022-10-12). They will nevertheless be displayed in your desired format (usually depending by your region or language).
+D163 | 
+D164 | To quickly set today’s date, click the **Today** link below the date fields.
+D165 | 
+D166 | You can also set the start and finish dates by using the mini calendars. Two calendar months are displayed for better visibility.
+D167 | 
+D168 | Start by clicking on a start date. This will enter the selected date as the start date, mark it with a dark color on the mini calendar below and move the focus to the finish date field. Hovering on different finish dates will give you a preview of the date range for the work package if you click this second date. Once you have decided on a finish date, click on it. This will enter the finish date in the date field and mark that date with another dark color. The dates in between will be highlighted with a lighter color.
+D169 | 
+D170 | Click **Save** to confirm your selection. A green confirmation message will appear.
+D171 | 
+D172 | ![A green toast indicating successful date picker update in OpenProject](openproject_user_guide_date_picker_update_success_message.png)
+D173 | 
+D174 | To clear a date field, simply click on the **clear icon** ("×") icon in the relevant field.
+D175 | 
+D176 | ![A focused date field has an X to clear it](openproject_user_guide_date_picker_clear_date_field.png)
+D177 | 
+D178 | Date changes are documented in the work package [Activity](../../activity/).
+D179 | 
+D180 | ### Advanced functionality
+D181 | 
+D182 | - The date picker allows you to pick start and finish dates in the opposite order. Clicking on a start date and then moving backwards to click on an earlier date will use that first date as the finish date and the second (earlier) date as the start date.
+D183 | 
+D184 | - For a work package that already has a start and finish date, it is possible to adjust just the finish date: click on the finish date field and then click on a new date. As long as this date is after the start date, the finish date updates accordingly. If the date you pick is earlier than the start date, the original start date will then be cleared and a click on a second date will define the other end of the new range.
+D185 | 
+D186 | - It is possible to set only one of the two dates. In range mode, simply clear the _other_ date and save the date picker. It will now go into single-date mode.
+D187 | 
+D188 | > [!NOTE]
+D189 | > The precedes-follows relation can constrain or affect the dates of work packages. For more information, see [Moving related work packages](../work-package-relations-hierarchies/#moving-related-work-packages).
+D190 | 
+D191 | ### Show relations button
+D192 | 
+D193 | ![The Show Relations button in an information or warning banner](banner-show-relations-button.png)
+D194 | 
+D195 | The information and warning banners also feature a **Show Relations** button. Clicking on this will open a new tab that displays all direct relations to the current work package in [Gantt view](../../gantt-chart), in hierarchy mode.
+D196 | 
+D197 | > [!NOTE]
+D198 | > This preview is intended to give a quick overview of only _direct_ relations that might affect scheduling options for the current work package. It does not show second-level relations (and above). To get a full overview, please use the project work package [table view](../work-package-views/#table-view) or [Gantt view](../../gantt-chart) with your desired [filter/view configuration](../work-package-table-configuration/).
+D199 | 
+D200 | ## Working days and duration
+D201 | 
+D202 | You can manually input a duration for a work package and decide whether this duration should include working days only or all calendar days.
+D203 | 
+D204 | > [!NOTE]
+D205 | > Working dates are defined by the administrator of your OpenProject instance. By default, they are Monday to Friday, with Saturday and Sunday considered non-working. If you are an administrator, please read our [admin guide on working days](../../../system-admin-guide/calendars-and-dates/#working-days-and-hours).
+D206 | 
+D207 | ### Working days
+D208 | 
+D209 | ![The "Working days only" switch on the date picker in OpenProject](openproject_user_guide_date_picker_working_days_only.png)
+D210 | 
+D211 | The **Working days only** switch is on by default, and the date picker skips over the weekend (or the days defined as non-working days) when scheduling work packages and deriving duration. In this mode, non-working days are marked with a darker color and are not clickable. Work packages cannot start or finish on non-working days, and these days do not count towards the calculation of duration.
+D212 | 
+D213 | Switching **Working days only** off will turn the previously disabled non-working days into regular working days, and make them available for scheduling. The duration will now take these days into account.
+D214 | 
+D215 | ### Duration
+D216 | 
+D217 | Duration is always expressed in days, and is the total number of days between the start and finish dates (inclusive). The **Duration** field is directly related to the start and finish dates, but does not require them. Changing one will change the other.
+D218 | 
+D219 | ![The Duration field is to the right of the Finish date in OpenProject date picker](openproject_user_guide_date_picker_duration.png)
+D220 | 
+D221 | Duration can either be automatically derived from dates or entered manually. When the duration field is in focus, you can enter a number corresponding to days; you do not need to type the word "days" (or the equivalent in your language), it is automatically added.
+D222 | 
+D223 | #### Duration when start and finish dates exist
+D224 | 
+D225 | When you set a start and a finish date, the duration is automatically derived. For example, if the start date is set to _Wednesday, 12 October, 2022_ and the finish date to _Friday, 14 October, 2022_, a duration of 3 days is derived.
+D226 | 
+D227 | ![A duration of 3 days automatically derived from the start and finish dates](openproject_user_guide_date_picker_automatically_derived_duration.png)
+D228 | 
+D229 | Changing the duration when both start and finish dates are already set will then update the finish date. In our example, if you change the duration to 4 days, one of two things can happen:
+D230 | 
+D231 | - _If the Working days only switch is **on**_, the finish date is automatically set to Monday, 17 October, 2022 (since Saturday and Sunday are not working days)
+D232 | - _If the Working days only switch is **off**_, the finish date is automatically set to Saturday, 15 October, 2022 (since all calendar days are included)
+D233 | 
+D234 | #### Duration when only one date exists
+D235 | 
+D236 | A work package cannot have only one date _and_ a duration; in range mode, the other date is automatically derived and in single-date mode, the duration field is not available. 
+D237 | 
+D238 | For example, in range mode, if you set the start date to _Wednesday, 12 October_ and enter a duration of 3 days, a finish date of Friday, 14 October is automatically derived. Conversely, if you set the finish date _Friday, 14 October_ and then set the duration to 3 days, the date picker will count backwards and derive a start date of _Wednesday, 12 October._
+D239 | 
+D240 | #### Duration without start and finish dates
+D241 | 
+D242 | A work package can have only a duration without any start or finish dates set.
+D243 | 
+D244 | > [!NOTE]
+D245 | > If you add even one date to a work package with duration, the other date is automatically derived; it is not possible to have just one date (start _or_ finish) and duration set. Please note also that if a work package with only duration derives its start date via a relation, the finish date is then also derived.
+D246 | 
+D247 | Setting only duration without start or finish dates is especially useful when you have a general estimation of how long different tasks or phases of a project will take, but do not have exact dates defined quite yet.
+D248 | 
+D249 | > [!TIP]
+D250 | > This feature makes it possible to automatically derive an estimated start or finish date for entire project.
+D251 | >
+D252 | > To do this, create a series of work packages representing the main phases and set the approximate duration for each. Link them all using follow/precedes relationships. Now, when you set a start date on the first work package in the series, the start and end dates for all other work packages will be derived.
+
+资料 O：docs/user-guide/meetings/one-time-meetings/README.md
+O107 | ### Meeting draft mode 
+O108 | 
+O109 | **Draft mode** allows you to prepare the meeting in advance. You can structure or refine agenda items and work on the material without initiating the meeting. This mode enables internal meeting preparation and allows freely adjusting meeting participants without them being notified at this stage.
+O110 | 
+O111 | In draft mode, the meeting status indicator does not have drop-down options. No email notifications or invites are sent out in draft mode.
+O112 | 
+O113 | After creating a meeting, you can set up a **meeting agenda** in draft mode. You can also edit the agenda at any time after opening the meeting.
+O114 | 
+O115 | ![A newly created meeting in draft mode in OpenProject, highlighting draft status and banner](openproject_userguide_meetings_draft_mode_banner.png)
+O116 | 
+O117 | Once you are done editing the draft, click the **Open meeting** button in the top right corner. 
+O118 | 
+O119 | ![A button to end the draft mode and mark a meeting as open in OpenProject](openproject_userguide_meetings_open_meeting_button.png)
+O120 | 
+O121 | This will open a dialog, in which you can choose whether an invite and updates should be sent out to meeting participants or not. Depending on your choice, a banner will explain what action will follow. 
+O122 | 
+O123 | ![A dialogue opened after exiting a meetings draft mode in OpenProject showing options to notify meeting participants or not](openproject_userguide_meetings_open_meeting_button_invite_options_dialogue.png)
+O124 | 
+O125 | > [!IMPORTANT]
+O126 | > Once you exit draft mode (by opening a meeting), you can no longer return to it.
+O127 | 
+O128 | Exiting the draft mode will change the meeting status to Open.
+O129 | 
+O130 | ### Create or edit the meeting agenda
+O131 | 
+O132 | You can edit a meeting agenda by adding sections, agenda items or existing work packages by selecting the desired option under the green **+ Add** button. You can then add notes to each agenda item.
+O133 | 
+O134 | ![The add button in OpenProject meetings module with three choices: section, agenda item or work package](openproject_userguide_meetings_add_agenda_item_button.png)
+O135 | 
+O136 | #### Add an agenda section 
+O137 | 
+O138 | Sections allow you to group agenda items into blocks for better organization.
+O139 | 
+O140 | To add a section, click on the **+ Add** button at the bottom of the agenda items and select the **Section** option. 
+O141 | 
+O142 | ![Add a new section to a meeting agenda in OpenProject](openproject_userguide_meetings_add_section.png)
+O143 | 
+O144 | If, prior to creating your first section, your meeting already had existing [agenda items](#add-an-agenda-item), they will automatically be contained in a section called **Untitled section**. You can rename this section if you wish. 
+O145 | 
+O146 | > [!NOTE]
+O147 | > If you use sections, all agenda items must have sections.
+O148 | 
+O149 | ![Untitled section in OpenProject meeting](openproject_userguide_meetings_untitled_section.png)
+O150 | 
+O151 | After adding a section, you can specify it further by [adding agenda items](#add-an-agenda-item) or [work packages](#link-a-work-package-to-a-meeting) to it. 
+O152 | 
+O153 | You can also add agenda items to specific sections by either dragging and dropping items into each section, or by clicking on the **More** button (⋯) and choosing your desired action.
+O154 | 
+O155 | ![Edit or delete a section in an OpenProject meeting](openproject_userguide_meetings_section_more_menu.png)
+O156 | 
+O157 | This menu also lets you rename a section, move it or delete the entire section by selecting the respective option from the dropdown menu behind the **More** (⋯) icon on the right side. If a section is moved, the agenda items will move along with it. 
+O158 | 
+O159 | > [!TIP]
+O160 | > You can also re-arrange sections by dragging and dropping sections up and down.
+O161 | 
+O162 | > [!IMPORTANT]
+O163 | > Deleting a section will delete all containing agenda items. If a section contains agenda items, you will be asked for confirmation before deletion.
+O164 | 
+O165 | #### Add an agenda item
+O166 | 
+O167 | If you select the **Agenda item** option, you can name that item, add notes, set the anticipated duration in minutes and select a user to be displayed next to the agenda item.  This could for example be a meeting or a project member that is accountable for the item or someone who will present that particular topic. 
+O168 | 
+O169 | ![Add an agenda item to a meeting section](openproject_userguide_meetings_add_section_items.png)
+O170 | 
+O171 | By default, when creating an agenda item, this will be pre-filled with the name of the user adding the agenda item, but it can either be removed or replaced by one of the other meeting participants.
+O172 | 
+O173 | ![Form for adding agenda items to meetings sections in OpenProject](openproject_userguide_meetings_add_section_items_form.png)
+O174 | 
+O175 | Sections will show the sum of all the durations of all containing items (or at least, those that have a duration specified).
+O176 | 
+O177 | ![Duration of a section in OpenProject meeting](openproject_userguide_meetings_section_duration_sum.png)
+O178 | 
+O179 | > [!TIP]
+O180 | > If you need to store the agenda outside of OpenProject, you can generate an optimized PDF using the print function (Ctrl/Cmd + P).
+O181 | 
+O182 | #### Convert agenda items to work packages
+O183 | 
+O184 | You can convert an agenda item into a work package to turn a discussion topic into an actionable task within your project.
+O185 | 
+O186 | To do so, open the **More** menu (three dots) of an agenda item and select **Convert to work package**.
+O187 | 
+O188 | ![Menu option to convert an agenda item into a work package](openproject_userguide_meetings_convert_agenda_item_to_wp.png)
+O189 | 
+O190 | A **Convert to work package** dialog will open. The agenda item title is used as the work package subject, and the agenda item notes are added as the work package description. You can review and adjust these values before creating the work package.
+O191 | 
+O192 | ![Form to convert an agenda item into a work package](openproject_userguide_meetings_convert_to_wp_form.png)
+O193 | 
+O194 | Click **Create** to create the work package in the same project as the meeting. 
+O195 | 
+O196 | After creation, the agenda item is converted into a work package agenda item and becomes the newly created work package within the meeting agenda. The original agenda item notes are preserved in the work package description.
+O197 | 
+O198 | ![Converted work package agenda item](openproject_userguide_meetings_converted_work_package.png)
+O199 | 
+O200 | #### Link a work package to a meeting
+O201 | 
+O202 | To link a work package to a meeting, click the **+ Add** button and select the **Work package** option. Enter a work package ID, type, status or a keyword, this will open a list of work packages for you to choose from.
+O203 | 
+O204 | ![Add work package](openproject_userguide_meetings_add_work_package.png)
+O205 | 
+O206 | The meeting will appear under the _Meetings_ tab of the linked work package. 
+O207 | 
+O208 | You can also include work packages into the description section of other agenda items, by using # mention, same as in the CKEditor. In this case the meeting will not be linked to the work package and will not be displayed under the _Meetings_ tab of mentioned work packages.
+O209 | 
+O210 | #### Edit a meeting agenda
+O211 | 
+O212 | After you have finalized the agenda, you can always edit the agenda, items, add notes, move an item up or down or delete it. Clicking on the **More** (three dots) menu icon on the right edge of each agenda item will display a menu of available options, including editing, copying link to clipboard, moving the agenda item within the agenda or to the backlog, or deleting it.
+O213 | 
+O214 | ![Edit, copy, move or delete an agenda item in OpenProject meetings module](openproject_userguide_meetings_agenda_item_more_icon_opened.png)
+O215 | 
+O216 | You may also re-order agenda items by clicking on the drag handle (the icon with six dots) on the left edge of each agenda item and dragging that item above or below.
+O217 | 
+O218 | ![Drag handle next to an agenda item in OpenProject meetings](openproject_userguide_meetings_agenda_item_drag_handle.png)
+O219 | 
+O220 | The durations of each agenda item are automatically summed up. If that sum exceeds the planned duration entered in _Meeting Details_, the duration of those agenda times that exceed the planned duration will appear in red to warn you of the fact.
+O221 | 
+O222 | ![Meeting agenda items duration sum is greater than the meeting duration set in OpenProject](openproject_userguide_meetings_agenda_too_long.png)
+O223 | 
+O224 | ### Agenda backlogs
+O225 | 
+O226 | An **agenda backlog** is a special pre-existing section below the actual meeting agenda where additional agenda items can be listed before being added to that particular meeting. This allows users to propose topics that are then picked up by the meeting organizer either before or during the actual meeting. 
+O227 | 
+O228 | The backlog can be expanded or collapsed by clicking on the title.
+O229 | 
+O230 | > [!TIP]
+O231 | > By default, the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_, and hidden if the meeting is _closed_.
+O232 | 
+O233 | ![Agenda backlog section title collapsed, in OpenProject one-time meeting](openproject_userguide_meetings_agenda_backlog_title.png)
+O234 | 
+O235 | #### Add and edit items to agenda backlogs
+O236 | 
+O237 | You can add agenda items and link work packages in the same way as you would within the meeting agenda, by dragging and dropping agenda items elsewhere in the meeting or by using the dropdown options of the More (three dots) icon on the right. 
+O238 | 
+O239 | ![Agenda backlog in a single meeting in OpenProject](openproject_userguide_meetings_agenda_backlog.png)
+O240 | 
+O241 | That same _More_ menu also allows editing, reordering, adding notes or deleting an item in the agenda backlog. 
+O242 | 
+O243 | ![Move agenda items from the agenda backlog to the agenda in OpenProject Meetings](openproject_userguide_meetings_move_agenda_backlog_items.png)
+O244 | 
+O245 | #### Clear agenda backlogs
+O246 | 
+O247 | You can either remove single items from an agenda backlog or clear an entire backlog by clicking the _Clear backlog_ option under More (three dots) menu next to the backlog name. Use this option with caution, as the action cannot be undone.
+O248 | 
+O249 | ![An option to clear an agenda backlog in OpenProject meetings](openproject_userguide_meetings_clear_agenda_backlog.png)
+O506 | ## Present a meeting
+O507 | 
+O508 | **Presentation mode** is available when you want to show the meeting content in a clean, non-editable view. This mode is intended for presenting the agenda or meeting material to participants during or before the meeting without distractions. However, agenda items can be edited in presentation mode if needed.
+O509 | 
+O510 | Presentation mode can be used regardless of the meeting status (open, in progress or closed). However, a presentation mode is not available in a draft mode or for a meeting template (recurring meetings).
+O511 | 
+O512 | > [!TIP]
+O513 | > Presentation mode generally does not change the meeting status, with one exception. If a meeting has the status _Open_, clicking the _Present_ button will automatically change the meeting status to _In progress_. 
+O514 | 
+O515 | To initiate a presentation mode click the present button in the top right corner. 
+O516 | 
+O517 | ![Button to start the presentation mode in OpenProject meetings module](openproject_userguide_meetings_present_button.png)
+O518 | 
+O519 | Presentation mode will be activated. It will show the following: 
+O520 | 
+O521 | 1. The meeting title 
+O522 | 2. Exit presentation button
+O523 | 3. Current section (if any)
+O524 | 4. Current item of the selected section
+O525 | 5. Button to add outcomes directly during the presentation 
+O526 | 6. Footer with agenda progress, a running timer, and Previous / Next navigation buttons showing item titles and section titles when applicable
+O527 | 
+O528 | ![An example of a meeting in an active presentation mode in OpenProject](openproject_userguide_meetings_presentation_mode_activated.png)
+O529 | 
+O530 | You can navigate through the meeting presentation by either clicking the _Previous/Next_ navigation buttons, or by using arrow keys of your keyboard.
+O531 | 
+O532 | Meeting changes made during the presentation are updated automatically unless an item is actively being edited.
+O533 | 
+O534 | To exit the presentation mode click the Exit presentation button in the header. 
+O535 | 
+O536 | > [!NOTE]
+O537 | > Some browsers may block automatic full-screen mode. In this case you can manually enable full-screen using the browser controls.
+O538 | 
+O539 | ## Export a meeting
+O540 | 
+O541 | You can export a meeting in OpenProject in a PDF format. A meeting can be exported regardless of the meeting state (open, in progress or closed). 
+O542 | 
+O543 | To export a meeting select the dropdown by clicking on the **More** (three dots) icon in the top right corner and select **Export PDF**. 
+O544 | 
+O545 | ![Option to export a meeting in PDF format in OpenProject](openproject_userguide_meetings_export_pdf.png)
+O546 | 
+O547 | The **Export PDF** dialogue will open. Here you can specify what elements should be included into the PDF and specify the footer text. Options include: 
+O548 | 
+O549 | - Include list of participants: a list of participants will be preset above the meeting agenda (**this option is selected by default**)
+O550 | - Include list of attachments: a list containing the filenames of attachments will be appended at the end
+O551 | - Include backlog: includes list of backlog elements
+O552 | - Include agenda outcomes: includes agenda outcomes (**if your agenda outcomes contain confidential information, you can choose to not include them in the export**).
+O553 | 
+O554 | You can also specify the **Footer text**, which will appear on the bottom of every page. The default text for the PDF export footer is the project name.
+O555 | 
+O556 | ![A dialogue to specify the PDF export of a meeting in OpenProject](openproject_userguide_meetings_pdf_export_dialogue.png)
+O557 | 
+O558 | Click the **Download** button to generate a PDF. First page of the PDF is the title page. The generated PDF will include all the meeting details and agenda. Meeting participants, agenda outcomes, a list of attachments and backlog items will only be included if selected for the export. 
+O559 | 
+O560 | > [!NOTE]
+O561 | > Macros from the editor macros dropdown are not supported in the PDF.
+O562 | 
+O563 | ![An example of a meeting exported as a PDF file in OpenProject meetings module](openproject_userguide_meetings_pdf_export_file.png)
+O564 | 
+O565 | ## Copy a meeting
+O566 | 
+O567 | You can copy an existing meeting. This is useful if you have recurring meetings. To copy a meeting, click on the three dots in the top right corner and select **Duplicate**.
+O568 | 
+O569 | ![Copy a meeting in OpenProject](openproject_userguide_meetings_copy_meeting.png)
+O570 | 
+O571 | A modal will open, which will allow you adjust the title, time, location and further details of the copied meeting. By default, the date for the copied meeting will be set to the next day. You also have an option of copying the agenda, attachments and the list of participants. 
+O572 | 
+O573 | If you copy a closed meeting, the new meeting status will automatically be set to open. Don't forget to **save** the copied meeting by clicking the **Create meeting** button.
+O574 | 
+O575 | ![Edit details of a copied meeting in OpenProject](openproject_userguide_meetings_copy_form.png)
+
+资料 R：docs/user-guide/meetings/recurring-meetings/README.md
+R1 | ---
+R2 | sidebar_navigation:
+R3 |   title: Recurring meetings
+R4 |   priority: 800
+R5 | description: Manage meetings with agenda and meeting minutes in OpenProject.
+R6 | keywords: meetings, dynamic meetings, agenda, minutes, recurring meeting
+R7 | ---
+R8 | 
+R9 | # Recurring meetings management
+R10 | 
+R11 | With OpenProject 15.3, meetings were enhanced by introducing a clear distinction between **one-time meetings** and **recurring meetings**. This page covers the features and functionalities of recurring meetings. For information on one-time meetings, please refer to [this page](../one-time-meetings). 
+R12 | 
+R13 | Recurring meetings are helpful to schedule and organize meetings that happen regularly and which have the same structure. They consist of individual occurrences that repeat with a defined frequency and interval, and are all based on a meeting template consisting of predefined sections, agenda items and participants. 
+R14 | 
+R15 | > [!NOTE]
+R16 | > The **Meetings module needs to be activated** in the [Project settings](../../projects/project-settings/modules/) to be able to create and edit meetings.
+R17 | 
+R18 | | Topic                                                        | Content                                                      |
+R19 | | ------------------------------------------------------------ | ------------------------------------------------------------ |
+R20 | | [Create and edit recurring meetings](#create-and-edit-recurring-meetings) | How to create and edit recurring meetings in OpenProject.    |
+R21 | | [Edit recurring meetings template](#edit-recurring-meetings-template) | How to edit a template for recurring meeting series.         |
+R22 | | [Edit recurring meeting series](#edit-recurring-meeting-series) | How to edit  recurring meeting series in OpenProject.        |
+R23 | | [Edit a recurring meeting occurrence](#edit-a-recurring-meeting-occurrence) | How to edit a single meeting within recurring meeting series. |
+R24 | | [Meeting backlogs for recurring meetings](#meeting-backlogs-for-recurring-meetings) | How to edit backlogs for recurring meetings in OpenProject.  |
+R25 | 
+R26 | ## Create and edit recurring meetings
+R27 | 
+R28 | You can either create a recurring meeting from within a project or from the global **Meetings** module. For steps on setting up one-time meetings, please consult [this page](../one-time-meetings).
+R29 | 
+R30 | To create a new recurring meeting, click the green **+ Meeting** button in the upper right corner and select **Recurring**. 
+R31 | 
+R32 | ![A button to create recurring meetings in OpenProject](openproject_userguide_meetings_recurring_meeting_button.png)
+R33 | 
+R34 | Enter your meeting's title, location, start and end date and time, duration, frequency and interval. Note that if you are creating a meeting from a global module you will first need to select a project to which the meeting belongs. 
+R35 | 
+R36 | ![Form to create recurring meetings in OpenProject](openproject_userguide_meetings_recurring_meeting_default_form.png)
+R37 | 
+R38 | > [!NOTE]
+R39 | >
+R40 | > The date is set to the present day by default, while the start time is automatically rounded up to the next half-hour. For example, if the current time is 10:09, the start time is set to 10:30.
+R41 | 
+R42 | > [!TIP] 
+R43 | > Duration can be entered both in hours and minutes. For example for a meeting that should last for 1.5 hours, you can enter: 
+R44 | >
+R45 | > - 1.5h
+R46 | > - 90m
+R47 | > - 90min
+R48 | > - 1:30
+R49 | 
+R50 | **Frequency** offers the following options: 
+R51 | 
+R52 | - Every day 
+R53 | - Every working day 
+R54 | - Every week 
+R55 | - Day of month: This option allows you to schedule meetings to recur on the same calendar date every month
+R56 | - Monthly on a weekday: This option allows you to choose an ordinal position and a weekday 
+R57 | 
+R58 | Depending on the selected frequency, one or more of the following additional fields may appear:
+R59 | 
+R60 | **Interval** is a **required** integer field that defines the recurrence pattern of a meeting series. It specifies how often a meeting should repeat within the selected recurrence scheme. For example:
+R61 | 
+R62 | - Daily, Interval = 2 → The meeting occurs every two days.
+R63 | - Weekly, Interval = 4 → The meeting occurs every four weeks.
+R64 | 
+R65 | > [!TIP]
+R66 | > For **working day-based recurrence**, the **Interval** field is hidden and always set to 1, meaning the meeting occurs on every working day without customization.
+R67 | 
+R68 | **Day of month**  is a **required** field indicating the date of the month, on which meetings will recur. For example, if you enter 4, the meeting will be scheduled on the 4th of every month.
+R69 | 
+R70 | **Position** is a **required** ordinal indicator field ranging from first, second, third, fourth to last. For example: Every first Monday of the month.
+R71 | 
+R72 | **Weekday** is a **required** field used to select a day of the week, from Monday through Sunday.
+R73 | 
+R74 | **Meeting series ends** field is a dropdown field that defines when a recurring meeting series should come to an end. The following options are available:
+R75 | 
+R76 | - **Never** - the meeting series runs indefinitely
+R77 | - **After a specific date** – lets you specify an **end date** (the final occurrence will be scheduled on or before this date, depending on the recurrence pattern). The total number of occurrences up to the specified date is displayed in a caption below the **End date** field.
+R78 | - **After a number of occurrences** – lets you specify the number of individual **occurrences** after which the series will end. The end date corresponding to the specified number of occurrences is displayed in a caption below the **Occurrences** field.
+R79 | 
+R80 | > [!NOTE]
+R81 | > If the scheduled start time does not match the actual first occurrence, the caption is extended to state: "The first occurrence of this series will be on (date/time)".
+R82 | 
+R83 | Click the **Create meeting series** button to save your changes. This will create the recurring meeting series and redirect you to the meeting template page. 
+R84 | 
+R85 | ## Edit recurring meetings template
+R86 | 
+R87 | After creating a meeting series, you are redirected to the recurring meeting template, which will open in the [draft mode](../one-time-meetings/#meeting-draft-mode) by default. At this point, no meeting within the recurring meeting series has yet been set up. You need to first define a template that will be the basis of all upcoming meetings. In other words, all new iterations of meetings in the series will be a copy of this template.
+R88 | 
+R89 | ![Template meeting for recurring meetings in OpenProject](openproject_userguide_meetings_recurring_meeting_initial_template.png)
+R90 | 
+R91 | You can define the template the same way that you would a [one-time meeting](../one-time-meetings): you can add sections, agenda items, work packages and even a set of participants. Keep in mind that every new occurrence of a meeting in the series will use this template. After you are done editing the meeting template, you can create the first meeting by clicking **Open first meeting** button, which will direct you to the first open meeting occurrence in the new series.
+R92 | 
+R93 | > [!IMPORTANT]
+R94 | > Once you leave the draft mode, you can no longer return, i.e. you can still edit your template, but the changes may be visible (depending on the e-mail notification status).
+R95 | 
+R96 | You will be asked to decide whether or not meeting series participants should receive calendar invites and updates. Depending on your choice, a corresponding banner will inform you of the consequent actions.
+R97 | 
+R98 | ![A dialogue to select meeting related notification preferences when exiting a meeting draft mode in OpenProject](openproject_userguide_meetings_recurring_meeting_open_button_dialogue.png)
+R99 | 
+R100 | > [!NOTE]
+R101 | > Multiple meeting updates made within a short period of time are combined into a single notification email. Participants will receive one email showing all changes, including participant updates and changes to meeting details.
+R102 | >
+R103 | > Exception: Meeting deletion notifications are sent immediately and separately.
+R104 | 
+R105 | You can always adjust the template at a later date by selecting the meeting series from the left hand menu and clicking **Edit template** on the meeting series index page. These changes will not affect past or already created (opened) meetings. 
+R106 | 
+R107 | ![Edit template button for recurring meetings in OpenProject](openproject_userguide_meetings_recurring_meeting_edit_template_button.png)
+R108 | 
+R109 | ## Edit recurring meetings
+R110 | 
+R111 | ### Edit recurring meeting series
+R112 | 
+R113 | The left side menu displays all existing meeting series. Click on one will open the index page for this particular series, displaying all meeting occurrences planned for this series, and are grouped into:
+R114 | 
+R115 | - **Open**: lists all meetings within the series that have been opened and can be edited. All open meetings will also be displayed under _My Meetings_ section. 
+R116 | - **Planned**: lists all meetings within the selected meeting series that are scheduled, but not yet open.  Every time a planned meeting starts, the next one will open automatically. You can also open any of the planned  meetings manually to import the template and start editing the agenda.
+R117 | 
+R118 | > [!TIP]
+R119 | > Once a meeting is open, changes to the template do not affect it. 
+R120 | 
+R121 | To edit the meeting series, select the **More** (three dots) icon on the far right side of the meeting series name and select _Edit meeting series_.
+R122 | 
+R123 | ![Button to edit recurring meeting series in OpenProject](openproject_userguide_meetings_edit_meeting_series_button.png)
+R124 | 
+R125 | Within the same menu you also have the following options:
+R126 | 
+R127 | - Download meeting series as iCalendar event
+R128 | 
+R129 | - Send email to all participants
+R130 | 
+R131 | - End meeting series (this option is only displayed if the series has not been ended before)
+R132 | 
+R133 | - Delete meeting series
+R134 | 
+R135 | ### Edit a recurring meeting occurrence
+R136 | 
+R137 | To edit a single meeting within recurring meeting series you have to open it first by clicking the **Open** button next to the meeting. It will then be displayed under _Agenda opened_ section on the recurring meeting index page, where you can click the meeting date and time. 
+R138 | 
+R139 | ![Select a meeting occurrence on a recurring meetings series index page](openproject_userguide_meetings_edit_meeting_occurence_link.png)
+R140 | 
+R141 | This will open the specific meeting page. You can then edit the meeting by using same functions as for [editing one-time meetings](../one-time-meetings), including adding sections and agenda points, documenting agenda item outcomes, inviting participants and adding attachments.
+R142 | 
+R143 | Additionally you can copy a specific meeting series occurrence as a one-time meeting. To do that click the **More** (three dots) icon and select **Duplicate as one-time meeting**.
+R144 | 
+R145 | ![Copy a recurring meeting occurrence as a one-time meeting](openproject_userguide_meetings_copy_recurring_meeting_as_onetime.png)
+R146 | 
+R147 | Within the same menu you also have the following options:
+R148 | 
+R149 | - Download iCalendar event
+R150 | - Send email invite to participants
+R151 | - Export PDF
+R152 | - History
+R153 | - Cancel this occurrence
+R154 | 
+R155 | ### Move an agenda item to next meeting
+R156 | 
+R157 | In addition to all the options available when clicking on the three-dot **More** (⋯) menu for an agenda item in when [editing one-time meetings](../one-time-meetings), you will see one additional option to move the agenda item to the next meeting occurrence in the series.
+R158 | 
+R159 | ![Move an agenda item to next meeting in OpenProject recurring meetings](openproject_userguide_meetings_recurring_move_agenda_item.png)
+R160 | 
+R161 | Clicking this option will display a confirmation dialog. From there, choose where to move the item: a section of the agenda or the backlog.
+R162 | 
+R163 | ![A confirmation dialogue for moving an agenda item into the the next meeting occurrence in OpenProject](openproject_userguide_meetings_recurring_move_agenda_item_confirmation_dialog.png)
+R164 | 
+R165 | Confirming will move the agenda item and outcomes (if any exist) into the next immediate meeting occurrence. 
+R166 | 
+R167 | ### Duplicate an agenda item to next meeting
+R168 | 
+R169 | If you don’t want to move an agenda item to the next meeting (and remove it from the current one), but instead keep it in the current meeting protocol and still discuss it again next time, you can duplicate it to the next occurrence.
+R170 | 
+R171 | This can be useful, for example, if an item was discussed but needs a follow-up in the next meeting, while the current meeting minutes should remain complete.
+R172 | 
+R173 | To do duplicate an agenda item into the next meeting, open the **More (⋯)** menu of an agenda item and select Duplicate → Duplicate in next meeting. 
+R174 | 
+R175 | ![Duplicate an agenda item to next meeting in OpenProject recurring meetings](openproject_userguide_meetings_recurring_duplicate_agenda_item2.png)
+R176 | 
+R177 | Clicking this option will display a confirmation dialog. You will then need to select a destination from the dropdown menu: either a section of the agenda or the backlog.
+R178 | 
+R179 | ![A confirmation dialogue for duplicating an agenda item into the the next meeting occurrence in OpenProject](openproject_userguide_meetings_recurring_duplicate_agenda_item_confirmation_dialog.png)
+R180 | 
+R181 | Confirming will create a copy of the agenda item in the next immediate meeting occurrence. The original agenda item will remain in the current meeting, keeping the protocol intact.
+R182 | 
+R183 | > [!NOTE]
+R184 | > Meeting outcomes will not be duplicated if a meeting agenda item is duplicated. The outcomes will only be copied if a meeting agenda item is moved.
+R185 | 
+R186 | ## Meeting backlogs for recurring meetings
+R187 | 
+R188 | ### Series backlogs
+R189 | 
+R190 | A **series backlog** is a special pre-existing section below the actual agenda items of that occurrence where additional agenda items maybe be listed for consideration. These items may then be added to a particular occurrence by the meeting organizer either before or during a meeting. 
+R191 | 
+R192 | The backlog can be collapsed or expanded by clicking on the the title. Agenda backlog for recurring meetings will be visible for all meetings in the series. 
+R193 | 
+R194 | > [!TIP]
+R195 | > By default, the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_, and hidden if the meeting is _closed_.
+R196 | 
+R197 | ![Agenda backlog section title collapsed, in OpenProject recurring meetings](openproject_userguide_meetings_series_backlog_title.png)
+R198 | 
+R199 | #### Add and edit items to series backlogs
+R200 | 
+R201 | You can add agenda items and link work packages in the same way as you would within the meeting agenda: either by dragging and dropping via the handle on the left or by using the **Add** button. 
+R202 | 
+R203 | ![Agenda backlog in recurring meetings in OpenProject](openproject_userguide_meetings_series_backlog.png)
+R204 | 
+R205 | The dropdown More (three dots) icon on the right opens a menu allowing editing, reordering or deleting an item in the series backlog.  Here you can also  add notes and move a backlog item to a current meeting. If there are multiple sections in the current meeting, you will be asked to select a section first. 
+R206 | 
+R207 | ![Move agenda items from the series backlog to the agenda in OpenProject Meetings](openproject_userguide_meetings_move_series_backlog_items.png)
+R208 | 
+R209 | #### Clear agenda backlogs
+R210 | 
+R211 | You can either remove single items from a series backlog or clear an entire backlog by clicking the _Clear backlog_ option under More (three dots) menu next to the backlog name. Use this option with caution, as the action cannot be undone.
+R212 | 
+R213 | ![An option to clear a series backlog in OpenProject recurring meetings](openproject_userguide_meetings_clear_series_backlog.png)

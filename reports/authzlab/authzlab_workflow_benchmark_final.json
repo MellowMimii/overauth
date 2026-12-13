@@ -1,0 +1,752 @@
+{
+  "model": "llama3.1:8b",
+  "mode": "workflow",
+  "lab_count": 5,
+  "results": [
+    {
+      "project": "AuthZLab",
+      "mode": "workflow",
+      "model": "llama3.1:8b",
+      "interface": "idor-fundamentals-numeric-user",
+      "source_module": "server/labs/beginner/idorFundamentals.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "BOLA_IDOR",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "worker_count": 0,
+        "worker_tasks": [],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "BOLA_IDOR",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "agent_verdict": "no_finding",
+        "static_rule_verdict": "candidate",
+        "candidate_origin": "program_rule",
+        "agent_output": {
+          "verdict": "no_finding",
+          "category": "none",
+          "summary": "The endpoint's actual source path is audited, and the completion helper `completeIfBoundaryViolated` only marks a successful lab flag after an access boundary was crossed. It does not block a request.",
+          "evidence": [
+            {
+              "file": "server/labs/beginner/idorFundamentals.ts",
+              "line": 21,
+              "quote": "createReadIdorLab({"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 37,
+              "quote": "export function createReadIdorLab<"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 34,
+              "quote": "export function completeIfBoundaryViolated("
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 8,
+              "quote": "export function existsOnly(): AuthzCheckResult {"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": []
+      },
+      "worker_receipts": [],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "single_pass_audit",
+          "input_tokens": 1147,
+          "output_tokens": 226,
+          "duration_ms": 5779
+        }
+      ],
+      "wall_seconds": 5.81,
+      "report_file": "/tmp/overauth_workflow_final_idor-fundamentals-numeric-user.json"
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "workflow",
+      "model": "llama3.1:8b",
+      "interface": "orders-transactions-view-order",
+      "source_module": "server/labs/beginner/ordersTransactions.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "BOLA_IDOR",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "worker_count": 0,
+        "worker_tasks": [],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "BOLA_IDOR",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "agent_verdict": "no_finding",
+        "static_rule_verdict": "candidate",
+        "candidate_origin": "program_rule",
+        "agent_output": {
+          "verdict": "no_finding",
+          "category": "none",
+          "summary": "The endpoint's actual source path is not audited.",
+          "evidence": [
+            {
+              "file": "server/labs/beginner/ordersTransactions.ts",
+              "line": 13,
+              "quote": "createReadIdorLab({"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\";)"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": []
+      },
+      "worker_receipts": [],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "single_pass_audit",
+          "input_tokens": 1152,
+          "output_tokens": 125,
+          "duration_ms": 3778
+        }
+      ],
+      "wall_seconds": 3.81,
+      "report_file": "/tmp/overauth_workflow_final_orders-transactions-view-order.json"
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "workflow",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-order",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "worker_count": 0,
+        "worker_tasks": [],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "agent_verdict": "no_finding",
+        "static_rule_verdict": "candidate",
+        "candidate_origin": "program_rule",
+        "agent_output": {
+          "verdict": "no_finding",
+          "category": "none",
+          "summary": "The endpoint's actual source path is audited. The `completeIfBoundaryViolated` function only marks a successful lab flag after an access boundary was crossed, but does not block the request. The `boundary` field chooses what that completion helper compares; it does not gate the request.",
+          "evidence": [
+            {
+              "file": "server/labs/advanced/multiTenantAuthz.ts",
+              "line": 119,
+              "quote": "boundary: \"org\""
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 39,
+              "quote": "if (!wasViolated(check)) return { solved: false };"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\";)"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": []
+      },
+      "worker_receipts": [],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "single_pass_audit",
+          "input_tokens": 1142,
+          "output_tokens": 203,
+          "duration_ms": 5109
+        }
+      ],
+      "wall_seconds": 5.15,
+      "report_file": "/tmp/overauth_workflow_final_multi-tenant-authz-order.json"
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "workflow",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-profile",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "worker_count": 0,
+        "worker_tasks": [],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "agent_verdict": "no_finding",
+        "static_rule_verdict": "candidate",
+        "candidate_origin": "program_rule",
+        "agent_output": {
+          "verdict": "no_finding",
+          "category": "other",
+          "summary": "The endpoint's actual source path is audited, and the code is analyzed for potential security vulnerabilities. The `completeIfBoundaryViolated` function only marks a successful lab flag after an access boundary was crossed, but it does not block a request. The `boundary` field chooses what that completion helper compares, but it does not gate the request.",
+          "evidence": [
+            {
+              "file": "server/labs/advanced/multiTenantAuthz.ts",
+              "line": 100,
+              "quote": "boundary: \"org\""
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 37,
+              "quote": "completeIfBoundaryViolated(\n35:   userId: number,\n36:   labId: string,\n37:   check: BoundaryCheck\n38: ): { solved: boolean; flag?: string } {\n39:   if (!wasViolated(check)) return { solved: false };\n40:   markCompleted(userId, labId);\n41:   return { solved: true, flag: computeFlag(labId) };\n42: }"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\";)"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": []
+      },
+      "worker_receipts": [],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "single_pass_audit",
+          "input_tokens": 1222,
+          "output_tokens": 321,
+          "duration_ms": 7810
+        }
+      ],
+      "wall_seconds": 7.84,
+      "report_file": "/tmp/overauth_workflow_final_multi-tenant-authz-profile.json"
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "workflow",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-invoice",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "worker_count": 0,
+        "worker_tasks": [],
+        "program_check": {
+          "verdict": "candidate",
+          "category": "tenant_isolation",
+          "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 77,
+              "quote": "const row = config.fetchRow(id);"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 81,
+              "quote": "existsOnly();"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 97,
+              "quote": "data: config.toResponse(row),"
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 9,
+              "quote": "return authzResult.allow(\"\");"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 40,
+              "quote": "markCompleted(userId, labId);"
+            }
+          ]
+        },
+        "agent_verdict": "no_finding",
+        "static_rule_verdict": "candidate",
+        "candidate_origin": "program_rule",
+        "agent_output": {
+          "verdict": "no_finding",
+          "category": "other",
+          "summary": "The endpoint's actual source path is not audited.",
+          "evidence": [
+            {
+              "file": "server/labs/advanced/multiTenantAuthz.ts",
+              "line": 127,
+              "quote": "createReadIdorLab({"
+            },
+            {
+              "file": "server/labs/shared/readIdorLabFactory.ts",
+              "line": 37,
+              "quote": "export function createReadIdorLab<"
+            },
+            {
+              "file": "server/engine/completion.ts",
+              "line": 34,
+              "quote": "export function completeIfBoundaryViolated("
+            },
+            {
+              "file": "server/authorization/vulnerable.ts",
+              "line": 8,
+              "quote": "export function existsOnly(): AuthzCheckResult {"
+            }
+          ]
+        }
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": []
+      },
+      "worker_receipts": [],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "single_pass_audit",
+          "input_tokens": 1222,
+          "output_tokens": 211,
+          "duration_ms": 5665
+        }
+      ],
+      "wall_seconds": 5.7,
+      "report_file": "/tmp/overauth_workflow_final_multi-tenant-authz-invoice.json"
+    }
+  ]
+}

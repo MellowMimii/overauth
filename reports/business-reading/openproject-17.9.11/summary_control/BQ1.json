@@ -1,0 +1,154 @@
+{
+  "id": "BQ1",
+  "model": "glm-5.3",
+  "effort": "low",
+  "qa_system_hash": "c1ef85ed08ef508c588f6050b368a04d9ee59e6a854c485040e977905a9d6df3",
+  "qa": {
+    "status": "completed",
+    "duration_seconds": 32.41,
+    "attempt": 1,
+    "input_sha256": "ec5db75432285a638d46d3bcb11ee125998440db3d721ee8d56829682c443d58",
+    "prompt_sha256": "325c249a88daa423c25e503ead9611821bafd924f311f2f17544576d41130a43",
+    "input_tokens": 11400,
+    "output_tokens": 3271,
+    "cost_usd": 0.143895,
+    "answers": [
+      {
+        "answer": "材料未说明层级总计/父项完成度的具体计算方式（如父子工时如何加权汇总）。材料仅提到层级总计可由管理员按状态设置排除项，但未给出父子同时纳入计算时的推导规则。",
+        "evidence_refs": [
+          "rule_001(ungrounded)",
+          "concept_012(ungrounded)"
+        ],
+        "id": "P01"
+      },
+      {
+        "answer": "该状态下的工单将被排除在层级总计之外；这是由实例管理员在实例级别配置的（材料中该规则为未grounded的低置信推断）。材料未说明排除后的具体计算细节。",
+        "evidence_refs": [
+          "rule_001",
+          "concept_012"
+        ],
+        "id": "P02"
+      },
+      {
+        "answer": "材料未说明按 Work 加权计算层级完成度时，对未填写 Work 的子项如何处理（如默认权重或跳过规则）。",
+        "evidence_refs": [],
+        "id": "P03"
+      },
+      {
+        "answer": "按状态报告进度的实例中，% Complete 由工单状态派生（管理员可为状态配置对应百分比）；Remaining work 为自动计算值，不能手动编辑。材料未说明填写 Work 时的特殊行为。",
+        "evidence_refs": [
+          "rule_030 | P131",
+          "concept_002",
+          "concept_012"
+        ],
+        "id": "P04"
+      },
+      {
+        "answer": "材料未说明在工时模式下三个字段全空时仅填写 % Complete 的行为。材料只说明输入 Work 与另一字段时可自动推导第三个值，以及 Remaining work 不得大于 Work 等约束。",
+        "evidence_refs": [
+          "concept_014 | P52",
+          "rule_029 | P106"
+        ],
+        "id": "P05"
+      },
+      {
+        "answer": "材料未说明层级完成度使用简单平均时，对完成百分比为空的叶子子项如何处理。",
+        "evidence_refs": [],
+        "id": "P06"
+      },
+      {
+        "answer": "工单无前置工单也无子工单时，无法切换为自动排期模式，保持默认的手动排期模式（日期由用户自由设置）。",
+        "evidence_refs": [
+          "rule_034 | G63",
+          "concept_042 | D87",
+          "concept_027 | G15"
+        ],
+        "id": "D01"
+      },
+      {
+        "answer": "手动排期的工单仍可保留前置/后继/父子关系，但这些关系不会影响手动输入的日期；前置工单向后移动不会改变该工单的日期。",
+        "evidence_refs": [
+          "concept_028 | G31"
+        ],
+        "id": "D02"
+      },
+      {
+        "answer": "有子工单的父工单默认采用自动排期模式，其日期由子工单推导（derive dates from children）。",
+        "evidence_refs": [
+          "rule_037 | D75",
+          "concept_042 | D87"
+        ],
+        "id": "D03"
+      },
+      {
+        "answer": "只给出其中一个日期和工期时，会自动推导另一个日期（例如仅有工期的工单通过关系推导开始日期后，结束日期也随之推导）。",
+        "evidence_refs": [
+          "rule_036 | D245",
+          "concept_004 | D217"
+        ],
+        "id": "D04"
+      },
+      {
+        "answer": "开启仅工作日选项（默认开启）时，工单不能在非工作日开始或结束，非工作日不计入工期计算（周末被跳过且不可点击）。",
+        "evidence_refs": [
+          "rule_038 | D211"
+        ],
+        "id": "D05"
+      },
+      {
+        "answer": "材料未说明工单未设置起止日期时的处理规则。材料仅说明仅有工期时可通过关系推导日期，未覆盖完全无日期的情况。",
+        "evidence_refs": [
+          "rule_036 | D245",
+          "concept_004 | D217"
+        ],
+        "id": "D06"
+      },
+      {
+        "answer": "草稿模式支持内部会议准备，可自由调整与会者且此阶段不通知；演示模式在草稿模式下不可用。打开会议退出草稿时会弹出对话框，可选择是否向与会者发送邀请和更新。",
+        "evidence_refs": [
+          "concept_031 | O109",
+          "rule_026 | O510",
+          "rule_012 | O121"
+        ],
+        "id": "M01"
+      },
+      {
+        "answer": "会议一旦退出草稿模式（通过打开会议），就不能再返回草稿模式。",
+        "evidence_refs": [
+          "rule_009 | O126",
+          "concept_037 | R94"
+        ],
+        "id": "M02"
+      },
+      {
+        "answer": "复制已关闭的会议时，新会议的状态会自动设为 open（打开）。",
+        "evidence_refs": [
+          "rule_008 | O573"
+        ],
+        "id": "M03"
+      },
+      {
+        "answer": "模板修改不会影响过去的或已经打开的会议；该已打开的系列会议不受影响。",
+        "evidence_refs": [
+          "rule_020 | R105"
+        ],
+        "id": "M04"
+      },
+      {
+        "answer": "复制议程项到下一次会议时，会议结论不会被复制；原议程项仍保留在当前会议中。",
+        "evidence_refs": [
+          "rule_004 | R184"
+        ],
+        "id": "M05"
+      },
+      {
+        "answer": "移动议程项（经对话框确认）会将议程项及其会议结论（如有）一起移入下一个紧邻的会议实例。",
+        "evidence_refs": [
+          "rule_005 | R165",
+          "concept_018 | R165"
+        ],
+        "id": "M06"
+      }
+    ]
+  }
+}

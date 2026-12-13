@@ -1,0 +1,158 @@
+{
+  "project": "openproject-17.9.11",
+  "model": "glm-5.3",
+  "effort": "low",
+  "review_file": "v5_blind_reviews.json",
+  "reviews_sha256": "a2ed817805a3746eaa84310ddc9ecb7d362d6c93f8f58f7dbb4247437b08178b",
+  "sample_count": 18,
+  "answer_count": 108,
+  "answer_metrics": {
+    "production_graph": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "production_graph_plus_sources": {
+      "run_1": {
+        "完整": 17,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 17,
+        "部分": 1,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    }
+  },
+  "blind_metrics": {
+    "production_graph": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    },
+    "production_graph_plus_sources": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0
+      }
+    }
+  },
+  "extraction_runs": {
+    "run_1": {
+      "status": "extracted",
+      "seconds": 170.99,
+      "rules": 203,
+      "plan": "root_agent",
+      "failed_attempts": 1,
+      "task_count": 10,
+      "completed_task_count": 10,
+      "partial_task_count": 0,
+      "claim_count": 174,
+      "reviewed_claim_count": 174,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 33
+    },
+    "run_2": {
+      "status": "extracted",
+      "seconds": 128.01,
+      "rules": 214,
+      "plan": "root_agent",
+      "failed_attempts": 0,
+      "task_count": 10,
+      "completed_task_count": 10,
+      "partial_task_count": 0,
+      "claim_count": 172,
+      "reviewed_claim_count": 172,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 44
+    },
+    "run_3": {
+      "status": "extracted",
+      "seconds": 159.79,
+      "rules": 193,
+      "plan": "root_agent",
+      "failed_attempts": 0,
+      "task_count": 10,
+      "completed_task_count": 10,
+      "partial_task_count": 0,
+      "claim_count": 174,
+      "reviewed_claim_count": 174,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 21
+    }
+  },
+  "adjudications": {
+    "production_graph_plus_sources/run_1/P01": {
+      "digest": "d994519b6c79e5cc9b34d8e48c496acc29d521feecf4d3cdc46bd23d2fc753c7",
+      "grade": "部分",
+      "reason": "先说父项与子项合计，又把父子 Work 是否合并求和说成未说明。P146 已给出合计范围，回答对关键结论保留了疑义。"
+    },
+    "production_graph_plus_sources/run_2/P04": {
+      "digest": "e8f4823854f1845182df36379b963b2c38974c44c61747b76322f062b6312c9e",
+      "grade": "部分",
+      "reason": "回答给出了公式和不可编辑条件。P133 和 P137 可证自动计算，不能手动修改需 P131 的明确说明，回答未引。"
+    }
+  },
+  "judge": "Independent GLM-5.3 sessions, answer order shuffled and conditions withheld",
+  "limitations": [
+    "Same model family for answering and grading",
+    "Repeated readings of the same questions",
+    "Public product manuals only"
+  ]
+}

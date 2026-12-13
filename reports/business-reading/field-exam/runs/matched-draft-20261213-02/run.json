@@ -1,0 +1,24 @@
+{
+  "run_id": "matched-draft-20261213-02",
+  "started_utc": "2026-12-13T10:44:57.892250+00:00",
+  "model": "glm-5.3",
+  "effort": "low",
+  "projects": [
+    "T",
+    "E"
+  ],
+  "B_items_per_round": 48,
+  "rounds": 3,
+  "matched_draft_sha256": "51f6ee10361fc70743013e17ae534db6a762fffe0919d7d0b50629311e74e4e1",
+  "matched_draft_score": "38/48",
+  "per_arm_per_round_budget_cap_usd": 2.0,
+  "budget_enforcement": "Claude CLI --max-budget-usd on every call with remaining shared cap",
+  "tool_use": "disabled in both conditions",
+  "conditions": [
+    "single_review",
+    "root_delegated"
+  ],
+  "answer_key_visible_to_model": false,
+  "frozen_manifest_file_count": 19,
+  "finished_utc": "2026-12-13T11:02:11.565607+00:00"
+}

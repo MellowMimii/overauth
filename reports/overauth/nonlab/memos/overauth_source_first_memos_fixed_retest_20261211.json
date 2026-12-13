@@ -1,0 +1,55 @@
+{
+  "tool": "overaudit",
+  "mode": "targeted_live_retest",
+  "target": "http://127.0.0.1:15230",
+  "target_runtime": "Memos 26.11.3 disposable loopback instance",
+  "case_id": "getmemo_owner_read_vs_other_notfound",
+  "request_count": 2,
+  "result": {
+    "case_id": "getmemo_owner_read_vs_other_notfound",
+    "endpoint_id": "openapi_memo_read_audit.yaml:GET:_api_memos__memo_:MemoService_GetMemo",
+    "kind": "read",
+    "object_alias": "protected_memo",
+    "status": "blocked_by_target",
+    "proof": {
+      "control_status": 200,
+      "test_status": 403,
+      "configured_marker_in_control": true,
+      "configured_marker_in_test": false,
+      "same_normalized_body": false,
+      "owner_control_valid": true
+    },
+    "rationale": "Retest original owner-vs-other-user read boundary on a private memo.",
+    "cleanup": null,
+    "request_events": [
+      {
+        "actor": "owner",
+        "method": "GET",
+        "path_template": "/api/memos/{{object:protected_memo.id}}",
+        "status": 200,
+        "final_path": "/api/memos/{{object:protected_memo.id}}",
+        "elapsed_seconds": 0.005,
+        "response_excerpt": "{\"name\":\"memos/[OBJECT_VALUE]\",\"creator\":\"users/oaowner\",\"content\":\"[SENSITIVE_MARKER]\",\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\",\"pinned\":false,\"attachments\":[],\"relations\":[],\"reactions\":[],\"tags\":[],\"property\":{\"title\":\"\",\"hasLink\":false,\"hasCode\":false,\"hasTaskList\":false,\"hasIncompleteTasks\":false,\"hasInlineImage\":false},\"snippet\":\"[SENSITIVE_MARKER]\",\"createTime\":\"2026-12-11T05:00:12Z\",\"updateTime\":\"2026-12-11T05:00:12Z\",\"commentCount\":0}",
+        "source": "owner_control"
+      },
+      {
+        "actor": "other_user",
+        "method": "GET",
+        "path_template": "/api/memos/{{object:protected_memo.id}}",
+        "status": 403,
+        "final_path": "/api/memos/{{object:protected_memo.id}}",
+        "elapsed_seconds": 0.004,
+        "response_excerpt": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}",
+        "source": "unauthorized_test"
+      }
+    ]
+  },
+  "fixture": {
+    "owner": "oaowner",
+    "test_actor": "oaother",
+    "object_type": "private memo",
+    "marker": "[REDACTED]"
+  },
+  "created_at_utc": "2026-12-11T05:00:12.226413+00:00",
+  "note": "Credentials, object ID, and marker value are not persisted."
+}

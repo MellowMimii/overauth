@@ -1,0 +1,66 @@
+{
+  "run_id": "formal-te-20261213-01",
+  "started_utc": "2026-12-13T08:42:07.327655+00:00",
+  "projects": [
+    "T",
+    "E"
+  ],
+  "arms": [
+    "raw",
+    "single_graph",
+    "root_multiagent"
+  ],
+  "model": "glm-5.3",
+  "effort": "low",
+  "answer_timeout_seconds": 420,
+  "answer_tooling": "claude CLI; tools disabled; no session persistence",
+  "question_count": 120,
+  "score_item_count": 120,
+  "input_hashes": {
+    "T/A.json": "16aca4563daf37bed0304c02241f89b5660913e3130d06796f5e7ecba5d2e162",
+    "T/B.json": "8df9feff097d967ee00e3262e5f83a3f17c6950cb5a8ff67064577f0321d929d",
+    "T/C.json": "93911aa6b2064cb16532b2c94192c103462ed670dbce3f17528561b3e8626447",
+    "T/D.json": "84e00d284d39ae63528f40dd706cd73d2510f47966ad72ef5eb7b83edae94bf6",
+    "E/A.json": "2d64a58dd8a856073aadd57ff2849f397ebd04dd7ce6e291e1922f846d9e7fd9",
+    "E/B.json": "ad268f7bdaaa0d06d7f3f988c85cc9f407582154567eddf51d41b9e4039b563a",
+    "E/C.json": "99812bfad21043cdd088b2b07c51433f4e7c31fa3e89c5afc1409c29d91df72a",
+    "E/D.json": "e5356ce1b92cd1294c867be016994d82a6d2cb6fdbc9d83e6823827015e5fc33"
+  },
+  "protocol": "A/B sequential per arm; C/D independent; answer key withheld from model calls",
+  "comparison_note": "Natural pipeline cost is measured, not normalized; every arm receives the same frozen case facts, questions, model name and answer schema. Graph arms receive graphs extracted only from A-stage rule cards.",
+  "finished_utc": "2026-12-13T09:27:39.159225+00:00",
+  "graph_summary": {
+    "T": {
+      "single_graph_rule_count": 26,
+      "root_multiagent_rule_count": 15,
+      "root_plan_source": "validated_runtime_fallback",
+      "worker_count": 1,
+      "root_review_summary": {
+        "task_count": 1,
+        "completed_task_count": 1,
+        "partial_task_count": 0,
+        "claim_count": 10,
+        "reviewed_claim_count": 10,
+        "needs_review_claim_count": 0,
+        "unreviewed_claim_count": 0,
+        "added_claim_count": 6
+      }
+    },
+    "E": {
+      "single_graph_rule_count": 29,
+      "root_multiagent_rule_count": 22,
+      "root_plan_source": "root_agent",
+      "worker_count": 1,
+      "root_review_summary": {
+        "task_count": 1,
+        "completed_task_count": 1,
+        "partial_task_count": 0,
+        "claim_count": 5,
+        "reviewed_claim_count": 5,
+        "needs_review_claim_count": 0,
+        "unreviewed_claim_count": 0,
+        "added_claim_count": 17
+      }
+    }
+  }
+}

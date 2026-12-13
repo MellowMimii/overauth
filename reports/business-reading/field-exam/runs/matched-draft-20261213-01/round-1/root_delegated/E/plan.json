@@ -1,0 +1,58 @@
+{
+  "workers": [
+    {
+      "case_ids": [
+        "E01",
+        "E06"
+      ],
+      "focus": "采购/销售预留与退货核算：主仓实存、可承诺量、预留合计，以及同仓两类退货的累计与差异计算。",
+      "name": "Agent-库存与退货核算"
+    },
+    {
+      "case_ids": [
+        "E02",
+        "E03"
+      ],
+      "focus": "检验入库与上架调拨：抽样拒收件数可推性、账面过账件数、同级上架分配顺序与第二次内部调拨去向。",
+      "name": "Agent-检验入库与调拨"
+    },
+    {
+      "case_ids": [
+        "E04",
+        "E05"
+      ],
+      "focus": "出库交付与拣货：草稿装箱可追加件数、分批发齐最少箱数，以及套装最大可发套数与序列号逐件对应。",
+      "name": "Agent-装箱交付与序列号"
+    },
+    {
+      "case_ids": [
+        "E07",
+        "E08"
+      ],
+      "focus": "生产计划与工单：两级装配散件直调与重复申请的预计量，以及工序卡逐件对应、作业成本与返料停工条件判断。",
+      "name": "Agent-生产计划与工单"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "matched_r1_plan_E",
+      "attempt": 1,
+      "request_chars": 2456,
+      "budget_cap_usd": 0.656274,
+      "returncode": 0,
+      "stdout_chars": 2642,
+      "stderr_chars": 74,
+      "input_tokens": 1423,
+      "output_tokens": 264,
+      "cache_read_input_tokens": 256,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.013843000000000001,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 4.47
+    }
+  ],
+  "request_sha256": "e37177000006875d2e08dedc293e0f50ddc49c6ac45db41fcdce62772d463b45",
+  "plan_source": "root_agent"
+}

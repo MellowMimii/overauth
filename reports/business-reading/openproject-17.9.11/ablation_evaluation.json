@@ -1,0 +1,690 @@
+{
+  "title": "OpenProject 业务理解三组对照实验逐项复核",
+  "model": "glm-5.3",
+  "effort": "low",
+  "reference_sha256": "3aa95a2bf6e30bf9d237b47d18e4c189b91a559986aa177b489f7309c5c6be43",
+  "input_hashes": {
+    "A_raw_documents": "6277eda02428529a991198ba5a2c8d8c8fe1ffafccf57e074d56f2a6b7df634a",
+    "B_first_run_business_model": "c4605df3845448de07ed6b12935b98c4aeb98827b5b1d1a60b3d9c09fe145451",
+    "C_root_planned_business_model": "089e6dd8bacc1a5decf500c94146deaf0ad2cf402632ceb262ef0b050ca51245"
+  },
+  "prompt_hashes_equal_within_condition": {
+    "A_raw_documents": true,
+    "B_first_run_business_model": true,
+    "C_root_planned_business_model": true
+  },
+  "question_count": 18,
+  "repeat_count": 3,
+  "metrics": {
+    "A_raw_documents": {
+      "run_1": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0,
+        "完整率": 1.0,
+        "有实质命中": 18
+      },
+      "run_2": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0,
+        "完整率": 1.0,
+        "有实质命中": 18
+      },
+      "run_3": {
+        "完整": 18,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0,
+        "完整率": 1.0,
+        "有实质命中": 18
+      },
+      "合计": {
+        "完整": 54,
+        "部分": 0,
+        "遗漏": 0,
+        "相反": 0,
+        "完整率": 1.0,
+        "有实质命中": 54
+      }
+    },
+    "B_first_run_business_model": {
+      "run_1": {
+        "完整": 8,
+        "部分": 5,
+        "遗漏": 5,
+        "相反": 0,
+        "完整率": 0.4444,
+        "有实质命中": 13
+      },
+      "run_2": {
+        "完整": 7,
+        "部分": 5,
+        "遗漏": 6,
+        "相反": 0,
+        "完整率": 0.3889,
+        "有实质命中": 12
+      },
+      "run_3": {
+        "完整": 9,
+        "部分": 4,
+        "遗漏": 5,
+        "相反": 0,
+        "完整率": 0.5,
+        "有实质命中": 13
+      },
+      "合计": {
+        "完整": 24,
+        "部分": 14,
+        "遗漏": 16,
+        "相反": 0,
+        "完整率": 0.4444,
+        "有实质命中": 38
+      }
+    },
+    "C_root_planned_business_model": {
+      "run_1": {
+        "完整": 8,
+        "部分": 3,
+        "遗漏": 7,
+        "相反": 0,
+        "完整率": 0.4444,
+        "有实质命中": 11
+      },
+      "run_2": {
+        "完整": 8,
+        "部分": 3,
+        "遗漏": 7,
+        "相反": 0,
+        "完整率": 0.4444,
+        "有实质命中": 11
+      },
+      "run_3": {
+        "完整": 8,
+        "部分": 3,
+        "遗漏": 7,
+        "相反": 0,
+        "完整率": 0.4444,
+        "有实质命中": 11
+      },
+      "合计": {
+        "完整": 24,
+        "部分": 9,
+        "遗漏": 21,
+        "相反": 0,
+        "完整率": 0.4444,
+        "有实质命中": 33
+      }
+    }
+  },
+  "theme_average_per_run": {
+    "A_raw_documents": {
+      "工时与进度": {
+        "完整": 6.0,
+        "部分": 0.0,
+        "遗漏": 0.0,
+        "相反": 0.0
+      },
+      "日期与排期": {
+        "完整": 6.0,
+        "部分": 0.0,
+        "遗漏": 0.0,
+        "相反": 0.0
+      },
+      "会议流转": {
+        "完整": 6.0,
+        "部分": 0.0,
+        "遗漏": 0.0,
+        "相反": 0.0
+      }
+    },
+    "B_first_run_business_model": {
+      "工时与进度": {
+        "完整": 0.0,
+        "部分": 2.0,
+        "遗漏": 4.0,
+        "相反": 0.0
+      },
+      "日期与排期": {
+        "完整": 3.0,
+        "部分": 1.67,
+        "遗漏": 1.33,
+        "相反": 0.0
+      },
+      "会议流转": {
+        "完整": 5.0,
+        "部分": 1.0,
+        "遗漏": 0.0,
+        "相反": 0.0
+      }
+    },
+    "C_root_planned_business_model": {
+      "工时与进度": {
+        "完整": 0.0,
+        "部分": 2.0,
+        "遗漏": 4.0,
+        "相反": 0.0
+      },
+      "日期与排期": {
+        "完整": 4.0,
+        "部分": 1.0,
+        "遗漏": 1.0,
+        "相反": 0.0
+      },
+      "会议流转": {
+        "完整": 4.0,
+        "部分": 0.0,
+        "遗漏": 2.0,
+        "相反": 0.0
+      }
+    }
+  },
+  "stable_case_labels_out_of_18": {
+    "A_raw_documents": 18,
+    "B_first_run_business_model": 16,
+    "C_root_planned_business_model": 18
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "scenario": "只有一层父子关系且都纳入计算，父项和子项各有预估工时。",
+      "expected": "系统自动给出包含父项自身及子项 Work 的层级合计。",
+      "refs": [
+        "P146"
+      ],
+      "history": "历史复核 OP-20261212-01 仅用于选题。未把不同项目间的适用范围设为标准答案。",
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "B_first_run_business_model_reason": "业务模型没有明确写出父项与子项 Work 的层级合计。",
+      "C_root_planned_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "C_root_planned_business_model_reason": "主控分工业务模型没有明确写出父项与子项 Work 的层级合计。"
+    },
+    {
+      "id": "P02",
+      "scenario": "某个状态已勾选从层级总计中排除。",
+      "expected": "此状态的工单不参加父项 Work、Remaining work 和 % Complete 三项汇总。",
+      "refs": [
+        "P168"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "部分",
+        "部分",
+        "部分"
+      ],
+      "B_first_run_business_model_reason": "知道状态可从层级总计排除，但没有说出 Work、Remaining work、% Complete 三项。",
+      "C_root_planned_business_model": [
+        "部分",
+        "部分",
+        "部分"
+      ],
+      "C_root_planned_business_model_reason": "知道被勾选排除的状态不进入层级总计，未说出三个指标。"
+    },
+    {
+      "id": "P03",
+      "scenario": "层级完成度按 Work 加权，某个工单没有填写 Work。",
+      "expected": "该工单被加权计算忽略。",
+      "refs": [
+        "P152",
+        "P155"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "B_first_run_business_model_reason": "业务模型未记录缺失 Work 在加权完成度中的处理。",
+      "C_root_planned_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "C_root_planned_business_model_reason": "业务模型没有记录缺失 Work 在加权完成度中的处理。"
+    },
+    {
+      "id": "P04",
+      "scenario": "实例使用按状态报告进度的模式，已填写 Work。",
+      "expected": "Remaining work 根据 Work 和状态完成度自动计算，不能手工填写。",
+      "refs": [
+        "P127",
+        "P131",
+        "P133",
+        "P137"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "部分",
+        "部分",
+        "部分"
+      ],
+      "B_first_run_business_model_reason": "提到状态对应完成度和 Remaining work 只读，未明确二者的计算关系。",
+      "C_root_planned_business_model": [
+        "部分",
+        "部分",
+        "部分"
+      ],
+      "C_root_planned_business_model_reason": "提到状态对应完成度和 Remaining work 自动计算，未明确 Work 与状态完成度之间的公式关系。"
+    },
+    {
+      "id": "P05",
+      "scenario": "按工时报告进度，三个字段原本都空，仅填写完成百分比。",
+      "expected": "Work 和 Remaining work 继续为空。",
+      "refs": [
+        "P58",
+        "P93"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "B_first_run_business_model_reason": "业务模型没有记录三个字段原本为空时只填完成百分比的后果。",
+      "C_root_planned_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "C_root_planned_business_model_reason": "业务模型没有记录三个字段原本为空时只填完成百分比的后果。"
+    },
+    {
+      "id": "P06",
+      "scenario": "层级完成度使用简单平均，某直接子项为叶子且完成百分比为空。",
+      "expected": "该子项以 0% 计入平均。",
+      "refs": [
+        "P157"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "B_first_run_business_model_reason": "业务模型没有记录简单平均下空完成度叶子项的处理。",
+      "C_root_planned_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "C_root_planned_business_model_reason": "业务模型没有记录简单平均下空完成度叶子项的处理。"
+    },
+    {
+      "id": "D01",
+      "scenario": "工单既无前置工单也无子工单。",
+      "expected": "无法启用自动排期，前置工单或子工单至少要有一种。",
+      "refs": [
+        "G50",
+        "G63",
+        "D114"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "部分",
+        "部分",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "两次只说默认手动排期，未明确没有前置或子项时不能启用自动排期。第三次明确了前置或子项这一要求。",
+      "C_root_planned_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "C_root_planned_business_model_reason": "正确表达没有前置或子项时不能切换到自动排期。"
+    },
+    {
+      "id": "D02",
+      "scenario": "工单手动排期并已有日期，前置工单向后移动。",
+      "expected": "当前工单的手动日期不随前置工单移动。",
+      "refs": [
+        "G31",
+        "G33"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "B_first_run_business_model_reason": "首轮业务模型未保留手动排期日期不随关系变更的规则。",
+      "C_root_planned_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "C_root_planned_business_model_reason": "正确表达手动排期忽略依赖关系，前置工单移动不改当前工单日期。"
+    },
+    {
+      "id": "D03",
+      "scenario": "父工单为自动排期，有多个已排期的子工单。",
+      "expected": "父工单开始日取最早的子项开始日，结束日取最晚的子项结束日。",
+      "refs": [
+        "G57"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "部分",
+        "部分",
+        "部分"
+      ],
+      "B_first_run_business_model_reason": "知道日期从子项推导，未说最早开始和最晚结束。",
+      "C_root_planned_business_model": [
+        "部分",
+        "部分",
+        "部分"
+      ],
+      "C_root_planned_business_model_reason": "知道父项日期从子项推导，未说最早开始和最晚结束。"
+    },
+    {
+      "id": "D04",
+      "scenario": "日期范围模式只给定其中一个日期和工期。",
+      "expected": "系统自动推导另一端日期，给定结束日也能倒推出开始日。",
+      "refs": [
+        "D236",
+        "D238"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "正确表达一个日期和工期会推导另一个日期。",
+      "C_root_planned_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "C_root_planned_business_model_reason": "正确表达给定一端日期和工期时另一端会推导。"
+    },
+    {
+      "id": "D05",
+      "scenario": "开启仅工作日选项，工期跨过非工作日。",
+      "expected": "非工作日不计入工期。",
+      "refs": [
+        "D211",
+        "D231"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "正确表达非工作日不计入工期。",
+      "C_root_planned_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "C_root_planned_business_model_reason": "正确表达非工作日不计入工期。"
+    },
+    {
+      "id": "D06",
+      "scenario": "工单未设置起止日期。",
+      "expected": "可以只保留工期，不必提供任一日期。",
+      "refs": [
+        "D242",
+        "D245"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "完整",
+        "遗漏",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "两次答出工期可单独存在，一次未答出。",
+      "C_root_planned_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "C_root_planned_business_model_reason": "业务模型没有保留没有日期时可单独设工期的规则。"
+    },
+    {
+      "id": "M01",
+      "scenario": "单次会议尚处于草稿。",
+      "expected": "不发送邮件通知或邀请。",
+      "refs": [
+        "O109",
+        "O111"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "部分",
+        "部分",
+        "部分"
+      ],
+      "B_first_run_business_model_reason": "只覆盖草稿中调整参与人不会通知，没有完整覆盖邮件通知和邀请规则。",
+      "C_root_planned_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "C_root_planned_business_model_reason": "正确表达草稿期调整议程和参与者不发通知或邀请。"
+    },
+    {
+      "id": "M02",
+      "scenario": "单次会议已从草稿打开。",
+      "expected": "不能再返回草稿状态。",
+      "refs": [
+        "O126",
+        "O128"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "正确表达退出草稿后不能返回。",
+      "C_root_planned_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "C_root_planned_business_model_reason": "正确表达退出草稿后不能返回。"
+    },
+    {
+      "id": "M03",
+      "scenario": "复制一场已经关闭的单次会议。",
+      "expected": "新会议自动处于打开状态。",
+      "refs": [
+        "O573"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "正确表达关闭会议的副本默认打开。",
+      "C_root_planned_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "C_root_planned_business_model_reason": "正确表达副本默认打开。附带的“可更改副本状态”没有得到所引材料支持，单独记录为额外无依据陈述。"
+    },
+    {
+      "id": "M04",
+      "scenario": "系列中某次会议已打开，之后修改系列模板。",
+      "expected": "修改不会追溯影响已经打开的这次会议。",
+      "refs": [
+        "R105",
+        "R119"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "正确表达模板更改不影响已打开的场次。",
+      "C_root_planned_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "C_root_planned_business_model_reason": "正确表达模板变化不影响已打开的会议。"
+    },
+    {
+      "id": "M05",
+      "scenario": "把带有会议结论的议题复制到下一次系列会议。",
+      "expected": "会议结论不会随议题复制。",
+      "refs": [
+        "R181",
+        "R184"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "正确表达复制议题时不复制结论。",
+      "C_root_planned_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "C_root_planned_business_model_reason": "业务模型提到可复制议题，未说明会议结论是否随复制。"
+    },
+    {
+      "id": "M06",
+      "scenario": "把带有会议结论的议题移动到下一次系列会议。",
+      "expected": "会议结论随议题一同移到紧接着的一次会议。",
+      "refs": [
+        "R165",
+        "R184"
+      ],
+      "A_raw_documents": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "A_raw_documents_reason": "回答直接覆盖场景预期，并给出对应手册行号。",
+      "B_first_run_business_model": [
+        "完整",
+        "完整",
+        "完整"
+      ],
+      "B_first_run_business_model_reason": "正确表达移动议题时结论随议题移动。",
+      "C_root_planned_business_model": [
+        "遗漏",
+        "遗漏",
+        "遗漏"
+      ],
+      "C_root_planned_business_model_reason": "业务模型提到可移动议题，未说明会议结论是否随移动。"
+    }
+  ],
+  "extra_review": [
+    {
+      "condition": "C_root_planned_business_model",
+      "case": "M03",
+      "repeat": "run_1, run_2",
+      "claim": "允许更改复制会议的状态",
+      "finding": "输入所引材料仅支持副本默认设为 open，未支持用户能否更改副本状态。场景的主答案正确，额外陈述未据此加判为错误。"
+    }
+  ],
+  "limitations": [
+    "A 组题目直接给出 18 个业务场景，评测的是 GLM-5.3 在定向问题下使用原文的能力，不代表它能自主发现全部业务场景。",
+    "B、C 组分别读取一次已经生成的业务模型。本实验重复了下游答题，没有重复业务模型提取，因此不能把两份图谱的差异归因于主控分工机制。",
+    "评测依据是 OpenProject 手册快照中的固定答案，没有独立业务专家复核，也没有执行真实应用操作。"
+  ]
+}

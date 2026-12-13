@@ -1,0 +1,209 @@
+{
+  "project": "AuthZLab",
+  "mode": "multi_agent",
+  "model": "llama3.1:8b",
+  "interface": "idor-fundamentals-numeric-user",
+  "source_module": "server/labs/beginner/idorFundamentals.ts",
+  "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+  "finding": {
+    "verdict": "candidate",
+    "category": "BOLA_IDOR",
+    "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+    "evidence": [
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 77,
+        "quote": "const row = config.fetchRow(id);"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 81,
+        "quote": "existsOnly();"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 97,
+        "quote": "data: config.toResponse(row),"
+      },
+      {
+        "file": "server/authorization/vulnerable.ts",
+        "line": 9,
+        "quote": "return authzResult.allow(\"\");"
+      },
+      {
+        "file": "server/engine/completion.ts",
+        "line": 40,
+        "quote": "markCompleted(userId, labId);"
+      }
+    ],
+    "confidence": 0.95,
+    "model_verdict": "candidate",
+    "model_category": "BOLA_IDOR",
+    "agent_verdict": "candidate",
+    "agent_category": "BOLA_IDOR",
+    "worker_count": 2,
+    "worker_tasks": [
+      "endpoint_flow",
+      "authorization_effect"
+    ],
+    "static_rule_verdict": "candidate"
+  },
+  "agent_graph": {
+    "root": {
+      "id": "root",
+      "status": "completed"
+    },
+    "children": [
+      {
+        "id": "worker-1",
+        "parent": "root",
+        "name": "endpoint_flow",
+        "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+        "status": "completed"
+      },
+      {
+        "id": "worker-2",
+        "parent": "root",
+        "name": "authorization_effect",
+        "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+        "status": "completed"
+      }
+    ]
+  },
+  "worker_receipts": [
+    {
+      "task": {
+        "name": "endpoint_flow",
+        "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+        "units": [
+          "endpoint_flow"
+        ]
+      },
+      "result": {
+        "pre_response_gate": "no_gate_found",
+        "authorization_result_use": "deny_branch",
+        "principal_resource_check": "not_found",
+        "resource_data_flow": "returned_to_caller",
+        "execution_order": [
+          {
+            "step": "lookup",
+            "file": "server/labs/beginner/idorFundamentals.ts",
+            "line": 21,
+            "quote": "createReadIdorLab"
+          }
+        ],
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 96,
+            "quote": "res.json"
+          }
+        ],
+        "open_questions": [
+          "What is the purpose of `existsOnly()` function?"
+        ]
+      }
+    },
+    {
+      "task": {
+        "name": "authorization_effect",
+        "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+        "units": [
+          "authorization_effect"
+        ]
+      },
+      "result": {
+        "pre_response_gate": "no_gate_found",
+        "authorization_result_use": "deny_branch",
+        "principal_resource_check": "not_found",
+        "resource_data_flow": "returned_to_caller",
+        "execution_order": [
+          {
+            "step": "authorization",
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "wasViolated"
+          },
+          {
+            "step": "authorization",
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "authzResult.allow"
+          }
+        ],
+        "evidence": [
+          {
+            "file": "server/engine/completion.ts",
+            "line": 39,
+            "quote": "if (!wasViolated(check)) return { solved: false };"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          }
+        ],
+        "open_questions": [
+          "How does the caller use the result of completeIfBoundaryViolated?"
+        ]
+      }
+    }
+  ],
+  "coverage_ledger": [
+    {
+      "item": "interface_source",
+      "status": "complete"
+    },
+    {
+      "item": "shared_handler_trace",
+      "status": "complete"
+    },
+    {
+      "item": "same_identity_control_request",
+      "status": "skipped"
+    },
+    {
+      "item": "cross_identity_request",
+      "status": "skipped"
+    },
+    {
+      "item": "lab_progress_cleanup",
+      "status": "skipped"
+    }
+  ],
+  "dynamic_proof": {
+    "skipped": true,
+    "confirmed": false,
+    "cleanup": {
+      "ok": true
+    }
+  },
+  "model_calls": [
+    {
+      "name": "root_plan",
+      "input_tokens": 1351,
+      "output_tokens": 111,
+      "duration_ms": 3390
+    },
+    {
+      "name": "temporary_worker:endpoint_flow",
+      "input_tokens": 1048,
+      "output_tokens": 247,
+      "duration_ms": 6372
+    },
+    {
+      "name": "temporary_worker:authorization_effect",
+      "input_tokens": 1032,
+      "output_tokens": 289,
+      "duration_ms": 7106
+    },
+    {
+      "name": "root_synthesis",
+      "input_tokens": 621,
+      "output_tokens": 201,
+      "duration_ms": 4621
+    }
+  ],
+  "wall_seconds": 21.54,
+  "report_file": "/datadisk/zqy/overaudit/authzlab_agent_optimized_single.json"
+}

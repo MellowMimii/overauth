@@ -1,0 +1,308 @@
+{
+  "run": {
+    "run_id": "b-collab-20261213-01",
+    "started_utc": "2026-12-13T09:55:53.835275+00:00",
+    "projects": [
+      "T",
+      "E"
+    ],
+    "questions": 48,
+    "baseline": "formal-te-20261213-01 raw A answers",
+    "model": "glm-5.3",
+    "effort": "low",
+    "tools": "disabled in all arms",
+    "arms": [
+      "single_pass",
+      "single_review",
+      "root_delegated"
+    ],
+    "answer_key_visible_to_model": false,
+    "finished_utc": "2026-12-13T10:03:34.153899+00:00",
+    "root_plans": {
+      "T": "root_agent",
+      "E": "root_agent"
+    },
+    "root_worker_counts": {
+      "T": 4,
+      "E": 4
+    }
+  },
+  "conditions": {
+    "single_pass": {
+      "correct": {
+        "hit": 38,
+        "total": 48
+      },
+      "answered": {
+        "hit": 48,
+        "total": 48
+      },
+      "reference_match": {
+        "hit": 12,
+        "total": 48
+      },
+      "by_project": {
+        "T": {
+          "correct": {
+            "hit": 21,
+            "total": 24
+          },
+          "answered": {
+            "hit": 24,
+            "total": 24
+          }
+        },
+        "E": {
+          "correct": {
+            "hit": 17,
+            "total": 24
+          },
+          "answered": {
+            "hit": 24,
+            "total": 24
+          }
+        }
+      },
+      "paired_32": {
+        "changed_expected": 22,
+        "changed_correct": 20,
+        "unchanged_correct": 6,
+        "wrong_to_right": 21,
+        "right_to_wrong": 3
+      },
+      "new_B3_correct": 12,
+      "incorrect_ids": [
+        "E01B2",
+        "E01B3",
+        "E06B2",
+        "E06B3",
+        "E07B1",
+        "E07B2",
+        "E07B3",
+        "T01B1",
+        "T01B3",
+        "T03B2"
+      ],
+      "usage": {
+        "call_attempts": 2,
+        "completed": 2,
+        "failed": 0,
+        "cumulative_call_seconds": 81.7,
+        "input_tokens": 18763,
+        "output_tokens": 7746,
+        "cli_reported_cost_usd": 0.287465
+      }
+    },
+    "single_review": {
+      "correct": {
+        "hit": 45,
+        "total": 48
+      },
+      "answered": {
+        "hit": 48,
+        "total": 48
+      },
+      "reference_match": {
+        "hit": 15,
+        "total": 48
+      },
+      "by_project": {
+        "T": {
+          "correct": {
+            "hit": 24,
+            "total": 24
+          },
+          "answered": {
+            "hit": 24,
+            "total": 24
+          }
+        },
+        "E": {
+          "correct": {
+            "hit": 21,
+            "total": 24
+          },
+          "answered": {
+            "hit": 24,
+            "total": 24
+          }
+        }
+      },
+      "paired_32": {
+        "changed_expected": 22,
+        "changed_correct": 21,
+        "unchanged_correct": 9,
+        "wrong_to_right": 23,
+        "right_to_wrong": 1
+      },
+      "new_B3_correct": 15,
+      "incorrect_ids": [
+        "E01B2",
+        "E01B3",
+        "E07B2"
+      ],
+      "usage": {
+        "call_attempts": 4,
+        "completed": 4,
+        "failed": 0,
+        "cumulative_call_seconds": 147.1,
+        "input_tokens": 16194,
+        "output_tokens": 14810,
+        "cli_reported_cost_usd": 0.463764
+      }
+    },
+    "root_delegated": {
+      "correct": {
+        "hit": 46,
+        "total": 48
+      },
+      "answered": {
+        "hit": 48,
+        "total": 48
+      },
+      "reference_match": {
+        "hit": 19,
+        "total": 48
+      },
+      "by_project": {
+        "T": {
+          "correct": {
+            "hit": 24,
+            "total": 24
+          },
+          "answered": {
+            "hit": 24,
+            "total": 24
+          }
+        },
+        "E": {
+          "correct": {
+            "hit": 22,
+            "total": 24
+          },
+          "answered": {
+            "hit": 24,
+            "total": 24
+          }
+        }
+      },
+      "paired_32": {
+        "changed_expected": 22,
+        "changed_correct": 22,
+        "unchanged_correct": 9,
+        "wrong_to_right": 24,
+        "right_to_wrong": 1
+      },
+      "new_B3_correct": 15,
+      "incorrect_ids": [
+        "E01B2",
+        "E01B3"
+      ],
+      "dynamic_root_plan": {
+        "T": {
+          "plan_source": "root_agent",
+          "workers": [
+            {
+              "case_ids": [
+                "T01",
+                "T02"
+              ],
+              "focus": "票务余量与配额：折扣席位余量（T01 原价/折扣票最大可售张数、先散客后原价顺序影响）、早鸟票档位与全场未占用总配额（T02 可售档位、用卡购一张另付金额、总配额），核对 T933/T525/T901/T220/T386 与 T394/T320/T222/T598/T759。",
+              "name": "worker-票额配额A"
+            },
+            {
+              "case_ids": [
+                "T03",
+                "T06"
+              ],
+              "focus": "资源争用与排班：三日套 vs 周五加周日两日套席位争用（T03 组合最大份数、承诺能否全部兑现）、重叠工作坊组合容量与时间可行性（T06 木工+陶艺/木工+印刷容量、全程时间冲突判定），核对 T471/T263/T695/T595/T507 与 T870/T161/T687/T640/T459。",
+              "name": "worker-席位排程B"
+            },
+            {
+              "case_ids": [
+                "T04",
+                "T08"
+              ],
+              "focus": "支付结算：折后订单金额与现金补差、东场恢复礼品卡后再节省额（T04）、优惠券完整减免单数与储值卡应有余额、连买3单先券后卡仍需现金（T08），核对 T257/T362/T803/T229/T335 与 T557/T304/T178/T807/T980。",
+              "name": "worker-支付结算C"
+            },
+            {
+              "case_ids": [
+                "T05",
+                "T07"
+              ],
+              "focus": "排班与分时段统计：讲解员排班下可售场次、提案生效后资源未齐的可售票场次数、各售一张合计票面金额（T05）、早场意向配额与晚场散客最大收入、单票型C下能否推算季票到访人数（T07），核对 T503/T656/T534/T941/T128 与 T725/T469/T408/T118/T397。",
+              "name": "worker-排班统计D"
+            }
+          ]
+        },
+        "E": {
+          "plan_source": "root_agent",
+          "workers": [
+            {
+              "case_ids": [
+                "E01",
+                "E02"
+              ],
+              "focus": "库存核算类：E01 泵体滚动预计量与销售预留承诺量（主仓实存、候选单上限）；E02 检验样本拒收推导与主仓入库过账账面件数，注意抽样记录与提交记录的差异。",
+              "name": "WA"
+            },
+            {
+              "case_ids": [
+                "E03",
+                "E04"
+              ],
+              "focus": "仓储流转类：E03 同级上架分配顺序、收货后丙仓件数与二次调拨进入丙仓件数；E04 订单未交付量、草稿装箱追加上限、余量发齐所需最少箱数。",
+              "name": "WB"
+            },
+            {
+              "case_ids": [
+                "E05",
+                "E06"
+              ],
+              "focus": "出退闭环类：E05 拣货范围内最大可发套装数、序列号逐件对应数量、出货后东区余量；E06 退货后主仓现存量、销售单与采购单累计退货数及两者绝对差。",
+              "name": "WC"
+            },
+            {
+              "case_ids": [
+                "E07",
+                "E08"
+              ],
+              "focus": "生产执行类：E07 两级装配直调散装螺钉数、生产计划应新增申请量、未转单申请的预计量；E08 工单停止时返料条件判定、总作业成本、两道工序完成记录无逐件对应时的可判定性。",
+              "name": "WD"
+            }
+          ]
+        }
+      },
+      "usage": {
+        "call_attempts": 12,
+        "completed": 12,
+        "failed": 0,
+        "cumulative_call_seconds": 231.5,
+        "input_tokens": 57060,
+        "output_tokens": 20467,
+        "cli_reported_cost_usd": 0.809519
+      }
+    }
+  },
+  "contrasts": {
+    "single_pass_vs_single_review": {
+      "a_only_correct": 0,
+      "b_only_correct": 7,
+      "both_correct": 38,
+      "both_wrong": 3
+    },
+    "single_pass_vs_root_delegated": {
+      "a_only_correct": 0,
+      "b_only_correct": 8,
+      "both_correct": 38,
+      "both_wrong": 2
+    },
+    "single_review_vs_root_delegated": {
+      "a_only_correct": 0,
+      "b_only_correct": 1,
+      "both_correct": 45,
+      "both_wrong": 2
+    }
+  }
+}

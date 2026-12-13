@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Downloaded validation targets and third-party projects (historical, 1.4G;
+# the CLI does not depend on them)
+validation/
+.validation-labs
+.validation-projects
+
+# Local credentials and private fixture configs — never commit
+*.private.json
+*.private-config.json
+
+# Local run outputs
+/tmp/
+*.tmp

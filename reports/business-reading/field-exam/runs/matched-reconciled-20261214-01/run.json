@@ -1,0 +1,18 @@
+{
+  "run_id": "matched-reconciled-20261214-01",
+  "started_utc": "2026-12-13T13:04:20.525662+00:00",
+  "model": "glm-5.3",
+  "effort": "low",
+  "source_sets": [
+    "matched-draft-20261213-01-r1",
+    "matched-draft-20261213-01-r2",
+    "matched-draft-20261213-01-r3",
+    "matched-draft-20261213-02-r1",
+    "matched-draft-20261213-02-r2",
+    "matched-draft-20261213-02-r3"
+  ],
+  "fixed_inputs": "common draft and saved worker answers from the matched-draft runs",
+  "mechanism": "case-scoped verification readers with verbatim quote validation and draft fallback; no monolithic adjudication call",
+  "answer_key_visible_to_model": false,
+  "total_budget_cap_usd": 6.0
+}

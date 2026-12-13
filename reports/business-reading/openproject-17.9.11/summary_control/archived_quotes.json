@@ -1,0 +1,414 @@
+{
+  "B": {
+    "concept_033": [
+      "G31 | Project managers can set timelines based on specific needs, deadlines, or external factors."
+    ],
+    "concept_030": [
+      "O226 | This allows users to propose topics that are then picked up by the meeting organizer either before or during the actual meeting.",
+      "R190 | These items may then be added to a particular occurrence by the meeting organizer either before or during a meeting."
+    ],
+    "concept_031": [
+      "O109 | This mode enables internal meeting preparation and allows freely adjusting meeting participants without them being notified at this stage."
+    ],
+    "concept_027": [
+      "G15 | To schedule work packages in the Gantt chart, there is an **automatic scheduling mode** and a **manual scheduling mode (default)**",
+      "R91 | you can add sections, agenda items, work packages and even a set of participants"
+    ],
+    "concept_024": [
+      "O194 | Click **Create** to create the work package in the same project as the meeting."
+    ],
+    "concept_021": [
+      "O231 | By default, the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_, and hidden if the meeting is _closed_."
+    ],
+    "concept_019": [
+      "O147 | If you use sections, all agenda items must have sections.",
+      "R91 | you can add sections, agenda items, work packages and even a set of participants"
+    ],
+    "concept_018": [
+      "O167 | you can name that item, add notes, set the anticipated duration in minutes and select a user to be displayed next to the agenda item.",
+      "R165 | Confirming will move the agenda item and outcomes (if any exist) into the next immediate meeting occurrence."
+    ],
+    "concept_017": [
+      "O247 | Use this option with caution, as the action cannot be undone."
+    ],
+    "concept_028": [
+      "G31 | Manually-scheduled work packages can still have predecessor, successor, parent or child relations, but these relations will not affect the manually input dates."
+    ],
+    "concept_042": [
+      "D87 | OpenProject offers two scheduling modes: **Manual** and **Automatic**."
+    ],
+    "concept_039": [
+      "O510 | Presentation mode can be used regardless of the meeting status (open, in progress or closed). However, a presentation mode is not available in a draft mode"
+    ],
+    "concept_014": [
+      "P52 | automatically derive progress based on the values you enter for Work and Remaining work."
+    ],
+    "concept_011": [
+      "P106 | If you enter a value for Remaining work that is higher than Work, you will see an error message telling you that this is not possible."
+    ],
+    "concept_004": [
+      "D217 | Duration is always expressed in days, and is the total number of days between the start and finish dates (inclusive)."
+    ],
+    "concept_043": [
+      "P160 | The administrator of your instance will have selected a mode for the entire instance."
+    ],
+    "concept_022": [
+      "R115 | **Open**: lists all meetings within the series that have been opened and can be edited."
+    ],
+    "concept_015": [
+      "R16 | The **Meetings module needs to be activated** in the [Project settings](../../projects/project-settings/modules/) to be able to create and edit meetings."
+    ],
+    "concept_032": [
+      "R96 | You will be asked to decide whether or not meeting series participants should receive calendar invites and updates."
+    ],
+    "concept_001": [
+      "R28 | You can either create a recurring meeting from within a project or from the global **Meetings** module."
+    ],
+    "concept_020": [
+      "R190 | a special pre-existing section below the actual agenda items of that occurrence where additional agenda items maybe be listed for consideration"
+    ],
+    "concept_026": [
+      "R192 | Agenda backlog for recurring meetings will be visible for all meetings in the series."
+    ],
+    "concept_037": [
+      "R94 | Once you leave the draft mode, you can no longer return"
+    ],
+    "concept_040": [
+      "R115 | **Open**: lists all meetings within the series that have been opened and can be edited."
+    ],
+    "concept_041": [
+      "R116 | **Planned**: lists all meetings within the selected meeting series that are scheduled, but not yet open."
+    ],
+    "concept_038": [
+      "R195 | the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_"
+    ],
+    "concept_036": [
+      "R195 | hidden if the meeting is _closed_"
+    ],
+    "concept_035": [
+      "R137 | It will then be displayed under _Agenda opened_ section on the recurring meeting index page"
+    ],
+    "concept_006": [
+      "R50 | **Frequency** offers the following options:"
+    ],
+    "concept_007": [
+      "R60 | **Interval** is a **required** integer field that defines the recurrence pattern of a meeting series."
+    ],
+    "concept_003": [
+      "R68 | **Day of month**  is a **required** field indicating the date of the month, on which meetings will recur."
+    ],
+    "concept_010": [
+      "R70 | **Position** is a **required** ordinal indicator field ranging from first, second, third, fourth to last."
+    ],
+    "concept_013": [
+      "R72 | **Weekday** is a **required** field used to select a day of the week, from Monday through Sunday."
+    ],
+    "concept_008": [
+      "R74 | **Meeting series ends** field is a dropdown field that defines when a recurring meeting series should come to an end."
+    ],
+    "concept_005": [
+      "R77 | **After a specific date** – lets you specify an **end date** (the final occurrence will be scheduled on or before this date"
+    ],
+    "concept_009": [
+      "R78 | **After a number of occurrences** – lets you specify the number of individual **occurrences** after which the series will end."
+    ],
+    "concept_016": [
+      "R101 | Multiple meeting updates made within a short period of time are combined into a single notification email."
+    ],
+    "rule_034": [
+      "G63 | a work package can only be set to automatic mode if it has predecessors or children."
+    ],
+    "rule_029": [
+      "P106 | If you enter a value for Remaining work that is higher than Work, you will see an error message telling you that this is not possible."
+    ],
+    "rule_031": [
+      "P107 | Additionally, the value for Remaining work cannot be removed if a value for Work exists."
+    ],
+    "rule_030": [
+      "P131 | in status-based mode, Remaining work is an automatically calculated value that cannot be manually edited."
+    ],
+    "rule_009": [
+      "O126 | Once you exit draft mode (by opening a meeting), you can no longer return to it."
+    ],
+    "rule_012": [
+      "O121 | This will open a dialog, in which you can choose whether an invite and updates should be sent out to meeting participants or not."
+    ],
+    "rule_006": [
+      "O163 | Deleting a section will delete all containing agenda items. If a section contains agenda items, you will be asked for confirmation before deletion."
+    ],
+    "rule_002": [
+      "O247 | Use this option with caution, as the action cannot be undone."
+    ],
+    "rule_010": [
+      "O513 | If a meeting has the status _Open_, clicking the _Present_ button will automatically change the meeting status to _In progress_."
+    ],
+    "rule_026": [
+      "O510 | However, a presentation mode is not available in a draft mode or for a meeting template (recurring meetings)."
+    ],
+    "rule_022": [
+      "O541 | A meeting can be exported regardless of the meeting state (open, in progress or closed)."
+    ],
+    "rule_003": [
+      "O194 | Click **Create** to create the work package in the same project as the meeting."
+    ],
+    "rule_008": [
+      "O573 | If you copy a closed meeting, the new meeting status will automatically be set to open."
+    ],
+    "rule_014": [
+      "O171 | By default, when creating an agenda item, this will be pre-filled with the name of the user adding the agenda item, but it can either be removed or replaced by one of the other meeting participants."
+    ],
+    "rule_038": [
+      "D211 | Work packages cannot start or finish on non-working days, and these days do not count towards the calculation of duration."
+    ],
+    "rule_036": [
+      "D245 | if a work package with only duration derives its start date via a relation, the finish date is then also derived."
+    ],
+    "rule_017": [
+      "O231 | By default, the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_, and hidden if the meeting is _closed_."
+    ],
+    "rule_037": [
+      "D75 | If a work package has children, it will **default to automatic scheduling mode**."
+    ],
+    "rule_025": [
+      "R16 | The **Meetings module needs to be activated** in the [Project settings](../../projects/project-settings/modules/) to be able to create and edit meetings."
+    ],
+    "rule_024": [
+      "R34 | Note that if you are creating a meeting from a global module you will first need to select a project to which the meeting belongs."
+    ],
+    "rule_021": [
+      "R34 | you will first need to select a project to which the meeting belongs."
+    ],
+    "rule_018": [
+      "R91 | Keep in mind that every new occurrence of a meeting in the series will use this template."
+    ],
+    "rule_020": [
+      "R105 | These changes will not affect past or already created (opened) meetings."
+    ],
+    "rule_007": [
+      "R94 | Once you leave the draft mode, you can no longer return"
+    ],
+    "rule_016": [
+      "R96 | You will be asked to decide whether or not meeting series participants should receive calendar invites and updates."
+    ],
+    "rule_023": [
+      "R115 | **Open**: lists all meetings within the series that have been opened and can be edited."
+    ],
+    "rule_013": [
+      "R190 | These items may then be added to a particular occurrence by the meeting organizer either before or during a meeting."
+    ],
+    "rule_035": [
+      "R125 | Within the same menu you also have the following options:"
+    ],
+    "rule_005": [
+      "R165 | Confirming will move the agenda item and outcomes (if any exist) into the next immediate meeting occurrence."
+    ],
+    "rule_004": [
+      "R184 | Meeting outcomes will not be duplicated if a meeting agenda item is duplicated. The outcomes will only be copied if a meeting agenda item is moved."
+    ],
+    "rule_032": [
+      "R211 | Use this option with caution, as the action cannot be undone."
+    ],
+    "rule_015": [
+      "R195 | By default, the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_, and hidden if the meeting is _closed_."
+    ],
+    "rule_028": [
+      "R66 | For **working day-based recurrence**, the **Interval** field is hidden and always set to 1"
+    ],
+    "rule_027": [
+      "R143 | you can copy a specific meeting series occurrence as a one-time meeting."
+    ],
+    "rule_011": [
+      "R137 | To edit a single meeting within recurring meeting series you have to open it first by clicking the **Open** button next to the meeting."
+    ]
+  },
+  "C": {
+    "concept_027": [
+      "P56 | The administrator of your instance will have selected a mode for the entire instance. If you are an administrator, you can modify this by following our [admin guide on work package settings]"
+    ],
+    "concept_030": [
+      "G31 | Project managers can set timelines based on specific needs, deadlines, or external factors."
+    ],
+    "concept_028": [
+      "O226 | This allows users to propose topics that are then picked up by the meeting organizer either before or during the actual meeting.",
+      "R190 | These items may then be added to a particular occurrence by the meeting organizer either before or during a meeting."
+    ],
+    "concept_003": [
+      "O111 | No email notifications or invites are sent out in draft mode."
+    ],
+    "concept_026": [
+      "D25 | You can change the start and finish dates of a work package by opening the date picker."
+    ],
+    "concept_033": [
+      "D97 | This mode allows you to set any start and end dates, ignoring dependencies such as **follows/proceeds**  or **children** relationships."
+    ],
+    "concept_031": [
+      "D114 | A work package can only be in automatic scheduling mode if it has predecessors or children."
+    ],
+    "concept_016": [
+      "D75 | If a work package has children, it will **default to automatic scheduling mode**."
+    ],
+    "concept_019": [
+      "O128 | Exiting the draft mode will change the meeting status to Open."
+    ],
+    "concept_032": [
+      "O109 | This mode enables internal meeting preparation and allows freely adjusting meeting participants without them being notified at this stage.",
+      "R94 | Once you leave the draft mode, you can no longer return, i.e. you can still edit your template, but the changes may be visible (depending on the e-mail notification status)."
+    ],
+    "concept_020": [
+      "O226 | An **agenda backlog** is a special pre-existing section below the actual meeting agenda where additional agenda items can be listed before being added to that particular meeting."
+    ],
+    "concept_012": [
+      "P131 | Unlike in work-based progress reporting mode, in status-based mode, Remaining work is an automatically calculated value that cannot be manually edited."
+    ],
+    "concept_005": [
+      "P52 | **Work-based progress reporting** enables you to automatically derive progress based on the values you enter for Work and Remaining work."
+    ],
+    "concept_038": [
+      "P58 | ### Work-based progress reporting"
+    ],
+    "concept_002": [
+      "O510 | Presentation mode can be used regardless of the meeting status (open, in progress or closed). However, a presentation mode is not available in a draft mode or for a meeting template (recurring meetings)."
+    ],
+    "concept_001": [
+      "O552 | Include agenda outcomes: includes agenda outcomes (**if your agenda outcomes contain confidential information, you can choose to not include them in the export**)."
+    ],
+    "concept_004": [
+      "R28 | You can either create a recurring meeting from within a project or from the global **Meetings** module."
+    ],
+    "concept_029": [
+      "R96 | You will be asked to decide whether or not meeting series participants should receive calendar invites and updates."
+    ],
+    "concept_023": [
+      "R13 | They consist of individual occurrences that repeat with a defined frequency and interval, and are all based on a meeting template"
+    ],
+    "concept_024": [
+      "R87 | You need to first define a template that will be the basis of all upcoming meetings. In other words, all new iterations of meetings in the series will be a copy of this template."
+    ],
+    "concept_021": [
+      "R23 | How to edit a single meeting within recurring meeting series."
+    ],
+    "concept_018": [
+      "R157 | you will see one additional option to move the agenda item to the next meeting occurrence in the series."
+    ],
+    "concept_025": [
+      "R190 | A **series backlog** is a special pre-existing section below the actual agenda items of that occurrence where additional agenda items maybe be listed for consideration."
+    ],
+    "concept_036": [
+      "R34 | Note that if you are creating a meeting from a global module you will first need to select a project to which the meeting belongs."
+    ],
+    "concept_022": [
+      "R16 | The **Meetings module needs to be activated** in the [Project settings](../../projects/project-settings/modules/) to be able to create and edit meetings."
+    ],
+    "concept_034": [
+      "R195 | By default, the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_, and hidden if the meeting is _closed_."
+    ],
+    "concept_035": [
+      "R115 | **Open**: lists all meetings within the series that have been opened and can be edited."
+    ],
+    "concept_008": [
+      "R60 | **Interval** is a **required** integer field that defines the recurrence pattern of a meeting series."
+    ],
+    "concept_006": [
+      "R68 | **Day of month**  is a **required** field indicating the date of the month, on which meetings will recur."
+    ],
+    "concept_011": [
+      "R70 | **Position** is a **required** ordinal indicator field ranging from first, second, third, fourth to last."
+    ],
+    "concept_014": [
+      "R72 | **Weekday** is a **required** field used to select a day of the week, from Monday through Sunday."
+    ],
+    "concept_009": [
+      "R74 | **Meeting series ends** field is a dropdown field that defines when a recurring meeting series should come to an end."
+    ],
+    "concept_007": [
+      "R50 | **Frequency** offers the following options:"
+    ],
+    "concept_010": [
+      "R98 | A dialogue to select meeting related notification preferences when exiting a meeting draft mode"
+    ],
+    "rule_030": [
+      "G63 | While switching to manual mode is always possible, a work package can only be set to automatic mode if it has predecessors or children."
+    ],
+    "rule_026": [
+      "G47 | it is not possible to manually enter a start date. This means that when a task is scheduled, the date picker will automatically calculate the appropriate dates."
+    ],
+    "rule_023": [
+      "P106 | If you enter a value for Remaining work that is higher than Work, you will see an error message telling you that this is not possible."
+    ],
+    "rule_014": [
+      "P110 | If you enter a % Complete value of 100% when Remaining work has a value**, this will also result in an error, since Remaining work must be 0h when % Complete is 100%."
+    ],
+    "rule_024": [
+      "P107 | Additionally, the value for Remaining work cannot be removed if a value for Work exists. If you wish to unset Remaining work, you need to also unset Work."
+    ],
+    "rule_003": [
+      "P46 | Your administrator can change [how many hours are considered a day and select the duration format]"
+    ],
+    "rule_004": [
+      "O126 | Once you exit draft mode (by opening a meeting), you can no longer return to it."
+    ],
+    "rule_020": [
+      "O510 | a presentation mode is not available in a draft mode or for a meeting template (recurring meetings)."
+    ],
+    "rule_019": [
+      "O109 | This mode enables internal meeting preparation and allows freely adjusting meeting participants without them being notified at this stage."
+    ],
+    "rule_018": [
+      "O163 | Deleting a section will delete all containing agenda items. If a section contains agenda items, you will be asked for confirmation before deletion."
+    ],
+    "rule_017": [
+      "O247 | Use this option with caution, as the action cannot be undone."
+    ],
+    "rule_012": [
+      "O552 | if your agenda outcomes contain confidential information, you can choose to not include them in the export"
+    ],
+    "rule_009": [
+      "D104 | In manual mode, parent and child work packages are no longer linked for scheduling purposes. Parent dates do not adjust based on child dates"
+    ],
+    "rule_028": [
+      "D211 | Work packages cannot start or finish on non-working days, and these days do not count towards the calculation of duration."
+    ],
+    "rule_029": [
+      "D245 | it is not possible to have just one date (start _or_ finish) and duration set."
+    ],
+    "rule_016": [
+      "O573 | If you copy a closed meeting, the new meeting status will automatically be set to open."
+    ],
+    "rule_027": [
+      "O208 | In this case the meeting will not be linked to the work package and will not be displayed under the _Meetings_ tab of mentioned work packages."
+    ],
+    "rule_013": [
+      "R16 | The **Meetings module needs to be activated** in the [Project settings](../../projects/project-settings/modules/) to be able to create and edit meetings."
+    ],
+    "rule_010": [
+      "R34 | Note that if you are creating a meeting from a global module you will first need to select a project to which the meeting belongs."
+    ],
+    "rule_022": [
+      "R105 | These changes will not affect past or already created (opened) meetings."
+    ],
+    "rule_008": [
+      "R137 | To edit a single meeting within recurring meeting series you have to open it first by clicking the **Open** button next to the meeting."
+    ],
+    "rule_007": [
+      "R101 | Multiple meeting updates made within a short period of time are combined into a single notification email."
+    ],
+    "rule_006": [
+      "R190 | These items may then be added to a particular occurrence by the meeting organizer either before or during a meeting."
+    ],
+    "rule_015": [
+      "R94 | Once you leave the draft mode, you can no longer return, i.e. you can still edit your template, but the changes may be visible"
+    ],
+    "rule_021": [
+      "R131 | End meeting series (this option is only displayed if the series has not been ended before)"
+    ],
+    "rule_025": [
+      "R211 | Use this option with caution, as the action cannot be undone."
+    ],
+    "rule_011": [
+      "R195 | By default, the backlog is expanded when the meeting status is _open_, collapsed if the meeting status is _in progress_, and hidden if the meeting is _closed_."
+    ],
+    "rule_005": [
+      "R91 | every new occurrence of a meeting in the series will use this template."
+    ]
+  }
+}

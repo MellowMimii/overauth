@@ -1,0 +1,1247 @@
+{
+  "model": "llama3.1:8b",
+  "mode": "multi_agent",
+  "lab_count": 5,
+  "results": [
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "idor-fundamentals-numeric-user",
+      "source_module": "server/labs/beginner/idorFundamentals.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "BOLA_IDOR",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "model_verdict": "candidate",
+        "model_category": "none",
+        "agent_verdict": "needs_manual_review",
+        "agent_category": "none",
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "static_rule_verdict": "candidate"
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-3",
+            "parent": "root",
+            "name": "focused_follow_up_inspection",
+            "question": "Determine whether the principal-resource binding is established before data is returned.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The request flow from resource lookup to returned data is as follows:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "enforced_before_data",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/beginner/idorFundamentals.ts",
+                "line": 21,
+                "quote": "createReadIdorLab"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 85,
+                "quote": "completeIfBoundaryViolated"
+              }
+            ],
+            "open_questions": [
+              "What is the purpose of `existsOnly()` in this code?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The authorization helpers are called in the following order and with the following returned values:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "post_access_score",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "open_questions": [
+              "Is the caller and resource binding established in this code?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "focused_follow_up_inspection",
+            "question": "Determine whether the principal-resource binding is established before data is returned.",
+            "units": [
+              "endpoint_flow",
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The principal-resource binding is established before data is returned.",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "unclear",
+            "principal_resource_binding": "present",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "return authzResult.allow(\"\")"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "return authzResult.allow(\"\")"
+              }
+            ],
+            "open_questions": [
+              "Determine whether the principal-resource binding is established before data is returned."
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1343,
+          "output_tokens": 113,
+          "duration_ms": 11737
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1032,
+          "output_tokens": 282,
+          "duration_ms": 7209
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1016,
+          "output_tokens": 386,
+          "duration_ms": 8965
+        },
+        {
+          "name": "root_replan",
+          "input_tokens": 649,
+          "output_tokens": 46,
+          "duration_ms": 1517
+        },
+        {
+          "name": "temporary_worker:focused_follow_up_inspection",
+          "input_tokens": 1144,
+          "output_tokens": 402,
+          "duration_ms": 9701
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 746,
+          "output_tokens": 188,
+          "duration_ms": 4270
+        }
+      ],
+      "wall_seconds": 43.46
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "orders-transactions-view-order",
+      "source_module": "server/labs/beginner/ordersTransactions.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "BOLA_IDOR",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "model_verdict": "candidate",
+        "model_category": "none",
+        "agent_verdict": "needs_manual_review",
+        "agent_category": "none",
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "static_rule_verdict": "candidate"
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-3",
+            "parent": "root",
+            "name": "focused_follow_up_inspection",
+            "question": "Can the order of the lookup and response be determined by inspecting the code in server/labs/beginner/ordersTransactions.ts, specifically the line where createReadIdorLab is called?",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The request from resource lookup to returned data involves the following steps:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "enforced_before_data",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/beginner/ordersTransactions.ts",
+                "line": 13,
+                "quote": "createReadIdorLab"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 85,
+                "quote": "completeIfBoundaryViolated"
+              }
+            ],
+            "open_questions": [
+              "What is the purpose of `existsOnly()` in this code?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The authorization helpers are called in the following order and with the following returned values:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "post_access_score",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "open_questions": [
+              "Is the caller and resource binding established in this code?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "focused_follow_up_inspection",
+            "question": "Can the order of the lookup and response be determined by inspecting the code in server/labs/beginner/ordersTransactions.ts, specifically the line where createReadIdorLab is called?",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "assessment": "unclear",
+            "summary": "The order of the lookup and response cannot be determined by inspecting the code in server/labs/beginner/ordersTransactions.ts, specifically the line where createReadIdorLab is called.",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "unclear",
+            "principal_resource_binding": "unclear",
+            "execution_order": [],
+            "evidence": [],
+            "open_questions": [
+              "Can the order of the lookup and response be determined by inspecting the code in server/labs/beginner/ordersTransactions.ts, specifically the line where createReadIdorLab is called?"
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1346,
+          "output_tokens": 121,
+          "duration_ms": 3606
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1037,
+          "output_tokens": 277,
+          "duration_ms": 7164
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1016,
+          "output_tokens": 386,
+          "duration_ms": 9021
+        },
+        {
+          "name": "root_replan",
+          "input_tokens": 645,
+          "output_tokens": 67,
+          "duration_ms": 1841
+        },
+        {
+          "name": "temporary_worker:focused_follow_up_inspection",
+          "input_tokens": 1007,
+          "output_tokens": 168,
+          "duration_ms": 4868
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 751,
+          "output_tokens": 141,
+          "duration_ms": 3464
+        }
+      ],
+      "wall_seconds": 30.01
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-order",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "model_verdict": "candidate",
+        "model_category": "none",
+        "agent_verdict": "needs_manual_review",
+        "agent_category": "none",
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "static_rule_verdict": "candidate"
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-3",
+            "parent": "root",
+            "name": "focused_follow_up_inspection",
+            "question": "Clarify the role of `existsOnly()` function in the authorization flow.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The request from resource lookup to returned data is as follows:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "enforced_before_data",
+            "principal_resource_binding": "unclear",
+            "execution_order": [],
+            "evidence": [],
+            "open_questions": [
+              "What is the purpose of `existsOnly()` function?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The authorization helpers are called in the following order and with the following returned values:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "post_access_score",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "open_questions": [
+              "Is the caller and resource binding established in this code?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "focused_follow_up_inspection",
+            "question": "Clarify the role of `existsOnly()` function in the authorization flow.",
+            "units": [
+              "endpoint_flow",
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The `existsOnly()` function is used in the authorization flow to check if a user has access to a resource. It returns an `AuthzCheckResult` object, which indicates whether the user is allowed to access the resource or not.",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "post_access_score",
+            "principal_resource_binding": "unclear",
+            "execution_order": [],
+            "evidence": [
+              {
+                "file": "server/authorization/vulnerable.ts",
+                "line": 9,
+                "quote": "return authzResult.allow(\"\");"
+              }
+            ],
+            "open_questions": [
+              "What is the purpose of `existsOnly()` function in the authorization flow?"
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1338,
+          "output_tokens": 121,
+          "duration_ms": 3560
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1027,
+          "output_tokens": 262,
+          "duration_ms": 6987
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1016,
+          "output_tokens": 386,
+          "duration_ms": 9027
+        },
+        {
+          "name": "root_replan",
+          "input_tokens": 577,
+          "output_tokens": 47,
+          "duration_ms": 1500
+        },
+        {
+          "name": "temporary_worker:focused_follow_up_inspection",
+          "input_tokens": 1140,
+          "output_tokens": 187,
+          "duration_ms": 5647
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 680,
+          "output_tokens": 154,
+          "duration_ms": 3720
+        }
+      ],
+      "wall_seconds": 30.49
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-profile",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "model_verdict": "candidate",
+        "model_category": "none",
+        "agent_verdict": "needs_manual_review",
+        "agent_category": "none",
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "static_rule_verdict": "candidate"
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-3",
+            "parent": "root",
+            "name": "follow_up_inspection",
+            "question": "Verify the order of the lookup and response, specifically whether the caller-to-resource comparison is enforced before data is returned.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The request flow from resource lookup to returned data is as follows:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "enforced_before_data",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/advanced/multiTenantAuthz.ts",
+                "line": 94,
+                "quote": "const user = getUserById(userId);"
+              },
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "const row = config.fetchRow(id);"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/advanced/multiTenantAuthz.ts",
+                "line": 94,
+                "quote": "const user = getUserById(userId);"
+              },
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "const row = config.fetchRow(id);"
+              }
+            ],
+            "open_questions": [
+              "Is the caller and resource binding enforced before data is returned?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The authorization helpers are called in the following order and with the following returned values:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "post_access_score",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "open_questions": [
+              "Is the caller and resource binding established in this code?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "follow_up_inspection",
+            "question": "Verify the order of the lookup and response, specifically whether the caller-to-resource comparison is enforced before data is returned.",
+            "units": [
+              "endpoint_flow",
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The order of the lookup and response is correct. The caller-to-resource comparison is enforced before data is returned.",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "enforced_before_data",
+            "principal_resource_binding": "present",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "const row = config.fetchRow(id);"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 78,
+                "quote": "if (!row) return res.status(404).json({ error: \"Not found\" });"
+              }
+            ],
+            "open_questions": []
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1418,
+          "output_tokens": 121,
+          "duration_ms": 3739
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1107,
+          "output_tokens": 251,
+          "duration_ms": 6760
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1016,
+          "output_tokens": 386,
+          "duration_ms": 9126
+        },
+        {
+          "name": "root_replan",
+          "input_tokens": 727,
+          "output_tokens": 54,
+          "duration_ms": 1780
+        },
+        {
+          "name": "temporary_worker:follow_up_inspection",
+          "input_tokens": 1228,
+          "output_tokens": 416,
+          "duration_ms": 10101
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 850,
+          "output_tokens": 137,
+          "duration_ms": 3513
+        }
+      ],
+      "wall_seconds": 35.07
+    },
+    {
+      "project": "AuthZLab",
+      "mode": "multi_agent",
+      "model": "llama3.1:8b",
+      "interface": "multi-tenant-authz-invoice",
+      "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+      "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+      "finding": {
+        "verdict": "candidate",
+        "category": "tenant_isolation",
+        "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+        "evidence": [
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 77,
+            "quote": "const row = config.fetchRow(id);"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 81,
+            "quote": "existsOnly();"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 97,
+            "quote": "data: config.toResponse(row),"
+          },
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/engine/completion.ts",
+            "line": 40,
+            "quote": "markCompleted(userId, labId);"
+          }
+        ],
+        "confidence": 0.95,
+        "model_verdict": "candidate",
+        "model_category": "none",
+        "agent_verdict": "needs_manual_review",
+        "agent_category": "none",
+        "worker_count": 2,
+        "worker_tasks": [
+          "endpoint_flow",
+          "authorization_effect"
+        ],
+        "static_rule_verdict": "candidate"
+      },
+      "agent_graph": {
+        "root": {
+          "id": "root",
+          "status": "completed"
+        },
+        "children": [
+          {
+            "id": "worker-1",
+            "parent": "root",
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-2",
+            "parent": "root",
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "status": "completed"
+          },
+          {
+            "id": "worker-3",
+            "parent": "root",
+            "name": "focused_follow_up_inspection",
+            "question": "Verify the order of the lookup and response, specifically whether the caller-to-resource comparison is enforced before data is returned.",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_receipts": [
+        {
+          "task": {
+            "name": "endpoint_flow",
+            "question": "Trace the request from resource lookup to returned data. Identify any caller-to-resource comparison and whether failure blocks the response.",
+            "units": [
+              "endpoint_flow"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The request flows from resource lookup to returned data as follows:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "enforced_before_data",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/advanced/multiTenantAuthz.ts",
+                "line": 140,
+                "quote": "const invoice = getInvoiceById(id);"
+              },
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "const row = config.fetchRow(id);"
+              }
+            ],
+            "evidence": [],
+            "open_questions": [
+              "Is the caller and resource comparison enforced before data is returned?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "authorization_effect",
+            "question": "Trace each authorization helper call and its returned value. Determine whether it gates access before data is returned or only records a post-access result.",
+            "units": [
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The authorization helpers are called in the following order and with the following returned values:",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "post_access_score",
+            "principal_resource_binding": "unclear",
+            "execution_order": [
+              {
+                "step": "authorization",
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/engine/completion.ts",
+                "line": 39,
+                "quote": "if (!wasViolated(check)) return { solved: false };"
+              }
+            ],
+            "open_questions": [
+              "Is the caller and resource binding established in this code?"
+            ]
+          }
+        },
+        {
+          "task": {
+            "name": "focused_follow_up_inspection",
+            "question": "Verify the order of the lookup and response, specifically whether the caller-to-resource comparison is enforced before data is returned.",
+            "units": [
+              "endpoint_flow",
+              "authorization_effect"
+            ]
+          },
+          "result": {
+            "assessment": "authorization_present",
+            "summary": "The code enforces the caller-to-resource comparison before returning data to the caller.",
+            "pre_response_gate": "no_gate_found",
+            "authorization_effect": "enforced_before_data",
+            "principal_resource_binding": "present",
+            "execution_order": [
+              {
+                "step": "lookup",
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 77,
+                "quote": "const row = config.fetchRow(id);"
+              }
+            ],
+            "evidence": [
+              {
+                "file": "server/labs/shared/readIdorLabFactory.ts",
+                "line": 78,
+                "quote": "if (!row) return res.status(404).json({ error: \"Not found\" });"
+              }
+            ],
+            "open_questions": [
+              "Verify the order of the lookup and response, specifically whether the caller-to-resource comparison is enforced before data is returned."
+            ]
+          }
+        }
+      ],
+      "coverage_ledger": [
+        {
+          "item": "interface_source",
+          "status": "complete"
+        },
+        {
+          "item": "shared_handler_trace",
+          "status": "complete"
+        },
+        {
+          "item": "same_identity_control_request",
+          "status": "skipped"
+        },
+        {
+          "item": "cross_identity_request",
+          "status": "skipped"
+        },
+        {
+          "item": "lab_progress_cleanup",
+          "status": "skipped"
+        }
+      ],
+      "dynamic_proof": {
+        "skipped": true,
+        "confirmed": false,
+        "cleanup": {
+          "ok": true
+        }
+      },
+      "model_calls": [
+        {
+          "name": "root_plan",
+          "input_tokens": 1418,
+          "output_tokens": 110,
+          "duration_ms": 3545
+        },
+        {
+          "name": "temporary_worker:endpoint_flow",
+          "input_tokens": 1107,
+          "output_tokens": 654,
+          "duration_ms": 14424
+        },
+        {
+          "name": "temporary_worker:authorization_effect",
+          "input_tokens": 1016,
+          "output_tokens": 386,
+          "duration_ms": 9093
+        },
+        {
+          "name": "root_replan",
+          "input_tokens": 659,
+          "output_tokens": 55,
+          "duration_ms": 1727
+        },
+        {
+          "name": "temporary_worker:focused_follow_up_inspection",
+          "input_tokens": 1228,
+          "output_tokens": 436,
+          "duration_ms": 10737
+        },
+        {
+          "name": "root_synthesis",
+          "input_tokens": 800,
+          "output_tokens": 105,
+          "duration_ms": 2812
+        }
+      ],
+      "wall_seconds": 42.39
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "manifest": "03ccee32be78866df16c51584a59263835815f352c412a6c0d1a7b35b6817738",
+  "model": "glm-5.3",
+  "effort": "low",
+  "input_sha256": "b92e8b6ee0dee1e514c17ee4dda3593e6ced17c4cb8e970cec4a8a6522b56eae",
+  "prompt_sha256": "aaab9367ef24a01a45e2148471ac40283b4719d815f5ec6a2e306a9168fa082d",
+  "status": "completed",
+  "answers": [
+    {
+      "answer": "OpenProject 自动在工单层级（任何有子项的父项）显示 Work、Remaining work 和 % Complete 的总计，以带 Σ 符号的数字呈现，表示父项与子项数值的合计。",
+      "evidence_refs": [
+        "P146"
+      ],
+      "id": "P01"
+    },
+    {
+      "answer": "凡该状态下所有工单都会被排除在父项总计计算之外（对 Work、Remaining work 和 % Complete 全部字段），被排除的数值旁会显示一个小信息图标提醒。",
+      "evidence_refs": [
+        "P168",
+        "P170"
+      ],
+      "id": "P02"
+    },
+    {
+      "answer": "按 Work 加权模式下，层级总 % Complete 是与 Work 挂钩的加权平均（如 50h 完成 30% 的子项比 5h 完成 70% 的子项影响更大）；没有填写 Work 的工单在层级 % Complete 总计中被忽略。",
+      "evidence_refs": [
+        "P152",
+        "P155"
+      ],
+      "id": "P03"
+    },
+    {
+      "answer": "状态模式下 % Complete 由状态关联的固定值决定；Work 非必填，但若已填写 Work，Remaining work 会自动计算：Remaining work = Work × (100% − % Complete)（小时），且该值不可手动编辑。",
+      "evidence_refs": [
+        "P131",
+        "P133",
+        "P137"
+      ],
+      "id": "P04"
+    },
+    {
+      "answer": "只输入 % Complete 时，其他字段不会被自动更新，Work 和 Remaining work 保持为空；% Complete 保持独立、可手动编辑（行为与 OpenProject 14.0 之前一致）。",
+      "evidence_refs": [
+        "P93",
+        "P67"
+      ],
+      "id": "P05"
+    },
+    {
+      "answer": "简单平均模式下，Work 被忽略，总 % Complete 是直接子项 % Complete 的简单平均；该叶子子项以其自身 % Complete 值参与计算，值为空则按 0% 计入。",
+      "evidence_refs": [
+        "P157"
+      ],
+      "id": "P06"
+    },
+    {
+      "answer": "工单只有在拥有前置工单或子工单时才能设为自动排期模式；既无前置也无子工单的工单只能手动排期（手动排期为默认模式）。",
+      "evidence_refs": [
+        "G50",
+        "G63",
+        "D114"
+      ],
+      "id": "D01"
+    },
+    {
+      "answer": "手动排期工单的日期不受任何其他工单影响：即使前置工单在时间上前后移动，该手动排期工单的日期保持不变。",
+      "evidence_refs": [
+        "G33",
+        "G31"
+      ],
+      "id": "D02"
+    },
+    {
+      "answer": "自动排期的父工单，其开始和结束日期分别由最早开始的子工单和最晚结束的子工单决定；父项的起止日期覆盖所有子工单的日期范围。",
+      "evidence_refs": [
+        "G57",
+        "D76"
+      ],
+      "id": "D03"
+    },
+    {
+      "answer": "范围模式下不能只有单一日期加工期：给出其中一个日期（开始或结束）和工期后，另一个日期会被自动推导（开始日期+工期推导结束日期，或从结束日期倒推开始日期）。",
+      "evidence_refs": [
+        "D236",
+        "D245",
+        "D238"
+      ],
+      "id": "D04"
+    },
+    {
+      "answer": "“仅工作日”开关默认开启：非工作日颜色更深且不可点击，工单不能在非工作日开始或结束，这些天不计入工期；按工期推导结束日期时跳过非工作日（如周三起 4 天工期推至下周一）。",
+      "evidence_refs": [
+        "D211",
+        "D231"
+      ],
+      "id": "D05"
+    },
+    {
+      "answer": "工单可以只设置工期而不设起止日期，适用于只有大致工期估计但尚无确切日期的情况；若之后添加任一日期，另一日期会自动推导，不能仅保留一个日期加工期。",
+      "evidence_refs": [
+        "D242",
+        "D247",
+        "D245"
+      ],
+      "id": "D06"
+    },
+    {
+      "answer": "草稿状态：状态指示器没有下拉选项；不发送任何邮件通知或邀请；可自由调整会议参与者而不通知他们；可结构化/完善议程和材料而不启动会议。",
+      "evidence_refs": [
+        "O111",
+        "O109"
+      ],
+      "id": "M01"
+    },
+    {
+      "answer": "会议一旦从草稿模式退出（打开会议），就不能再回到草稿模式；退出草稿后会议状态变为 Open（议程仍可随时编辑）。",
+      "evidence_refs": [
+        "O126",
+        "O128",
+        "O113"
+      ],
+      "id": "M02"
+    },
+    {
+      "answer": "复制已关闭的单次会议时，新会议状态自动设为 open；复制会议的日期默认设为第二天；可在弹窗中调整标题、时间、地点等，并可选是否复制议程、附件和参与者名单，最后须点 Create meeting 按钮保存。",
+      "evidence_refs": [
+        "O573",
+        "O571"
+      ],
+      "id": "M03"
+    },
+    {
+      "answer": "会议一旦打开，对系列模板的修改不影响该会议；模板的后续修改只影响未来的会议，不影响过去或已创建（已打开）的会议。",
+      "evidence_refs": [
+        "R119",
+        "R105"
+      ],
+      "id": "M04"
+    },
+    {
+      "answer": "将带会议结论的议程项复制到下一次会议时，结论不会被复制（复制仅在移动时才会复制结论）；确认后会在下一次会议中创建该议程项副本，原议程项保留在当前会议中，保持会议纪要完整。",
+      "evidence_refs": [
+        "R184",
+        "R181",
+        "R173"
+      ],
+      "id": "M05"
+    },
+    {
+      "answer": "将带会议结论的议程项移动到下一次会议：点击选项后弹出确认对话框，需选择目的地（议程的某个小节或 backlog）；确认后议程项及其结论（若存在）一起移动到下一次会议中。",
+      "evidence_refs": [
+        "R161",
+        "R165",
+        "R184"
+      ],
+      "id": "M06"
+    }
+  ],
+  "model_calls": [
+    {
+      "stage": "run_3_quoted",
+      "attempt": 1,
+      "request_chars": 99857,
+      "returncode": 0,
+      "stdout_chars": 7042,
+      "stderr_chars": 74,
+      "input_tokens": 24490,
+      "output_tokens": 3153,
+      "cache_read_input_tokens": 23296,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.21292299999999997,
+      "cli_error": false,
+      "cli_subtype": "success",
+      "status": "completed",
+      "seconds": 34.43
+    }
+  ]
+}

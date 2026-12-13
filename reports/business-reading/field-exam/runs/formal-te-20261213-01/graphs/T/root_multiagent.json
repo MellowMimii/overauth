@@ -1,0 +1,639 @@
+{
+  "project": "T",
+  "model": "glm-5.3",
+  "effort": "low",
+  "input_sha256": "b753da1321f18f21bb5283a5b56f7e9a4409df4186d7de64766b87ebb50b354a",
+  "grouping_max_chars": 1400,
+  "elapsed_seconds": 75.09,
+  "graph": {
+    "status": "extracted",
+    "summary": "Business concepts and permission claims extracted from application source and project documentation. This graph guides test planning; it is not itself a dynamic authorization finding.",
+    "source_scope": {
+      "application_files": [],
+      "documentation_files": [
+        "field_exam/T/discounts.md",
+        "field_exam/T/event-series.md",
+        "field_exam/T/gift-cards.md",
+        "field_exam/T/products.md",
+        "field_exam/T/resources-and-scheduling.md",
+        "field_exam/T/season-tickets.md",
+        "field_exam/T/sessions.md",
+        "field_exam/T/time-slots.md",
+        "field_exam/T/vouchers.md"
+      ],
+      "citation_validation": "each retained citation is checked against the exact local line"
+    },
+    "concepts": [],
+    "rules": [
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Event series share common settings, but each session can individually configure ",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "Event series share common settings, but each session can individually configure price, venue, and product quotas; these values need not be equal across sessions.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/event-series.md",
+            "line": 1,
+            "quote": "T775 | 同一系列共用设置，但每个场次可单独设置价格、场地与商品配额等。不同场次的这些值不必相等。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_003"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Auto discounts can be restricted to specific products. Threshold can be set by m",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "Auto discounts can be restricted to specific products. Threshold can be set by matching quantity (discount applied to matching products only when threshold met) or alternatively by the pre-discount total amount of matching products.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/discounts.md",
+            "line": 1,
+            "quote": "T136 | 自动折扣可限定商品。按匹配数量设门槛时，达标才给匹配商品打折。也可改用匹配商品的折前总额作为门槛。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_001"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Tiered sales: while the last front-tier tickets remain held in the shopping cart",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "Tiered sales: while the last front-tier tickets remain held in the shopping cart, the next tier is also displayed; if the order is ultimately not placed, the hold is released, the front tier becomes visible again, and the next tier disappears.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/discounts.md",
+            "line": 2,
+            "quote": "T772 | 最后一批前档票暂留购物车时也会展示下一档。若最终没下单，保留解除，前档重新可见，后档消失。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_011"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Quota accounting: when a total quota and a discount-ticket-only sub-quota are bo",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "Quota accounting: when a total quota and a discount-ticket-only sub-quota are both set, each discounted ticket sold decrements both quotas by one while full-price tickets decrement only the total; when one quota covers multiple ticket types, quantities sold of all types count together against that total.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/discounts.md",
+            "line": 3,
+            "quote": "T809 | 同时设置总配额和仅限折扣票的子配额时，每售一张折扣票两个配额各减一，原价票只减总配额。"
+          },
+          {
+            "file": "field_exam/T/products.md",
+            "line": 1,
+            "quote": "T967 | 同一配额覆盖多个票种时，各票种售出的张数合并占用该总量。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_007"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Bundles: the three-day bundle automatically adds one single-day ticket per day a",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "Bundles: the three-day bundle automatically adds one single-day ticket per day at no extra charge; the two-day flexible bundle forces selection of two priced single-day add-on tickets, consumes per-day single-day quotas, and the bundle itself can be unlimited.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/discounts.md",
+            "line": 4,
+            "quote": "T496 | 三日捆绑方案会自动附加每一天各一张单日票，附加票不再收费。"
+          },
+          {
+            "file": "field_exam/T/discounts.md",
+            "line": 6,
+            "quote": "T253 | 两日任选方案强制选择两张已含价的单日附加票，逐日用单日配额，套票本身可不限量。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_002"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Sales-based tier release: the next tier is shown after the previous tier sells o",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "Sales-based tier release: the next tier is shown after the previous tier sells out; if 'permanently close after sold out' is checked, the tier stays closed even if the order is later cancelled. Tiers use cumulative quota and the last tier includes all ticket types.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/discounts.md",
+            "line": 5,
+            "quote": "T699 | 启用按销量接档时，后档在前档售罄后展示。若前档勾选售罄后永久关闭，成交售罄后即使订单取消也不退档。各档使用累计配额，末档含所有票种。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_008"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Season tickets: membership-type A still requires claiming a free ticket for the ",
+        "action": "documented behavior",
+        "rule_type": "authorization",
+        "condition": "",
+        "result": "Season tickets: membership-type A still requires claiming a free ticket for the session at each visit, occupying that session's quota; single-ticket-type C covers the whole season without claiming a new ticket each time but requires a separate cross-session check-in rule.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/season-tickets.md",
+            "line": 1,
+            "quote": "T488 | 会员型季票 A 在每次到访时仍需领取该场次的免费票，占用该场配额。"
+          },
+          {
+            "file": "field_exam/T/season-tickets.md",
+            "line": 2,
+            "quote": "T236 | 单票型季票 C 可覆盖全季，无须每次领取新票。须另配跨场次的检票规则。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_010"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Gift cards deduct a fixed currency amount from the order total as a payment meth",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "Gift cards deduct a fixed currency amount from the order total as a payment method without changing product price, availability, or display. Cards are valid across events of the same organizer; new events default gift card payment on, but customers cannot see the option before the first card is issued; deactivation applies only to the event where it is set.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/gift-cards.md",
+            "line": 1,
+            "quote": "T906 | 礼品卡按固定货币金额抵扣订单总额，作为支付方式。它不改变商品标价、可用性或展示状态。"
+          },
+          {
+            "file": "field_exam/T/gift-cards.md",
+            "line": 2,
+            "quote": "T880 | 同一主办方的卡跨活动有效。新活动默认开启礼品卡支付，首张卡发行前顾客看不到该选项。停用只作用于所设置的活动。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_005"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Gift card external consumption: purchases at external counters not integrated wi",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "Gift card external consumption: purchases at external counters not integrated with the system require a manually entered negative-amount transaction to deduct the system card balance; entry errors can be corrected by entering the opposite amount.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/gift-cards.md",
+            "line": 3,
+            "quote": "T504 | 外部柜台未接入系统的消费要人工记负数流水才会扣减系统卡余额。录入错误也可以用相反金额更正。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "supported",
+        "extraction_stage": "document_reader",
+        "id": "rule_004"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Scheduling resource unit cost is used for export purposes only and must not be u",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "Scheduling resource unit cost is used for export purposes only and must not be used to change product sale price.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/resources-and-scheduling.md",
+            "line": 1,
+            "quote": "T346 | 排班资源的单位成本用于导出，不能据此改变商品售价。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_009"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "If pre-scheduling booking is not allowed, all resources needed for a date must b",
+        "action": "documented behavior",
+        "rule_type": "workflow",
+        "condition": "",
+        "result": "If pre-scheduling booking is not allowed, all resources needed for a date must be fully scheduled before the date can go on sale. Once advance booking is enabled, dates can be shown even when resources are not yet scheduled, in which case resource availability is not guaranteed.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/resources-and-scheduling.md",
+            "line": 2,
+            "quote": "T760 | 若不允许排班前预订，日期所需资源必须全部排妥才能开卖。开启提前预订后，即使资源未安排也能展示日期，此时资源不保证齐备。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_006"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "When slot-based quotas are used, the total capacity of each time slot limits the",
+        "action": "documented behavior",
+        "rule_type": "validation",
+        "condition": "",
+        "result": "When slot-based quotas are used, the total capacity of each time slot limits the number of bookings in that slot.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/time-slots.md",
+            "line": 1,
+            "quote": "T892 | 采用时段配额时，每个时段的总容量限制该时段的预订人数。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_014"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "When agenda constraints are enabled, the system checks start/end time overlaps o",
+        "action": "documented behavior",
+        "rule_type": "validation",
+        "condition": "",
+        "result": "When agenda constraints are enabled, the system checks start/end time overlaps only among same-category add-on sessions and does not check time conflicts between different categories; each session also checks its own quota.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/sessions.md",
+            "line": 1,
+            "quote": "T895 | 启用议程约束后，系统按起止时间检查同一类别附加场次的重叠，不检查不同类别之间的时间冲突。各场次还要检查自身配额。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_013"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "Vouchers can target specific products and have a usage-count limit and a discoun",
+        "action": "documented behavior",
+        "rule_type": "calculation",
+        "condition": "",
+        "result": "Vouchers can target specific products and have a usage-count limit and a discount budget set; for fixed per-use reductions, the voucher becomes invalid once the usage count is exhausted or the reduction budget is depleted.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/vouchers.md",
+            "line": 1,
+            "quote": "T793 | 优惠券可指定商品，设定使用次数上限和折扣预算。每次固定减免时，次数用完或减免预算耗尽，券即失效。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_012"
+      },
+      {
+        "subject": "documented product behavior",
+        "relationship": "other",
+        "object": "When voucher ticket reservation is checked, the reserved quantity equals the sum",
+        "action": "documented behavior",
+        "rule_type": "configuration",
+        "condition": "",
+        "result": "When voucher ticket reservation is checked, the reserved quantity equals the sum of the maximum usage counts of all newly created vouchers, and this reserved portion cannot be sold to customers without vouchers.",
+        "exceptions": "",
+        "fields_involved": [],
+        "effect": "unknown",
+        "claim_kind": "documented_intent",
+        "confidence": "high",
+        "dynamic_question": "Check whether the running application matches this documented behavior; test authorization only where the rule defines an access boundary.",
+        "evidence": [
+          {
+            "file": "field_exam/T/vouchers.md",
+            "line": 2,
+            "quote": "T197 | 勾选保留票额时，预留量等于新建各张券的最大使用次数之和。这部分不能卖给无券顾客。"
+          }
+        ],
+        "evidence_status": "grounded",
+        "root_review_status": "root_added",
+        "extraction_stage": "document_reader",
+        "id": "rule_015"
+      }
+    ],
+    "unknowns": [],
+    "conflicts": [],
+    "root_review_findings": [],
+    "root_review_summary": {
+      "task_count": 1,
+      "completed_task_count": 1,
+      "partial_task_count": 0,
+      "claim_count": 10,
+      "reviewed_claim_count": 10,
+      "needs_review_claim_count": 0,
+      "unreviewed_claim_count": 0,
+      "added_claim_count": 6
+    },
+    "root_plan_source": "validated_runtime_fallback",
+    "root_plan_error": null,
+    "worker_count": 1,
+    "worker_receipts": [
+      {
+        "task": "business_worker_1",
+        "focus": "Extract roles, resources, relationships, authorization rules, states, and unknowns.",
+        "unit_count": 9,
+        "summary": "Read 10 cited documentation rules.",
+        "concept_count": 0,
+        "rule_count": 15,
+        "unknown_count": 0,
+        "error": null,
+        "root_review_status": "completed",
+        "root_review_error": null,
+        "claim_count": 10,
+        "root_review_recovery_error": null,
+        "root_review_recovery_attempt_count": 0,
+        "reviewed_claim_count": 10,
+        "needs_review_claim_count": 0,
+        "unreviewed_claim_count": 0,
+        "root_addition_count": 6,
+        "removed_claim_count": 1,
+        "rejected_citation_count": 0
+      }
+    ],
+    "grounded_rule_count": 15,
+    "ungrounded_rule_count": 0
+  },
+  "rules": [
+    {
+      "statement": "Event series share common settings, but each session can individually configure price, venue, and product quotas; these values need not be equal across sessions.",
+      "refs": [
+        "T775"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Auto discounts can be restricted to specific products. Threshold can be set by matching quantity (discount applied to matching products only when threshold met) or alternatively by the pre-discount total amount of matching products.",
+      "refs": [
+        "T136"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Tiered sales: while the last front-tier tickets remain held in the shopping cart, the next tier is also displayed; if the order is ultimately not placed, the hold is released, the front tier becomes visible again, and the next tier disappears.",
+      "refs": [
+        "T772"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Quota accounting: when a total quota and a discount-ticket-only sub-quota are both set, each discounted ticket sold decrements both quotas by one while full-price tickets decrement only the total; when one quota covers multiple ticket types, quantities sold of all types count together against that total.",
+      "refs": [
+        "T809",
+        "T967"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Bundles: the three-day bundle automatically adds one single-day ticket per day at no extra charge; the two-day flexible bundle forces selection of two priced single-day add-on tickets, consumes per-day single-day quotas, and the bundle itself can be unlimited.",
+      "refs": [
+        "T496",
+        "T253"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Sales-based tier release: the next tier is shown after the previous tier sells out; if 'permanently close after sold out' is checked, the tier stays closed even if the order is later cancelled. Tiers use cumulative quota and the last tier includes all ticket types.",
+      "refs": [
+        "T699"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Season tickets: membership-type A still requires claiming a free ticket for the session at each visit, occupying that session's quota; single-ticket-type C covers the whole season without claiming a new ticket each time but requires a separate cross-session check-in rule.",
+      "refs": [
+        "T488",
+        "T236"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Gift cards deduct a fixed currency amount from the order total as a payment method without changing product price, availability, or display. Cards are valid across events of the same organizer; new events default gift card payment on, but customers cannot see the option before the first card is issued; deactivation applies only to the event where it is set.",
+      "refs": [
+        "T906",
+        "T880"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Gift card external consumption: purchases at external counters not integrated with the system require a manually entered negative-amount transaction to deduct the system card balance; entry errors can be corrected by entering the opposite amount.",
+      "refs": [
+        "T504"
+      ],
+      "root_review_status": "supported",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Scheduling resource unit cost is used for export purposes only and must not be used to change product sale price.",
+      "refs": [
+        "T346"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "If pre-scheduling booking is not allowed, all resources needed for a date must be fully scheduled before the date can go on sale. Once advance booking is enabled, dates can be shown even when resources are not yet scheduled, in which case resource availability is not guaranteed.",
+      "refs": [
+        "T760"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "When slot-based quotas are used, the total capacity of each time slot limits the number of bookings in that slot.",
+      "refs": [
+        "T892"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "When agenda constraints are enabled, the system checks start/end time overlaps only among same-category add-on sessions and does not check time conflicts between different categories; each session also checks its own quota.",
+      "refs": [
+        "T895"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "Vouchers can target specific products and have a usage-count limit and a discount budget set; for fixed per-use reductions, the voucher becomes invalid once the usage count is exhausted or the reduction budget is depleted.",
+      "refs": [
+        "T793"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    },
+    {
+      "statement": "When voucher ticket reservation is checked, the reserved quantity equals the sum of the maximum usage counts of all newly created vouchers, and this reserved portion cannot be sold to customers without vouchers.",
+      "refs": [
+        "T197"
+      ],
+      "root_review_status": "root_added",
+      "evidence_status": "grounded"
+    }
+  ],
+  "calls": [
+    {
+      "name": "business_model_root_plan",
+      "attempt": 1,
+      "status": "completed",
+      "duration_seconds": 3.49,
+      "model": "glm-5.3",
+      "input_tokens": 668,
+      "output_tokens": 192,
+      "cost_usd": 0.008140000000000001
+    },
+    {
+      "name": "temporary_document_reader:business_worker_1",
+      "attempt": 1,
+      "status": "completed",
+      "duration_seconds": 49.35,
+      "model": "glm-5.3",
+      "input_tokens": 5203,
+      "output_tokens": 5241,
+      "cost_usd": 0.159856
+    },
+    {
+      "name": "business_model_document_root_review:business_worker_1",
+      "attempt": 1,
+      "status": "completed",
+      "duration_seconds": 22.24,
+      "model": "glm-5.3",
+      "input_tokens": 5420,
+      "output_tokens": 2393,
+      "cost_usd": 0.088845
+    }
+  ]
+}

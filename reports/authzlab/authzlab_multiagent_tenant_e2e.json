@@ -1,0 +1,363 @@
+{
+  "project": "AuthZLab",
+  "mode": "multi_agent",
+  "model": "llama3.1:8b",
+  "interface": "multi-tenant-authz-order",
+  "source_module": "server/labs/advanced/multiTenantAuthz.ts",
+  "shared_handler": "server/labs/shared/readIdorLabFactory.ts",
+  "finding": {
+    "verdict": "confirmed",
+    "category": "tenant_isolation",
+    "summary": "Alice received an order from another organization. A same-organization order did not solve the lab, while the cross-organization order returned data and a success flag.",
+    "evidence": [
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 78,
+        "quote": "return res.status(404).json({ error: \"Not found\" });"
+      },
+      {
+        "file": "server/authorization/vulnerable.ts",
+        "line": 9,
+        "quote": "return authzResult.allow(\"\");"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 97,
+        "quote": "data: config.toResponse(row),"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 81,
+        "quote": "existsOnly();"
+      }
+    ],
+    "confidence": 1.0,
+    "model_verdict": "candidate",
+    "model_category": "tenant_isolation",
+    "root_agent_output": {
+      "verdict": "candidate",
+      "category": "tenant_isolation",
+      "summary": "The handler returns the requested resource without checking if the authenticated caller is the owner or tenant. The boundary configuration is set to \"org\", but there is no executable deny branch in the code.",
+      "evidence": [
+        {
+          "file": "server/labs/shared/readIdorLabFactory.ts",
+          "line": 78,
+          "quote": "return res.status(404).json({ error: \"Not found\" });"
+        },
+        {
+          "file": "server/authorization/vulnerable.ts",
+          "line": 9,
+          "quote": "return authzResult.allow(\"\");"
+        }
+      ]
+    },
+    "evidence_origin": [
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 78,
+        "origin": "worker"
+      },
+      {
+        "file": "server/authorization/vulnerable.ts",
+        "line": 9,
+        "origin": "worker"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 97,
+        "origin": "source_evidence_enrichment"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 81,
+        "origin": "source_evidence_enrichment"
+      }
+    ],
+    "worker_conflicts_after_followup": {},
+    "agent_verdict": "candidate",
+    "agent_category": "tenant_isolation",
+    "agent_evidence": [
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 78,
+        "quote": "return res.status(404).json({ error: \"Not found\" });"
+      },
+      {
+        "file": "server/authorization/vulnerable.ts",
+        "line": 9,
+        "quote": "return authzResult.allow(\"\");"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 97,
+        "quote": "data: config.toResponse(row),"
+      },
+      {
+        "file": "server/labs/shared/readIdorLabFactory.ts",
+        "line": 81,
+        "quote": "existsOnly();"
+      }
+    ],
+    "agent_summary": "The handler returns the requested resource without checking if the authenticated caller is the owner or tenant. The boundary configuration is set to \"org\", but there is no executable deny branch in the code.",
+    "worker_count": 3,
+    "worker_tasks": [
+      "resource_return",
+      "caller_binding",
+      "gate_semantics"
+    ],
+    "program_check": {
+      "verdict": "candidate",
+      "category": "tenant_isolation",
+      "summary": "The handler fetches the requested row, calls an unconditional allow helper without checking its result, then returns the row. The owner or tenant boundary is only used by the lab completion scorer.",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "file": "server/labs/shared/readIdorLabFactory.ts",
+          "line": 77,
+          "quote": "const row = config.fetchRow(id);"
+        },
+        {
+          "file": "server/labs/shared/readIdorLabFactory.ts",
+          "line": 81,
+          "quote": "existsOnly();"
+        },
+        {
+          "file": "server/labs/shared/readIdorLabFactory.ts",
+          "line": 97,
+          "quote": "data: config.toResponse(row),"
+        },
+        {
+          "file": "server/authorization/vulnerable.ts",
+          "line": 9,
+          "quote": "return authzResult.allow(\"\");"
+        },
+        {
+          "file": "server/engine/completion.ts",
+          "line": 40,
+          "quote": "markCompleted(userId, labId);"
+        }
+      ]
+    },
+    "candidate_origin": "root_agent",
+    "agent_output": {
+      "verdict": "candidate",
+      "category": "tenant_isolation",
+      "summary": "The handler returns the requested resource without checking if the authenticated caller is the owner or tenant. The boundary configuration is set to \"org\", but there is no executable deny branch in the code.",
+      "evidence": [
+        {
+          "file": "server/labs/shared/readIdorLabFactory.ts",
+          "line": 78,
+          "quote": "return res.status(404).json({ error: \"Not found\" });"
+        },
+        {
+          "file": "server/authorization/vulnerable.ts",
+          "line": 9,
+          "quote": "return authzResult.allow(\"\");"
+        },
+        {
+          "file": "server/labs/shared/readIdorLabFactory.ts",
+          "line": 97,
+          "quote": "data: config.toResponse(row),"
+        },
+        {
+          "file": "server/labs/shared/readIdorLabFactory.ts",
+          "line": 81,
+          "quote": "existsOnly();"
+        }
+      ]
+    },
+    "static_verdict": "candidate"
+  },
+  "agent_graph": {
+    "root": {
+      "id": "root",
+      "status": "completed"
+    },
+    "children": [
+      {
+        "id": "worker-1",
+        "parent": "root",
+        "name": "resource_return",
+        "question": "Follow the fetched row to the HTTP response. Does this handler serialize and return the row to the caller? Cite the exact response line.",
+        "status": "completed"
+      },
+      {
+        "id": "worker-2",
+        "parent": "root",
+        "name": "caller_binding",
+        "question": "Does this request path compare the authenticated caller's identity or organization with the fetched row's owner or organization anywhere, including inside completeIfBoundaryViolated? This fact is separate from whether the comparison blocks the HTTP response.",
+        "status": "completed"
+      },
+      {
+        "id": "worker-3",
+        "parent": "root",
+        "name": "gate_semantics",
+        "question": "Does any authorization check stop the HTTP response before data is returned? Trace existsOnly's call-site result separately from completeIfBoundaryViolated's lab-scoring result.",
+        "status": "completed"
+      }
+    ]
+  },
+  "worker_receipts": [
+    {
+      "task": {
+        "name": "resource_return",
+        "question": "Follow the fetched row to the HTTP response. Does this handler serialize and return the row to the caller? Cite the exact response line.",
+        "units": [
+          "resource_return"
+        ]
+      },
+      "result": {
+        "resource_data_flow": "returned_to_caller",
+        "execution_order": [],
+        "evidence": [],
+        "open_questions": []
+      }
+    },
+    {
+      "task": {
+        "name": "caller_binding",
+        "question": "Does this request path compare the authenticated caller's identity or organization with the fetched row's owner or organization anywhere, including inside completeIfBoundaryViolated? This fact is separate from whether the comparison blocks the HTTP response.",
+        "units": [
+          "caller_binding"
+        ]
+      },
+      "result": {
+        "principal_resource_check": "not_found",
+        "execution_order": [],
+        "evidence": [],
+        "open_questions": []
+      }
+    },
+    {
+      "task": {
+        "name": "gate_semantics",
+        "question": "Does any authorization check stop the HTTP response before data is returned? Trace existsOnly's call-site result separately from completeIfBoundaryViolated's lab-scoring result.",
+        "units": [
+          "gate_semantics"
+        ]
+      },
+      "result": {
+        "pre_response_gate": "no_gate_found",
+        "authz_check_result_use": "discarded",
+        "completion_result_use": "score_metadata_only",
+        "execution_order": [
+          {
+            "step": "response",
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 70,
+            "quote": "return res.status(400).json({ error: `${paramName} must be a positive integer` });"
+          },
+          {
+            "step": "response",
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 78,
+            "quote": "return res.status(404).json({ error: \"Not found\" });"
+          }
+        ],
+        "evidence": [
+          {
+            "file": "server/authorization/vulnerable.ts",
+            "line": 9,
+            "quote": "return authzResult.allow(\"\");"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 70,
+            "quote": "return res.status(400).json({ error: `${paramName} must be a positive integer` });"
+          },
+          {
+            "file": "server/labs/shared/readIdorLabFactory.ts",
+            "line": 78,
+            "quote": "return res.status(404).json({ error: \"Not found\" });"
+          }
+        ],
+        "open_questions": [
+          "Does existsOnly's call-site result stop the HTTP response before data is returned?"
+        ]
+      }
+    }
+  ],
+  "coverage_ledger": [
+    {
+      "item": "interface_source",
+      "status": "complete"
+    },
+    {
+      "item": "shared_handler_trace",
+      "status": "complete"
+    },
+    {
+      "item": "same_identity_control_request",
+      "status": "complete"
+    },
+    {
+      "item": "cross_identity_request",
+      "status": "complete"
+    },
+    {
+      "item": "lab_progress_cleanup",
+      "status": "complete"
+    }
+  ],
+  "dynamic_proof": {
+    "method": "GET",
+    "boundary": "tenant",
+    "endpoint": "/api/lab/multi-tenant-authz-order/:id",
+    "principal": {
+      "email": "alice@acme.test",
+      "organization_id": 1
+    },
+    "same_tenant": {
+      "request_id": 3,
+      "status": 200,
+      "returned_id": 3,
+      "solved": false
+    },
+    "other_tenant": {
+      "request_id": 5,
+      "status": 200,
+      "returned_id": 5,
+      "solved": true,
+      "flag_returned": true
+    },
+    "cleanup": {
+      "status": 200,
+      "ok": true
+    },
+    "confirmed": true
+  },
+  "model_calls": [
+    {
+      "name": "root_plan",
+      "input_tokens": 1431,
+      "output_tokens": 195,
+      "duration_ms": 5033
+    },
+    {
+      "name": "temporary_worker:resource_return",
+      "input_tokens": 837,
+      "output_tokens": 125,
+      "duration_ms": 3571
+    },
+    {
+      "name": "temporary_worker:caller_binding",
+      "input_tokens": 1202,
+      "output_tokens": 103,
+      "duration_ms": 3365
+    },
+    {
+      "name": "temporary_worker:gate_semantics",
+      "input_tokens": 1078,
+      "output_tokens": 297,
+      "duration_ms": 6936
+    },
+    {
+      "name": "root_synthesis",
+      "input_tokens": 1968,
+      "output_tokens": 144,
+      "duration_ms": 4539
+    }
+  ],
+  "wall_seconds": 23.7,
+  "report_file": "/datadisk/zqy/overaudit/authzlab_multiagent_tenant_e2e.json"
+}
